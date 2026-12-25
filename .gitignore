@@ -1,0 +1,11 @@
+.venv/
+.env*
+!.env.example
+*.sqlite3*
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store
+.local-key
+backups/
+.audit/

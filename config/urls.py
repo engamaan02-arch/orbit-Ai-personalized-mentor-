@@ -1,0 +1,29 @@
+from django.contrib import admin
+from django.contrib.auth.views import LoginView, LogoutView
+from django.urls import path
+
+from study import views as v
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path(
+        "login/",
+        LoginView.as_view(
+            template_name="form.html", extra_context={"title": "Welcome back"}
+        ),
+    ),
+    path("logout/", LogoutView.as_view()),
+    path("", v.home),
+    *[
+        path(page.lower() + "/", v.home, {"page": page})
+        for page in ("Practice", "Review", "Progress")
+    ],
+    path("settings/", v.edit, {"kind": "Settings"}),
+    path("mock/", v.edit, {"kind": "External mock"}),
+    path("mistake/<int:pk>/", v.edit, {"kind": "Mistake"}),
+    path("time/", v.time_today),
+    path("start/<slug:code>/", v.start),
+    path("quiz/<int:pk>/", v.quiz, name="quiz"),
+    path("erase/", v.erase),
+    path("export/", v.export),
+]

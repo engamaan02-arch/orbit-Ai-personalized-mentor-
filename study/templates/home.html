@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block body %}
+<small>{% now "l, j F" %} · Demo workspace</small>
+{% if page == "Today" %}
+<h1>Hello, {{ user.profile.name }}</h1>
+<div class="grid"><section class="focus">
+{% if active %}<small>In progress</small><h2>Continue your {{ active.question.purpose|lower }}</h2><p>Your last saved response is ready.</p><a class="button" href="/quiz/{{ active.pk }}/">Resume →</a>
+{% elif task %}<small>Up next · {{ task.concept.subject }} · {{ task.minutes }} min</small>
+<h2>{{ task.concept.name }}</h2><p>{{ task.reason }}</p>
+{% if task.mode == "Retest" %}<a href="/quiz/{{ task.last.pk }}/">Review last explanation</a>{% endif %}
+{% include "action.html" with row=task %}
+{% else %}<h2>No check scheduled right now</h2><p>Check your available time and fresh question inventory.</p><a href="/practice/">See queue →</a>{% endif %}
+</section><section><small>Today’s capacity</small><h2>{{ minutes }} min</h2><p>{{ capacity }} min left after estimated work and a 20% buffer.</p>
+<details><summary>I have less time today</summary><form action="/time/" method="post">{% csrf_token %}<label>Total free minutes today<input name="minutes" type="number" min="0" max="1440" value="{{ minutes }}" required></label><button>Replan</button> <button class="plain" name="undo" formnovalidate>Reset</button></form></details></section></div>
+<div class="stats"><a href="/progress/"><b>{{ completed }}</b> Checks today</a><a href="/review/"><b>{{ opened }}</b> Open mistakes</a><a href="/review/"><b>{{ awaiting }}</b> Awaiting delayed check</a><a href="/review/"><b>{{ due }}</b> Reviews due</a></div>
+{% else %}<h1>{{ page }}</h1>{% endif %}
+{% if page == "Review" %}<h2>Mistake notebook</h2>
+{% for m in issues %}<section><small>{{ m.origin.question.concept }} · #{{ m.pk }} · {{ m.status }}{% if m.recurrence_of_id %} · Issue #{{ m.recurrence_of_id }}{% endif %}</small><h3>{{ m.origin.question.stem }}</h3>
+<p>Your answer · {{ m.origin.selected }} <br>Correct · {{ m.origin.solution }} — {{ m.origin.question.explanation }}</p>
+{% if m.legacy %}<p>Legacy record · {{ m.legacy.status }} · Earlier links preserved in export</p>{% endif %}
+{% for check in m.checks.all %}<p><a href="/quiz/{{ check.pk }}/">{{ check.question.purpose }} · {{ check.started|date:"j M H:i" }}</a> · {% if check.submitted %}{{ check.correct|yesno:"Correct,Incorrect,Skipped" }} · {{ check.confidence }}{% else %}In progress{% endif %}</p>{% endfor %}
+<p>{{ m.cause }} · {{ m.note }}</p><a href="/mistake/{{ m.pk }}/">Edit cause & note</a> · <a href="/quiz/{{ m.origin.pk }}/">View result</a></section>{% empty %}<p>No mistakes recorded.</p>{% endfor %}{% endif %}
+<h2>{% if page == "Review" %}Revision queue{% elif page == "Practice" %}One-question checks{% else %}Concept map{% endif %}</h2>
+<section>{% for row in rows %}<div class="row"><div><small>{{ row.concept.subject }}</small><h3>{{ row.concept.name }}</h3>{% if row.issue %}{% if page == "Today" or page == "Progress" %}Issue #{{ row.issue.pk }} · {{ row.issue.cause }}<br>{% endif %}{% endif %}
+{% if page == "Practice" or page == "Review" %}{% if active %}<a href="/quiz/{{ active.pk }}/">Resume current check first</a>{% else %}{% if row.mode %}<p>{{ row.reason }} · {{ row.minutes }} min</p>{% endif %}{% include "action.html" %}{% endif %}
+{% else %}{% if row.count %}{{ row.right }}/{{ row.count }} independent correct{% else %}No independent checks yet{% endif %} {% if row.due %}· Review {{ row.due|date:"j M Y" }}{% endif %}{% endif %}</div><span>{{ row.status }}</span></div>{% endfor %}</section>
+{% if page == "Today" or page == "Progress" %}
+<h2>External mocks</h2><section><p>Personal target · {{ user.profile.target|default_if_none:"Not set" }}</p>
+{% for mock in mocks %}<p>{{ mock.date }} · {{ mock.title }} · {{ mock.score }}/{{ mock.maximum }} (self-reported)</p>{% empty %}<p>No mock results recorded.</p>{% endfor %}<a href="/mock/">+ Record a mock</a></section>{% endif %}
+{% if page == "Progress" %}<h2>Demo attempt history</h2><p>Guided practice, guesses, “I don’t know” and skips are excluded from independent counts. No readiness estimate.</p>
+<section>{% for a in done %}<div class="row"><a href="/quiz/{{ a.pk }}/">{{ a.question.concept }} · {{ a.question.purpose }}</a>{{ a.submitted|date:"j M H:i" }} · {{ a.confidence }} · {{ a.correct|yesno:"Correct,Incorrect,Skipped" }}</div>{% empty %}No checks yet.{% endfor %}</section>{% endif %}
+{% endblock %}

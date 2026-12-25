@@ -1,0 +1,8 @@
+# Request flow
+Django login middleware protects study routes. Templates post CSRF-protected forms to study/views.py. A one-item attempt doubles as the response. quiz.js serializes saves. Server revisions reject stale writes. SQLite IMMEDIATE transactions serialize starts and grading. Repeat submits return the stored result.
+
+study/engine.py derives concept status and recommendations from submitted attempts. Choose due checks, confident errors, other correction work then unseen concepts within remaining capacity. Manual Practice is student-controlled. No worker or API dependency. Add persisted jobs when background work arrives.
+
+The queue batches demo history, root issues, unused question families and concepts. One concept can have several independently actionable rows. The server resolves the posted concept, issue and item against the signed-in learner's current eligible rows inside a transaction. A delivered attempt binds the issue, family and display order. The browser only posts displayed positions. Grading uses canonical identity and updates the bound issue alone. An uncertain untargeted answer can request the second diagnostic. Optional guided work leaves independent deadlines and counts untouched.
+
+A failed save keeps the draft in memory and blocks submission. Lost acknowledgements are handled conservatively. Retrying a committed revision returns a conflict. The comparison link opens the server version separately without replacing local choices.

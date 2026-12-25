@@ -1,0 +1,96 @@
+"""Exercise a real forward migration on a private, in-memory SQLite connection."""
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from django.test import SimpleTestCase
+
+
+class Upgrade(SimpleTestCase):
+    def test_0001_to_current(self):
+        subprocess.run(
+            [sys.executable, "-m", "study.test_upgrade"],
+            check=True,
+            cwd=Path(__file__).resolve().parents[1],
+            env={**os.environ, "DJANGO_SETTINGS_MODULE": "config.settings"},
+        )
+
+
+def rehearsal():
+    import django
+    from django.conf import settings
+
+    settings.DATABASES["default"]["NAME"] = ":memory:"
+    django.setup()
+    from django.core.management import call_command
+    from django.db import connection
+    from django.db.migrations.executor import MigrationExecutor
+    from django.utils.timezone import now
+
+    assert connection.settings_dict["NAME"] == ":memory:"
+    executor = MigrationExecutor(connection)
+    target = [
+        ("study", "0001_initial"),
+        ("auth", "0012_alter_user_first_name_max_length"),
+    ]
+    executor.migrate(target)
+    db = executor.loader.project_state(target).apps
+    user = db.get_model("auth", "User").objects.create(username="migration-test")
+    concept = db.get_model("study", "Concept").objects.create(code="legacy")
+
+    def attempt(n):
+        q = db.get_model("study", "Question").objects.create(
+            concept=concept,
+            family=str(n),
+            stem=str(n),
+            key=1,
+            options=["a", "b", "c", "d"],
+            purpose=["Diagnostic", "Retest", "Retention"][n],
+            state="Demo",
+        )
+        return db.get_model("study", "Attempt").objects.create(
+            user=user,
+            question=q,
+            family=q.family,
+            answer=0,
+            submitted=now(),
+            correct=False,
+        )
+
+    origin, retest, retention = [attempt(i) for i in range(3)]
+    old = db.get_model("study", "Mistake").objects.create(
+        origin=origin,
+        retest=retest,
+        retention=retention,
+        note="fixture",
+        status="Reopened",
+    )
+    executor = MigrationExecutor(connection)
+    executor.migrate(executor.loader.graph.leaf_nodes())
+    from study.models import Attempt, Mistake, Question
+
+    issue = Mistake.objects.get(pk=old.pk)
+    assert issue.legacy["retest_id"] == issue.retest_id == retest.pk
+    assert issue.legacy["retention_id"] == issue.retention_id == retention.pk
+    assert issue.legacy["note"] == "fixture" and issue.legacy["status"] == "Reopened"
+    assert Attempt.objects.count() == 3
+    assert all(
+        a.target_id is None
+        and a.option_order == [0, 1, 2, 3]
+        and a.answer == 0
+        and a.correct is False
+        for a in Attempt.objects.all()
+    )
+    assert not Question.objects.filter(shuffle_safe=True).exists()
+    call_command("seed_demo")
+    call_command("seed_demo")
+    assert (
+        Question.objects.filter(shuffle_safe=True).count() == 24
+        and Question.objects.count() == 27
+    )
+
+
+if __name__ == "__main__":
+    rehearsal()

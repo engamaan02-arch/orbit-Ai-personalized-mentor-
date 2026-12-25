@@ -1,0 +1,281 @@
+from random import SystemRandom
+
+from django import forms
+from django.contrib import messages
+from django.db import transaction
+from django.http import HttpResponse, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.timezone import localdate
+from django.views.decorators.http import require_POST
+
+from .engine import grade, queue
+from .models import Attempt, DailyAvailability, Mistake, Mock, Profile
+
+
+@transaction.atomic
+def edit(request, kind, pk=None):
+    model = {"Settings": Profile, "External mock": Mock, "Mistake": Mistake}[kind]
+    instance = None
+    if model == Profile:
+        instance = Profile.objects.filter(user=request.user).first()
+    if model == Mistake:
+        instance = get_object_or_404(Mistake, origin__user=request.user, pk=pk)
+    Form = forms.modelform_factory(
+        model,
+        exclude=["user", "origin", "status", "retest", "retention"],
+        widgets={"date": forms.DateInput(attrs={"type": "date"})},
+    )
+    form = Form(request.POST if request.method == "POST" else None, instance=instance)
+    if form.is_valid():
+        obj = form.save(commit=False)
+        if model == Mistake:
+            if obj.recurrence_of_id and (
+                request.POST.get("separate")
+                or obj.cause not in ("Unclassified", obj.recurrence_of.cause)
+            ):
+                obj.recurrence_of = None
+                obj.status = "Correction assigned"
+            obj.save(update_fields=["cause", "note", "recurrence_of", "status"])
+        else:
+            obj.user = request.user
+            obj.save()
+        return redirect("/review/" if model == Mistake else "/")
+    return render(
+        request,
+        "form.html",
+        dict(
+            title="Set up your study day"
+            if model == Profile and not instance
+            else kind,
+            form=form,
+        ),
+    )
+
+
+def home(request, page="Today"):
+    user = request.user
+    if not hasattr(user, "profile"):
+        return redirect("/settings/")
+    rows = queue(user)
+    history = user.attempt_set.select_related("question__concept").order_by(
+        "-submitted"
+    )
+    active = history.filter(submitted=None).first()
+    done = history.exclude(submitted=None)
+    issues = (
+        Mistake.objects.filter(origin__user=user)
+        .select_related("origin__question__concept")
+        .order_by("-pk")
+    )
+    minutes = (
+        user.dailyavailability_set.filter(date=localdate())
+        .values_list("minutes", flat=True)
+        .first()
+    )
+    if minutes is None:
+        minutes = user.profile.minutes
+    today = list(done.filter(submitted__date=localdate()))
+    used = sum(5 if a.question.purpose == "Retest" else 2 for a in today)
+    capacity = max(0, minutes * 4 // 5 - used)
+    task = next((r for r in rows if r["question"] and r["minutes"] <= capacity), None)
+    return render(
+        request,
+        "home.html",
+        dict(
+            page=page,
+            rows=rows,
+            task=task,
+            active=active,
+            done=done,
+            issues=issues,
+            awaiting=issues.filter(status="Provisionally resolved").count(),
+            opened=issues.filter(recurrence_of=None)
+            .exclude(status__in=["Resolved", "Provisionally resolved"])
+            .count(),
+            due=sum(r["mode"] == "Retention" for r in rows),
+            minutes=minutes,
+            mocks=user.mock_set.order_by("-date", "-pk"),
+            completed=len(today),
+            capacity=capacity,
+        ),
+    )
+
+
+@require_POST
+def time_today(request):
+    day = localdate()
+    if "undo" in request.POST:
+        request.user.dailyavailability_set.filter(date=day).delete()
+    else:
+        try:
+            value = int(request.POST["minutes"])
+        except (ValueError, KeyError):
+            return HttpResponse(status=400)
+        if not 0 <= value <= 1440:
+            return HttpResponse(status=400)
+        DailyAvailability.objects.update_or_create(
+            user=request.user, date=day, defaults={"minutes": value}
+        )
+    messages.info(
+        request,
+        "Replanned with 20% free. Longer tasks stay in Practice. Saved work is unchanged.",
+    )
+    return redirect("/")
+
+
+@require_POST
+@transaction.atomic
+def start(request, code):
+    u = request.user
+    if not hasattr(u, "profile"):
+        return redirect("/settings/")
+    active = u.attempt_set.filter(submitted=None).first()
+    if active:
+        return redirect("quiz", active.pk)
+    target = request.POST.get("issue", "")
+    row = next(
+        (
+            r
+            for r in queue(u)
+            if r["concept"].pk == code
+            and (str(r["issue"].pk) if r["issue"] else "") == target
+        ),
+        None,
+    )
+    candidates = [row["question"], row["guided"]] if row else []
+    q = next(
+        (
+            item
+            for item in candidates
+            if item and str(item.pk) == request.POST.get("item")
+        ),
+        None,
+    )
+    if not q:
+        messages.warning(
+            request, "This check is unavailable or changed. Please review the queue."
+        )
+        return redirect("/practice/")
+    if q.purpose == "Retest" and request.POST.get("completed") != "yes":
+        return HttpResponse("Complete the correction first.", status=400)
+    order = list(range(4))
+    if q.shuffle_safe:
+        SystemRandom().shuffle(order)
+    a = u.attempt_set.create(
+        question=q, family=q.family, target=row["issue"], option_order=order
+    )
+    return redirect("quiz", a.pk)
+
+
+def result_row(user, a):
+    rows = [r for r in queue(user) if r["concept"] == a.question.concept]
+    miss = getattr(a, "mistake", None)
+    target = (miss.recurrence_of_id or miss.pk) if miss else a.target_id
+    return next(
+        (r for r in rows if r["issue"] and r["issue"].pk == target),
+        rows[0] if rows else None,
+    )
+
+
+class ResponseForm(forms.Form):
+    answer = forms.TypedChoiceField(
+        choices=[(i, i) for i in range(4)], coerce=int, required=False, empty_value=None
+    )
+    confidence = forms.ChoiceField(
+        choices=Attempt._meta.get_field("confidence").choices, required=False
+    )
+    revision = forms.IntegerField(min_value=0)
+
+
+@transaction.atomic
+def quiz(request, pk):
+    a = get_object_or_404(Attempt.objects.select_for_update(), user=request.user, pk=pk)
+    saving = request.POST.get("action") == "save"
+    if a.submitted:
+        if saving:
+            return HttpResponse(status=409)
+        return render(
+            request,
+            "result.html",
+            dict(
+                a=a,
+                row=result_row(request.user, a),
+            ),
+        )
+    if request.method == "POST":
+        form = ResponseForm(request.POST)
+        if not form.is_valid():
+            return HttpResponse("Invalid response", status=400)
+        data = form.cleaned_data
+        if a.revision != data["revision"]:
+            return HttpResponse("A newer response exists. Reload the quiz.", status=409)
+        a.answer = (
+            a.option_order[data["answer"]] if data["answer"] is not None else None
+        )
+        a.confidence = data["confidence"]
+        a.revision += 1
+        if saving:
+            a.save()
+            return JsonResponse({"revision": a.revision})
+        grade(a)
+        return redirect("quiz", pk)
+    return render(
+        request,
+        "quiz.html",
+        dict(a=a, levels=ResponseForm.base_fields["confidence"].choices),
+    )
+
+
+def export(request):
+    u = request.user
+    data = {
+        name: list(q.values())
+        for name, q in dict(
+            profile=Profile.objects.filter(user=u),
+            attempts=u.attempt_set.all(),
+            mistakes=Mistake.objects.filter(origin__user=u),
+            mocks=u.mock_set.all(),
+            availability=u.dailyavailability_set.all(),
+        ).items()
+    }
+    data["check_history"] = list(
+        u.attempt_set.filter(target__isnull=False)
+        .order_by("started", "pk")
+        .values(
+            "id",
+            "target_id",
+            "question__purpose",
+            "question__concept_id",
+            "question__version",
+            "family",
+            "submitted",
+            "correct",
+            "independent",
+            "due",
+        )
+    )
+    return JsonResponse(
+        data,
+        headers={
+            "Content-Disposition": "attachment; filename=study.json",
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@require_POST
+@transaction.atomic
+def erase(request):
+    if (
+        request.user.is_staff
+        or not request.user.check_password(request.POST.get("password", ""))
+        or request.POST.get("confirm") != "DELETE"
+    ):
+        messages.error(
+            request,
+            "Check the password and confirmation. Staff accounts cannot be deleted here.",
+        )
+        return redirect("/settings/")
+    request.user.delete()
+    request.session.flush()
+    return redirect("/login/")

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<section class="compact"><small>Unverified demo · {{ a.question.purpose }}</small><h1>{{ a.correct|yesno:"Correct,Incorrect,Skipped" }}</h1>
+<h3>{{ a.question.stem }}</h3><p>Your answer · {{ a.selected }} · {{ a.confidence }}</p>
+<ol type="A">{% for option in a.displayed_options %}<li>{{ option }}{% if a.displayed_answer == forloop.counter0 %} · Selected{% endif %}</li>{% endfor %}</ol>
+<strong>Correct answer · {{ a.solution }}</strong><p>{{ a.question.explanation }}</p>
+{% if not a.independent %}<p>This response does not count as an independent check.</p>{% endif %}
+{% if a.mistake %}<a href="/mistake/{{ a.mistake.pk }}/">Record what fooled you →</a>{% endif %}
+{% if a.due %}<p>Revision scheduled by this attempt · {{ a.due|date:"j M Y" }}</p>{% endif %}
+<hr><small>Current next step · {{ row.status }}</small>
+{% if row.mode %}<p>{{ row.reason }}</p>{% endif %}{% include "action.html" %}
+<p><a href="/">Back to Today</a></p></section>{% endblock %}

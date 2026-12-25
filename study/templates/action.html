@@ -1,0 +1,15 @@
+{% if row.issue %}<p>Issue #{{ row.issue.pk }} · {{ row.issue.cause }}</p>{% endif %}
+{% if row.due and row.mode %}<p>Due {{ row.due|date:"j M Y" }}</p>{% endif %}
+{% if row.question %}
+<form method="post" action="/start/{{ row.concept.pk }}/">{% csrf_token %}
+{% if row.issue %}<input type="hidden" name="issue" value="{{ row.issue.pk }}">{% endif %}
+<input type="hidden" name="item" value="{{ row.question.pk }}">
+{% if row.mode == "Retest" %}<label><input type="checkbox" name="completed" value="yes" required> I completed the correction and will answer without help</label>{% endif %}
+<button>Start {{ row.mode|lower }} →</button></form>
+{% elif row.mode %}<strong>Fresh questions required</strong><p>Review your notes or <a href="/practice/">choose another concept</a>.</p>
+{% else %}<p>Next revision · {{ row.due|date:"j M Y" }}</p>{% endif %}
+{% if row.guided %}
+<form method="post" action="/start/{{ row.concept.pk }}/">{% csrf_token %}
+<input type="hidden" name="issue" value="{{ row.issue.pk }}"><input type="hidden" name="item" value="{{ row.guided.pk }}">
+<button class="button">Optional guided practice · 2 min</button></form>
+{% endif %}
