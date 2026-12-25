@@ -1,0 +1,9 @@
+{% extends "bank/base.html" %}{% block bank %}
+<p>UTF-8 · 1 MB · 1,000 candidates maximum. Only use authorized material. Publication requires separate review.</p>
+<p>Templates · <a href="{% url 'admin:bank_download' 'template.csv' %}">CSV</a> / <a href="{% url 'admin:bank_download' 'template.json' %}">JSON</a> · Unverified examples · <a href="{% url 'admin:bank_download' 'demo.csv' %}">CSV</a> / <a href="{% url 'admin:bank_download' 'demo.json' %}">JSON</a></p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Validate & preview</button></form>
+{% if report %}<h2>{{ total }} candidates · {{ errors }} errors · {{ warnings }} warnings</h2>
+{% if token %}<form method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button name="report" value="yes">Download validation report</button> {% if not errors %}<button name="confirm" value="yes">Confirm import to Pending</button>{% endif %}</form>{% endif %}
+<table><tr><th>Row</th><th>Severity</th><th>Finding</th></tr>{% for r in report %}<tr><td>{{ r.row }}</td><td class="{{ r.level }}">{{ r.level }}</td><td>{{ r.message }}</td></tr>{% endfor %}</table>{% endif %}
+<h2>Recent batches</h2>{% for b in batches %}<p><a href="{% url 'admin:study_importbatch_change' b.pk %}">{{ b.token }}</a> · {{ b.count }} rows · {{ b.created }}</p>{% empty %}No imports yet.{% endfor %}
+{% endblock %}

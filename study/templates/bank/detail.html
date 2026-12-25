@@ -1,0 +1,16 @@
+{% extends "bank/base.html" %}{% load academic %}{% block bank %}
+<section><span class="orbit-badge">{{ q.state }}</span> {{ q.concept.subject }} / {{ q.concept.chapter }} / {{ q.concept }} · {{ q.language }} · {{ q.purpose }} · {{ q.family }}
+<h2>Student preview</h2>{{ q.stem|academic }}{% include "diagram.html" %}<ol type="A">{% for option in q.options %}<li>{{ option|academic }}</li>{% endfor %}</ol>
+<hr><h2>Reviewer only</h2><p>Key {% for index,option in options %}{% if index == q.key %}{{ option|academic }}{% endif %}{% endfor %} (index {{ q.key }}) · {{ q.explanation|academic }}</p>
+{% if q.reference %}<a href="{% url 'admin:study_academicsource_change' q.reference_id %}">{{ q.reference }}</a> · {{ q.source }} · Verified {{ q.reference.verified|yesno:"yes,no" }}{% else %}Source unavailable{% endif %}
+<p><a href="{% url 'admin:study_question_change' q.pk %}">Inspect or edit draft</a> · <a href="{% url 'admin:bank_correction' q.pk %}">Preview correction or invalidation</a></p></section>
+<section><h2>Possible matches · {{ q.classification|default:"Unclassified" }}</h2>
+{% for item in similar %}<p><a href="{% url 'admin:bank_detail' item.pk %}">{{ item }}</a> · {{ item.family }} · {{ item.stem|truncatechars:120 }}</p>{% empty %}No matches in the current bank.{% endfor %}</section>
+<form method="post">{% csrf_token %}<label>Evidence or reason<textarea name="evidence" required></textarea></label>
+<label>Duplicate assessment <select name="classification">{% for label in labels %}<option>{{ label }}</option>{% endfor %}</select></label> <button name="action" value="Classify">Classify</button><hr>
+{% for action in actions %}<button name="action" value="{{ action }}">{% if action == "Draft" %}Request corrections{% else %}{{ action }}{% endif %}</button> {% endfor %}</form>
+<h2>Versions</h2>{% for v in versions %}<a href="{% url 'admin:bank_detail' v.pk %}">v{{ v.version }} · {{ v.state }}</a> {% endfor %}
+<h2>Review history</h2>{% for e in events %}<p>{{ e.created }} · {{ e.actor }} · {{ e.action }} · {{ e.evidence }} · {{ e.details }}</p>{% empty %}No decisions yet.{% endfor %}
+{% if q.batch %}<a href="{% url 'admin:study_importbatch_change' q.batch.pk %}">Batch validation report</a>{% endif %}
+<h2>Usage · latest 100</h2>{% for a in usage %}<p>Attempt #{{ a.pk }} · {{ a.started }} · {{ a.workspace }}</p>{% empty %}Never delivered.{% endfor %}
+{% endblock %}

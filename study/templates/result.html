@@ -1,11 +1,12 @@
-{% extends "base.html" %}{% block body %}
-<section class="compact"><small>Unverified demo · {{ a.question.purpose }}</small><h1>{{ a.correct|yesno:"Correct,Incorrect,Skipped" }}</h1>
-<h3>{{ a.question.stem }}</h3><p>Your answer · {{ a.selected }} · {{ a.confidence }}</p>
-<ol type="A">{% for option in a.displayed_options %}<li>{{ option }}{% if a.displayed_answer == forloop.counter0 %} · Selected{% endif %}</li>{% endfor %}</ol>
-<strong>Correct answer · {{ a.solution }}</strong><p>{{ a.question.explanation }}</p>
+{% extends "base.html" %}{% load academic %}{% block body %}
+<section class="compact"><small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · {{ a.question.purpose }}</small><h1>{% if a.invalid %}Invalidated{% else %}{{ a.correct|yesno:"Correct,Incorrect,Skipped" }}{% endif %}</h1>
+<h3>{{ a.question.stem|academic }}</h3>{% include "diagram.html" with q=a.question %}<p>Your answer · {{ a.selected|academic }} · {{ a.confidence }}</p>
+<ol type="A">{% for option in a.displayed_options %}<li>{{ option|academic }}{% if a.displayed_answer == forloop.counter0 %} · Selected{% endif %}</li>{% endfor %}</ol>
+{% if not a.invalid %}<strong>Correct answer · {{ a.solution|academic }}</strong><p>{{ a.current.explanation|academic }}</p>{% endif %}
+{% for change in a.changes.all %}<p>Grade reviewed · {{ change.operation.created|date:"j M Y" }} · Previous result {{ change.before.correct|yesno:"correct,incorrect,skipped" }} · {{ change.operation.reason }}</p>{% endfor %}
 {% if not a.independent %}<p>This response does not count as an independent check.</p>{% endif %}
-{% if a.mistake %}<a href="/mistake/{{ a.mistake.pk }}/">Record what fooled you →</a>{% endif %}
+{% if a.mistake and a.mistake.status != "Withdrawn" %}<a href="/mistake/{{ a.mistake.pk }}/">Record what fooled you →</a>{% endif %}
 {% if a.due %}<p>Revision scheduled by this attempt · {{ a.due|date:"j M Y" }}</p>{% endif %}
-<hr><small>Current next step · {{ row.status }}</small>
-{% if row.mode %}<p>{{ row.reason }}</p>{% endif %}{% include "action.html" %}
+{% if row %}<hr><small>Current next step · {{ row.status }}</small>
+{% if row.mode %}<p>{{ row.reason }}</p>{% endif %}{% include "action.html" %}{% else %}<p>Fresh questions required.</p>{% endif %}
 <p><a href="/">Back to Today</a></p></section>{% endblock %}

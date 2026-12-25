@@ -21,6 +21,7 @@ urlpatterns = [
     path("settings/", v.edit, {"kind": "Settings"}),
     path("mock/", v.edit, {"kind": "External mock"}),
     path("mistake/<int:pk>/", v.edit, {"kind": "Mistake"}),
+    path("workspace/", v.workspace),
     path("time/", v.time_today),
     path("start/<slug:code>/", v.start),
     path("quiz/<int:pk>/", v.quiz, name="quiz"),

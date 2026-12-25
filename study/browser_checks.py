@@ -126,3 +126,94 @@ class BrowserChecks(StaticLiveServerTestCase):
             )
             browser.close()
         self.assertTrue(Attempt.objects.get(question=retest).correct)
+
+
+class ContentBrowser(StaticLiveServerTestCase):
+    def test_review_to_correction(self):
+        from django.utils.timezone import localdate
+
+        from .models import AcademicSource, Concept
+        from .test_content import BANK, payload, sample
+
+        password = secrets.token_urlsafe()
+        User.objects.create_superuser("reviewer", password=password)
+        Profile.objects.create(
+            user=User.objects.create_user("student", password=password), name="Fixture"
+        )
+        Concept.objects.create(
+            code="motion",
+            name="Fixture",
+            subject="Physics",
+            chapter="Demo",
+            version="fixture",
+            task="Recheck",
+        )
+        AcademicSource.objects.create(
+            code="fixture",
+            category="Original",
+            name="Test",
+            provider="Synthetic",
+            reference="Fixture",
+            syllabus="fixture",
+            verified=True,
+            checked=localdate(),
+            can_import=True,
+            can_store=True,
+            can_redistribute=True,
+        )
+        raw = payload(
+            sample(
+                stem=r"Test \(\frac{2^3}{\sqrt{4}}\) · \(\ce{2H2 + O2 -> 2H2O}\)",
+                notation="TeX",
+                explanation="|Value|Unit|\n|4|m|",
+            )
+        )
+        with sync_playwright() as driver:
+            browser = driver.chromium.launch(
+                channel=os.getenv("ORBIT_BROWSER", "chrome")
+            )
+
+            def login(username, width, height):
+                page = browser.new_page(viewport={"width": width, "height": height})
+                page.set_default_timeout(5000)
+                page.goto(self.live_server_url + "/login/")
+                page.locator("#id_username").fill(username)
+                page.locator("#id_password").fill(password)
+                page.get_by_text("Sign in", exact=True).click()
+                return page
+
+            staff = login("reviewer", 1440, 900)
+            staff.goto(self.live_server_url + BANK + "import/")
+            staff.locator("input[type=file]").set_input_files(
+                {"name": "sample.json", "mimeType": "application/json", "buffer": raw}
+            )
+            staff.get_by_text("Validate & preview").click()
+            staff.get_by_text("Confirm import to Pending").click()
+            staff.get_by_text("Review →").click()
+            expect(staff.locator(".orbit-table td")).to_have_count(4)
+            staff.locator("textarea[name=evidence]").fill("Synthetic verification")
+            staff.locator("button[value=Approved]").click()
+            student = login("student", 390, 844)
+            student.locator("select[name=workspace]").select_option(label="Reviewed")
+            student.get_by_text("Switch", exact=True).click()
+            student.get_by_text("Start diagnostic", exact=False).click()
+            expect(student.locator("h1 .katex")).to_have_count(2)
+            expect(student.locator(".katex-error")).to_have_count(0)
+            self.assertTrue(
+                student.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            )
+            student.get_by_label("4", exact=True).check()
+            expect(student.locator("output")).to_have_text("Saved")
+            student.on("dialog", lambda dialog: dialog.accept())
+            student.locator("#submitAnswer").click()
+            expect(student.locator("h1")).to_have_text("Incorrect")
+            staff.get_by_text("Preview correction or invalidation").click()
+            staff.locator("#id_key").select_option("2")
+            staff.locator("#id_reason").fill("Synthetic fixture")
+            staff.locator("#id_explanation").fill("Corrected answer is four.")
+            staff.get_by_text("Preview impact").click()
+            staff.get_by_text("Confirm correction and regrade").click()
+            student.reload()
+            expect(student.locator("h1")).to_have_text("Correct")
+            expect(student.get_by_text("Corrected answer is four.")).to_be_visible()
+            browser.close()

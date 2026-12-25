@@ -4,15 +4,18 @@ from datetime import timedelta
 from django.conf import settings
 from django.utils.timezone import localdate, now
 
-from .models import Concept, Mistake, Question
+from .content import first_items
+from .models import Concept, Mistake
 
 
-def queue(user):
-    """One row per actionable issue, otherwise one per demo concept."""
+def queue(user, workspace="Demo"):
+    """One row per actionable issue, otherwise one per concept."""
     history = defaultdict(list)
     checks = {}
     for a in (
-        user.attempt_set.filter(submitted__isnull=False, question__state="Demo")
+        user.attempt_set.filter(
+            submitted__isnull=False, workspace=workspace, invalid=False
+        )
         .select_related("question")
         .order_by("-submitted", "-pk")
     ):
@@ -24,22 +27,29 @@ def queue(user):
     issues = defaultdict(list)
     for issue in (
         Mistake.objects.filter(
-            origin__user=user, origin__question__state="Demo", recurrence_of=None
+            origin__user=user,
+            origin__workspace=workspace,
+            origin__invalid=False,
+            recurrence_of=None,
         )
+        .exclude(status="Withdrawn")
         .select_related("origin__question", "retest__question")
         .order_by("-pk")
     ):
         if issue.status != "Resolved" or issue.pk in checks:
             issues[issue.origin.question.concept_id].append(issue)
-    fresh = {}
-    for q in (
-        Question.objects.filter(state="Demo")
-        .exclude(family__in=user.attempt_set.values("family"))
-        .order_by("pk")
-    ):
-        fresh.setdefault((q.concept_id, q.purpose), q)
+    fresh = first_items(user, workspace)
     rows = []
-    for concept in Concept.objects.filter(version="demo-v1").order_by("-subject", "pk"):
+    concepts = Concept.objects.all()
+    if workspace == "Demo":
+        from django.db.models import Q
+
+        concepts = concepts.filter(
+            Q(version="demo-v1") | Q(pk__in=set(history) | {code for code, _ in fresh})
+        )
+    else:
+        concepts = concepts.filter(pk__in=set(history) | {code for code, _ in fresh})
+    for concept in concepts.order_by("-subject", "pk"):
         items = history[concept.pk]
         independent = [a for a in items if a.independent]
         for issue in issues[concept.pk] or [None]:
@@ -54,7 +64,7 @@ def queue(user):
                     and old
                     and old.user_id == user.pk
                     and old.question.concept_id == concept.pk
-                    and old.question.state == "Demo"
+                    and old.workspace == workspace
                     and old.independent
                     and old.correct
                 ):
@@ -99,6 +109,36 @@ def queue(user):
                     "Needs practice" if last.correct is False else "Needs investigation"
                 )
                 reason = concept.task
+            if workspace == "Independent":
+                mode = next(
+                    (
+                        purpose
+                        for purpose in ("Sectional", "Mock", "Simulation")
+                        if (concept.pk, purpose) in fresh
+                    ),
+                    "Sectional",
+                )
+                reason = "Reserved independent item. Starting consumes this family. This is a single check, not an exam score."
+            elif (
+                workspace in ("Reviewed", "Demo")
+                and not issue
+                and mode == "Diagnostic"
+                and (concept.pk, mode) not in fresh
+                and (
+                    (concept.pk, "Practice") in fresh
+                    or (concept.pk, "Sectional") in fresh
+                )
+            ):
+                mode = "Practice" if (concept.pk, "Practice") in fresh else "Sectional"
+                reason = "Use a fresh practice question."
+            if (
+                workspace in ("Reviewed", "Demo")
+                and not issue
+                and not mode
+                and (concept.pk, "Practice") in fresh
+            ):
+                mode = "Practice"
+                reason = "Optional independent practice before the scheduled check."
             guided = fresh.get((concept.pk, "Guided")) if mode == "Retest" else None
             rows.append(
                 dict(
@@ -137,6 +177,8 @@ def grade(a):
         a.due = localdate() + timedelta(days=days)
     a.save()
     issue = a.target
+    if issue and issue.status == "Withdrawn":
+        issue = None
     if issue:
         if a.question.purpose == "Retest":
             issue.status = "Provisionally resolved" if passed else "Correction assigned"

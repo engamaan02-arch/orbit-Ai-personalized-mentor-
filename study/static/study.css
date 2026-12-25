@@ -34,8 +34,8 @@ section{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,
 .row h3{color:var(--ink)}
 .row+.row,hr{border:0;border-top:1px solid var(--line)}
 .row:first-child{padding-top:0}.row:last-child{padding-bottom:0}
-span,.option:has(:checked){background:var(--wash);color:var(--link)}
-span{border-radius:20px;padding:5px 12px;font-weight:600;font-size:13px}
+.row > span,.option:has(:checked){background:var(--wash);color:var(--link)}
+.row > span{border-radius:20px;padding:5px 12px;font-weight:600;font-size:13px}
 button,.button{cursor:pointer;font:600 15px system-ui;border:none;border-radius:11px;display:inline-block;padding:14px 20px;background:#086958;color:white}
 button:hover{filter:brightness(1.1)}
 button:disabled{opacity:.6}

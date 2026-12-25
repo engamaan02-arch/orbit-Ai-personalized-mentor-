@@ -1,0 +1,7 @@
+{% extends "bank/base.html" %}{% load academic %}{% block bank %}
+<section>{{ q.stem|academic }}{% include "diagram.html" %}<ol type="A">{% for option in q.options %}<li>{{ option|academic }}</li>{% endfor %}</ol>Current key index (zero-based) {{ q.key }} · {{ q.explanation|academic }}</section>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Preview impact</button>
+{% if token %}<input type="hidden" name="token" value="{{ token }}"><h2>{{ rows|length }} affected attempts</h2>
+{% for r in rows %}<p>#{{ r.pk }} · {{ r.correct|yesno:"Correct,Incorrect,Skipped" }} → {{ r.new|yesno:"Correct,Incorrect,Excluded" }} · {% if not r.submitted %}Still active{% endif %}</p>{% endfor %}
+<button name="confirm" value="yes">Confirm correction and regrade</button>{% endif %}</form>
+{% endblock %}

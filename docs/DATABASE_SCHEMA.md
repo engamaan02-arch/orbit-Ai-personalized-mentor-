@@ -8,3 +8,9 @@ Attempt stores timestamps, canonical answer, confidence, revision, nullable corr
 - 0004 stores one minutes override per user and local date, including zero. Reset removes that date's override. Old session-only values are not imported.
 
 Data export includes attempts, option orders, targets, legacy and recurrence links, ordered check history, mocks, profile and availability. It omits question keys. A complete historical regrade ledger remains future work.
+
+## Phase 3A · study 0005_content
+- AcademicSource owns provenance, edition and rights. Question.reference is the source FK and Question.source is the specific citation. Existing demo questions link to orbit-demo. Legacy non-demo items with absent provenance cannot enter the eligible pool automatically.
+- Question retains its primary key. Stable code with version replaces unique stem so corrected wording can be identical. Backfill assigns legacy-<pk> IDs and computes normalized fingerprints. Additional fields store purpose, reservation, secondary concepts, difficulty, skill, format, timing, language, review details, authoring, diagram, notation, topic and syllabus. ImportBatch stores the committed digest and validation report. ReviewEvent is the staff decision log.
+- Attempt adds workspace (existing attempts default to Demo), effective version and invalid flag. Correction preserves original and replacement version IDs. GradeChange is unique per operation and attempt. It records before/after projections without changing the original delivered key or answer. Student account deletion cascades to its per-attempt changes.
+- Existing profiles, external results, answer permutations, issue links and availability survive the upgrade. The data migration is forward-only. Restore the matching backup and code together for rollback.

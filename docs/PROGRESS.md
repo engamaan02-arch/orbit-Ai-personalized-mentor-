@@ -17,3 +17,13 @@ Updated study/models.py, migrations 0002–0004, engine, views, sample seed, tem
 
 ## 26 December 2026 · Authorized local upgrade
 After explicit authorization, stopped the old server and verified a timestamped SQLite API backup and an independent restore. Rehearsed 0001 through 0004 on the restored copy, then applied the same plan locally. All prior row values, historical outcomes and links matched the backup. Integrity and foreign keys passed. No personal data was reset or seeded. 27 Django and two Playwright cases passed, along with Django, Ruff and JavaScript checks. Five deployment-only warnings remain for local HTTP and debug settings. No feature work started.
+
+## Phase 3A · 26 December 2026
+Implemented bank metadata and source permissions, CSV/JSON templates, bounded previews and committed batches, administrator decisions and version history, staff coverage and duplicate screening, workspace-aware selection and audited key corrections or invalidation. Vendored KaTeX 0.16.47 for local math and chemistry. No authorized academic bank, runtime AI or external deployment added.
+
+Changed study/models.py, migration 0005_content, admin, views, engine, templates, static assets, commands and tests. Added study/validation.py, imports.py, content.py, regrade.py, bank_views.py, benchmark.py, template filters, examples and guides. Browser rehearsal uncovered a missing demo source after test database flush. The seed command now safely creates the source when absent.
+
+Baseline 27 Django plus two browser checks. Final 50 Django plus three Chrome checks passed. Ruff, Django checks, migration drift and both JS syntax checks passed. Performance fixtures through 10,000 records ran in memory. Details are in TESTING.md. Verified personal migration list read-only through 0004. New schema applied only to disposable databases. Next step is separately authorized backup, rehearsal and upgrade before personal use. Then curate a small rights-cleared, independently reviewed inventory. Phase 3B has not started.
+
+### Completion handoff
+Phase 3A engineering acceptance recorded as 53 passed and 0 failed on disposable data. This documentation pass reused existing results. No test rerun, personal migration or Phase 3B work. The last recorded personal schema is 0004. For Phase 3A.1, obtain explicit migration authorization, follow DEPLOYMENT.md, verify historical records, then exercise the staff workflow at /admin/study/question/ with permitted, independently reviewed material. Keep the 24 demo items unverified.

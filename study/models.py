@@ -1,6 +1,8 @@
+import uuid
+
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
-from django.core.validators import MaxValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models as m
 from django.utils.timezone import localdate
 
@@ -40,7 +42,114 @@ class Concept(m.Model):
         return self.name
 
 
+class AcademicSource(m.Model):
+    code = m.SlugField(primary_key=True)
+    category = m.CharField(
+        max_length=30,
+        choices=choices(
+            "Official paper|Official key|NCERT|Original|Authorized material|AI candidate|Demo"
+        ),
+    )
+    name = m.CharField(max_length=200)
+    provider = m.CharField(max_length=160)
+    reference = m.CharField(max_length=500)
+    year = m.PositiveSmallIntegerField(null=True, blank=True)
+    edition = m.CharField(max_length=80, blank=True)
+    exam = m.CharField(max_length=80, default="NEET")
+    syllabus = m.CharField(max_length=80)
+    public = m.BooleanField(default=False)
+    can_import = m.BooleanField(default=False)
+    can_store = m.BooleanField(default=False)
+    can_redistribute = m.BooleanField(default=False)
+    verified = m.BooleanField(default=False)
+    checked = m.DateField(null=True, blank=True)
+    notes = m.TextField(blank=True)
+
+    def clean(self):
+        if self.verified and (
+            not self.checked or self.checked > localdate() or self.category == "Demo"
+        ):
+            raise ValidationError(
+                "Verification requires a non-demo source and an actual check date."
+            )
+
+    def __str__(self):
+        return f"{self.code} · {self.name}"
+
+
+class ImportBatch(m.Model):
+    token = m.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    digest = m.CharField(max_length=64, unique=True)
+    operator = m.CharField(max_length=150)
+    created = m.DateTimeField(auto_now_add=True)
+    count = m.PositiveIntegerField()
+    report = m.JSONField(default=list)
+
+    def __str__(self):
+        return str(self.token)
+
+
+def new_code():
+    return uuid.uuid4().hex
+
+
 class Question(m.Model):
+    code = m.SlugField(default=new_code)
+    topic = m.CharField(max_length=160, blank=True)
+    secondary = m.ManyToManyField(
+        Concept, blank=True, related_name="secondary_questions"
+    )
+    difficulty = m.CharField(
+        max_length=12, choices=choices("Easy|Medium|Hard|Unknown"), default="Unknown"
+    )
+    skill = m.CharField(max_length=80, default="Unclassified")
+    kind = m.CharField(
+        max_length=20, choices=choices("Single MCQ"), default="Single MCQ"
+    )
+    short = m.TextField(blank=True)
+    seconds = m.PositiveIntegerField(
+        default=120, validators=[MinValueValidator(1), MaxValueValidator(86400)]
+    )
+    language = m.CharField(
+        max_length=16, choices=choices("English|Hindi|Hinglish"), default="English"
+    )
+    reference = m.ForeignKey(AcademicSource, on_delete=m.PROTECT, null=True)
+    syllabus = m.CharField(max_length=80, default="demo-v1")
+    reviewed_at = m.DateTimeField(null=True, editable=False)
+    notes = m.TextField(blank=True)
+    authoring = m.CharField(
+        max_length=25, choices=choices("Human|AI|Transcribed|Demo"), default="Human"
+    )
+    diagram = m.CharField(
+        max_length=200,
+        blank=True,
+        help_text="Authorized local path under static/diagrams, e.g. circuit.png",
+    )
+    notation = m.CharField(max_length=10, choices=choices("Plain|TeX"), default="Plain")
+    reserved = m.BooleanField(default=False)
+    demo = m.BooleanField(default=False, editable=False)
+    fingerprint = m.CharField(max_length=64, editable=False, db_index=True, default="")
+    shape = m.CharField(max_length=64, editable=False, db_index=True, default="")
+    classification = m.CharField(max_length=32, blank=True, editable=False)
+    created = m.DateTimeField(auto_now_add=True, null=True)
+    updated = m.DateTimeField(auto_now=True, null=True)
+    batch = m.ForeignKey(ImportBatch, null=True, editable=False, on_delete=m.PROTECT)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(fields=["code", "version"], name="question_version")
+        ]
+        indexes = [
+            m.Index(fields=["state", "purpose", "concept"]),
+            m.Index(fields=["family", "reserved"]),
+        ]
+        permissions = [
+            ("review_question", "Review, approve and correct academic questions")
+        ]
+
+    def __str__(self):
+        return f"{self.code} v{self.version}"
+
     shuffle_safe = m.BooleanField(
         default=False, help_text="Only enable for options independent of position."
     )
@@ -48,7 +157,10 @@ class Question(m.Model):
     family = m.SlugField()
     version = m.PositiveIntegerField(default=1)
     purpose = m.CharField(
-        max_length=20, choices=choices("Diagnostic|Guided|Retest|Retention")
+        max_length=20,
+        choices=choices(
+            "Diagnostic|Guided|Retest|Retention|Practice|Sectional|Mock|Simulation"
+        ),
     )
     state = m.CharField(
         max_length=20,
@@ -57,26 +169,37 @@ class Question(m.Model):
     )
     source = m.CharField(max_length=200)
     reviewer = m.CharField(max_length=100, blank=True)
-    stem = m.TextField(unique=True)
+    stem = m.TextField()
     options = m.JSONField()
     key = m.PositiveSmallIntegerField(validators=[MaxValueValidator(3)])
     explanation = m.TextField()
 
     def clean(self):
-        o = self.options
-        if (
-            not isinstance(o, list)
-            or len(o) != 4
-            or any(not isinstance(x, str) or not x.strip() for x in o)
-            or len({x.strip().casefold() for x in o}) != 4
-        ):
-            raise ValidationError("Provide four distinct text options.")
-        if self.state == "Approved" and not self.reviewer.strip():
-            raise ValidationError("Reviewer required.")
+        from .validation import validate
+
+        validate(self)
 
     def save(self, *args, **kwargs):
-        if self.pk and self.attempt_set.exists():
-            raise ValidationError("Delivered content is frozen.")
+        from .validation import identify
+
+        if self.pk and (
+            self.attempt_set.exists()
+            or Question.objects.filter(pk=self.pk)
+            .exclude(state__in=["Draft", "Pending"])
+            .exists()
+        ):
+            raise ValidationError("Frozen question. Create a revision.")
+        if not self.reference_id:
+            raise ValidationError("An academic source is required.")
+        if self.state == "Approved":
+            raise ValidationError("Use the human review workflow.")
+        self.demo = (
+            self.demo
+            or self.state == "Demo"
+            or self.authoring == "Demo"
+            or bool(self.reference_id and self.reference.category == "Demo")
+        )
+        identify(self)
         self.full_clean()
         super().save(*args, **kwargs)
 
@@ -86,6 +209,16 @@ def original_order():
 
 
 class Attempt(m.Model):
+    workspace = m.CharField(max_length=20, default="Demo", db_index=True)
+    effective = m.ForeignKey(
+        Question, null=True, on_delete=m.PROTECT, related_name="corrected_attempts"
+    )
+    invalid = m.BooleanField(default=False)
+
+    @property
+    def current(self):
+        return self.effective or self.question
+
     option_order = m.JSONField(default=original_order, editable=False)
 
     @property
@@ -136,7 +269,7 @@ class Attempt(m.Model):
 
     @property
     def solution(self):
-        return self.question.options[self.question.key]
+        return "Invalidated" if self.invalid else self.current.options[self.current.key]
 
 
 class Mistake(m.Model):
@@ -200,4 +333,35 @@ class DailyAvailability(m.Model):
         constraints = [
             m.UniqueConstraint(fields=["user", "date"], name="one_override_per_day"),
             m.CheckConstraint(condition=m.Q(minutes__lte=1440), name="minutes_in_day"),
+        ]
+
+
+class ReviewEvent(m.Model):
+    question = m.ForeignKey(Question, on_delete=m.PROTECT, related_name="events")
+    actor = m.CharField(max_length=150)
+    action = m.CharField(max_length=60)
+    evidence = m.TextField()
+    created = m.DateTimeField(auto_now_add=True)
+    details = m.JSONField(default=dict)
+
+
+class Correction(m.Model):
+    original = m.OneToOneField(Question, on_delete=m.PROTECT, related_name="correction")
+    replacement = m.OneToOneField(
+        Question, null=True, on_delete=m.PROTECT, related_name="replaces"
+    )
+    reason = m.TextField()
+    actor = m.CharField(max_length=150)
+    created = m.DateTimeField(auto_now_add=True)
+
+
+class GradeChange(m.Model):
+    operation = m.ForeignKey(Correction, on_delete=m.PROTECT)
+    attempt = m.ForeignKey(Attempt, on_delete=m.CASCADE, related_name="changes")
+    before = m.JSONField()
+    after = m.JSONField()
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(fields=["operation", "attempt"], name="single_regrade")
         ]

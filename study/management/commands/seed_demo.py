@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from study.models import Concept, Question
+from study.models import AcademicSource, Concept, Question
 
 # Correct option first in source only. Vary its delivered position.
 BANK = [
@@ -56,6 +56,18 @@ A leaf cell loses its chloroplasts. Which process is most directly lost?|Photosy
 class Command(BaseCommand):
     @transaction.atomic
     def handle(self, **kwargs):
+        AcademicSource.objects.get_or_create(
+            code="orbit-demo",
+            defaults=dict(
+                name="Orbit samples",
+                provider="Orbit",
+                category="Demo",
+                reference="Local unverified examples",
+                syllabus="demo-v1",
+                can_import=True,
+                can_store=True,
+            ),
+        )
         for code, subject, chapter, name, task, rows in BANK:
             concept, _ = Concept.objects.get_or_create(
                 code=code,
@@ -68,13 +80,15 @@ class Command(BaseCommand):
                 Question.objects.get_or_create(
                     family=f"demo-{code}-{i}",
                     version=1,
+                    stem=stem,
                     defaults=dict(
                         concept=concept,
                         purpose=["Diagnostic", "Guided", "Retest", "Retention"][i // 2],
                         state="Demo",
+                        reference_id="orbit-demo",
+                        authoring="Demo",
                         shuffle_safe=True,
                         source="Original unverified sample",
-                        stem=stem,
                         options=options,
                         key=key,
                         explanation=explanation,

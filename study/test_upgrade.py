@@ -68,9 +68,27 @@ def rehearsal():
         status="Reopened",
     )
     executor = MigrationExecutor(connection)
+    version4 = [
+        ("study", "0004_dailyavailability"),
+        ("auth", "0012_alter_user_first_name_max_length"),
+    ]
+    executor.migrate(version4)
+    db = executor.loader.project_state(version4).apps
+    db.get_model("study", "DailyAvailability").objects.create(
+        user_id=user.pk, date=now().date(), minutes=0
+    )
+    db.get_model("study", "Attempt").objects.filter(pk=origin.pk).update(
+        option_order=[3, 2, 1, 0]
+    )
+    executor = MigrationExecutor(connection)
     executor.migrate(executor.loader.graph.leaf_nodes())
     from study.models import Attempt, Mistake, Question
 
+    assert (
+        Attempt.objects.get(pk=origin.pk).user.dailyavailability_set.get().minutes == 0
+    )
+    assert Question.objects.filter(demo=True, reference_id="orbit-demo").count() == 3
+    assert Question.objects.values("code").distinct().count() == 3
     issue = Mistake.objects.get(pk=old.pk)
     assert issue.legacy["retest_id"] == issue.retest_id == retest.pk
     assert issue.legacy["retention_id"] == issue.retention_id == retention.pk
@@ -78,7 +96,7 @@ def rehearsal():
     assert Attempt.objects.count() == 3
     assert all(
         a.target_id is None
-        and a.option_order == [0, 1, 2, 3]
+        and a.option_order == ([3, 2, 1, 0] if a.pk == origin.pk else [0, 1, 2, 3])
         and a.answer == 0
         and a.correct is False
         for a in Attempt.objects.all()

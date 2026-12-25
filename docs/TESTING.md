@@ -30,3 +30,19 @@ The browser suite uses StaticLiveServerTestCase with synthetic accounts. It runs
 - Before the CSS fix Chrome displayed the hidden retry button. The browser suite now checks visibility and submit protection.
 - Previously a zero override disappeared on logout. Test coverage includes reset, buffer and date rollover. Today query count on a fresh profile was 14 then 68 at 3 and 30 concepts. Both sizes now require 13 queries in this fixture.
 - A disposable 0001 SQLite database with 24 samples, four attempts and two issues upgraded through 0004. All four retained identity order and both legacy snapshots were present. Seed repeated twice with 24 questions and SQLite integrity ok. The automated migration fixture also checks legacy fields and unknown shuffle eligibility.
+
+## Phase 3A · 26 December 2026
+Before changes, 27 Django and two Playwright tests passed. After changes, 50 Django and three separate Playwright cases passed with zero failures. Checks passed for Django, migration drift, Ruff lint and formatting, and Node syntax on quiz.js and math.js. The test_upgrade rehearsal now passes through 0004, including nonidentity option order and zero availability, before 0005. A previously populated disposable SQLite file also upgraded with 24 demo questions and four historical attempts. No personal migration.
+
+study/test_content.py covers preview and import, rollback, validation, duplicate screening, source revocation, permissions, manual drafts, exports, hidden keys, workspace/family isolation, correction, invalidation, tampered confirmation, grade history, unrelated records and coverage filters. The additional Playwright case imports a synthetic JSON file as staff, approves it, renders a fraction, square root, chemistry and table, submits a deliberately miskeyed answer on a phone viewport, confirms a correction as staff and reloads the corrected student result. Existing desktop and mobile autosave cases remain intact.
+
+### Reproduce the benchmark
+Run `python -m study.benchmark` from the root in the virtual environment. It uses an isolated in-memory SQLite database. After timing real candidate inserts, the harness marks synthetic rows approved in memory only to time selection independently of manual decisions. Timings include fixture preparation for inserts. Each measurement is one local run, with Django test client requests and a single concept. Counts are SQL queries per operation.
+
+|Total versions|New rows and time|Search page 2|Coverage|Reviewed queue|Duplicate preview, 100 rows|
+|---:|---:|---:|---:|---:|---:|
+|100|100 in 0.015 s|10.6 ms / 9|5.7 ms / 24|2.4 ms / 4|6.9 ms / 6|
+|1,000|900 in 0.114 s|9.7 ms / 9|6.5 ms / 24|2.5 ms / 4|6.9 ms / 6|
+|10,000|9,000 in 1.083 s|10.9 ms / 9|27.4 ms / 24|5.0 ms / 4|8.9 ms / 6|
+
+Each search returned 40 selectable rows on page two. The largest insert used nine batches. Coverage includes filtered counts and concept gaps. Results do not measure network throughput, concurrent students, indexing on PostgreSQL or mass regrading.

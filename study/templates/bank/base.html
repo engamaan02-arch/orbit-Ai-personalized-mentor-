@@ -1,0 +1,4 @@
+{% extends "admin/base_site.html" %}{% block extrahead %}{{ block.super }}{% include "math.html" %}{% endblock %}
+{% block content %}<div class="orbit" id="content-main">
+<div class="orbit-tools"><a href="{% url 'admin:study_question_changelist' %}">Question bank</a><a href="{% url 'admin:bank_import' %}">Import</a><a href="{% url 'admin:bank_coverage' %}">Coverage</a></div>
+{% block bank %}{% endblock %}</div>{% endblock %}

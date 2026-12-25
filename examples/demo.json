@@ -1,0 +1,30 @@
+[
+  {
+    "code": "sample-import-1",
+    "family": "sample-ratio",
+    "concept": "ohm",
+    "reference": "orbit-demo",
+    "source": "Unverified Orbit demonstration",
+    "purpose": "Practice",
+    "difficulty": "Easy",
+    "language": "English",
+    "stem": "Demo only. Which expression represents twice the ratio of V to nonzero I?",
+    "a": "2V/I",
+    "b": "I/V",
+    "c": "V/2I",
+    "d": "V+I",
+    "answer": "A",
+    "explanation": "Multiply V divided by I by two.",
+    "topic": "",
+    "secondary": "",
+    "skill": "",
+    "kind": "",
+    "seconds": 90,
+    "short": "",
+    "notation": "",
+    "diagram": "",
+    "reserved": "",
+    "shuffle_safe": "",
+    "authoring": "Demo"
+  }
+]

@@ -1,7 +1,7 @@
 {% load static %}<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% firstof page title "Study" %} · Orbit NEET</title>
-<link rel="stylesheet" href="{% static 'study.css' %}"></head>
+<link rel="stylesheet" href="{% static 'study.css' %}">{% include "math.html" %}</head>
 <body><header><div class="bar">
 <a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="currentColor"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(-40 16 16)" fill="none" stroke="white" stroke-width="1.6"/><circle cx="16" cy="16" r="3" fill="white"/></svg>Orbit <small>NEET 2027</small></a>
 {% if user.is_authenticated %}
@@ -10,5 +10,5 @@
 {% endif %}</div></header>
 <main>{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
 {% block body %}{% endblock %}
-<footer>Private pilot · Unverified demo questions and explanations · Exam rules unknown · AI offline</footer></main>
+<footer>Private pilot · Demo content is unverified · Exam rules unknown · AI offline</footer></main>
 <script>for(const a of document.querySelectorAll("nav a"))if(a.pathname===location.pathname)a.setAttribute("aria-current","page")</script></body></html>

@@ -10,13 +10,13 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |F05|Daily and weekly planning|In progress|Date-specific capacity, reset and next action|
 |F06|Workspace and YouTube|Not started|Needs approved resources|
 |F07|Timed assessment runner|In progress|Untimed autosave, shuffle, retry and conflicts tested in Chrome|
-|F08|Adaptive selection and independent mocks|In progress|Fresh family selection, second diagnostic and optional guided practice|
+|F08|Adaptive selection and independent mocks|In progress|Workspace isolation, approved pools, family exclusions and reservation tested. Full mock assembly pending|
 |F09|Mistake bank and corrective work|In progress|Issue-specific history, recurrence and delayed outcomes tested|
 |F10|Knowledge profile and revision|In progress|Independent counts and due queue|
 |F11|Grounded mentor|Not started|Offline|
 |F12|History, backup and export|In progress|Attempt history, SQLite backup and JSON|
 |F13|Constraints and recovery|In progress|Persistent daily override and reset|
-|F14|Generated candidates and validation|In progress|Version fields and structural validation only|
+|F14|Generated candidates and validation|In progress|Human review and source gates tested. AI authoring remains offline|
 |F15|Exam trends and backtesting|Deferred|Needs authorized papers|
 |F16|Resource timestamps|Blocked|No reviewed segments|
 |F17|Notes, bookmarks and search|In progress|Mistake notes|
@@ -38,7 +38,19 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |K|Resource effectiveness|Not started|No resources|
 |L|Printable notebook|In progress|Review and editable notes|
 |Privacy|Owner access, export and deletion|Tested|Local scope|
-|Content|CSV/JSON dry-run, deduplication, review, key corrections|In progress|Admin, family protection and seed only|
-|Assessment|Chapter, topic, concept, adaptive, weakness, timed subject, mixed, PYQ, custom, coaching, simulation and OMR|In progress|Single concept demo workflow only|
+|Content|CSV/JSON dry-run, deduplication, review, key corrections|In progress|Phase 3A import, review, coverage and regrading tested on synthetic data. No reviewed academic bank yet|
+|Assessment|Chapter, topic, concept, adaptive, weakness, timed subject, mixed, PYQ, custom, coaching, simulation and OMR|In progress|One-item demo, reviewed and independent checks. Full papers pending|
 |Study|Calendar, weekly review, timer, diagrams, math, external logs|Not started|Pending|
 |Operations|PostgreSQL, HTTPS, jobs, monitoring and acceptance|Not started|Local development only|
+
+## Phase 3A engineering acceptance
+|Subset|Status|Evidence|
+|---|---|---|
+|Version, source and provenance schema|Tested|Synthetic migration through 0004 to 0005|
+|CSV/JSON preview, dry run, duplicate reports, retry and rollback|Tested|CLI, Django admin and fixtures|
+|Review, publication and workspace eligibility|Tested|Permissions, source gate and browser workflow|
+|Correction, invalidation and evidence updates|Tested|Historical order, transactional retry, affected and unrelated records|
+|KaTeX and chemistry|Tested|Local assets, mobile viewport and escaped preview|
+|Admin coverage, search and scale|Tested|Synthetic fixtures through 10,000 versions|
+|Real reviewed inventory|Blocked|Needs permitted materials and human validation|
+|Personal database upgrade|Deferred|Requires explicit authorization|

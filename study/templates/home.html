@@ -1,5 +1,8 @@
-{% extends "base.html" %}{% block body %}
-<small>{% now "l, j F" %} · Demo workspace</small>
+{% extends "base.html" %}{% load academic %}{% block body %}
+<small>{% now "l, j F" %} · {{ workspace }} workspace</small>
+<form class="switch" method="post" action="/workspace/">{% csrf_token %}<label>Workspace<select name="workspace">{% for m in modes %}<option {% if workspace == m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></label><button>Switch</button></form>
+{% if workspace == "Independent" %}<p>Independent checks consume reserved questions. Each check is one item, without an exam score.</p>{% endif %}
+{% if workspace != "Demo" and not available and not active %}<p role="status">No fresh approved questions available here. Select Demo for separate unverified examples.</p>{% endif %}
 {% if page == "Today" %}
 <h1>Hello, {{ user.profile.name }}</h1>
 <div class="grid"><section class="focus">
@@ -14,8 +17,8 @@
 <div class="stats"><a href="/progress/"><b>{{ completed }}</b> Checks today</a><a href="/review/"><b>{{ opened }}</b> Open mistakes</a><a href="/review/"><b>{{ awaiting }}</b> Awaiting delayed check</a><a href="/review/"><b>{{ due }}</b> Reviews due</a></div>
 {% else %}<h1>{{ page }}</h1>{% endif %}
 {% if page == "Review" %}<h2>Mistake notebook</h2>
-{% for m in issues %}<section><small>{{ m.origin.question.concept }} · #{{ m.pk }} · {{ m.status }}{% if m.recurrence_of_id %} · Issue #{{ m.recurrence_of_id }}{% endif %}</small><h3>{{ m.origin.question.stem }}</h3>
-<p>Your answer · {{ m.origin.selected }} <br>Correct · {{ m.origin.solution }} — {{ m.origin.question.explanation }}</p>
+{% for m in issues %}<section><small>{{ m.origin.question.concept }} · #{{ m.pk }} · {{ m.status }}{% if m.recurrence_of_id %} · Issue #{{ m.recurrence_of_id }}{% endif %}</small><h3>{{ m.origin.question.stem|academic }}</h3>{% include "diagram.html" with q=m.origin.question %}
+<p>Your answer · {{ m.origin.selected|academic }} <br>{% if m.origin.invalid %}Invalidated{% else %}Correct · {{ m.origin.solution|academic }} — {{ m.origin.current.explanation|academic }}{% endif %}</p>
 {% if m.legacy %}<p>Legacy record · {{ m.legacy.status }} · Earlier links preserved in export</p>{% endif %}
 {% for check in m.checks.all %}<p><a href="/quiz/{{ check.pk }}/">{{ check.question.purpose }} · {{ check.started|date:"j M H:i" }}</a> · {% if check.submitted %}{{ check.correct|yesno:"Correct,Incorrect,Skipped" }} · {{ check.confidence }}{% else %}In progress{% endif %}</p>{% endfor %}
 <p>{{ m.cause }} · {{ m.note }}</p><a href="/mistake/{{ m.pk }}/">Edit cause & note</a> · <a href="/quiz/{{ m.origin.pk }}/">View result</a></section>{% empty %}<p>No mistakes recorded.</p>{% endfor %}{% endif %}
@@ -26,6 +29,6 @@
 {% if page == "Today" or page == "Progress" %}
 <h2>External mocks</h2><section><p>Personal target · {{ user.profile.target|default_if_none:"Not set" }}</p>
 {% for mock in mocks %}<p>{{ mock.date }} · {{ mock.title }} · {{ mock.score }}/{{ mock.maximum }} (self-reported)</p>{% empty %}<p>No mock results recorded.</p>{% endfor %}<a href="/mock/">+ Record a mock</a></section>{% endif %}
-{% if page == "Progress" %}<h2>Demo attempt history</h2><p>Guided practice, guesses, “I don’t know” and skips are excluded from independent counts. No readiness estimate.</p>
-<section>{% for a in done %}<div class="row"><a href="/quiz/{{ a.pk }}/">{{ a.question.concept }} · {{ a.question.purpose }}</a>{{ a.submitted|date:"j M H:i" }} · {{ a.confidence }} · {{ a.correct|yesno:"Correct,Incorrect,Skipped" }}</div>{% empty %}No checks yet.{% endfor %}</section>{% endif %}
+{% if page == "Progress" %}<h2>{{ workspace }} attempt history</h2><p>Guided practice, guesses, “I don’t know” and skips are excluded from independent counts. No readiness estimate.</p>
+<section>{% for a in done %}<div class="row"><a href="/quiz/{{ a.pk }}/">{{ a.question.concept }} · {{ a.question.purpose }}</a>{{ a.submitted|date:"j M H:i" }} · {{ a.confidence }} · {% if a.invalid %}Invalidated{% else %}{{ a.correct|yesno:"Correct,Incorrect,Skipped" }}{% endif %}</div>{% empty %}No checks yet.{% endfor %}</section>{% endif %}
 {% endblock %}

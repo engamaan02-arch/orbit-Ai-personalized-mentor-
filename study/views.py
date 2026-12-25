@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.timezone import localdate
 from django.views.decorators.http import require_POST
 
+from .content import MODES
 from .engine import grade, queue
 from .models import Attempt, DailyAvailability, Mistake, Mock, Profile
 
@@ -52,19 +53,39 @@ def edit(request, kind, pk=None):
     )
 
 
+@require_POST
+def workspace(request):
+    mode = request.POST.get("workspace")
+    if mode not in MODES:
+        return HttpResponse(status=400)
+    if request.user.attempt_set.filter(submitted=None).exists():
+        messages.warning(
+            request, "Finish the active check before switching workspaces."
+        )
+    else:
+        request.session["workspace"] = mode
+    return redirect("/")
+
+
 def home(request, page="Today"):
     user = request.user
     if not hasattr(user, "profile"):
         return redirect("/settings/")
-    rows = queue(user)
-    history = user.attempt_set.select_related("question__concept").order_by(
-        "-submitted"
+    mode = request.session.get("workspace", "Demo")
+    active = user.attempt_set.filter(submitted=None).select_related("question").first()
+    if active:
+        mode = active.workspace
+    rows = queue(user, mode)
+    history = (
+        user.attempt_set.filter(workspace=mode)
+        .select_related("question__concept")
+        .order_by("-submitted")
     )
-    active = history.filter(submitted=None).first()
     done = history.exclude(submitted=None)
     issues = (
-        Mistake.objects.filter(origin__user=user)
-        .select_related("origin__question__concept")
+        Mistake.objects.filter(origin__user=user, origin__workspace=mode)
+        .select_related("origin__question__concept", "origin__effective")
+        .prefetch_related("checks__question")
         .order_by("-pk")
     )
     minutes = (
@@ -74,7 +95,9 @@ def home(request, page="Today"):
     )
     if minutes is None:
         minutes = user.profile.minutes
-    today = list(done.filter(submitted__date=localdate()))
+    today = list(
+        user.attempt_set.filter(submitted__date=localdate()).select_related("question")
+    )
     used = sum(5 if a.question.purpose == "Retest" else 2 for a in today)
     capacity = max(0, minutes * 4 // 5 - used)
     task = next((r for r in rows if r["question"] and r["minutes"] <= capacity), None)
@@ -83,6 +106,9 @@ def home(request, page="Today"):
         "home.html",
         dict(
             page=page,
+            workspace=mode,
+            modes=MODES,
+            available=any(r["question"] or r["guided"] for r in rows),
             rows=rows,
             task=task,
             active=active,
@@ -90,12 +116,12 @@ def home(request, page="Today"):
             issues=issues,
             awaiting=issues.filter(status="Provisionally resolved").count(),
             opened=issues.filter(recurrence_of=None)
-            .exclude(status__in=["Resolved", "Provisionally resolved"])
+            .exclude(status__in=["Resolved", "Provisionally resolved", "Withdrawn"])
             .count(),
             due=sum(r["mode"] == "Retention" for r in rows),
             minutes=minutes,
             mocks=user.mock_set.order_by("-date", "-pk"),
-            completed=len(today),
+            completed=sum(a.workspace == mode for a in today),
             capacity=capacity,
         ),
     )
@@ -132,11 +158,12 @@ def start(request, code):
     active = u.attempt_set.filter(submitted=None).first()
     if active:
         return redirect("quiz", active.pk)
+    mode = request.session.get("workspace", "Demo")
     target = request.POST.get("issue", "")
     row = next(
         (
             r
-            for r in queue(u)
+            for r in queue(u, mode)
             if r["concept"].pk == code
             and (str(r["issue"].pk) if r["issue"] else "") == target
         ),
@@ -162,13 +189,17 @@ def start(request, code):
     if q.shuffle_safe:
         SystemRandom().shuffle(order)
     a = u.attempt_set.create(
-        question=q, family=q.family, target=row["issue"], option_order=order
+        workspace=mode,
+        question=q,
+        family=q.family,
+        target=row["issue"],
+        option_order=order,
     )
     return redirect("quiz", a.pk)
 
 
 def result_row(user, a):
-    rows = [r for r in queue(user) if r["concept"] == a.question.concept]
+    rows = [r for r in queue(user, a.workspace) if r["concept"] == a.question.concept]
     miss = getattr(a, "mistake", None)
     target = (miss.recurrence_of_id or miss.pk) if miss else a.target_id
     return next(
@@ -190,6 +221,8 @@ class ResponseForm(forms.Form):
 @transaction.atomic
 def quiz(request, pk):
     a = get_object_or_404(Attempt.objects.select_for_update(), user=request.user, pk=pk)
+    if not a.submitted and request.session.get("workspace", "Demo") != a.workspace:
+        request.session["workspace"] = a.workspace
     saving = request.POST.get("action") == "save"
     if a.submitted:
         if saving:
@@ -252,6 +285,15 @@ def export(request):
             "correct",
             "independent",
             "due",
+        )
+    )
+    data["grade_changes"] = list(
+        u.attempt_set.filter(changes__isnull=False).values(
+            "pk",
+            "changes__before",
+            "changes__after",
+            "changes__operation__reason",
+            "changes__operation__created",
         )
     )
     return JsonResponse(
