@@ -19,3 +19,5 @@ Phase 4A handoff. See docs/ADAPTIVE_PLANNER.md, PLANNING_ALGORITHM.md, PLANNING_
 Phase 4A.1 supersedes the pending upgrade. Personal 0010 verified. Keep future migrations separately authorized and acceptance tests isolated. Read docs/COACHING_INTEGRATION_CONTRACT.md before future coaching work. Phase 4B has not started. Academic gates remain closed.
 
 Phase 4B engineering ran on isolated fixtures. Current code requires 0011_coaching. Personal SQLite stays on 0010 pending separate 4B.1 authorization and controlled backup, restore, rehearsal and verification. See docs/COACHING_ENGINE.md, COACHING_INTEGRATION_CONTRACT.md and DEPLOYMENT.md. Keep coaching reports separate from mastery and preserve mapping decisions. No provider credentials, external AI or Phase 5A work.
+
+Phase 4B.1 supersedes the pending upgrade. Personal 0011 verified. Review docs/AI_INTEGRATION_CONTRACT.md before separately directed Phase 5A work. Academic gates remain closed.

@@ -47,7 +47,7 @@
 
 ## Phase 4B
 
-- Personal 0010 is incompatible with the current planner reads. Use the separate 0011 preview until controlled acceptance.
+- Personal 0011 passed controlled acceptance. No authorized personal coaching mapping reviewer or approved inventory currently exists. Staff tests used fixtures. Exact shared activity metadata can still merge distinct occurrences or miss near duplicates.
 - Manual entry and JSON only. External attendance, elapsed attention, score provenance, rights and semantic topic matching cannot be verified automatically. Whole nonnegative score schemes only. No external APIs or provider authentication.
 - Recurrence uses fixed seven-day offsets. Changes to individual occurrences require manual edits. Course dates are import bounds. Flexible duplicate matching uses exact metadata, so near matches need student review. Large histories and simultaneous writers have no stress-test guarantee.
 - Preview is required after progress changes. Very short slots can defer chunks. Fixed classes may themselves conflict with rest, breaks or one another. Estimated workload and priority have no educational calibration.

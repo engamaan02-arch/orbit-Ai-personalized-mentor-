@@ -105,7 +105,7 @@ def course(request, pk=None):
         if (
             courses(request)
             .exclude(pk=pk)
-            .filter(provider=instance.provider, batch=instance.batch)
+            .filter(provider__iexact=instance.provider, batch__iexact=instance.batch)
             .exists()
         ):
             return HttpResponse("Already enrolled in this batch.", status=400)

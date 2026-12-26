@@ -106,5 +106,14 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |Regression and migration rehearsal|Passed|147 Django and eight Chrome, restored synthetic SQLite and demo copy|
 |Personal upgrade|Verified|Phase 4A.1 reached 0010 with 32 earlier tables preserved. 151 Django and eight Chrome tests passed. Coaching contract documented only.|
 |Academic pilot|Blocked|Zero approved questions and reviewed learning links. No educational effectiveness claim|
-|Local coaching synchronization|Engineering tested in Phase 4B|Manual and JSON import, mapping review, reported progress, homework and unified planning. Personal upgrade pending|
+|Local coaching synchronization|Engineering tested in Phase 4B|Manual and JSON import, mapping review, reported progress, homework and unified planning. Personal upgrade verified through 0011. 172 Django and nine Chrome passed.|
 |External provider connections and runtime AI|Unstarted|Contracts only|
+
+## Revised sequence after 4B.1
+
+|Phase|Status|Gate|
+|---|---|---|
+|4C.0 Architecture audit|Documentation complete|[Compatibility findings](POSTGRESQL_COMPATIBILITY_AUDIT.md)|
+|4C PostgreSQL and Supabase Foundation|Planned|Offline compatibility fixes and synthetic PostgreSQL first. Managed development requires authorization|
+|4C.1 PostgreSQL Security, Compatibility and Migration Acceptance|Planned|Dual-backend regression, concurrent writes, permission isolation, verified restore and rollback|
+|5A AI integration|Deferred until database gates pass|Separate direction and academic eligibility required for real use|

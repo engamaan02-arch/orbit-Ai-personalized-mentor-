@@ -263,6 +263,10 @@ def confirm(course, user, raw, expected, origin="JSON"):
         data = c["after"]
         a = old.get(data["external"])
         if a:
+            if a.result and data["subject"] != a.subject:
+                raise ValidationError(
+                    "Correct the test result before changing its subjects."
+                )
             if a.progress != "Scheduled" and (
                 data["kind"] != a.kind or data["minutes"] < a.done
             ):
@@ -432,6 +436,8 @@ def report(a, user, revision, state, minutes=0, outcome="", result=None):
         or len(outcome) > 300
     ):
         raise ValidationError("Check progress state, minutes and outcome.")
+    if state == "Missed" and timezone.now() < a.end:
+        raise ValidationError("Report a missed activity after it ends.")
     if state == "Waived" and not outcome.strip():
         raise ValidationError("Record why you are waiving this work.")
     if state == "Attended" and a.kind == "Homework":

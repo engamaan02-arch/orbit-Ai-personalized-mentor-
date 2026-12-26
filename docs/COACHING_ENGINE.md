@@ -1,6 +1,6 @@
 # Coaching · Phase 4B
 
-Orbit accepts student-entered course metadata, schedules and reports. There is no provider account connection. Use the isolated preview on 127.0.0.1 port 8005. The personal installation is still on 0010.
+Orbit accepts student-entered course metadata, schedules and reports. There is no provider account connection. Use the isolated preview on 127.0.0.1 port 8005. The personal application on 8000 reached 0011. Start at /coaching/course/ and choose Add or import schedule on the saved course. Report a missed occurrence after its end. Scored tests retain their subjects until the result is corrected.
 
 ## Student workflow
 

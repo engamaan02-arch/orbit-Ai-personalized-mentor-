@@ -138,3 +138,23 @@ Owner dashboard, course settings, manual editing, preview confirmation, progress
 Completed local coaching enrollment, bounded weekly import, progression and result reporting, reviewed mapping history, homework, catch-up work, planner integration, dashboard, admin and contracts. [Tests](TESTING.md) record A–M, 169 Django and nine Chrome passes, zero failures, benchmarks and restored-copy checks. Preview on localhost 8005 uses 0011. Personal database verified at 0010 without migration. No real provider or runtime AI, no public deployment or Phase 5A. Academic gates remain closed.
 
 Next step is separate authorization for Phase 4B.1. Follow [deployment](DEPLOYMENT.md) starting with path and ledger checks, stopping writers, private backup, independent restoration and full rehearsal. Review [known limitations](KNOWN_ISSUES.md) and [coaching guide](COACHING_ENGINE.md).
+
+### 4B.1 audit checkpoint
+
+Reproduced and fixed case-variant enrollments, premature absence release, reassignment of scored test subjects and shared homework completion order. 21 isolated coaching tests plus restored upgrade passed. Personal 0010 verified and only 0011 pending. Next run full checks and stop writers before backup and rehearsal.
+
+### 4B.1 rehearsal checkpoint
+
+172 Django and nine Chrome passed. Servers 8000 and 8005 stopped. Private SQLite API backup backups/pre-4b1-20261227-032332-IST/db.sqlite3 and separate restore matched original. Only 0011 rehearsed. Prior fields across 36 tables matched. Expected additions, integrity and foreign keys passed. Next compare original again and apply the reviewed target, then check routes and document acceptance.
+
+### 4B.1 personal upgrade checkpoint
+
+Personal SQLite now on 0011 after an exact preflight match. All original rows and relationships across 36 prior tables preserved. Integrity, FK, additions and no pending migrations verified. Next verify student views, restart both servers and finish AI boundary and acceptance docs.
+
+### 4B.1 final acceptance · 27 December 2026
+
+Controlled personal upgrade to 0011 passed. Both local services running. 172 Django and nine Chrome passed. See TESTING.md for A–L and DEPLOYMENT.md for the private backup and restore checks. Zero approved questions, reviewed links, mappings, dependencies or verification inventory. AI_INTEGRATION_CONTRACT.md now documents current reads, trust and missing safeguards. Next engineering step under separate direction is offline synthetic Phase 5A work. Academic and provider use remain blocked.
+
+### Phase 4C.0 · architecture audit complete
+
+Roadmap change supersedes the previous next step. [4C foundation](SUPABASE_ARCHITECTURE.md) and [4C.1 security and migration acceptance](CLOUD_DATABASE_MIGRATION_PLAN.md) precede 5A. Read-only catalog shows 27 concrete study models, 39 non-internal tables and 11 study migrations through 0011_coaching. Reused the recorded 172 Django and nine Chrome passes. [Audit](POSTGRESQL_COMPATIBILITY_AUDIT.md) identifies backend settings, driver, SQLite-specific tooling and nullable regrade locking as immediate work. No PostgreSQL execution, hosted connection, personal transfer or new regression run. Academic gates remain closed. Next authorized implementation should start offline with portability fixes and synthetic PostgreSQL tests.

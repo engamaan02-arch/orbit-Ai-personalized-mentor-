@@ -242,3 +242,21 @@ Run `python -m study.coaching_benchmark`. Final single local in-memory SQLite me
 |Backlog projection|9.50|1|
 |Unified week|38.09|34|
 |Replan after cancellation|30.25|34|
+
+## Phase 4B.1 · 27 December 2026
+
+Four failures reproduced before fixes. Case variants could duplicate enrollments, premature absence released future time, subject edits could misattribute scores and a second batch's completion could leave shared homework open. After fixes 21 coaching cases plus the restored migration case passed. Full isolated Django 172 passed in 8.953 s. Separate Chrome nine passed in 18.359 s. Total 181 passed, zero failures. Chrome includes a 390 CSS pixel coaching flow. No physical device or simultaneous writer stress test. System and drift checks, Ruff lint and format, math.js and quiz.js syntax passed. Local deployment warnings W004, W008, W012, W016 and W018 remain.
+
+|Case|Observed synthetic outcome|
+|---|---|
+|A and B|360 minutes minus 180 fixed left 144 buffered. Cancellation restored 288|
+|C|Two 45-minute misses spread over two days. Small-day coverage also passed|
+|D and E|One concept advanced to retention while another required a diagnostic. Lecture completion and 2/100 external marks alone gave zero independent coverage|
+|F and G|Overdue homework used 15 flexible minutes alongside retention with a deadline warning. 420 unique fixed minutes exceeded 360 by 60 and left zero capacity|
+|H and I|Reimport of three weekly occurrences changed zero records. 09:00 to 13:00 reschedule preserved the earlier plan and rejected stale confirmation|
+|J and K|Revoked permission suppressed verification. Demo reports left Reviewed planning unchanged|
+|L|Adding a class and reducing availability preserved the active attempt. Subsequent missed work preserved its submitted reference|
+
+Reran only study.coaching_benchmark because shared work selection now sorts progress. Same 100-activity fixture. Preview 12.71 ms / 2 SQL, confirmation 17.44 / 11, retrieval 1.27 / 1, projection 3.58 / 1, week 29.28 / 34, replan 28.39 / 34. Single in-memory observations.
+
+Authenticated personal dashboard, coaching, course form, planner, learning and map rendered in a rollback-only probe. Live unauthenticated requests reached login on 8000 and 8005. Import and administrative acceptance used isolated fixtures. No personal staff reviewer was available.

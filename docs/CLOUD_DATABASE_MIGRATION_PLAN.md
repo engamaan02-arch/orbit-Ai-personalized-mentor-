@@ -1,0 +1,31 @@
+# Cloud database migration and recovery blueprint
+
+Status is proposed. No database transfer occurred in Phase 4C.0. SQLite is the current source of truth. The [audit](POSTGRESQL_COMPATIBILITY_AUDIT.md) and [architecture](SUPABASE_ARCHITECTURE.md) define the risks and roles.
+
+## Phase 4C · foundation
+
+1. Offline code work after authorization. Address the nullable regrade lock, guard SQLite-only test tools, define consistent lock ordering and add conflict handling where concurrency tests show a race.
+2. Implement environment validation, PostgreSQL settings and a tested driver. Keep Django auth and migrations. Document non-secret configuration and prevent automatic cloud fallback. Assert target identity before schema operations.
+3. Use an isolated local PostgreSQL instance with disposable credentials. Apply the complete Django migration graph from empty, inspect constraints and indexes and rehearse populated upgrade paths. Run representative synthetic imports and parity tests before requesting managed access.
+4. Only with cloud authorization, provision a development project, restrict exposure and create separate roles before connecting. Confirm CA and hostname verification, environment, schema ownership, database identity and network limits. Use synthetic fixtures only. Record the selected engine, collation, timezone and connection mode.
+
+## Phase 4C.1 · security and compatibility acceptance
+
+5. Rehearse a synthetic SQLite transfer twice into fresh PostgreSQL targets. Use the protocol below. Compare deterministic outcomes and prove that a failed transfer can be discarded and repeated without changing the source.
+6. Verify denial of cross-owner and cross-workspace access, exposed API roles, runtime DDL, unauthorized review, invalid TLS and leaked pooled identity. Test RLS policies if enabled. Confirm backups are readable only by authorized roles and perform a PostgreSQL restore into a separate target.
+7. Require checks, drift detection, lint, syntax checks, full Django and Chrome acceptance on both backends, explicit backend-specific recovery tests and real concurrent transactions on separate connections. Include duplicate imports, cancellation, overlapping schedules, regrading, diagnostic pause, quiz submission, stale plans and simultaneous starts. Test correct retries and absence of lost history. Explain every skipped or backend-specific case. Prior SQLite passes do not qualify.
+8. Save reproducible instructions, measured counts, query behavior, restore evidence, unresolved defects and explicit go/no-go decisions in deployment, testing, progress and tracker docs. A failed integrity, permission, regression or recovery gate blocks promotion.
+9. Hand off only a verified relational contract to Phase 5A. Extension availability may be checked on an approved test instance. No AI runtime, document ingestion or vector schema in the foundation.
+
+## Transfer protocol
+
+- Use synthetic data first. Any personal migration requires separate explicit approval for destination, region, transfer, retention and cutover. Stop all writers, verify ledger and source path, create a private timestamped SQLite API backup, verify integrity and foreign keys, restore independently and compare schema and rows. Preserve an immutable original. Encrypt any authorized transfer and keep data and secrets out of logs and Git.
+- Start with an empty, identified PostgreSQL database and apply Django migrations as the migration role. Do not replay a SQLite SQL dump or copy migration ledgers. Capture a per-table manifest with counts, key sets, canonical field digests, foreign-key pairs, nulls and approved state totals.
+- Use a reviewed, versioned Django-aware loader. Reconcile generated content types and permissions by natural key first. Map group and user grants and admin log references explicitly. Preserve user IDs, password hashes and flags, never plaintext. Invalidate sessions at cutover and verify fresh login, logout, CSRF, groups and staff restrictions. Document intentional exceptions to row equivalence.
+- Preserve application primary keys. Load parents before children, including users, codes, policies, versions, questions and graph nodes. Handle attempt/mistake cycles by staging nullable references and restoring them before validation. Load joins, corrections, diagnostics, evidence, plans and coaching history with original timestamps and provenance. Avoid signals or save hooks that regrade, regenerate decisions or reset creation dates. Use atomic batches with a manifest and a rollback plan. Keep constraints enabled and validate deferred checks before success.
+- Compare every application row, association and historical snapshot against the manifest. Normalize aware timestamps to UTC and JSON objects by key while retaining array order and types. Verify counts, zero orphans, answer identities, active slots, grade history, academic gates and deterministic plan outputs at a fixed clock. Confirm no duplicate permissions and no owner drift.
+- Resolve each owned numeric sequence through PostgreSQL metadata. Reset to the highest imported ID with the next value above it, or the configured start with first use pending for empty tables. Exclude string keys. Check generated IDs on a disposable clone including automatic join tables. Sequence changes need explicit verification even after rollback. See [Django sequence notes](https://docs.djangoproject.com/en/5.2/ref/databases/#manually-specifying-values-of-auto-incrementing-primary-keys).
+
+## Recovery and cutover
+
+A rehearsal failure leaves SQLite authoritative. Quarantine the target, investigate, correct and repeat on a fresh isolated database. Before any separately authorized cutover, verify a PostgreSQL backup and independent restore, agree recovery objectives and a rollback window, freeze writes, repeat the final comparison and run read-only smoke checks. Switch one application target at a time. Before new writes, rollback means restoring the old settings and verified SQLite service. After PostgreSQL accepts writes, freeze both stores and preserve both backups. Reconcile the delta or recover PostgreSQL before reopening. Blindly reverting to stale SQLite could lose work. Never synchronize two writable copies automatically.

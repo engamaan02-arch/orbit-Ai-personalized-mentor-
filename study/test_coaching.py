@@ -142,6 +142,38 @@ class Coaching(CourseMixin, DiagnosticFixture, TestCase):
         self.client.post(url, {k: response.context[k] for k in ("raw", "token")})
         self.assertTrue(self.c.activities.get().cancelled)
 
+    def test_duplicate_enrollment_case(self):
+        response = self.client.post(
+            "/coaching/course/",
+            dict(
+                provider="local",
+                batch="a",
+                subjects="Physics",
+                category="Online",
+                active="on",
+            ),
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.u.enrollment_set.count(), 1)
+
+    def test_future_absence_keeps_reservation(self):
+        upload(self.c, row(start=120, length=30))
+        with self.assertRaises(ValidationError):
+            coaching.report(self.c.activities.get(), self.u, 1, "Missed")
+        self.assertEqual(self.plan()["days"][0]["fixed"], 30)
+
+    def test_score_cannot_move_to_other_subject(self):
+        upload(self.c, row("quiz", -70, 60, kind="Test"))
+        coaching.report(
+            self.c.activities.get(),
+            self.u,
+            1,
+            "Completed",
+            result=dict(obtained=2, maximum=100),
+        )
+        with self.assertRaises(ValidationError):
+            upload(self.c, row("quiz", -70, 60, kind="Test", subject="Chemistry"))
+
     def test_shared_assignment(self):
         other = Enrollment.objects.create(
             user=self.u,
@@ -154,6 +186,9 @@ class Coaching(CourseMixin, DiagnosticFixture, TestCase):
         for c in (self.c, other):
             upload(c, row("HW", 0, 30, kind="Homework"))
         self.assertEqual(self.plan()["days"][0]["flexible"], 30)
+
+        coaching.report(other.activities.get(), self.u, 1, "Completed")
+        self.assertEqual(self.plan()["days"][0]["flexible"], 0)
 
     def test_catch_up_progress_without_fixed_double_count(self):
         upload(self.c, row(start=-90, length=60))
@@ -276,6 +311,8 @@ class Coaching(CourseMixin, DiagnosticFixture, TestCase):
             f"/planner/{p.pk}/action/", dict(key=t["key"], command="start")
         )
         active = self.u.attempt_set.get()
+        upload(self.c, row("later", 180, 30))
+        self.assertEqual(self.save().snapshot["active"], active.pk)
         override = DailyAvailability.objects.create(
             user=self.u, date=AT.date(), minutes=0
         )
@@ -308,6 +345,12 @@ class Coaching(CourseMixin, DiagnosticFixture, TestCase):
             len([r for r in items(final) if r.get("coaching") == missed.pk]), 1
         )
         self.assertEqual(final["coverage"], 1)
+        self.assertTrue(
+            any(
+                w["attempt"] == active.pk and w["status"] == "Submitted"
+                for w in final["preserved"]
+            )
+        )
         self.assertContains(self.client.get("/coaching/"), "Completed")
         academic = build(self.u, "Reviewed")
         self.assertTrue(academic["blocked"])

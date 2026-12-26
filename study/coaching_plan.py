@@ -22,10 +22,33 @@ def project(user, mode, at, nights, pref, tasks, source, *, buffer_percent=20):
         for t in tasks
         if t["required"] in {"Practice", "Diagnostic", "Retention", "Retest"}
     }
-    for a in records(user, mode).filter(cancelled=False, start__date__lt=until):
+    activities = records(user, mode).filter(cancelled=False, start__date__lt=until)
+
+    # Prefer completed or most advanced shared work regardless of import order.
+    def progress(a):
+        return (
+            a.progress in TERMINAL,
+            a.done,
+            a.progress == "Missed" and a.enrollment.catch_up,
+        )
+
+    for a in sorted(activities, key=progress, reverse=True):
         start, end = timezone.localtime(a.start), timezone.localtime(a.end)
         missed = a.progress in {"Missed", "Partial", "In progress"} and end <= at
-        if a.kind != "Homework" and not missed and not a.caught_up:
+        identity = (
+            a.enrollment.provider.casefold(),
+            a.kind,
+            a.title.casefold(),
+            tuple(sorted(v.strip().casefold() for v in a.subject.split(","))),
+            start,
+            end,
+        )
+        if (
+            identity not in seen
+            and a.kind != "Homework"
+            and not missed
+            and not a.caught_up
+        ):
             day = max(start.date(), at.date())
             while day <= end.date() and day < until:
                 x = minute(start) if day == start.date() else 0
@@ -77,14 +100,6 @@ def project(user, mode, at, nights, pref, tasks, source, *, buffer_percent=20):
         if a.result:
             messages.append("Reported score only. Consider an independent diagnostic.")
         suggestions[str(a.pk)] = messages
-        identity = (
-            a.enrollment.provider.casefold(),
-            a.kind,
-            a.title.casefold(),
-            a.subject,
-            start,
-            end,
-        )
         if identity in seen:
             messages.append("Duplicate commitment counted once.")
             continue
