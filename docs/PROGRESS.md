@@ -33,3 +33,17 @@ Phase 3A engineering acceptance recorded as 53 passed and 0 failed on disposable
 Stopped the old server and confirmed only study.0005_content was pending. Created a private timestamped SQLite API backup and restored it to a temporary database. Rehearsed the migration, compared all prior fields and rows, then upgraded the unchanged local 0004 database under explicit authorization. Integrity, foreign keys, historical grades, attempt links, progress evidence, demo separation and migration history passed. No migrations remain. The 24 samples remain unverified.
 
 All 50 Django and three Chrome tests passed. See TESTING.md for route checks and KNOWN_ISSUES.md for five local deployment warnings. Updated the migration guidance and project records. Application code and assets were unchanged. The local server reached login on port 8000. Academic acceptance with independently reviewed material remains open. Phase 3B awaits direction.
+
+## Phase 3B · 26 December 2026
+
+Verified personal study 0005_content read-only and baseline 53 passing. Created 0006_knowledge_graph, versioned placements, dependencies, question prerequisite tags, import_syllabus and staff inventory, comparisons, Knowledge Map, evidence and investigation services. Updated models, admin, content and imports, URL configuration, templates and CSS. Added examples/syllabus, graph tests, migration and Chrome coverage, graph benchmark and [guides](KNOWLEDGE_GRAPH.md). Branding preserved.
+
+Final 64 Django and four Chrome cases passed. Only disposable databases migrated. A provisional preview at 127.0.0.1:8001 used an ignored local database and separate accounts. The 2026 NMC document matched all 50 unit IDs and start pages. The 99 internal topic groups, 265 objectives and 14 candidate edges need review. No approved questions, official 2027 syllabus or verified graph are bundled.
+
+Next checkpoint is Phase 3B.1. Reconcile detailed source entries and independently review priority placements, edges and permitted questions. Obtain explicit authorization before backing up, rehearsing and upgrading the personal database. Do not seed the personal workspace or start Phase 3C without direction.
+
+## Phase 3B.1 · 26 December 2026
+
+Stopped the personal server. Verified the SQLite API backup and independent restore, rehearsed only 0006_knowledge_graph, compared all preexisting rows and fields and upgraded the unchanged personal 0005 database with authorization. Integrity, foreign keys, migration history, canonical grades and demo isolation passed. No personal dataset import. Local personal server 8000 and isolated preview 8001 restarted.
+
+Updated the 2026 example to map2. The preview retained map1 and explicitly reused all 265 identical concept IDs for map2. Added staff provenance, decision notes and dispute filtering in study/admin.py plus regression and mobile checks. Added ACADEMIC_VALIDATION.md, ACADEMIC_COVERAGE.csv, ACADEMIC_REVIEW_CHECKLIST.md, CONTENT_ACQUISITION_PLAN.md and examples/resource_review.csv. 66 Django and 4 Chrome tests passed. Academic validation remains open. Next work is qualified P0 review and rights-cleared content acquisition. No Phase 3C work.

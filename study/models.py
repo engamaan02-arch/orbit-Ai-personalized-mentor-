@@ -96,6 +96,9 @@ def new_code():
 class Question(m.Model):
     code = m.SlugField(default=new_code)
     topic = m.CharField(max_length=160, blank=True)
+    prerequisites = m.ManyToManyField(
+        Concept, blank=True, related_name="required_for_questions"
+    )
     secondary = m.ManyToManyField(
         Concept, blank=True, related_name="secondary_questions"
     )
@@ -365,3 +368,218 @@ class GradeChange(m.Model):
         constraints = [
             m.UniqueConstraint(fields=["operation", "attempt"], name="single_regrade")
         ]
+
+
+class Dated(m.Model):
+    created = m.DateTimeField(auto_now_add=True)
+    updated = m.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+
+class SyllabusVersion(Dated):
+    code = m.SlugField(primary_key=True)
+    exam = m.CharField(max_length=60, default="NEET UG")
+    year = m.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1900), MaxValueValidator(2200)]
+    )
+    state = m.CharField(
+        max_length=15,
+        choices=choices("Draft|Provisional|Official|Superseded|Archived"),
+        default="Draft",
+    )
+    title = m.CharField(max_length=200)
+    organization = m.CharField(max_length=100)
+    url = m.URLField(max_length=500)
+    published = m.DateField(null=True, blank=True)
+    checksum = m.CharField(max_length=64, blank=True)
+    checked = m.DateField(null=True, blank=True)
+    reviewer = m.CharField(max_length=150, blank=True, editable=False)
+    expected_units = m.PositiveIntegerField(null=True, blank=True)
+    digest = m.CharField(max_length=64, editable=False, blank=True)
+    imported_by = m.CharField(max_length=150, editable=False, blank=True)
+
+    def __str__(self):
+        return f"{self.code} · {self.state}"
+
+    def clean(self):
+        import re
+
+        if self.checksum and not re.fullmatch("[0-9a-f]{64}", self.checksum):
+            raise ValidationError("Use a lowercase SHA-256 checksum.")
+        if self.state == "Official" and (
+            not self.checked
+            or not self.published
+            or self.checked > localdate()
+            or self.checked < self.published
+        ):
+            raise ValidationError(
+                "Official status requires publication and valid human verification dates."
+            )
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        if self.state == "Official" and not self.reviewer:
+            raise ValidationError("Record the verifying reviewer.")
+        super().save(*args, **kwargs)
+
+
+LEVELS = ("Subject", "Unit", "Chapter", "Topic", "Concept")
+SUBJECTS = "Physics|Chemistry|Biology"
+REVIEWS = "Candidate|Reviewed|Rejected"
+
+
+class SyllabusNode(Dated):
+    version = m.ForeignKey(SyllabusVersion, on_delete=m.PROTECT, related_name="nodes")
+    code = m.SlugField()
+    name = m.CharField(max_length=160)
+    description = m.TextField(blank=True)
+    kind = m.CharField(max_length=16, choices=choices("|".join(LEVELS)))
+    parent = m.ForeignKey(
+        "self", null=True, blank=True, on_delete=m.PROTECT, related_name="children"
+    )
+    position = m.PositiveIntegerField(default=0)
+    subject = m.CharField(max_length=20, choices=choices(SUBJECTS))
+    strand = m.CharField(
+        max_length=20,
+        blank=True,
+        choices=choices("Botany|Zoology|Physical|Organic|Inorganic"),
+    )
+    grade = m.CharField(max_length=5, blank=True, choices=choices("11|12|11/12"))
+    citation = m.CharField(max_length=120, blank=True)
+    concept = m.ForeignKey(
+        Concept, on_delete=m.PROTECT, null=True, blank=True, related_name="placements"
+    )
+    review = m.CharField(max_length=15, default="Candidate", choices=choices(REVIEWS))
+    active = m.BooleanField(default=True)
+    resource = m.URLField(
+        blank=True, help_text="Permitted learning link. Visible after mapping review."
+    )
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(fields=["version", "code"], name="unique_placement")
+        ]
+        indexes = [m.Index(fields=["version", "kind", "subject"])]
+        ordering = ("position", "code")
+
+    def __str__(self):
+        return f"{self.version_id} / {self.name} ({self.code})"
+
+    def clean(self):
+        if self.kind not in LEVELS:
+            raise ValidationError("Unknown hierarchy level.")
+        i = LEVELS.index(self.kind)
+        if bool(i) != bool(self.parent_id):
+            raise ValidationError("Only a subject can be a root.")
+        if i:
+            p = self.parent
+            if (
+                p.kind != LEVELS[i - 1]
+                or p.subject != self.subject
+                or p.version_id != self.version_id
+                or (self.active and not p.active)
+            ):
+                raise ValidationError(
+                    "Use an active parent one level above in the same subject and version."
+                )
+        if self.strand and self.subject != (
+            "Biology" if self.strand in ("Botany", "Zoology") else "Chemistry"
+        ):
+            raise ValidationError("Classification does not match subject.")
+        if (self.kind == "Concept") != bool(self.concept_id) or (
+            self.concept_id and self.concept.subject != self.subject
+        ):
+            raise ValidationError(
+                "Only micro-concepts link to a stable concept in this subject."
+            )
+        if self.pk:
+            old = type(self).objects.get(pk=self.pk)
+            if any(
+                getattr(old, f) != getattr(self, f)
+                for f in (
+                    "code",
+                    "concept_id",
+                    "kind",
+                    "version_id",
+                    "parent_id",
+                    "subject",
+                )
+            ):
+                raise ValidationError(
+                    "Create a new syllabus version to change an identity or placement."
+                )
+            if not self.active and self.children.filter(active=True).exists():
+                raise ValidationError("Archive active children first.")
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+
+class Dependency(Dated):
+    version = m.ForeignKey(SyllabusVersion, on_delete=m.PROTECT, related_name="edges")
+    source = m.ForeignKey(Concept, on_delete=m.PROTECT, related_name="outgoing")
+    target = m.ForeignKey(Concept, on_delete=m.PROTECT, related_name="incoming")
+    kind = m.CharField(
+        max_length=20,
+        choices=choices("Required|Recommended|Related|Cross-subject|Application"),
+    )
+    rationale = m.TextField()
+    priority = m.PositiveSmallIntegerField(default=10)
+    review = m.CharField(max_length=15, choices=choices(REVIEWS), default="Candidate")
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["version", "source", "target", "kind"], name="unique_dependency"
+            ),
+            m.CheckConstraint(
+                condition=~m.Q(source=m.F("target")), name="distinct_endpoints"
+            ),
+        ]
+        indexes = [m.Index(fields=["version", "kind", "review"])]
+
+    def __str__(self):
+        return f"{self.source_id} → {self.target_id} · {self.kind}"
+
+    def clean(self):
+        from .graph import Graph
+
+        if not self.source_id or not self.target_id or not self.version_id:
+            raise ValidationError("Choose version and both endpoints.")
+        if self.source_id == self.target_id:
+            raise ValidationError("Self dependency.")
+        ids = set(
+            SyllabusNode.objects.filter(
+                version_id=self.version_id,
+                active=True,
+                concept_id__in=[self.source_id, self.target_id],
+            ).values_list("concept_id", flat=True)
+        )
+        if len(ids) != 2:
+            raise ValidationError(
+                "Both endpoints need active placements in this version."
+            )
+        if self.kind == "Required" and self.review != "Rejected":
+            Graph(
+                [
+                    (a, b)
+                    for a, b in Dependency.objects.filter(
+                        version_id=self.version_id, kind="Required"
+                    )
+                    .exclude(pk=self.pk)
+                    .exclude(review="Rejected")
+                    .values_list("source_id", "target_id")
+                ]
+                + [(self.source_id, self.target_id)]
+            ).order()
+
+    def save(self, *args, **kwargs):
+        from django.db import transaction
+
+        with transaction.atomic():
+            SyllabusVersion.objects.select_for_update().get(pk=self.version_id)
+            self.full_clean()
+            super().save(*args, **kwargs)

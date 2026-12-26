@@ -1,5 +1,6 @@
 {% extends "bank/base.html" %}{% load academic %}{% block bank %}
 <section><span class="orbit-badge">{{ q.state }}</span> {{ q.concept.subject }} / {{ q.concept.chapter }} / {{ q.concept }} · {{ q.language }} · {{ q.purpose }} · {{ q.family }}
+<p>Primary · {{ q.concept_id }} · {{ q.syllabus }} · {{ q.skill }} · {{ q.difficulty }}<br>Secondary · {% for c in q.secondary.all %}{{ c.code }} {% empty %}None{% endfor %}<br>Prerequisites · {% for c in q.prerequisites.all %}{{ c.code }} {% empty %}None{% endfor %}</p>
 <h2>Student preview</h2>{{ q.stem|academic }}{% include "diagram.html" %}<ol type="A">{% for option in q.options %}<li>{{ option|academic }}</li>{% endfor %}</ol>
 <hr><h2>Reviewer only</h2><p>Key {% for index,option in options %}{% if index == q.key %}{{ option|academic }}{% endif %}{% endfor %} (index {{ q.key }}) · {{ q.explanation|academic }}</p>
 {% if q.reference %}<a href="{% url 'admin:study_academicsource_change' q.reference_id %}">{{ q.reference }}</a> · {{ q.source }} · Verified {{ q.reference.verified|yesno:"yes,no" }}{% else %}Source unavailable{% endif %}

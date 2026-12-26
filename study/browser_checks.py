@@ -217,3 +217,68 @@ class ContentBrowser(StaticLiveServerTestCase):
             expect(student.locator("h1")).to_have_text("Correct")
             expect(student.get_by_text("Corrected answer is four.")).to_be_visible()
             browser.close()
+
+
+class MapChecks(StaticLiveServerTestCase):
+    def test_import_publish_and_mobile_map(self):
+        pw = secrets.token_urlsafe()
+        User.objects.create_superuser("publisher", password=pw)
+        u = User.objects.create_user("map-reader", password=pw)
+        Profile.objects.create(user=u, name="Fixture")
+        with sync_playwright() as driver:
+            browser = driver.chromium.launch(
+                channel=os.getenv("ORBIT_BROWSER", "chrome")
+            )
+
+            def login(username, width):
+                p = browser.new_page(viewport={"width": width, "height": 844})
+                p.set_default_timeout(5000)
+                p.goto(self.live_server_url + "/login/")
+                p.fill("#id_username", username)
+                p.fill("#id_password", pw)
+                p.get_by_text("Sign in", exact=True).click()
+                return p
+
+            staff = login("publisher", 1440)
+            staff.goto(self.live_server_url + "/admin/study/syllabusversion/inventory/")
+            staff.locator("input[type=file]").set_input_files(
+                "examples/syllabus/template.csv"
+            )
+            staff.get_by_text("Validate & preview").click()
+            staff.get_by_text("Confirm draft import").click()
+            expect(staff.get_by_text("Imported draft", exact=False)).to_be_visible()
+            staff.goto(
+                self.live_server_url
+                + "/admin/study/syllabusversion/training-map/change/"
+            )
+            staff.select_option("#id_state", "Provisional")
+            staff.locator("input[name=_save]").click()
+            expect(staff.get_by_text("Provisional", exact=True).first).to_be_visible()
+            mobile = login("map-reader", 390)
+            mobile.get_by_text("Explore knowledge map").click()
+            mobile.select_option("select[name=subject]", label="Physics")
+            mobile.select_option("select[name=status]", label="Not assessed")
+            mobile.get_by_text("Apply filters").click()
+            mobile.locator(".branch > summary").first.click()
+            mobile.locator(".branch details > summary").first.click()
+            expect(
+                mobile.get_by_role("link", name="Find projectile", exact=False)
+            ).to_be_visible()
+            mobile.fill("input[name=q]", "level ground")
+            mobile.get_by_text("Apply filters").click()
+            expect(mobile.get_by_text("0 of 1 concepts", exact=False)).to_be_visible()
+            self.assertLessEqual(
+                mobile.evaluate("document.documentElement.scrollWidth"), 390
+            )
+            mobile.get_by_role("link", name="Find projectile", exact=False).click()
+            expect(mobile.get_by_text("Not assessed yet")).to_be_visible()
+            expect(
+                mobile.get_by_text("No reviewed resource available.")
+            ).to_be_visible()
+            expect(
+                mobile.get_by_text("Required · Candidate", exact=False)
+            ).to_be_visible()
+            self.assertLessEqual(
+                mobile.evaluate("document.documentElement.scrollWidth"), 390
+            )
+            browser.close()

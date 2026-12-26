@@ -81,14 +81,49 @@ def rehearsal():
         option_order=[3, 2, 1, 0]
     )
     executor = MigrationExecutor(connection)
+    version5 = [("study", "0005_content"), version4[1]]
+    executor.migrate(version5)
+    db = executor.loader.project_state(version5).apps
+    qs = db.get_model("study", "Question")
+    replacement = qs.objects.create(
+        code="revision",
+        concept_id=concept.pk,
+        version=2,
+        options=["a", "b", "c", "d"],
+        key=0,
+    )
+    operation = db.get_model("study", "Correction").objects.create(
+        original_id=origin.question_id,
+        replacement_id=replacement.pk,
+        reason="fixture",
+        actor="fixture",
+    )
+    db.get_model("study", "GradeChange").objects.create(
+        operation=operation,
+        attempt_id=origin.pk,
+        before={"correct": False},
+        after={"correct": True},
+    )
+
+    def snapshot():
+        return {
+            model._meta.label: list(model.objects.order_by("pk").values())
+            for model in db.get_models()
+            if model._meta.app_label in ("study", "auth")
+        }
+
+    before = snapshot()
+    executor = MigrationExecutor(connection)
     executor.migrate(executor.loader.graph.leaf_nodes())
+    assert before == snapshot()
+    assert connection.cursor().execute("PRAGMA foreign_key_check").fetchall() == []
     from study.models import Attempt, Mistake, Question
 
     assert (
         Attempt.objects.get(pk=origin.pk).user.dailyavailability_set.get().minutes == 0
     )
     assert Question.objects.filter(demo=True, reference_id="orbit-demo").count() == 3
-    assert Question.objects.values("code").distinct().count() == 3
+    assert Question.objects.values("code").distinct().count() == 4
     issue = Mistake.objects.get(pk=old.pk)
     assert issue.legacy["retest_id"] == issue.retest_id == retest.pk
     assert issue.legacy["retention_id"] == issue.retention_id == retention.pk
@@ -106,7 +141,7 @@ def rehearsal():
     call_command("seed_demo")
     assert (
         Question.objects.filter(shuffle_safe=True).count() == 24
-        and Question.objects.count() == 27
+        and Question.objects.count() == 28
     )
 
 

@@ -1,18 +1,26 @@
 from django import forms
 from django.contrib import admin
+from django.contrib.admin.models import LogEntry
+from django.contrib.contenttypes.models import ContentType
+from django.db.models import CharField, OuterRef, Subquery
+from django.db.models.functions import Cast
 from django.urls import path, reverse
 from django.utils.html import format_html
 
 from . import bank_views as bank
+from . import map_views
 from .content import event
 from .models import (
     AcademicSource,
     Concept,
     Correction,
+    Dependency,
     GradeChange,
     ImportBatch,
     Question,
     ReviewEvent,
+    SyllabusNode,
+    SyllabusVersion,
 )
 
 
@@ -21,7 +29,7 @@ class Syllabus(admin.ModelAdmin):
     search_fields = ("name", "code", "subject", "chapter")
 
     def get_readonly_fields(self, request, obj=None):
-        return ("code", "version") if obj else ()
+        return ("code", "version", "subject") if obj else ()
 
 
 @admin.register(AcademicSource)
@@ -99,6 +107,8 @@ class QuestionForm(forms.ModelForm):
             and data["concept"] in data["secondary"]
         ):
             self.add_error("secondary", "Remove the primary concept.")
+        if data.get("prerequisites") and data.get("concept") in data["prerequisites"]:
+            self.add_error("prerequisites", "Remove the primary concept.")
         return data
 
 
@@ -130,7 +140,7 @@ class Bank(admin.ModelAdmin):
     list_select_related = ("concept", "reference")
     list_per_page = 40
     search_fields = ("code", "family", "stem", "concept__name", "topic")
-    autocomplete_fields = ("reference", "concept", "secondary")
+    autocomplete_fields = ("reference", "concept", "secondary", "prerequisites")
     readonly_fields = (
         "version",
         "state",
@@ -195,8 +205,191 @@ class Bank(admin.ModelAdmin):
     @admin.action(description="Export selected versions as JSON", permissions=["view"])
     def export_selected(self, request, queryset):
         rows = []
-        for q in queryset.prefetch_related("secondary"):
+        for q in queryset.prefetch_related("secondary", "prerequisites"):
             row = {f.name: getattr(q, f.attname) for f in q._meta.fields}
             row["secondary"] = [c.pk for c in q.secondary.all()]
+            row["prerequisites"] = [c.pk for c in q.prerequisites.all()]
             rows.append(row)
         return bank.attachment(rows, "question-versions")
+
+
+class AcademicAdmin(admin.ModelAdmin):
+    list_per_page = 40
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(SyllabusVersion)
+class Versions(AcademicAdmin):
+    change_list_template = "map/list.html"
+    list_display = (
+        "code",
+        "year",
+        "state",
+        "title",
+        "organization",
+        "checked",
+        "reviewer",
+        "imported_by",
+        "created",
+    )
+    search_fields = ("code", "title", "organization")
+    list_filter = ("state", "year")
+
+    def get_urls(self):
+        return [
+            path(
+                "inventory/",
+                self.admin_site.admin_view(map_views.manage),
+                name="syllabus_inventory",
+            )
+        ] + super().get_urls()
+
+    def get_readonly_fields(self, request, obj=None):
+        audit = ("reviewer", "imported_by", "created", "digest")
+        return audit + (
+            (
+                "code",
+                "exam",
+                "year",
+                "title",
+                "organization",
+                "url",
+                "published",
+                "checksum",
+                "expected_units",
+            )
+            if obj
+            else ()
+        )
+
+    def save_model(self, request, obj, form, change):
+        if obj.state == "Official":
+            obj.reviewer = request.user.get_username()
+        super().save_model(request, obj, form, change)
+
+
+class DecisionForm(forms.ModelForm):
+    review_note = forms.CharField(
+        required=False,
+        max_length=1500,
+        widget=forms.Textarea(attrs={"rows": 3}),
+        help_text="Record evidence for decisions. Notes are visible in admin History.",
+    )
+    dispute = forms.BooleanField(
+        required=False,
+        help_text="Flag as disputed. Set review to Candidate and explain why.",
+    )
+
+    def clean(self):
+        data = super().clean()
+        if data.get("dispute") and data.get("review") != "Candidate":
+            self.add_error("review", "Disputed items must remain candidates.")
+        if (
+            data.get("dispute")
+            or "review" in self.changed_data
+            or data.get("review") in ("Reviewed", "Rejected")
+        ) and not data.get("review_note"):
+            self.add_error("review_note", "Document this decision.")
+        return data
+
+
+class Disputes(admin.SimpleListFilter):
+    title = "Last decision"
+    parameter_name = "disputed"
+
+    def lookups(self, request, model_admin):
+        return [("yes", "Disputed")]
+
+    def queryset(self, request, queryset):
+        if self.value() == "yes":
+            latest = LogEntry.objects.filter(
+                content_type=ContentType.objects.get_for_model(queryset.model),
+                object_id=Cast(OuterRef("pk"), CharField()),
+                change_message__startswith="Academic decision ",
+            ).order_by("-action_time", "-pk")
+            return queryset.annotate(
+                last_decision=Subquery(latest.values("change_message")[:1])
+            ).filter(last_decision__startswith="Academic decision Disputed ")
+
+
+class ReviewAdmin(AcademicAdmin):
+    form = DecisionForm
+    readonly_fields = ("provenance",)
+
+    @admin.display(description="Syllabus provenance")
+    def provenance(self, obj):
+        if not obj:
+            return "Select a version."
+        return format_html(
+            '<a href="{}">{} · {} · {}</a>',
+            obj.version.url,
+            obj.version.organization,
+            obj.version.year,
+            obj.version.state,
+        )
+
+    def construct_change_message(self, request, form, formsets, add=False):
+        note = form.cleaned_data.get("review_note")
+        if note:
+            status = (
+                "Disputed" if form.cleaned_data.get("dispute") else form.instance.review
+            )
+            fields = ", ".join(form.changed_data)
+            return f"Academic decision {status} · {note} · Fields {fields}"
+        return super().construct_change_message(request, form, formsets, add)
+
+
+@admin.register(SyllabusNode)
+class Nodes(ReviewAdmin):
+    list_display = (
+        "name",
+        "code",
+        "version",
+        "kind",
+        "subject",
+        "parent",
+        "review",
+        "active",
+    )
+    list_select_related = ("version", "parent")
+    list_filter = (
+        Disputes,
+        "version",
+        "subject",
+        "kind",
+        "strand",
+        "grade",
+        "review",
+        "active",
+    )
+    search_fields = ("code", "name", "concept__code", "description")
+    autocomplete_fields = ("parent", "concept", "version")
+
+    def get_readonly_fields(self, request, obj=None):
+        if not obj:
+            return self.readonly_fields
+        return self.readonly_fields + (
+            "version",
+            "code",
+            "parent",
+            "kind",
+            "subject",
+            "concept",
+        )
+
+
+@admin.register(Dependency)
+class Relationships(ReviewAdmin):
+    list_display = ("source", "target", "version", "kind", "priority", "review")
+    list_select_related = ("source", "target", "version")
+    search_fields = (
+        "source__code",
+        "target__code",
+        "source__name",
+        "target__name",
+        "rationale",
+    )
+    list_filter = (Disputes, "version", "review", "kind")
+    autocomplete_fields = ("source", "target", "version")

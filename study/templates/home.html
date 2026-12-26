@@ -22,6 +22,7 @@
 {% if m.legacy %}<p>Legacy record · {{ m.legacy.status }} · Earlier links preserved in export</p>{% endif %}
 {% for check in m.checks.all %}<p><a href="/quiz/{{ check.pk }}/">{{ check.question.purpose }} · {{ check.started|date:"j M H:i" }}</a> · {% if check.submitted %}{{ check.correct|yesno:"Correct,Incorrect,Skipped" }} · {{ check.confidence }}{% else %}In progress{% endif %}</p>{% endfor %}
 <p>{{ m.cause }} · {{ m.note }}</p><a href="/mistake/{{ m.pk }}/">Edit cause & note</a> · <a href="/quiz/{{ m.origin.pk }}/">View result</a></section>{% empty %}<p>No mistakes recorded.</p>{% endfor %}{% endif %}
+<a href="/map/">Explore knowledge map →</a>
 <h2>{% if page == "Review" %}Revision queue{% elif page == "Practice" %}One-question checks{% else %}Concept map{% endif %}</h2>
 <section>{% for row in rows %}<div class="row"><div><small>{{ row.concept.subject }}</small><h3>{{ row.concept.name }}</h3>{% if row.issue %}{% if page == "Today" or page == "Progress" %}Issue #{{ row.issue.pk }} · {{ row.issue.cause }}<br>{% endif %}{% endif %}
 {% if page == "Practice" or page == "Review" %}{% if active %}<a href="/quiz/{{ active.pk }}/">Resume current check first</a>{% else %}{% if row.mode %}<p>{{ row.reason }} · {{ row.minutes }} min</p>{% endif %}{% include "action.html" %}{% endif %}

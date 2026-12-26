@@ -107,6 +107,8 @@ def gate(q, *, correction=False):
         raise ValidationError("Check the syllabus against this source.")
     if q.diagram and not finders.find("diagrams/" + q.diagram):
         raise ValidationError("Diagram unavailable.")
+    if q.prerequisites.filter(pk=q.concept_id).exists():
+        raise ValidationError("Primary concept repeated as prerequisite.")
     if q.secondary.filter(pk=q.concept_id).exists():
         raise ValidationError("Primary concept repeated as secondary.")
     if correction:
@@ -148,6 +150,7 @@ def clone(q, **fields):
     identify(new)
     new.save()
     new.secondary.set(q.secondary.all())
+    new.prerequisites.set(q.prerequisites.all())
     return new
 
 

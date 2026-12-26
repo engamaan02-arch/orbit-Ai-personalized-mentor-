@@ -15,7 +15,7 @@ from .validation import digest, identify
 LIMIT = 1_000_000
 ROWS = 1000
 REQUIRED = "code family concept reference source purpose difficulty language stem a b c d answer explanation".split()
-OPTIONAL = "topic secondary skill kind seconds short notation diagram reserved shuffle_safe authoring".split()
+OPTIONAL = "topic secondary prerequisites skill kind seconds short notation diagram reserved shuffle_safe authoring".split()
 COLUMNS = REQUIRED + OPTIONAL
 
 
@@ -74,15 +74,18 @@ def candidate(row, concepts, sources):
     missing = [k for k in REQUIRED if not data.get(k)]
     if missing:
         raise ValueError("Missing " + ", ".join(missing))
-    extras = [v.strip() for v in data.pop("secondary", "").split("|") if v.strip()]
     concept = data.pop("concept")
-    if (
-        concept not in concepts
-        or not set(extras) <= concepts
-        or concept in extras
-        or len(extras) != len(set(extras))
-    ):
-        raise ValueError("Unknown or repeated concept.")
+    extras = {}
+    for field in ("secondary", "prerequisites"):
+        tags = [v.strip() for v in data.pop(field, "").split("|") if v.strip()]
+        if (
+            concept not in concepts
+            or not set(tags) <= concepts
+            or concept in tags
+            or len(tags) != len(set(tags))
+        ):
+            raise ValueError("Unknown or repeated concept.")
+        extras[field] = tags
     source = sources.get(data.pop("reference"))
     if not source or not source.can_import or not source.can_store:
         raise ValueError("Source missing or import/storage permission unavailable.")
@@ -184,11 +187,13 @@ def commit(name, raw, operator):
     for _, q, _ in candidates:
         q.batch = batch
     Question.objects.bulk_create([q for _, q, _ in candidates], batch_size=100)
-    Question.secondary.through.objects.bulk_create(
-        [
-            Question.secondary.through(question_id=q.pk, concept_id=c)
-            for _, q, extras in candidates
-            for c in extras
-        ]
-    )
+    for field in ("secondary", "prerequisites"):
+        through = getattr(Question, field).through
+        through.objects.bulk_create(
+            [
+                through(question_id=q.pk, concept_id=c)
+                for _, q, extras in candidates
+                for c in extras[field]
+            ]
+        )
     return batch

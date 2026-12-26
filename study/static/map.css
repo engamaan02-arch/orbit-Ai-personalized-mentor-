@@ -1,0 +1,10 @@
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px 18px;align-items:center;margin:24px 0}
+.filters label{margin:0;font-weight:600;min-width:0}
+.filters select,.filters input{font-weight:400}
+.branch,.definition{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:18px}
+.branch summary span{display:inline-block;color:var(--muted);font-size:14px;padding-inline:10px}
+.branch details{padding:16px 0 0 12px}
+.branch h3{margin-top:24px}
+.branch .row{padding:14px 0}
+.branch .row a{font-size:16px}
+.grid>*{min-width:0}

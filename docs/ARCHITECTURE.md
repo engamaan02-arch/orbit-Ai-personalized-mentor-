@@ -9,3 +9,7 @@ A failed save keeps the draft in memory and blocks submission. Lost acknowledgem
 
 ## Phase 3A services
 study/validation.py holds deterministic structural rules. study/imports.py performs bounded parsing, duplicate screening and atomic ingestion. study/content.py owns staff decisions and inventory eligibility. study/regrade.py performs signed-preview-compatible impact calculation and transactional regrading. study/bank_views.py extends Django Admin. The existing engine and views continue to schedule and grade attempts. See CONTENT_ENGINE.md for the end-to-end flow.
+
+## Phase 3B
+
+The Django monolith adds a versioned adjacency list. study/syllabus.py validates bounded files and bulk writes one draft in level order. study/graph.py traverses snapshots and compares versions. study/knowledge.py combines concept placements with the existing queue and inventory. study/map_views.py serves the student tree and staff inventory. No background worker or external inference is required. See [service contracts](KNOWLEDGE_GRAPH.md).

@@ -1,0 +1,16 @@
+{% extends "admin/base_site.html" %}{% block content %}
+<h2>Import a new draft</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<input name="file" type="file" accept=".json,.csv" required><button>Validate &amp; preview</button></form>
+{% if error %}<p class="errornote">{{ error }}</p>{% endif %}
+{% if report %}<h3>{{ status }} · {{ proposed }}</h3><p>{{ proposed.title }} · {{ proposed.url }}</p>{% for key,n in report.items %}{{ key }} · {{ n }} &nbsp;{% endfor %}{% endif %}
+{% if token %}<form method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button name="confirm" value="yes">Confirm draft import</button></form>{% endif %}
+<h2>Inspect coverage or compare versions</h2><form>
+<select name="version" required>{% for v in versions %}<option value="{{ v.pk }}" {% if v == selected %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<select name="against"><option value="">Coverage only</option>{% for v in versions %}<option value="{{ v.pk }}">{{ v }}</option>{% endfor %}</select>
+<button>Inspect</button></form>
+{% if selected %}<p><a href="{{ selected.url }}">{{ selected.title }}</a> · {{ selected.year }} · {{ selected.state }}</p>
+<p>{{ graph }} {{ pending }} candidate links.</p>
+<p>{{ mapping.units }}/{{ mapping.expected|default:"unknown" }} cited units · {{ mapping.reviewed }} reviewed units · {{ mapping.mapped }}/{{ mapping.topics }} topics with internal objectives · {{ stock }}/{{ mapping.concepts }} concepts with eligible Reviewed inventory</p>
+<details><summary>Missing inventory · first 50</summary>{% for n in gaps %}<p>{{ n.subject }} · {{ n.name }}</p>{% endfor %}</details>{% endif %}
+{% if diff %}<table><tr><th>ID</th><th>From</th><th>To</th><th>Change</th></tr>{% for key,a,b,c in diff %}<tr><td>{{ key }}</td><td>{{ a.name }}</td><td>{{ b.name }}</td><td>{{ c }}</td></tr>{% endfor %}</table>{% endif %}
+{% endblock %}

@@ -21,7 +21,7 @@ Use flat UTF-8 records up to 1,000 rows and 1,000,000 bytes. JSON uses an array 
 |answer|A, B, C or D in file order|
 |explanation|Detailed solution for review after submission|
 
-Optional fields are topic, secondary (pipe-separated distinct concept codes), skill, kind (Single MCQ), seconds (1–86400), short, notation (Plain or TeX), diagram, reserved, shuffle_safe and authoring (Human, AI, Transcribed or Demo). Use true or false for flags. Mock and Simulation require reserved=true. Sectional can be reserved. References supply the syllabus. Missing secondary tags are allowed. Use shuffle_safe only when all options are independent of their positions.
+Optional fields are topic, secondary and prerequisites (each accepts pipe-separated distinct concept codes, excluding the primary concept), skill, kind (Single MCQ), seconds (1–86400), short, notation (Plain or TeX), diagram, reserved, shuffle_safe and authoring (Human, AI, Transcribed or Demo). Use true or false for flags. Mock and Simulation require reserved=true. Sectional can be reserved. References supply the syllabus. Missing secondary tags are allowed. Use shuffle_safe only when all options are independent of their positions.
 
 ## Preview and confirmation
 

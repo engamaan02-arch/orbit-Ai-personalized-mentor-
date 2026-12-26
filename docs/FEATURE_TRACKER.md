@@ -4,7 +4,7 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |ID|Scope|Status|Current boundary|
 |---|---|---|---|
 |F01|Private login, session, profile|Tested|Local account and basic profile|
-|F02|Exam configuration, syllabus hierarchy, prerequisites|In progress|Three concept IDs only|
+|F02|Exam configuration, syllabus hierarchy, prerequisites|In progress|Versioned 2026 unit map, internal topic groups, candidate prerequisites and comparison. Official 2027 verification pending|
 |F03|Three-day diagnostic|In progress|Short demo check and resume|
 |F04|Baseline, goals and deadline|In progress|Target and external scores|
 |F05|Daily and weekly planning|In progress|Date-specific capacity, reset and next action|
@@ -12,7 +12,7 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |F07|Timed assessment runner|In progress|Untimed autosave, shuffle, retry and conflicts tested in Chrome|
 |F08|Adaptive selection and independent mocks|In progress|Workspace isolation, approved pools, family exclusions and reservation tested. Full mock assembly pending|
 |F09|Mistake bank and corrective work|In progress|Issue-specific history, recurrence and delayed outcomes tested|
-|F10|Knowledge profile and revision|In progress|Independent counts and due queue|
+|F10|Knowledge profile and revision|In progress|Knowledge Map, independent and guided counts, open issues and due queue|
 |F11|Grounded mentor|Not started|Offline|
 |F12|History, backup and export|In progress|Attempt history, SQLite backup and JSON|
 |F13|Constraints and recovery|In progress|Persistent daily override and reset|
@@ -29,7 +29,7 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |B|Confidence calibration|In progress|Capture and prioritization|
 |C|Forgetting patterns|In progress|Configurable delays|
 |D|Explain It Back|Not started|Text first|
-|E|Prerequisite checks|Not started|Graph pending|
+|E|Prerequisite checks|In progress|Reviewed direct dependency checks tested with synthetic inventory. Academic review pending|
 |F|Coaching synchronization|Not started|Routine stored as text|
 |G|External mocks|In progress|Validated additive totals and dates, partial splits supported|
 |H|Full, short and recovery modes|In progress|Time override|
@@ -54,3 +54,16 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |Admin coverage, search and scale|Tested|Synthetic fixtures through 10,000 versions|
 |Real reviewed inventory|Blocked|Needs permitted materials and human validation|
 |Personal database upgrade|Tested|Phase 3A.1 verified restore, rehearsal, 0004 to 0005, record preservation and routes|
+
+## Phase 3B
+
+|Subset|Status|Evidence|
+|---|---|---|
+|Versioning, imports and graph|Tested|Draft preview, explicit reuse, comparison, acyclic hard edges and traversal|
+|Map and concept detail|Tested|Desktop client, mobile Chrome, evidence and inventory filters|
+|2026 unit mapping|In progress|50 source unit locators matched. Topic-level review pending|
+|Reviewed prerequisite links|Blocked|14 proposals, no independent validation|
+|Official 2027 syllabus|Blocked|No applicable document verified|
+|Personal 0006 upgrade|Tested|Phase 3B.1 restore, rehearsal and local migration verified|
+|Review notes and dispute filtering|Tested|Django admin History, staff evidence and candidate dispute checks|
+|Academic pilot|Blocked|No approved questions or resources. See ACADEMIC_VALIDATION.md|

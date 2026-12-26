@@ -1,0 +1,116 @@
+[
+  {
+    "type": "Version",
+    "code": "training-map",
+    "year": 2026,
+    "exam": "NEET UG",
+    "organization": "NMC UGMEB",
+    "title": "Updated syllabus for NEET(UG)-2026",
+    "url": "https://nmc.org.in/whats-new/download/920",
+    "published": "2025-12-22",
+    "expected_units": 50,
+    "checksum": "39dbf78828116ebfe5cf7d1063b28db6b72148156d5364ba7a7381afeed4d750"
+  },
+  {
+    "type": "Subject",
+    "code": "physics",
+    "name": "Physics",
+    "subject": "Physics",
+    "position": 1
+  },
+  {
+    "type": "Unit",
+    "code": "p2",
+    "name": "2 · Kinematics",
+    "subject": "Physics",
+    "position": 8,
+    "parent": "physics",
+    "grade": "11",
+    "citation": "Physics unit 2 · PDF p. 3 (start)"
+  },
+  {
+    "type": "Chapter",
+    "code": "p2-ch",
+    "name": "Kinematics",
+    "subject": "Physics",
+    "position": 9,
+    "parent": "p2",
+    "grade": "11",
+    "citation": "Physics unit 2 · PDF p. 3 (start)"
+  },
+  {
+    "type": "Topic",
+    "code": "p2-t1",
+    "name": "Linear and vector motion",
+    "subject": "Physics",
+    "position": 10,
+    "parent": "p2-ch",
+    "grade": "11",
+    "citation": "Physics unit 2 · PDF p. 3 (start)"
+  },
+  {
+    "type": "Topic",
+    "code": "p2-t2",
+    "name": "Projectiles and circular motion",
+    "subject": "Physics",
+    "position": 11,
+    "parent": "p2-ch",
+    "grade": "11",
+    "citation": "Physics unit 2 · PDF p. 3 (start)"
+  },
+  {
+    "type": "Concept",
+    "code": "p2-1",
+    "name": "Infer velocity from a position graph",
+    "subject": "Physics",
+    "position": 12,
+    "concept": "p2-1",
+    "description": "Infer velocity from a position graph and explain your reasoning.",
+    "parent": "p2-t1",
+    "grade": "11",
+    "citation": "Physics unit 2 · PDF p. 3 (start)"
+  },
+  {
+    "type": "Concept",
+    "code": "p2-2",
+    "name": "Resolve a displacement into vector components",
+    "subject": "Physics",
+    "position": 13,
+    "concept": "p2-2",
+    "description": "Resolve a displacement into vector components and explain your reasoning.",
+    "parent": "p2-t1",
+    "grade": "11",
+    "citation": "Physics unit 2 · PDF p. 3 (start)"
+  },
+  {
+    "type": "Concept",
+    "code": "p2-3",
+    "name": "Find projectile range for level ground",
+    "subject": "Physics",
+    "position": 14,
+    "concept": "p2-3",
+    "description": "Find projectile range for level ground and explain your reasoning.",
+    "parent": "p2-t2",
+    "grade": "11",
+    "citation": "Physics unit 2 · PDF p. 3 (start)"
+  },
+  {
+    "type": "Concept",
+    "code": "p2-4",
+    "name": "Determine acceleration in uniform circular motion",
+    "subject": "Physics",
+    "position": 15,
+    "concept": "p2-4",
+    "description": "Determine acceleration in uniform circular motion and explain your reasoning.",
+    "parent": "p2-t2",
+    "grade": "11",
+    "citation": "Physics unit 2 · PDF p. 3 (start)"
+  },
+  {
+    "type": "Edge",
+    "source": "p2-2",
+    "target": "p2-3",
+    "kind": "Required",
+    "rationale": "Resolve initial velocity before using component equations."
+  }
+]

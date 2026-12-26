@@ -54,3 +54,27 @@ SQLite integrity and foreign key checks passed for the original, backup, restore
 The isolated suites passed 50 Django and 3 Chrome tests with zero failures. Regular Django checks, migration drift, Ruff lint and format, and Node syntax checks on quiz.js and math.js passed. Deployment checks reported the five local settings warnings in KNOWN_ISSUES.md.
 
 A separate Django client check on an in-memory copy of the upgraded database returned HTTP 200 for login, Today, Practice, Review, Progress, the staff question list, import, academic sources and coverage. The student was redirected away from the staff list. Staff access used a temporary account on that copy only. The live loopback server redirected an anonymous request to login and returned HTTP 200.
+
+## Phase 3B · 26 December 2026
+
+Baseline 53 passing tests. Final 64 Django and 4 separate Chrome cases passed with zero failures. Django checks, migration drift, Ruff lint and format, and both JS syntax checks passed. Run the commands above plus `node --check study/static/math.js`.
+
+The upgrade subprocess additionally stops at 0005, inserts synthetic correction and grade history, and compares preexisting study and auth fields through 0006 on in-memory SQLite. The earlier fixture covers notes, issue links, answer order and zero availability. Personal 0005 remained untouched. Graph tests exercise JSON/CSV, dry run, retry, rollback, explicit identity reuse, cycles, cross-subject links, comparison, permissions, coverage, query growth and repeated independent errors with and without approved supply. Chrome tested staff preview, confirmation, publication, 390px student search, concept navigation and overflow. A separate synthetic loopback preview returned 200 for map, detail, inventory, node and edge administration.
+
+### Graph measurements
+
+Run `python -m study.graph_benchmark`. Single local in-memory SQLite run, three subjects, branched synthetic dependencies, no personal records. Import includes validation and inserts of prepared rows. Aggregate includes tree, empty Reviewed history and counts. Traversal starts from an in-memory snapshot. Cycle time includes topological rejection. Last two columns are Django client requests for a Demo learner with no attempts.
+
+|Concepts|Import ms|Aggregate ms|Subgraph + order ms|Cycle rejected ms|Map ms / queries|Detail ms / queries|
+|---:|---:|---:|---:|---:|---:|---:|
+|100|56.53|10.32|0.15|0.07|36.08 / 12|14.78 / 12|
+|500|159.10|16.71|0.31|0.29|40.58 / 12|50.04 / 12|
+|1,000|327.40|29.94|0.58|0.57|50.61 / 12|31.54 / 12|
+
+These timings include local template and process effects. They do not establish throughput for concurrent requests, large histories, real devices or PostgreSQL.
+
+## Phase 3B.1 · 26 December 2026
+
+66 Django and four Chrome cases passed with zero failures on isolated databases. New tests cover staff decision notes, disputes, history, student permissions, candidate exclusion and missing supply. Chrome also selected Physics and Not assessed, expanded both hierarchy levels, searched, checked the empty resource state and tested 390px width. Existing repeated-miss tests cover two independent errors, workspace isolation and a missing probe. Regular Django, drift, Ruff lint/format and quiz.js/math.js syntax checks passed. Deployment checks retain W004, W008, W012, W016 and W018 on local HTTP. Reused the previous graph measurements.
+
+The personal backup, temporary restore, migrated rehearsal and personal upgrade passed integrity and foreign key checks. All previous columns and links matched. The personal correction and mock tables had no rows, so populated correction history is covered by synthetic migration tests. The isolated map2 snapshot passed model validation, normalized objective name uniqueness, citation presence and graph checks including alternate required paths.

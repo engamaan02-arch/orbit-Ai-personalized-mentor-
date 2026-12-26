@@ -14,3 +14,10 @@
 - Duplicate heuristics flag numerical variants and normalize case. They may conflate different case-sensitive notation or miss paraphrases and translations. Inspect before reusing or approving families.
 - Bounded all-or-nothing imports, successful batch history and downloadable preview reports. Administrative export includes private answer keys. No file-based update of delivered versions.
 - Regrading is synchronous. Finish open attempts before applying a correction. Pre-audit missing history cannot be reconstructed. Benchmarks exclude concurrent writers, physical phones and production database latency.
+
+## Phase 3B limits
+
+- Current application code needs 0006_knowledge_graph. Personal SQLite has been upgraded to 0006. No syllabus was imported, so the personal map shows its empty state. For older files follow [the controlled upgrade procedure](DEPLOYMENT.md).
+- Unit IDs and reference pages were reconciled for 2026 only. Detailed subtopics, teaching groupings and edge rationale still need human audit. Class 11/12 tags are internal. No qualified 2027 source or reviewed academic inventory was available.
+- Profiles inspect the full visible tree and learner history once per request. The unit list is paginated. Very large single units and deep histories need further measurement. Comparisons rely on placement codes. Ambiguous mappings require human resolution and a new version. No retroactive concept remapping or automatic multi-step investigation.
+- The map exposes reviewed links where supplied. No learning resources are bundled. Activity covers submitted checks only. The pilot does not assign strong mastery from sparse evidence.

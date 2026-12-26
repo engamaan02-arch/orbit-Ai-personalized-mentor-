@@ -1,0 +1,266 @@
+priority,subject,unit,class,concept,objective,status,total,demo,pending,approved,demo_diagnostic,demo_guided,demo_retest,demo_retention,reserved,resources,verified_explanations,academic_cycle
+P0,Physics,p12,12,ohm,Apply Ohm’s law to a resistor,Candidate,8,8,0,0,2,2,2,2,0,0,0,Blocked
+P0,Chemistry,c1,11,mole,Calculate amount from mass and molar mass,Candidate,8,8,0,0,2,2,2,2,0,0,0,Blocked
+P0,Biology,b3,11,cell,Match organelles to cellular functions,Candidate,8,8,0,0,2,2,2,2,0,0,0,Blocked
+P2,Physics,p1,11,p1-1,Convert SI units,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p1,11,p1-2,Check an equation by dimensions,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p1,11,p1-3,Round a measurement using uncertainty and significant figures,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p2,11,p2-1,Infer velocity from a position graph,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Physics,p2,11,p2-2,Resolve a displacement into vector components,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Physics,p2,11,p2-3,Find projectile range for level ground,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Physics,p2,11,p2-4,Determine acceleration in uniform circular motion,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p3,11,p3-1,Identify Newton law pairs,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Physics,p3,11,p3-2,Use impulse to find a momentum change,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p3,11,p3-3,Draw forces on a block with friction,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Physics,p3,11,p3-4,Check force balance on a banked turn,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p4,11,p4-1,Integrate work from a force graph,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p4,11,p4-2,Compare kinetic and spring energy,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p4,11,p4-3,Calculate power from a work interval,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Physics,p4,11,p4-4,Classify a collision by energy conservation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p5,11,p5-1,Locate a two-body centre of mass,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p5,11,p5-2,Compute torque about an axis,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p5,11,p5-3,Use the parallel axis theorem,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p5,11,p5-4,Apply angular momentum conservation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p5,11,p5-5,Check rigid body equilibrium,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p6,11,p6-1,Scale surface gravity with height or depth,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p6,11,p6-2,Apply Kepler period scaling,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p6,11,p6-3,Compare escape and orbital speed,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p6,11,p6-4,Relate satellite energy to radius,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p7,11,p7-1,Read elastic modulus from stress and strain,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p7,11,p7-2,Compare pressures in a fluid column,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p7,11,p7-3,Apply Bernoulli continuity constraints,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p7,11,p7-4,Predict terminal speed scaling,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p7,11,p7-5,Explain capillary rise,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p7,11,p7-6,Calculate thermal expansion,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p7,11,p7-7,Balance heat in a phase change,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p7,11,p7-8,Distinguish heat transfer modes,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p8,11,p8-1,Identify equilibrium using the zeroth law,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p8,11,p8-2,Balance heat work and internal energy,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p8,11,p8-3,Contrast isothermal and adiabatic paths,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p8,11,p8-4,Classify reversible and irreversible processes,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p9,11,p9-1,Relate gas pressure to molecular speeds,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p9,11,p9-2,Calculate RMS speed,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p9,11,p9-3,Use equipartition to infer heat capacity,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p9,11,p9-4,Interpret mean free path,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p10,11,p10-1,Relate SHM displacement and acceleration,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p10,11,p10-2,Find pendulum period,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p10,11,p10-3,Compare kinetic and potential energy in SHM,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p10,11,p10-4,Identify wave speed from phase,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p10,11,p10-5,Determine standing modes in pipes and strings,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p10,11,p10-6,Compute beat frequency,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p11,12,p11-1,Superpose Coulomb forces,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p11,12,p11-2,Interpret electric flux using Gauss symmetry,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p11,12,p11-3,Compute dipole torque,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p11,12,p11-4,Find potential differences,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p11,12,p11-5,Combine capacitors,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p11,12,p11-6,Calculate stored energy with a dielectric,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Physics,p12,12,p12-1,Relate current to drift velocity,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Physics,p12,12,p12-3,Calculate equivalent resistance in parallel,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p12,12,p12-4,Read a nonlinear current voltage curve,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p12,12,p12-5,Relate resistivity to temperature,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p12,12,p12-6,Find cell terminal voltage under load,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p12,12,p12-7,Apply Kirchhoff junction and loop rules,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p12,12,p12-8,Identify a balanced bridge,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p12,12,p12-9,Calculate resistive heating,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p13,12,p13-1,Find the field of a current loop,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p13,12,p13-2,Use Ampere symmetry for a wire,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p13,12,p13-3,Predict a charged particle path,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p13,12,p13-4,Compute force between parallel wires,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p13,12,p13-5,Convert a galvanometer into a meter,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p13,12,p13-6,Compare magnetic material responses,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p13,12,p13-7,Identify the torque on a magnetic dipole,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p14,12,p14-1,Use Lenz direction for changing flux,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p14,12,p14-2,Distinguish self and mutual induction,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p14,12,p14-3,Find RMS alternating voltage,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p14,12,p14-4,Identify series resonance and power factor,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p14,12,p14-5,Infer transformer voltage ratios,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p15,12,p15-1,Interpret displacement current,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p15,12,p15-2,Relate wave fields to propagation direction,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p15,12,p15-3,Order the electromagnetic spectrum by frequency,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p16,12,p16-1,Locate a mirror image,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p16,12,p16-2,Identify total internal reflection,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p16,12,p16-3,Combine thin lenses,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p16,12,p16-4,Predict prism deviation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p16,12,p16-5,Compare microscope and telescope magnification,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p16,12,p16-6,Use Huygens construction for refraction,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p16,12,p16-7,Determine interference fringe spacing,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p16,12,p16-8,Estimate diffraction width,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p16,12,p16-9,Apply Brewster geometry,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p17,12,p17-1,Find a photoelectric stopping potential,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p17,12,p17-2,Interpret threshold frequency,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p17,12,p17-3,Compute a de Broglie wavelength,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p18,12,p18-1,Interpret alpha scattering,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p18,12,p18-2,Calculate a hydrogen transition energy,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p18,12,p18-3,Relate nuclear mass defect to binding energy,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p18,12,p18-4,Distinguish fission and fusion,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p19,12,p19-1,Read diode bias curves,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p19,12,p19-2,Recognise rectifier output,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p19,12,p19-3,Differentiate LEDs solar cells and photodiodes,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p19,12,p19-4,Explain Zener regulation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p19,12,p19-5,Evaluate a logic gate output,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-1,Read calipers and screw gauge scales,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-2,Interpret pendulum damping data,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-3,Use moments to measure mass,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-4,Infer elasticity from wire extension,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-5,Interpret capillary and terminal speed readings,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-6,Estimate sound speed by resonance,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-7,Estimate specific heat by mixing,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-8,Infer resistance and resistivity from readings,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-9,Interpret galvanometer half deflection,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-10,Find focal length from parallax,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-11,Read prism and slab observations,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Physics,p20,11/12,p20-12,Identify diode curves and electronic components,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Chemistry,c1,11,c1-1,Apply laws of chemical combination,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c1,11,c1-3,Infer empirical and molecular formulas,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Chemistry,c1,11,c1-4,Compute product yield from stoichiometry,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c2,11,c2-1,Interpret hydrogen spectral lines,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c2,11,c2-2,Explain limitations of the Bohr model,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c2,11,c2-3,Relate particle wavelength to momentum,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c2,11,c2-4,Apply uncertainty to electron localisation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Chemistry,c2,11,c2-5,Identify allowed quantum numbers,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Chemistry,c2,11,c2-6,Build ground state electron configurations,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c3,11,c3-1,Compare lattice energies,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Chemistry,c3,11,c3-2,Draw Lewis structures,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Chemistry,c3,11,c3-3,Predict molecular geometry using electron pairs,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Chemistry,c3,11,c3-4,Identify hybridization from geometry,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c3,11,c3-5,Calculate bond order using molecular orbitals,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c3,11,c3-6,Distinguish hydrogen and metallic bonding,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c3,11,c3-7,Infer polarity from dipoles,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c4,11,c4-1,Identify state functions,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c4,11,c4-2,Calculate enthalpy using Hess cycles,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c4,11,c4-3,Compare heat capacities,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c4,11,c4-4,Predict spontaneity using Gibbs energy,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c4,11,c4-5,Relate Gibbs energy to equilibrium,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c5,12,c5-1,Convert concentration units,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c5,12,c5-2,Predict vapour pressure using mole fractions,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c5,12,c5-3,Distinguish ideal and nonideal solutions,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c5,12,c5-4,Infer molar mass from colligative properties,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c5,12,c5-5,Interpret a van’t Hoff factor,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c6,11,c6-1,Identify dynamic phase equilibrium,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c6,11,c6-2,Compare reaction quotient with equilibrium constant,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c6,11,c6-3,Predict an equilibrium shift,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c6,11,c6-4,Calculate acid or base pH,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c6,11,c6-5,Explain buffer action and hydrolysis,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c6,11,c6-6,Determine precipitation from solubility product,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c7,11/12,c7-1,Assign oxidation numbers,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c7,11/12,c7-2,Balance a redox equation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c7,11/12,c7-3,Compare electrolyte conductivities,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c7,11/12,c7-4,Calculate cell potential from concentration,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c7,11/12,c7-5,Relate cell voltage to Gibbs energy,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c7,11/12,c7-6,Distinguish battery and fuel cell operation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c8,12,c8-1,Infer order from rate data,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c8,12,c8-2,Compare zero and first order half lives,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c8,12,c8-3,Relate activation energy to temperature dependence,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c8,12,c8-4,Explain the collision factor,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c9,11,c9-1,Locate an element from its electronic configuration,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c9,11,c9-2,Compare atomic and ionic radii,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c9,11,c9-3,Explain ionisation and electron affinity trends,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c9,11,c9-4,Predict periodic valency trends,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c10,11/12,c10-1,Compare group 13 to 18 valence shells,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c10,11/12,c10-2,Explain anomalous first member behaviour,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c10,11/12,c10-3,Predict changes across a main group period,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c11,12,c11-1,Identify common oxidation states,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c11,12,c11-2,Predict magnetic behaviour of transition ions,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c11,12,c11-3,Compare permanganate and dichromate chemistry,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c11,12,c11-4,Explain lanthanoid contraction,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c11,12,c11-5,Contrast lanthanoids and actinoids,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c12,12,c12-1,Identify ligand denticity and coordination number,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c12,12,c12-2,Name a mononuclear complex,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c12,12,c12-3,Recognise coordination isomers,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c12,12,c12-4,Use crystal field splitting to explain colour,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c12,12,c12-5,Identify chelation applications,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c13,11/12,c13-1,Select a separation method by physical property,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c13,11/12,c13-2,Interpret elemental analysis,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c13,11/12,c13-3,Infer a formula from percentage composition,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c14,11,c14-1,Classify a functional group,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c14,11,c14-2,Assign an organic systematic name,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c14,11,c14-3,Distinguish structural and stereoisomers,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c14,11,c14-4,Compare intermediates after bond cleavage,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c14,11,c14-5,Explain stability using electronic effects,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c14,11,c14-6,Classify an organic reaction,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c15,11,c15-1,Compare alkane conformations,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c15,11,c15-2,Classify radical halogenation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c15,11,c15-3,Predict alkene addition orientation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c15,11,c15-4,Interpret ozonolysis products,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c15,11,c15-5,Compare terminal alkyne acidity,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c15,11,c15-6,Predict aromatic substitution orientation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c16,12,c16-1,Explain carbon halogen bond polarity,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c16,12,c16-2,Compare substitution pathways,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c16,12,c16-3,Identify environmental effects of halogenated compounds,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c17,12,c17-1,Distinguish alcohol classes,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c17,12,c17-2,Explain phenol acidity,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c17,12,c17-3,Identify ether geometry,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c17,12,c17-4,Predict carbonyl addition products,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c17,12,c17-5,Compare aldehyde and ketone tests,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c17,12,c17-6,Recognise aldol and Cannizzaro conditions,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c17,12,c17-7,Rank carboxylic acid strength,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c18,12,c18-1,Classify amines,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c18,12,c18-2,Rank amine basicity,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c18,12,c18-3,Identify diazonium transformations,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c19,12,c19-1,Classify carbohydrate structures,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Chemistry,c19,12,c19-2,Identify a peptide linkage,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c19,12,c19-3,Distinguish protein structure levels,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c19,12,c19-4,Match vitamins to functions,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c19,12,c19-5,Compare DNA and RNA composition,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c19,12,c19-6,Identify hormone roles,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c20,11/12,c20-1,Interpret extra element and functional group tests,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c20,11/12,c20-2,Recognise reactions behind prescribed preparations,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c20,11/12,c20-3,Select a titration indicator,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c20,11/12,c20-4,Identify ions from salt test observations,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Chemistry,c20,11/12,c20-5,Interpret calorimetry colloid and kinetics observations,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b1,11,b1-1,Apply taxonomic ranks and naming rules,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b1,11,b1-2,Distinguish kingdoms by cell organisation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b1,11,b1-3,Classify viruses viroids and lichens,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b1,11,b1-4,Separate plant groups by life traits,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b1,11,b1-5,Classify animals using body plans,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b2,11,b2-1,Identify modified plant organs,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b2,11,b2-2,Compare tissue arrangements in roots stems and leaves,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b2,11,b2-3,Classify inflorescences and floral families,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b2,11,b2-4,Distinguish animal tissues,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b2,11,b2-5,Relate frog organs to body systems,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b3,11,b3-1,Compare prokaryotic and eukaryotic organisation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Biology,b3,11,b3-3,Explain mitochondrial roles in respiration,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Biology,b3,11,b3-4,Recognise biological macromolecules,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Biology,b3,11,b3-5,Determine factors affecting enzyme activity,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Biology,b3,11,b3-6,Distinguish mitosis from meiosis,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b4,11,b4-1,Trace light and carbon fixation stages,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b4,11,b4-2,Compare C3 and C4 pathways,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b4,11,b4-3,Interpret factors affecting photosynthesis,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b4,11,b4-4,Compare aerobic and fermentative energy pathways,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b4,11,b4-5,Calculate a respiratory quotient,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b4,11,b4-6,Interpret growth curves and plant regulator effects,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b5,11,b5-1,Interpret respiratory volumes and gas exchange,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b5,11,b5-2,Trace blood groups circulation and cardiac events,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b5,11,b5-3,Explain nephron function and osmoregulation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b5,11,b5-4,Relate contractile proteins to movement,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b5,11,b5-5,Interpret nerve impulse transmission,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b5,11,b5-6,Match endocrine glands hormones and disorders,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b6,12,b6-1,Trace pollination and double fertilisation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b6,12,b6-2,Distinguish apomixis and polyembryony,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b6,12,b6-3,Trace human gamete development,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b6,12,b6-4,Interpret the menstrual cycle,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b6,12,b6-5,Sequence fertilisation implantation and development,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b6,12,b6-6,Distinguish reproductive health concepts,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P1,Biology,b7,12,b7-1,Predict outcomes of Mendelian crosses,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b7,12,b7-2,Recognise non-Mendelian inheritance,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b7,12,b7-3,Infer linkage and sex-linked inheritance,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b7,12,b7-4,Distinguish chromosomal and single gene disorders,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b7,12,b7-5,Relate nucleic acid structure to inheritance,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b7,12,b7-6,Interpret genetic code and gene regulation,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b7,12,b7-7,Identify genome and fingerprinting concepts,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b7,12,b7-8,Compare evidence for evolution,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b7,12,b7-9,Apply Hardy Weinberg frequencies,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b7,12,b7-10,Distinguish selection drift and gene flow,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b8,12,b8-1,Match diseases to broad agent categories,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b8,12,b8-2,Distinguish immune responses and vaccination,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b8,12,b8-3,Explain health effects of substance use,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b8,12,b8-4,Identify ecological and industrial roles of microbes,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b9,12,b9-1,Define biotechnology terminology,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b9,12,b9-2,Recognise agricultural and health applications,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b9,12,b9-3,Distinguish patents biopiracy and biosafety,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b10,12,b10-1,Classify species interactions,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b10,12,b10-2,Interpret population growth curves,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b10,12,b10-3,Calculate productivity and energy transfer,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b10,12,b10-4,Compare ecological pyramids,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b10,12,b10-5,Explain biodiversity loss,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked
+P2,Biology,b10,12,b10-6,Distinguish conservation approaches,Candidate,0,0,0,0,0,0,0,0,0,0,0,Blocked

@@ -1,0 +1,12 @@
+type,code,year,exam,organization,title,url,published,expected_units,checksum,name,subject,position,parent,grade,citation,concept,description,source,target,kind,rationale
+Version,training-map,2026,NEET UG,NMC UGMEB,Updated syllabus for NEET(UG)-2026,https://nmc.org.in/whats-new/download/920,2025-12-22,50,39dbf78828116ebfe5cf7d1063b28db6b72148156d5364ba7a7381afeed4d750,,,,,,,,,,,,
+Subject,physics,,,,,,,,,Physics,Physics,1,,,,,,,,,
+Unit,p2,,,,,,,,,2 · Kinematics,Physics,8,physics,11,Physics unit 2 · PDF p. 3 (start),,,,,,
+Chapter,p2-ch,,,,,,,,,Kinematics,Physics,9,p2,11,Physics unit 2 · PDF p. 3 (start),,,,,,
+Topic,p2-t1,,,,,,,,,Linear and vector motion,Physics,10,p2-ch,11,Physics unit 2 · PDF p. 3 (start),,,,,,
+Topic,p2-t2,,,,,,,,,Projectiles and circular motion,Physics,11,p2-ch,11,Physics unit 2 · PDF p. 3 (start),,,,,,
+Concept,p2-1,,,,,,,,,Infer velocity from a position graph,Physics,12,p2-t1,11,Physics unit 2 · PDF p. 3 (start),p2-1,Infer velocity from a position graph and explain your reasoning.,,,,
+Concept,p2-2,,,,,,,,,Resolve a displacement into vector components,Physics,13,p2-t1,11,Physics unit 2 · PDF p. 3 (start),p2-2,Resolve a displacement into vector components and explain your reasoning.,,,,
+Concept,p2-3,,,,,,,,,Find projectile range for level ground,Physics,14,p2-t2,11,Physics unit 2 · PDF p. 3 (start),p2-3,Find projectile range for level ground and explain your reasoning.,,,,
+Concept,p2-4,,,,,,,,,Determine acceleration in uniform circular motion,Physics,15,p2-t2,11,Physics unit 2 · PDF p. 3 (start),p2-4,Determine acceleration in uniform circular motion and explain your reasoning.,,,,
+Edge,,,,,,,,,,,,,,,,,,p2-2,p2-3,Required,Resolve initial velocity before using component equations.
