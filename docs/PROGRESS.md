@@ -27,3 +27,9 @@ Baseline 27 Django plus two browser checks. Final 50 Django plus three Chrome ch
 
 ### Completion handoff
 Phase 3A engineering acceptance recorded as 53 passed and 0 failed on disposable data. This documentation pass reused existing results. No test rerun, personal migration or Phase 3B work. The last recorded personal schema is 0004. For Phase 3A.1, obtain explicit migration authorization, follow DEPLOYMENT.md, verify historical records, then exercise the staff workflow at /admin/study/question/ with permitted, independently reviewed material. Keep the 24 demo items unverified.
+
+## Phase 3A.1 · 26 December 2026
+
+Stopped the old server and confirmed only study.0005_content was pending. Created a private timestamped SQLite API backup and restored it to a temporary database. Rehearsed the migration, compared all prior fields and rows, then upgraded the unchanged local 0004 database under explicit authorization. Integrity, foreign keys, historical grades, attempt links, progress evidence, demo separation and migration history passed. No migrations remain. The 24 samples remain unverified.
+
+All 50 Django and three Chrome tests passed. See TESTING.md for route checks and KNOWN_ISSUES.md for five local deployment warnings. Updated the migration guidance and project records. Application code and assets were unchanged. The local server reached login on port 8000. Academic acceptance with independently reviewed material remains open. Phase 3B awaits direction.

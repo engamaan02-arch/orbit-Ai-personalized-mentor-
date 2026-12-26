@@ -1,236 +1,184 @@
 <div align="center">
-  <img src="docs/assets/orbit-banner.svg" alt="Orbit — The Intelligent NEET Preparation System" width="100%" />
+  <img src="docs/assets/orbit-banner.svg" alt="Orbit — The Intelligent NEET Preparation System" width="100%">
   <h1>Orbit · NEET 2027</h1>
-  <p><strong>Turn every mistake into evidence. Turn evidence into the next best learning action.</strong></p>
-  <p><img src="docs/assets/orbit-status.svg" alt="Python 3.14 · Django 5.2 · SQLite · Phase 3A · 53 recorded tests passed" width="790" /></p>
-  <p>Private local pilot · Evidence-driven learning · AI integration planned</p>
-  <p><a href="#overview">Overview</a> · <a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#roadmap">Roadmap</a> · <a href="#screenshots">Screenshots</a> · <a href="#getting-started">Getting Started</a></p>
+  <p><strong>One student. One adaptive system. Every concept matters.</strong></p>
+  <p>An evidence-driven learning workspace for a private NEET preparation pilot.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.14-12332d?style=flat-square&logo=python&logoColor=white" alt="Python 3.14">
+    <img src="https://img.shields.io/badge/Django-5.2-0b7256?style=flat-square&logo=django&logoColor=white" alt="Django 5.2">
+    <img src="https://img.shields.io/badge/SQLite-local-17645e?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
+    <img src="https://img.shields.io/badge/KaTeX-local-18847d?style=flat-square" alt="KaTeX">
+    <img src="https://img.shields.io/badge/Phase-3A%20engineering%20complete-217a55?style=flat-square" alt="Phase 3A engineering complete">
+    <img src="https://img.shields.io/badge/last%20verified-53%20passed%20%7C%200%20failed-149e78?style=flat-square" alt="53 tests passed, zero failed in last recorded run">
+  </p>
+  <p>
+    <a href="#overview">Overview</a> · <a href="#features">Features</a> · <a href="#architecture">Architecture</a> ·
+    <a href="#roadmap">Roadmap</a> · <a href="#screenshots">Screenshots</a> · <a href="#getting-started">Getting started</a>
+  </p>
 </div>
 
----
+> **Current boundary** · Orbit runs locally with an unverified demonstration inventory. The Phase 3A academic content engine passed engineering tests on disposable data. Phase 3A.1 verified the local upgrade to schema 0005. No reviewed academic questions or runtime AI service are bundled.
 
 ## Overview
 
-**Orbit is an adaptive preparation ecosystem being built for one NEET 2027 learner.** Instead of treating preparation as a collection of lectures and test scores, Orbit connects assessment, mistakes, corrective work and independent evidence of retention.
+Orbit is a personal preparation system intended to understand what a student has actually demonstrated, identify gaps, assign focused work, and revisit learning after a delay. Its long-term vision is an integrated NEET workspace where assessments, mistakes, resources and planning inform one another. Today, a small private pilot exercises the core corrective loop and a reviewed-content publishing workflow.
 
-The long-term vision is a unified workspace that understands what a student knows, identifies what remains uncertain, recommends targeted learning and adapts preparation to the available time. Today, Orbit is a deterministic Django pilot; its future AI mentor and retrieval-grounded intelligence are not yet operational.
+### The problem
 
-> Phase 3A engineering acceptance is recorded as passed on disposable data. Academic acceptance and the personal database upgrade remain pending. Phase 3B is paused.
+Preparation often spans disconnected lectures, notes, question banks and schedules. A student can repeat the same mistake while chapter-level gaps remain unclear. Revision slips, plans exceed available time, and practice scores lack comparable exam conditions. The hardest daily question remains practical: **what should I study next, and why?**
 
-## The problem
+### The learning loop
 
-| Preparation challenge | Orbit's design response |
-| --- | --- |
-| Fragmented resources | A unified learning workspace (planned resource integration) |
-| Generic preparation | Evidence-based concept prioritization |
-| Repeated mistakes | Persistent issue-specific correction history |
-| Unclear chapter weaknesses | Concept evidence today; richer knowledge mapping planned |
-| Inefficient revision | Fresh retests and delayed retention checks |
-| Unrealistic schedules | Daily capacity overrides and recovery planning |
-| Unreliable readiness estimates | Independent evidence; calibrated readiness planned |
-| Uncertainty about what to study next | A prioritized next-action queue |
-
-## The Orbit learning loop
+Orbit is designed around evidence from attempts and follow-up checks, beyond delivering questions or chatbot replies. The current pilot implements a small subset of this journey. The complete cycle is the product direction.
 
 ```mermaid
 flowchart LR
-    D[Diagnose] --> L[Learn] --> P[Practice] --> A[Analyze]
-    A --> C[Correct] --> T[Retest] --> R[Retain] --> X[Adapt]
-    X --> D
-    classDef core fill:#064e3b,stroke:#34d399,color:#ffffff
-    class D,L,P,A,C,T,R,X core
+    D["Diagnose"] --> L["Learn"] --> P["Practice"] --> A["Analyze"]
+    A --> C["Correct"] --> R["Retest"] --> T["Retain"] --> AD["Adapt"]
+    AD --> D
+    classDef live fill:#0d6451,stroke:#36c7a2,color:#fff
+    classDef future fill:#15343b,stroke:#4b9a92,color:#fff
+    class D,P,A,C,R,T live
+    class L,AD future
 ```
-
-Orbit is designed to go beyond delivering lectures, questions or chatbot answers. A wrong answer can create a persistent issue, lead to corrective work and trigger an independent retest using a fresh question family. An unguessed correct retest can schedule a delayed check. Guided practice is not counted as independent mastery. Unknown concepts remain unknown rather than receiving invented confidence scores.
 
 ## Features
 
-**Implemented** = working scoped capability; **Partial** = broader requirement unfinished; **Planned** = not operational; **Blocked** = prerequisite unavailable. Status is based on the [feature tracker](docs/FEATURE_TRACKER.md) and [recorded tests](docs/TESTING.md).
+**Implemented** means a working bounded feature. **Partial** means the workflow or evidence coverage is incomplete. **Planned** means it is outside the current code. **Blocked** needs academic material or permission.
 
-| Capability | Status | Current boundary |
+| Capability | Status | Current scope |
 | --- | --- | --- |
-| Adaptive knowledge assessment | Partial | Rule-based one-item selection and evidence |
-| Three-day diagnostic | Partial | Short demo checks and resume; full diagnostic pending |
-| Academic knowledge graph | Planned | Three concept IDs; prerequisite graph pending |
-| Intelligent daily planner | Partial | Capacity, buffer, reset and next action |
-| Mistake analysis | Partial | Issue-specific history and confirmed causes; full analytics pending |
-| Corrective learning loop | Implemented | Exercises, fresh retests and persistent outcomes |
-| Spaced revision and retention | Partial | Delayed checks and configurable intervals |
-| Verified question bank | Blocked | Review infrastructure works; no rights-cleared reviewed academic inventory |
-| Question versioning | Implemented | Stable identities, provenance and historical versions |
-| Academic review workflow | Implemented | Staff decisions, source gates and publication |
-| Answer correction and automatic regrading | Implemented | Staff-confirmed corrections, audited synchronous replay |
-| Independent mock examinations | Partial | Reserved independent items and manual external mock records; no full timed papers |
-| Personal AI mentor | Planned | Runtime AI offline |
-| Grounded doubt solving | Planned | Retrieval and evaluation gates pending |
-| Learning resource integration | Blocked | Reviewed segments and PW authorization unavailable; YouTube integration not started |
-| Performance analytics | Partial | Independent counts, progress and manual mock history |
-| Exam readiness tracking | Planned | No validated score projection or official scoring |
-| Deadline-aware preparation | Partial | Target and capacity foundations; full calendar and adaptive planning pending |
-
-### Three isolated workspaces
-
-| Demo | Reviewed | Independent |
-| --- | --- | --- |
-| Unverified sample questions | Staff-approved eligible inventory | Reserved single-item independent checks |
-| For demonstrating the workflow | Empty until permitted material is reviewed | Full mock assembly remains pending |
+| Adaptive knowledge assessment | Partial | Rule-based concept evidence from independent attempts, limited to imported concepts |
+| Three-day diagnostic system | Partial | Short resumable demo check, with no complete three-day sequence |
+| Academic knowledge graph | Planned | Three stable demo concept IDs exist, with no full syllabus or prerequisites |
+| Intelligent daily planner | Partial | Today recommendations and saved time capacity, with no complete calendar engine |
+| Mistake analysis engine | Partial | Scoped mistake records, student cause confirmation and recurrence |
+| Corrective learning loop | Partial | Corrective task, fresh independent retest and delayed check in the demo flow |
+| Spaced revision and retention checks | Partial | Configurable delay and due queue, with limited longitudinal evidence |
+| Verified question bank | Blocked | Review and source gates exist, with no reviewed academic inventory |
+| Question versioning | Implemented | Stable IDs, delivered versions and historical attempt links |
+| Academic review workflow | Implemented | Staff preview, validation, provenance, approval and audit history |
+| Answer correction and automatic regrading | Implemented | Preview, confirmation, transactional replay and grade history |
+| Independent mock examinations | Planned | Reserved inventory protection exists, with no full exam delivery |
+| Personal AI mentor | Planned | No runtime provider or model calls |
+| Grounded doubt solving | Planned | Needs approved sources and AI evaluation |
+| Learning resource integration | Planned | Resource workspace and approved segments are pending |
+| Performance analytics | Partial | Practice, confidence, mistakes and external mock entry, with limited coverage |
+| Exam readiness tracking | Planned | No validated readiness prediction |
+| Deadline-aware preparation | Partial | Local capacity and target fields, without verified 2027 exam date or full planner |
 
 ## Architecture
 
 ```mermaid
 flowchart TB
-    subgraph Current[Current local application]
-        U[Student workspace] --> V[Django views and authentication]
-        S[Staff administration] --> B[Bank views]
-        V --> E[Assessment and mistake engine]
-        B --> I[Import and validation]
-        B --> C[Content review and eligibility]
-        B --> R[Correction and regrading]
-        I --> C
-        E --> DB[(SQLite)]
-        C --> DB
-        R --> DB
-        V --> DB
-    end
-    subgraph Future[Planned extensions - not operational]
-        AI[AI orchestration] --> RAG[Grounded retrieval and mentor]
-        AI --> KG[Academic knowledge graph]
-        KG --> AP[Adaptive planning]
-    end
-    E -. future evidence interface .-> AI
-    classDef live fill:#064e3b,stroke:#34d399,color:#ffffff
-    classDef planned fill:#334155,stroke:#94a3b8,color:#ffffff,stroke-dasharray:5 4
-    class U,V,S,B,E,I,C,R,DB live
-    class AI,RAG,KG,AP planned
+    U["Student browser"] --> UI["Django templates · CSS · vanilla JavaScript · KaTeX"]
+    S["Staff Django Admin"] --> W["Content review and import"]
+    UI --> V["Django views and authentication"]
+    V --> E["Assessment and deterministic grading"]
+    V --> M["Mistake and retention engine"]
+    V --> W
+    W --> C["Structural validation and duplicate screening"]
+    W --> G["Versioned correction and regrading"]
+    E --> DB[("SQLite · local development")]
+    M --> DB
+    C --> DB
+    G --> DB
+    F["Future extensions · AI orchestration, RAG, knowledge graph, adaptive planning"] -. planned .-> V
+    classDef planned fill:#263e46,stroke:#79aaa6,color:#f4fbf9,stroke-dasharray: 5 5
+    class F planned
 ```
 
-- **Student workspace:** Django templates, forms and JavaScript for assessment, confidence, review, progress and autosave.
-- **Django backend:** Authentication, owner-scoped access, CSRF protection and transaction boundaries.
-- **Assessment and mistake engine:** `study/engine.py` derives queues and grades canonical option identities; issue-specific outcomes support corrective work.
-- **Content validation:** `validation.py` and `imports.py` enforce structural rules, bounded imports and duplicate screening; `content.py` owns review and eligibility.
-- **Regrading:** `regrade.py` previews impact, records corrections and reconciles affected evidence transactionally.
-- **Database:** SQLite stores attempts, question versions, review events and learning history.
-- **Future AI orchestration:** Grounded mentor, knowledge graph and adaptive planning behind evaluation gates; no external AI service is currently required.
+The frontend handles study and assessment interactions. Django owns authentication, authorization and server-side grading. The assessment engine stores attempts and concept evidence. Content validation screens structure and possible duplicates, while staff review controls academic approval. Mistake records link errors to corrective work. Regrading preserves the original answer and result while recording corrected outcomes. SQLite is the current source of truth. Future AI orchestration would interpret approved evidence and material, without overwriting grades.
 
-Read [architecture](docs/ARCHITECTURE.md), [database schema](docs/DATABASE_SCHEMA.md) and [planned AI architecture](docs/AI_ARCHITECTURE.md).
+### Stack
 
-## Technology stack
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Runtime | Python 3.14, Django 5.2 | Views, models, auth, admin and tests |
+| Storage | SQLite | Local relational database and migrations |
+| Interface | HTML, CSS, vanilla JavaScript | Responsive templates, autosave and navigation |
+| Academic rendering | Local KaTeX 0.16.47 | Math and chemistry notation |
+| Browser verification | Playwright, Chrome | Disposable desktop and mobile viewport workflows |
+| Quality | Ruff | Python lint and format checks |
 
-| Technology | Role |
-| --- | --- |
-| Python 3.14 | Tested local runtime; deterministic learning logic |
-| Django 5.2.20 | Backend, ORM, templates, authentication and admin |
-| SQLite | Local persistent database |
-| HTML / CSS / JavaScript | Student and staff interfaces, autosave and conflicts |
-| KaTeX 0.16.47 | Vendored local mathematical and chemical rendering |
-| Playwright 1.66.1 | Optional headless Chrome regression checks |
-| Ruff 0.17.8 | Python lint and formatting |
-
-PostgreSQL, background jobs, retrieval infrastructure and model providers are future considerations, not current dependencies.
+PostgreSQL, AI model APIs and retrieval infrastructure are **future options**, not installed runtime services.
 
 ## Screenshots
 
-Existing repository captures from the Demo workspace; these are not newly generated screenshots or evidence of real learner usage.
+Screenshots below were captured with synthetic accounts and an isolated test database. Their questions are unverified demonstration content.
 
-| Today dashboard | Assessment interface |
+| Student workspace | Assessment and correction |
 | --- | --- |
-| <img src="docs/assets/screenshots/today.png" alt="Demo dashboard with next action and daily capacity" width="100%" /> | <img src="docs/assets/screenshots/quiz.png" alt="Unverified demo quiz with confidence selector" width="100%" /> |
-
-Additional genuine captures pending: mistake notebook, corrective workflow, progress, question administration, academic coverage and mobile interface. No fabricated mockups are used.
+| ![Today dashboard](docs/assets/screenshots/today.png) | ![Quiz](docs/assets/screenshots/quiz.png) |
+| ![Mistake review](docs/assets/screenshots/review.png) | ![Corrective result](docs/assets/screenshots/correct.png) |
+| ![Progress](docs/assets/screenshots/progress.png) | ![Mobile Today](docs/assets/screenshots/mobile.png) |
+| ![Question bank admin](docs/assets/screenshots/bank.png) | ![Academic coverage](docs/assets/screenshots/coverage.png) |
 
 ## Engineering highlights
 
-- Stable question identities, canonical options and immutable delivered-version history.
-- Deterministic grading with stable per-attempt shuffled display order.
-- Transactional, retry-safe correction and regrading with historical audit records.
-- Persistent issue-specific correction, recurrence and delayed-check outcomes.
-- Fresh-family isolation and separation of demonstration, reviewed and independent evidence.
-- Serialized autosave, stale-revision rejection and explicit conflict comparison.
-- Disposable migration rehearsals, backup restoration and regression tests.
-- Batched queue reads and measured query optimization.
+- Stable question IDs and immutable delivered versions keep historical attempts traceable.
+- Server-side deterministic grading, canonical answer identities and stable shuffled display order protect results.
+- Transactional, idempotent correction updates grades, evidence and related mistakes while keeping a grade-change ledger.
+- Question families prevent repeat exposure from counting as fresh independent evidence.
+- Demo and reviewed workspaces keep unverified items out of academic readiness.
+- Autosave supports refresh, network retry and stale response conflict handling.
+- Disposable migration rehearsals and SQLite backup procedures protect personal records.
+- A recorded query optimization held the Today view at **13 queries** in both three- and 30-concept fixtures.
+- The latest Phase 3A run recorded **50 Django and three Chrome tests passing**, zero failures. [Test details](docs/TESTING.md).
 
-### Recorded verification
-
-| Suite | Recorded result (26 December 2026) |
-| --- | --- |
-| Django | 50 passed |
-| Playwright / Chrome | 3 passed |
-| Total | 53 passed, 0 failed |
-| Django checks, migration drift, Ruff, JavaScript syntax | Passed |
-
-These are historical Phase 3A results from [TESTING.md](docs/TESTING.md), not a fresh CI run or production certification.
-
-### Performance evidence
-
-Synthetic, in-memory SQLite benchmark; single local run, one concept. Cells show elapsed time / SQL queries.
-
-| Question versions | Search page 2 | Coverage | Reviewed queue |
-| ---: | ---: | ---: | ---: |
-| 100 | 10.6 ms / 9 | 5.7 ms / 24 | 2.4 ms / 4 |
-| 1,000 | 9.7 ms / 9 | 6.5 ms / 24 | 2.5 ms / 4 |
-| 10,000 | 10.9 ms / 9 | 27.4 ms / 24 | 5.0 ms / 4 |
-
-The largest fixture inserted 9,000 new rows in 1.083 s. Earlier Today query counts improved from 14/68 to 13/13 for 3/30 concepts. These measurements do not establish concurrent throughput, production latency or mass-regrading performance.
+A single in-memory SQLite benchmark measured search page two at **10.9 ms / 9 queries**, coverage at **27.4 ms / 24 queries**, and reviewed selection at **5.0 ms / 4 queries** with 10,000 synthetic versions. This is a local measurement, without concurrent load or PostgreSQL. [Method and full results](docs/TESTING.md).
 
 ## Roadmap
 
-| Milestone | State |
+| Milestone | Status |
 | --- | --- |
-| Project foundation and private accounts | Completed (local scope) |
-| Assessment and corrective learning | Core demo loop completed; broader scope partial |
-| Technical audit and reliability | Recorded audit completed |
-| Academic content engine / Phase 3A | Engineering acceptance completed |
-| Phase 3A.1 migration and reviewed-content acceptance | Pending authorization and permitted inventory |
+| Project foundation and private accounts | Complete |
+| Assessment and corrective learning pilot | Complete for bounded demo workflow |
+| Technical audit and reliability fixes | Complete |
+| Academic content engine and review workflow | Engineering complete, local migration verified |
 | Academic knowledge graph | Planned |
-| Intelligent three-day diagnostic | Partial foundation; expansion planned |
-| Mastery and retention intelligence | Partial foundation; expansion planned |
-| Adaptive planning | Partial capacity foundation; expansion planned |
-| AI mentor and RAG | Planned, offline |
-| Learning resource integration | Blocked / planned |
-| Advanced mock intelligence | Planned; single-item foundation exists |
-| UI/UX refinement | Ongoing pilot work; broader acceptance pending |
+| Intelligent three-day diagnostic engine | Partial |
+| Mastery and retention intelligence | Partial |
+| Adaptive planning | Partial |
+| AI mentor and retrieval-augmented generation | Planned |
+| Learning resource integration | Planned |
+| Advanced mock intelligence | Planned |
+| UI/UX refinement | Ongoing |
 | Private deployment | Planned |
 
-Phase 3B is paused. See [development roadmap](docs/DEVELOPMENT_ROADMAP.md) and [progress log](docs/PROGRESS.md) for the authoritative sequence.
+**Phase 3A.1** verified the backup, restore, migration and local workflows. Academic acceptance still requires permitted material and independent human review. Phase 3B has not started.
 
 ## Repository structure
 
 ```text
-.
-├── config/                 # Django settings, routes and entry points
-├── docs/                   # Product and engineering documentation
-│   └── assets/             # Branding and existing screenshots
-├── examples/               # CSV and JSON import examples
+NEET-AI/
+├── config/                Django settings, URL routing and WSGI/ASGI
 ├── study/
-│   ├── management/         # Local setup and import commands
-│   ├── migrations/         # Schema evolution through 0005_content
-│   ├── static/             # CSS, JavaScript and local KaTeX
-│   ├── templates/          # Student and staff views
-│   ├── templatetags/       # Template rendering helpers
-│   ├── models.py           # Persistent learning and content records
-│   ├── engine.py           # Queue selection and grading
-│   ├── views.py            # Student request handling
-│   ├── admin.py            # Administrative configuration
-│   ├── bank_views.py       # Staff content workflows
-│   ├── content.py          # Review decisions and inventory
-│   ├── imports.py          # Bounded content ingestion
-│   ├── validation.py       # Structural and duplicate checks
-│   ├── regrade.py          # Correction and evidence replay
-│   ├── benchmark.py        # Isolated synthetic measurements
-│   └── tests.py            # Regression suite (plus test_content.py,
-│                           # test_upgrade.py and browser_checks.py)
-├── AGENTS.md               # Engineering constraints
-├── manage.py
-├── requirements.txt
-├── requirements-browser.txt
-└── ruff.toml
+│   ├── models.py           Academic and student records
+│   ├── engine.py           Assessment, evidence and correction loop
+│   ├── content.py          Inventory and workspace eligibility
+│   ├── validation.py       Structural content checks
+│   ├── imports.py          CSV and JSON preview and batch commit
+│   ├── regrade.py          Controlled key corrections
+│   ├── admin.py            Academic content administration
+│   ├── bank_views.py       Staff import, coverage and review pages
+│   ├── browser_checks.py   Chrome workflow checks
+│   ├── tests.py            Core regression tests
+│   ├── test_content.py     Content engine regression tests
+│   ├── migrations/         Versioned database schema
+│   ├── management/         Demo, account and import commands
+│   ├── templates/          Student and staff pages
+│   └── static/             CSS, JavaScript and local KaTeX
+├── docs/                  Specifications, guides and project memory
+│   └── assets/             Brand SVGs and synthetic screenshots
+├── examples/              Import templates and demo examples
+├── requirements.txt       Django and quality dependencies
+└── manage.py              Django command entry point
 ```
 
 ## Getting started
 
-### New empty database only
-
-Tested with Python 3.14 on macOS. From the repository root:
+**New, empty local database only.** Tested on macOS with Python 3.14. From the repository root:
 
 ```sh
 python3 -m venv .venv
@@ -242,54 +190,31 @@ python manage.py create_student
 python manage.py runserver 127.0.0.1:8000
 ```
 
-Open <http://127.0.0.1:8000/> as `student` with the password chosen at setup. On subsequent launches only activate the environment and start the server. Reset a forgotten password with `python manage.py changepassword student`. For a separate staff account use `python manage.py createsuperuser`, then visit `/admin/`.
+Open [localhost:8000](http://127.0.0.1:8000/) and sign in as `student` with the password chosen during setup. On later launches, activate the environment and start the server. Use `python manage.py changepassword student` if needed. For staff content review, create a separate local administrator with `python manage.py createsuperuser` and open [Django Admin](http://127.0.0.1:8000/admin/).
 
-No shared passwords. Local signing key and database are ignored by Git. Shell environment variables override defaults; see `.env.example` if present in your local checkout. There is no automatic dotenv loading.
+**Existing personal database.** Current code requires `study.0005_content`. The pilot database has already been upgraded. For an older database, stop the server and follow the [backup, restore rehearsal and migration guide](docs/DEPLOYMENT.md) before launching current code against existing records. Do not reset or reseed a personal workspace.
 
-### Existing database — do not reseed
-
-**Phase 3A requires `study.0005_content`. The last recorded personal schema is `0004`.** Stop older servers, obtain explicit upgrade authorization, and follow the [backup, restore and migration procedure](docs/DEPLOYMENT.md). Do not run new code on the previous schema or reset/reseed a personal workspace.
-
-### Try the learning loop
-
-In a disposable demo workspace, set free minutes, choose Physics, answer incorrectly and submit with confidence. Add a cause in Review, complete the suggested exercise and try a fresh independent retest. A correct unguessed retest schedules a check in three calendar days by default. Optional guided practice never closes an issue. Use Edit cause & note to distinguish a different cause or separate tracking.
-
-### Staff question bank
-
-After migration, visit `/admin/study/question/` as a separate administrator. Create concepts and sources, add a draft or upload a file, inspect warnings and record a human review. Select Reviewed in the student workspace; unavailable inventory stays empty.
-
-For test and browser commands see [verification](docs/TESTING.md). Never use private learner data for rehearsals.
+Environment variables override defaults. See [.env.example](.env.example). There is no automatic dotenv loading and no shared password. A local signing key and SQLite files are ignored by Git. Optional browser test dependencies are in [requirements-browser.txt](requirements-browser.txt). To try the demo loop, set available minutes, start a Physics diagnostic, select confidence, review a mistake, complete the suggested exercise and answer a fresh retest. [Verification guide](docs/TESTING.md).
 
 ## Documentation
 
-| Guide | Purpose |
+| Area | Guide |
 | --- | --- |
-| [Product requirements](docs/PRODUCT_REQUIREMENTS.md) | Product scope and boundaries |
-| [Master blueprint](docs/NEET_2027_Master_Blueprint.pdf) | Original proposed system |
-| [Product review](docs/NEET_2027_Product_Review.pdf) | Pilot priorities |
-| [Architecture](docs/ARCHITECTURE.md) · [AI architecture](docs/AI_ARCHITECTURE.md) | Current and future design |
-| [Database schema](docs/DATABASE_SCHEMA.md) | Persistence model |
-| [Content engine](docs/CONTENT_ENGINE.md) · [Content sources](docs/CONTENT_SOURCES.md) | Workspaces and rights |
-| [Import guide](docs/QUESTION_IMPORT_GUIDE.md) · [Review workflow](docs/CONTENT_REVIEW_WORKFLOW.md) | Authoring and approval |
-| [Regrading](docs/REGRADING.md) | Corrections and replay |
-| [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) | Verification and safe operations |
-| [Progress](docs/PROGRESS.md) · [Feature tracker](docs/FEATURE_TRACKER.md) | Recorded implementation status |
-| [Known issues](docs/KNOWN_ISSUES.md) · [Decisions](docs/DECISIONS.md) | Constraints and trade-offs |
+| Product requirements | [Product requirements](docs/PRODUCT_REQUIREMENTS.md) · [Original blueprint](docs/NEET_2027_Master_Blueprint.pdf) |
+| Architecture and schema | [Architecture](docs/ARCHITECTURE.md) · [Database schema](docs/DATABASE_SCHEMA.md) |
+| Content management | [Content engine](docs/CONTENT_ENGINE.md) · [Import guide](docs/QUESTION_IMPORT_GUIDE.md) · [Review workflow](docs/CONTENT_REVIEW_WORKFLOW.md) |
+| Corrected keys and sources | [Regrading](docs/REGRADING.md) · [Content sources](docs/CONTENT_SOURCES.md) |
+| Delivery and verification | [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Feature tracker](docs/FEATURE_TRACKER.md) · [Testing](docs/TESTING.md) |
+| Operations and status | [Deployment](docs/DEPLOYMENT.md) · [Progress](docs/PROGRESS.md) · [Known issues](docs/KNOWN_ISSUES.md) |
 
 ## Privacy and academic integrity
 
-Orbit is a private development pilot, not a public production service. Demo questions are unverified and must not be treated as validated academic material. Human review and source flags do not themselves establish copyright permissions. Restricted coaching materials, NCERT content and examination papers must not be imported without appropriate rights. Official NEET 2027 rules must be independently verified. Runtime AI is offline; future model outputs require grounding and evaluation. Keep credentials, databases, exports and student records private. Orbit does not guarantee examination scores, rank or selection.
-
-## Creator
-
-<div align="center">
-  <img src="docs/assets/orbit-logo.svg" width="76" alt="Orbit logo" />
-  <h3>Mohd Amaan Abrar</h3>
-  <p><strong>Creator &amp; Developer of Orbit</strong></p>
-  <p>Building intelligent, evidence-driven learning systems.</p>
-  <p><a href="https://github.com/engamaan02-arch">GitHub · engamaan02-arch</a></p>
-</div>
+Orbit is a private development project. The bundled 24 demonstration questions are **unverified samples**. Reviewed academic practice requires permitted sources and human validation. Restricted educational content must not be imported without permission. Official NEET 2027 rules and dates require independent verification. Runtime AI integration remains planned. Student privacy and academic correctness guide the design. Orbit does not guarantee a score or selection.
 
 ---
 
-<div align="center"><sub>ORBIT · One student. One adaptive system. Every concept matters.</sub></div>
+<div align="center">
+  <img src="docs/assets/orbit-logo.svg" alt="Orbit logo" width="56">
+  <p><strong>Mohd Amaan Abrar</strong><br>Creator &amp; Developer of Orbit<br>Building intelligent, evidence-driven learning systems.</p>
+  <a href="https://github.com/engamaan02-arch">GitHub</a>
+</div>

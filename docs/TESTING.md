@@ -46,3 +46,11 @@ Run `python -m study.benchmark` from the root in the virtual environment. It use
 |10,000|9,000 in 1.083 s|10.9 ms / 9|27.4 ms / 24|5.0 ms / 4|8.9 ms / 6|
 
 Each search returned 40 selectable rows on page two. The largest insert used nine batches. Coverage includes filtered counts and concept gaps. Results do not measure network throughput, concurrent students, indexing on PostgreSQL or mass regrading.
+
+## Phase 3A.1 · 26 December 2026
+
+SQLite integrity and foreign key checks passed for the original, backup, restored copy, rehearsal and upgraded database. All original row keys and field values matched, including accounts, question versions, canonical answers, option orders, evidence, revision dates and mistake history. Checked demo source flags, identifiers, recomputed fingerprints, default fields and workspace membership. All five local submissions used identity order. Shuffled history was covered by the synthetic migration and regrading tests. Local mock and availability tables were empty.
+
+The isolated suites passed 50 Django and 3 Chrome tests with zero failures. Regular Django checks, migration drift, Ruff lint and format, and Node syntax checks on quiz.js and math.js passed. Deployment checks reported the five local settings warnings in KNOWN_ISSUES.md.
+
+A separate Django client check on an in-memory copy of the upgraded database returned HTTP 200 for login, Today, Practice, Review, Progress, the staff question list, import, academic sources and coverage. The student was redirected away from the staff list. Staff access used a temporary account on that copy only. The live loopback server redirected an anonymous request to login and returned HTTP 200.

@@ -53,4 +53,4 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |KaTeX and chemistry|Tested|Local assets, mobile viewport and escaped preview|
 |Admin coverage, search and scale|Tested|Synthetic fixtures through 10,000 versions|
 |Real reviewed inventory|Blocked|Needs permitted materials and human validation|
-|Personal database upgrade|Deferred|Requires explicit authorization|
+|Personal database upgrade|Tested|Phase 3A.1 verified restore, rehearsal, 0004 to 0005, record preservation and routes|
