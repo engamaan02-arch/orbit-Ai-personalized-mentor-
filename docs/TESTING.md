@@ -201,3 +201,44 @@ Initial targeted run reproduced expired-window acceptance, equivalent generation
 |J|Repeated equivalent acceptance retained one version. Stale tab and expired window rejected|
 
 Post-upgrade personal system check and migration plan passed. The first query-only probe rejected SQLite BEGIN IMMEDIATE on preferences. Retried student views inside a rollback-only transaction including dashboard, planner, preferences, learning and map, all returned 200. Anonymous live routes reached login including admin and isolated planner. No personal policy publisher is configured. Staff authorization tested on fixtures. No personal academic records created.
+
+## Phase 4B · isolated acceptance
+
+Baseline 151 Django and eight Chrome. Final `python manage.py test` passed **169 Django in 9.097 s**. Separate `python manage.py test study.browser_checks` passed **nine Chrome in 18.991 s**. Total 178 passed, zero failures. Targeted study.test_coaching and study.test_upgrade passed 19 cases included in the Django count. Used isolated settings and disposable test databases. Chrome added a 390 CSS pixel enrollment, JSON preview, confirmation, missed lecture report and planner acceptance flow. No physical device was tested.
+
+Django check, migration drift, Ruff check and format across 98 files, quiz.js and math.js syntax passed. Local deployment warnings W004, W008, W012, W016 and W018 remain. Anonymous localhost 8005 checks reached login on dashboard, coaching, course form, planner, learning, map and policy-protected coaching admin routes.
+
+### Synthetic results
+
+|Case|Observed behavior|
+|---|---|
+|A|360 total minutes minus 180 fixed left 144 buffered independent minutes. First free slot at noon|
+|B|Cancelling the class restored 288 minutes|
+|C|Two missed 45-minute lectures on 70-minute days scheduled one per day. A 60-minute backlog on 30-minute days also fit over multiple days. No weakness credit|
+|D|A completed two-concept lecture initially suggested independent checks. After one correct Orbit response that concept required delayed retention while the other retained its diagnostic requirement|
+|E|Reported completion alone left independent coverage zero. The quiz raised coverage to one and a subsequent miss generated one catch-up requirement|
+|F|Reported 2/100 left coverage zero and suggested diagnostic investigation. Invalid totals rejected|
+|G|An overdue 15-minute homework block shared a day with an overdue retention check. No fixed reservation. Deadline conflict visible|
+|H|Overlapping class and test occupied 420 unique minutes against 360, flagged a 60-minute overrun and left zero independent capacity|
+|I|Reimport of three weekly events changed zero rows. Matching homework across two batches counted once|
+|J|09:00 moved to 13:00, preserving the earlier snapshot. Stale confirmation rejected|
+|K|Revoked source permission blocked verification and no eligible coaching verification task was generated. Empty Reviewed inventory remained blocked|
+|L|Demo progress and waiver produced no change in Reviewed plan|
+|M|Reducing availability to zero kept the active assessment ID. Restoring availability allowed submission and retention scheduling|
+
+These fixtures verify software behavior only. The first focused run exposed an overly generic blocker after permission revocation. The projection now carries the specific existing revision reason.
+
+### Migration and timing
+
+In-memory restoration covered the 0010 plan and prior assessment history. A separate SQLite API backup and restoration of the existing 0010 demo matched exactly. Applying only 0011 on the restored path preserved the records in 36 prior tables with only expected metadata additions. All three new tables empty. Integrity and foreign keys passed, no pending migrations on that copy. Personal 0010 verified read-only.
+
+Run `python -m study.coaching_benchmark`. Final single local in-memory SQLite measurements used 100 scheduled activities (50 fixed, 50 homework), 100 mapped concepts, 300 questions and 200 attempts. HTTP and rendering excluded. Projection uses the existing revision snapshot.
+
+|Service|ms|SQL|
+|---|---:|---:|
+|Preview 100 JSON rows|13.61|2|
+|Confirm including revalidation|18.41|11|
+|Schedule retrieval|1.30|1|
+|Backlog projection|9.50|1|
+|Unified week|38.09|34|
+|Replan after cancellation|30.25|34|

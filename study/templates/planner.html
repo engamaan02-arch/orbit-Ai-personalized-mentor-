@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block body %}
 <small>{{ request.session.workspace|default:"Demo" }} workspace · Local study time</small>
-<h1>{% if draft %}Plan preview{% elif record %}Study plan · {{ record.day }}{% else %}Your study plan{% endif %}</h1>
+<p><a href="/coaching/">Coaching and homework</a></p><h1>{% if draft %}Plan preview{% elif record %}Study plan · {{ record.day }}{% else %}Your study plan{% endif %}</h1>
 <p><a href="/planner/settings/">Planning preferences</a> · <a href="/">Today's availability</a> · <a href="/learning/">Learning evidence</a> · <a href="/diagnostics/">Diagnostics</a></p>
 {% if not draft %}<details><summary>Change availability for a date</summary><form action="/planner/availability/" method="post">{% csrf_token %}{{ availability.as_p }}<p>Zero sets a rest day. Leave minutes blank to restore your normal hours.</p><button>Update availability</button></form>
 {% for day in overrides %}<p>{{ day.date }} · {{ day.minutes }} minutes</p>{% endfor %}</details>{% endif %}
@@ -30,7 +30,7 @@
 <h3>{{ row.kind }} · {{ row.name }}</h3><p>{{ row.explanation }}</p>
 <p>{{ row.allocation }} · {{ row.criteria }} · {{ row.status }}{% if row.locked %} · Protected{% endif %}{% if row.carried %} · Previously scheduled{% endif %}</p>
 {% if row.status == "In progress" %}<a href="/quiz/{{ row.attempt }}/">Resume question</a>{% endif %}
-{% if row.status == "Studying" %}{% if row.resource %}{% if not changed %}<a href="{{ row.resource }}">Open reviewed resource</a>{% else %}Recheck resource eligibility in a new preview.{% endif %}{% else %}<a href="/review/">Open correction notebook</a>{% endif %}{% endif %}
+{% if row.status == "Studying" %}{% if row.coaching %}<a href="/coaching/">View coaching details</a>{% elif row.resource %}{% if not changed %}<a href="{{ row.resource }}">Open reviewed resource</a>{% else %}Recheck resource eligibility in a new preview.{% endif %}{% else %}<a href="/review/">Open correction notebook</a>{% endif %}{% endif %}
 {% if current or record and row.status == "Studying" %}<form method="post" action="/planner/{{ record.pk }}/action/">{% csrf_token %}<input type="hidden" name="key" value="{{ row.key }}"><input type="hidden" name="stamp" value="{{ row.stamp }}">
 {% if row.status == "Planned" %}<button name="command" value="start">Start task</button> <button class="plain" name="command" value="lock">{% if row.locked %}Unlock{% else %}Protect task{% endif %}</button> <button class="plain" name="command" value="defer">Defer for today</button>
 {% elif row.status == "Studying" %}<label>Minutes you studied <input name="minutes" type="number" min="0" max="1440"></label><button name="command" value="complete">Self-report study completion</button> <button class="plain" name="command" value="defer">Stop for today</button>{% endif %}</form>{% endif %}</section>
@@ -38,6 +38,10 @@
 {% empty %}<p>No task fits today. Check available windows, daily minutes and the reasons below.</p>{% endfor %}
 <h2 id="roadmap">Rolling roadmap</h2><p>Future slots use today's evidence. Performance and fresh inventory can change them.</p>
 {% for day in data.days %}<details><summary>{{ day.date }} · {{ day.study }}/{{ day.capacity }} study minutes</summary>
+<p>Total {{ day.total }} min · Fixed coaching {{ day.fixed }} · Flexible coaching {{ day.flexible }} · Independent capacity {{ day.independent_capacity }} · Breaks {{ day.breaks }} min</p>
+<p>Open windows · {{ day.windows|join:", "|default:"None" }}</p>
+{% for meeting in day.classes %}<p>{{ meeting.start }}–{{ meeting.end }} · {{ meeting.kind }} · {{ meeting.title }}</p>{% endfor %}
+{% for warning in day.conflicts %}<p role="status">{{ warning }}</p>{% endfor %}
 <p>{% for subject,n in day.subjects.items %}{{ subject }} {{ n }} min · {% endfor %}{% for group,n in day.groups.items %}{{ group }} {{ n }} min · {% endfor %}</p>
 {% for task in day.rows %}<p>{{ task.start }}–{{ task.end }} · {{ task.kind }} {{ task.name }}</p>{% empty %}<p>No eligible work allocated.</p>{% endfor %}</details>{% endfor %}
 <h2>Capacity and coverage</h2><p>{{ data.coverage }} of {{ data.objectives }} concepts with independent evidence. Known eligible workload {{ data.workload }} min · estimated available {{ data.capacity }} min over {{ data.study_days }} study days through {{ data.horizon_end }} · shortfall {{ data.shortfall }} min.</p>

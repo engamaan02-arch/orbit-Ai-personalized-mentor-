@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block body %}
+<small>{{ request.session.workspace|default:"Demo" }} · Manual records</small>
+<h1>Coaching</h1>
+<p>Attendance, effort and marks are student reports. Only eligible Orbit assessments supply independent evidence.</p>
+<a class="button" href="/planner/">Preview study changes</a> <a href="/planner/#roadmap">Combined calendar</a> · <a href="/learning/">Learning evidence</a>
+{% if request.session.workspace == "Independent" %}<p>Switch to Reviewed or Demo to manage coaching.</p>{% else %}
+<section><h2>Courses</h2><a href="/coaching/course/">Add course</a>
+{% for c in courses %}<p><strong>{{ c }}</strong> · {{ c.subjects }} · {{ c.active|yesno:"Active,Paused" }} · <a href="/coaching/course/{{ c.pk }}/">Settings</a> · <a href="/coaching/schedule/{{ c.pk }}/">Add or import schedule</a></p>{% endfor %}</section>
+<div class="grid"><section><h2 id="week">Next seven days</h2>{% for a in week %}<p>{% if a.localday == today %}Today{% else %}{{ a.start|date:"D j M" }}{% endif %} · {{ a.start|time:"H:i" }}–{{ a.end|time:"H:i" }} · {{ a.kind }} · <a href="#event{{ a.pk }}">{{ a.title }}</a></p>{% empty %}No fixed classes.{% endfor %}</section>
+<section><h2 id="backlog">Homework and backlog</h2>{% for a in activities %}{% if a.backlog %}<p><a href="#event{{ a.pk }}">{{ a.title }}</a> · {{ a.state }} · {{ a.remaining }} min remaining · {{ a.end }} {% if a.overdue %} · Past due{% endif %}</p>{% endif %}{% endfor %}</section></div>
+<h2 id="history">Lecture progress and test history</h2>
+<p>Accept a fresh plan for verification suggestions. A missed session needs a report before catch-up is planned.</p>
+{% for a in activities %}<section id="event{{ a.pk }}"><small>{{ a.enrollment }} · {{ a.origin }} · {{ a.external }} · v{{ a.revision }}</small>
+<h3>{{ a.title }} · {{ a.state }}</h3><p>{{ a.kind }} · {{ a.subject }} · {{ a.chapter }} · {{ a.start }} to {{ a.end }} · {{ a.minutes }} min estimate · {{ a.remaining }} min outstanding</p>
+<a href="/coaching/schedule/{{ a.enrollment_id }}/{{ a.pk }}/">Edit or cancel</a>
+{% if a.reference %} · <a rel="noreferrer" href="{{ a.reference }}">Open reference</a>{% endif %}
+<p>{{ a.outcome }}</p>{% if a.kind == "Test" and a.result %}<p>Consider a <a href="/diagnostics/">fresh diagnostic</a> before drawing topic conclusions.</p>{% endif %}{% if a.result %}<p>Reported test · {{ a.result.obtained }}/{{ a.result.maximum }} · {{ a.result.subjects }} {{ a.result.topics }} · Unverified</p>{% endif %}
+{% for message in a.advice %}<p>{{ message }}</p>{% endfor %}
+{% if not a.cancelled %}<details><summary>Report progress</summary>
+<form method="post" action="/coaching/activity/{{ a.pk }}/">{% csrf_token %}<input type="hidden" name="revision" value="{{ a.revision }}">
+<label>New state<select required name="state"><option value="">Select progress</option><option>Not started</option><option>In progress</option><option>Partial</option><option>Missed</option><option>Attended</option><option>Completed</option><option>Waived</option></select></label>
+<label>Minutes already covered for partial work<input type="number" min="0" max="{{ a.minutes }}" name="minutes"></label><label>Outcome or waiver reason<input name="outcome" maxlength="300"></label>
+{% if a.kind == "Test" %}<label>Score JSON, optional<textarea name="result" placeholder='{"obtained":45,"maximum":100}'></textarea></label>{% endif %}
+<button>Save report</button></form></details>
+<details><summary>{% if not a.mapping %}Unmapped{% elif a.reviewed %}Reviewed · {{ a.syllabus }}{% else %}Provisional{% endif %} · Concept coverage</summary>
+<form method="post" action="/coaching/activity/{{ a.pk }}/">{% csrf_token %}<input type="hidden" name="revision" value="{{ a.revision }}"><label>Concept IDs and coverage percentages, e.g. {"ohm":50}<textarea name="mapping">{{ a.links }}</textarea></label><button>Propose mapping</button></form></details>{% endif %}</section>{% endfor %}
+<details><summary>Recent updates and imports</summary>{% for event in history %}<p>{{ event.created }} · {{ event.enrollment }} · {{ event.action }}</p><details><summary>Details</summary>{{ event.details }}</details>{% endfor %}</details>{% endif %}
+{% endblock %}

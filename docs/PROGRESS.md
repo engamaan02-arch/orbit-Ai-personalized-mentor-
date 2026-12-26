@@ -108,3 +108,33 @@ Verified 147 + 8 prior results, personal 0009 and only four additive models in p
 ### Phase 4A.1 final acceptance · 27 December 2026
 
 Applied only 0010 after successful restore rehearsal and fresh original comparison. All earlier fields across 32 tables matched. Integrity and foreign keys passed. No migrations pending. Personal 8000 and demo 8004 restarted. Student route checks passed. Staff policy tested on fixtures only. 151 Django and eight Chrome passed with zero failures. See TESTING.md for A–J and deployment warnings. Personal inventory contains 24 Demo, zero approved or pending questions, zero reviewed links, placements or dependencies. Nine offline drafts still need specialist review. Engineering can proceed under separate direction using the new COACHING_INTEGRATION_CONTRACT.md. No Phase 4B implementation or external connection.
+
+### Phase 4B checkpoint
+
+Baseline 151 Django + 8 Chrome recorded. Added enrollment, activity and audit log models in additive 0011. No 4B tests yet. Next implement validated manual and JSON previews, then mapping, reporting, planner, UI, tests and isolated rehearsal. Personal remains 0010.
+
+### Phase 4B checkpoint
+
+0011 and manual/JSON validation, recurrence, preview, revision and import history implemented. No 4B run yet. Next add reporting and reviewed mappings in study/coaching.py, then integrate planner, dashboard and acceptance.
+
+### Phase 4B checkpoint
+
+Implemented progress, scores, mapping decisions, calendar union and flexible chunk projection into planner.build. System check passed. Next implement owner UI, staff review, tests and rehearsal before isolated release. No new regression results yet.
+
+### Phase 4B checkpoint
+
+Owner dashboard, course settings, manual editing, preview confirmation, progress reporting, mapping review, planner and history connected. Django check passed. Next extend study/test_upgrade.py through 0011, run focused scenarios and Chrome, benchmark and document. Personal remains 0010.
+
+### Phase 4B checkpoint
+
+13 focused coaching cases plus restored in-memory upgrade passed. Chrome CoachingBrowser passed at 390 CSS pixels. Permission revocation now exposes the live reason. Next exercise stale staff review, multiple courses and manual edits, benchmark, rehearse on a restored 0010 Demo copy and run full acceptance.
+
+### Phase 4B checkpoint
+
+18 coaching cases and restored upgrade passed. Added manual edit, stale staff revision, shared work, small capacity and full course-to-retention cycle. Rehearsed only 0011 on .audit/coaching-preview.sqlite3 restored from 0010 Demo, all 36 prior tables matched with expected metadata, integrity and FK OK. Next run final Django and Chrome suites, confirm benchmarks and launch isolated port 8005, then documentation. Personal 0010 unchanged.
+
+### Phase 4B final isolated acceptance · 27 December 2026
+
+Completed local coaching enrollment, bounded weekly import, progression and result reporting, reviewed mapping history, homework, catch-up work, planner integration, dashboard, admin and contracts. [Tests](TESTING.md) record A–M, 169 Django and nine Chrome passes, zero failures, benchmarks and restored-copy checks. Preview on localhost 8005 uses 0011. Personal database verified at 0010 without migration. No real provider or runtime AI, no public deployment or Phase 5A. Academic gates remain closed.
+
+Next step is separate authorization for Phase 4B.1. Follow [deployment](DEPLOYMENT.md) starting with path and ledger checks, stopping writers, private backup, independent restoration and full rehearsal. Review [known limitations](KNOWN_ISSUES.md) and [coaching guide](COACHING_ENGINE.md).

@@ -44,3 +44,11 @@
 - GET checks availability and evidence signals. Updates require preview and acceptance. Time passing alone can change feasibility, and starts recheck it. Change notices can include unrelated inventory edits. A stale launch can require a fresh preview. Protecting a requirement gives preference without reserving a fixed clock time.
 - One assessment requirement per concept, one guided opportunity per issue and provisional forecasts through seven days. Forecast capacity is bounded to 366 days. No full paper generation, resource telemetry, external synchronization or AI integration. Browser sizes were simulated in desktop Chrome. High-contention writers, long-term usage and physical devices remain untested.
 - Academic pilot remains blocked. Zero approved questions and reviewed links locally. Review and rights for 33 P0 families and three learning resources, reviewed placements and prerequisites, specialist sign-off and syllabus verification are outstanding.
+
+## Phase 4B
+
+- Personal 0010 is incompatible with the current planner reads. Use the separate 0011 preview until controlled acceptance.
+- Manual entry and JSON only. External attendance, elapsed attention, score provenance, rights and semantic topic matching cannot be verified automatically. Whole nonnegative score schemes only. No external APIs or provider authentication.
+- Recurrence uses fixed seven-day offsets. Changes to individual occurrences require manual edits. Course dates are import bounds. Flexible duplicate matching uses exact metadata, so near matches need student review. Large histories and simultaneous writers have no stress-test guarantee.
+- Preview is required after progress changes. Very short slots can defer chunks. Fixed classes may themselves conflict with rest, breaks or one another. Estimated workload and priority have no educational calibration.
+- Academic acceptance remains blocked. Existing five local deployment warnings remain. Mobile testing used a Chrome viewport only.

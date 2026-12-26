@@ -822,3 +822,86 @@ class DiagnosticItem(m.Model):
             )
         ]
         ordering = ("position",)
+
+
+class Enrollment(m.Model):
+    user = m.ForeignKey(User, on_delete=m.CASCADE)
+    workspace = m.CharField(max_length=12, choices=choices("Demo|Reviewed"))
+    provider = m.CharField(max_length=100)
+    category = m.CharField(
+        max_length=20, choices=choices("Online|Offline|Recorded|Self-study|Custom")
+    )
+    batch = m.CharField(max_length=100)
+    subjects = m.CharField(max_length=120, help_text="Comma-separated subjects")
+    active = m.BooleanField(default=True)
+    starts = m.DateField(null=True, blank=True)
+    ends = m.DateField(null=True, blank=True)
+    reference = m.URLField(blank=True)
+    catch_up = m.BooleanField(
+        default=True, help_text="Include reported missed classes in my study plan"
+    )
+    revision = m.PositiveIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["user", "workspace", "provider", "batch"],
+                name="one_course_enrollment",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.provider} · {self.batch}"
+
+
+class CoachingActivity(m.Model):
+    enrollment = m.ForeignKey(
+        Enrollment, on_delete=m.CASCADE, related_name="activities"
+    )
+    external = m.SlugField(max_length=90)
+    title = m.CharField(max_length=150)
+    subject = m.CharField(max_length=120)
+    kind = m.CharField(
+        max_length=16, choices=choices("Live|Recorded|Doubt|Test|Homework")
+    )
+    start = m.DateTimeField()
+    end = m.DateTimeField()
+    minutes = m.PositiveSmallIntegerField()
+    chapter = m.CharField(max_length=150, blank=True)
+    reference = m.URLField(blank=True)
+    cancelled = m.BooleanField(default=False)
+    origin = m.CharField(max_length=20)
+    revision = m.PositiveIntegerField(default=1)
+    progress = m.CharField(max_length=20, default="Scheduled")
+    done = m.PositiveSmallIntegerField(default=0)
+    caught_up = m.BooleanField(default=False)
+    cycle = m.PositiveIntegerField(default=1)
+    outcome = m.CharField(max_length=300, blank=True)
+    result = m.JSONField(default=dict, blank=True)
+    mapping = m.JSONField(default=dict, blank=True)
+    syllabus = m.CharField(max_length=100, blank=True)
+    reviewed = m.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["enrollment", "external"], name="one_coaching_occurrence"
+            )
+        ]
+        indexes = [m.Index(fields=["enrollment", "start"])]
+        permissions = [("review_coaching_mapping", "Review coaching concept links")]
+
+    @property
+    def state(self):
+        return "Cancelled" if self.cancelled else self.progress
+
+
+class CoachingLog(m.Model):
+    enrollment = m.ForeignKey(Enrollment, on_delete=m.CASCADE)
+    actor = m.ForeignKey(User, on_delete=m.SET_NULL, null=True, related_name="+")
+    created = m.DateTimeField(auto_now_add=True)
+    action = m.CharField(max_length=40)
+    details = m.JSONField()
+
+    class Meta:
+        indexes = [m.Index(fields=["enrollment", "-created"])]

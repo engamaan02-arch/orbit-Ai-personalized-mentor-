@@ -11,6 +11,7 @@ from django.forms.models import model_to_dict
 from django.utils import timezone
 
 from . import mastery, revision
+from .coaching_plan import project, reserve
 from .diagnostic_report import current
 from .graph import Graph
 from .models import (
@@ -29,7 +30,7 @@ def clock_label(n):
 
 
 def availability(
-    day, pref, minutes, override, rules, windows, commitments, start=0, spent=0
+    day, pref, minutes, override, rules, windows, commitments, start=0, spent=0, fixed=0
 ):
     weekday = day.weekday()
     rest = DAYS[weekday] in {x.strip() for x in pref.rest_days.split(",")}
@@ -52,7 +53,7 @@ def availability(
     if pref.exam_date and day > pref.exam_date:
         base = 0
     return min(
-        max(0, base * (100 - rules["buffer_percent"]) // 100 - spent),
+        max(0, (base - fixed) * (100 - rules["buffer_percent"]) // 100 - spent),
         sum(b - a for a, b in slots),
     ), slots
 
@@ -534,6 +535,17 @@ def build(user, mode, *, at=None, horizon=None):
     )
     windows = periods(pref.windows)
     commitments = periods(pref.commitments)
+    coaching, suggestions = project(
+        user,
+        mode,
+        at,
+        nights,
+        pref,
+        tasks,
+        source,
+        buffer_percent=rules["buffer_percent"],
+    )
+    calendar_info = []
     works = list(
         PlannedWork.objects.filter(user=user, workspace=mode).select_related("attempt")
     )
@@ -589,6 +601,24 @@ def build(user, mode, *, at=None, horizon=None):
     calendar = []
     for i in range(nights):
         d = day + timedelta(days=i)
+        idx = d.weekday()
+        busy, fixed, conflicts = reserve(coaching[d], windows[idx], commitments[idx])
+        occupied = list(commitments)
+        occupied[idx] = commitments[idx] + busy
+        if not i and any(x <= minute < y for x, y in busy):
+            open_now = False
+        total = overrides.get(
+            d,
+            0
+            if DAYS[idx] in [v.strip() for v in pref.rest_days.split(",")]
+            else pref.weekend_minutes
+            if idx >= 5 and pref.weekend_minutes is not None
+            else user.profile.minutes,
+        )
+        if fixed > total:
+            conflicts.append(
+                f"Coaching exceeds availability by {fixed - total} minutes"
+            )
         capacity, slots = availability(
             d,
             pref,
@@ -596,14 +626,29 @@ def build(user, mode, *, at=None, horizon=None):
             overrides.get(d),
             rules,
             windows,
-            commitments,
+            occupied,
             at.hour * 60 + at.minute + int(bool(at.second or at.microsecond))
             if i == 0
             else 0,
             spent if i == 0 else 0,
+            fixed,
         )
         if limit and d > limit:
             capacity = 0
+        if i < n:
+            calendar_info.append(
+                dict(
+                    total=total,
+                    fixed=fixed,
+                    classes=[
+                        r
+                        | dict(start=clock_label(r["start"]), end=clock_label(r["end"]))
+                        for r in coaching[d]
+                    ],
+                    conflicts=conflicts,
+                    windows=[clock_label(x) + "–" + clock_label(y) for x, y in slots],
+                )
+            )
         calendar.append((d, capacity, slots))
     latest_ids = (
         StudyPlan.objects.filter(
@@ -636,6 +681,20 @@ def build(user, mode, *, at=None, horizon=None):
         used_groups=consumed,
         recent_session=(last_end, continuous),
     )
+    for result, info in zip(days, calendar_info):
+        result.update(info)
+        result["flexible"] = sum(
+            r["minutes"] for r in result["rows"] if r.get("coaching")
+        )
+        result["independent_capacity"] = result["capacity"] - result["flexible"]
+        for r in result["rows"]:
+            if (
+                r.get("deadline")
+                and result["date"] + "T" + r["end"] > r["deadline"][:16]
+            ):
+                result["conflicts"].append(
+                    r["name"] + " scheduled after homework deadline"
+                )
     for t in left:
         t["locked"] = t["key"] in locks
         if not t["blocks"]:
@@ -674,6 +733,7 @@ def build(user, mode, *, at=None, horizon=None):
             and w.key not in today_keys
         ],
         days=days,
+        coaching=suggestions,
         open_now=open_now,
         blocked=[t for t in left if t["blocks"]],
         deferred=[t for t in left if not t["blocks"]],

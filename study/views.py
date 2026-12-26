@@ -14,6 +14,8 @@ from .content import MODES
 from .engine import grade, queue
 from .models import (
     Attempt,
+    CoachingActivity,
+    CoachingLog,
     DailyAvailability,
     DiagnosticItem,
     DiagnosticSession,
@@ -482,6 +484,9 @@ def export(request):
             attempts=u.attempt_set.all(),
             learning_events=LearningEvent.objects.filter(attempt__user=u),
             plans=u.studyplan_set.all(),
+            enrollments=u.enrollment_set.all(),
+            coaching=CoachingActivity.objects.filter(enrollment__user=u),
+            coaching_history=CoachingLog.objects.filter(enrollment__user=u),
             planned_work=u.plannedwork_set.all(),
             planning_preferences=PlanningPreferences.objects.filter(user=u),
             mistakes=Mistake.objects.filter(origin__user=u),

@@ -12,6 +12,7 @@ from . import map_views
 from .content import event
 from .models import (
     AcademicSource,
+    CoachingActivity,
     Concept,
     Correction,
     Dependency,
@@ -477,3 +478,66 @@ class Selections(ReadOnly):
     list_select_related = ("session", "attempt")
     list_filter = ("stage",)
     search_fields = ("attempt__question__code", "session__user__username")
+
+
+@admin.register(CoachingActivity)
+class CoachingReview(ReadOnly):
+    list_display = (
+        "title",
+        "subject",
+        "chapter",
+        "syllabus",
+        "mapping",
+        "review_version",
+        "reviewed",
+    )
+
+    @admin.display(description="Revision")
+    def review_version(self, obj):
+        from django.utils.html import format_html
+
+        return format_html(
+            '{}<input type="hidden" name="seen_{}" value="{}">',
+            obj.revision,
+            obj.pk,
+            obj.revision,
+        )
+
+    actions = ("review",)
+
+    def get_queryset(self, request):
+        return (
+            super()
+            .get_queryset(request)
+            .filter(enrollment__workspace="Reviewed")
+            .exclude(enrollment__user=request.user)
+        )
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.has_perm("study.review_coaching_mapping")
+
+    def has_review_permission(self, request):
+        return self.has_view_permission(request)
+
+    def get_readonly_fields(self, request, obj=None):
+        return self.list_display
+
+    fields = list_display
+
+    @admin.action(
+        permissions=["review"], description="Review selected concept coverage links"
+    )
+    def review(self, request, queryset):
+        from django.core.exceptions import ValidationError
+
+        from .coaching import map_topics
+
+        for row in queryset:
+            try:
+                if request.POST.get(f"seen_{row.pk}") != str(row.revision):
+                    raise ValidationError(
+                        "Review the current version before confirming."
+                    )
+                map_topics(row, request.user, row.revision, row.mapping, True)
+            except ValidationError as exc:
+                self.message_user(request, " ".join(exc.messages), level="error")

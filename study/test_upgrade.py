@@ -153,6 +153,21 @@ def rehearsal():
         before={},
         after={"state": "Learning"},
     )
+    version10 = [("study", "0010_adaptive_planner"), version4[1]]
+    previous = snapshot()
+    executor = MigrationExecutor(connection)
+    executor.migrate(version10)
+    assert previous == snapshot()
+    db = executor.loader.project_state(version10).apps
+    db.get_model("study", "StudyPlan").objects.create(
+        user_id=user.pk,
+        workspace="Demo",
+        day=now().date(),
+        generation=1,
+        policy="planning-v1",
+        snapshot={"fixture": True},
+        reason="Fixture",
+    )
     before = snapshot()
     import sqlite3
     from contextlib import closing
@@ -174,12 +189,12 @@ def rehearsal():
         (m.name, back)
         for m, back in executor.migration_plan(targets)
         if m.app_label == "study"
-    ] == [("0010_adaptive_planner", False)]
+    ] == [("0011_coaching", False)]
     executor.migrate(targets)
     assert before == snapshot()
     assert restored.execute("pragma integrity_check").fetchall() == [("ok",)]
     assert not original.execute(
-        "select 1 from django_migrations where name='0010_adaptive_planner'"
+        "select 1 from django_migrations where name='0011_coaching'"
     ).fetchall()
     original.close()
     assert connection.cursor().execute("PRAGMA foreign_key_check").fetchall() == []

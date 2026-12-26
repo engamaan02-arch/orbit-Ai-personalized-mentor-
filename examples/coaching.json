@@ -1,0 +1,4 @@
+[
+  {"external":"motion-01","title":"Motion workshop","subject":"Physics","kind":"Live","start":"2027-02-01T09:00+05:30","end":"2027-02-01T10:00+05:30","minutes":60,"weeks":3,"chapter":"Motion"},
+  {"external":"worksheet-01","title":"Motion worksheet","subject":"Physics","kind":"Homework","start":"2027-02-01T10:00+05:30","end":"2027-02-03T18:00+05:30","minutes":30}
+]

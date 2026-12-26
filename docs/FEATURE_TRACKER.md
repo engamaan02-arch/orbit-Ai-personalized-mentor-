@@ -106,4 +106,5 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |Regression and migration rehearsal|Passed|147 Django and eight Chrome, restored synthetic SQLite and demo copy|
 |Personal upgrade|Verified|Phase 4A.1 reached 0010 with 32 earlier tables preserved. 151 Django and eight Chrome tests passed. Coaching contract documented only.|
 |Academic pilot|Blocked|Zero approved questions and reviewed learning links. No educational effectiveness claim|
-|Coaching sync and runtime AI|Unstarted|Outside Phase 4A|
+|Local coaching synchronization|Engineering tested in Phase 4B|Manual and JSON import, mapping review, reported progress, homework and unified planning. Personal upgrade pending|
+|External provider connections and runtime AI|Unstarted|Contracts only|

@@ -1,8 +1,8 @@
-# Future coaching integration contract
+# Coaching integration contract · 4B
 
-Phase 4A.1 design only. No synchronization, account connection, external content access or coaching writes exist.
+The local coaching engine stores enrollments, scheduled occurrences, student reports and history. No external account access is enabled. See [student workflow](COACHING_ENGINE.md) and [provider boundaries](PROVIDER_ADAPTER_CONTRACT.md).
 
-## Proposed inputs
+## Inputs and future extension points
 
 Bind every record to the authenticated owner and an authorized source. Keep a source event ID, revision, last update, provenance and cancellation state. Reject cross-owner IDs. Repeated imports of the same revision should have no effect.
 
@@ -23,4 +23,6 @@ Only the existing eligible independent assessment, grading and mastery services 
 
 ## Missing dependencies
 
-The planner accepts weekly local commitment ranges and dated minute exceptions. It lacks dated external events, source identities, permission or revocation feeds, recurrence exceptions, mapping review for outside IDs, attendance reconciliation, unit-level verified test evidence and assignment deduplication across sources. Define consent, retention, deletion, time-zone changes, conflict resolution and an authorized import format before implementation. No provider access is assumed.
+The local adapter accepts fixed dates, weekly expansion, edits, cancellations and explicit progress. study.coaching_plan.project augments the existing candidate list with flexible assignments and returns fixed spans and suggestions. reserve merges spans. Enrollment and occurrence revisions participate in the planner digest. No import activates a replacement plan. Changes require student preview and acceptance.
+
+Future provider identity, authenticated permission feeds, recurrence exceptions beyond manual edits, verified attendance, score import, alias reconciliation and revocation are unresolved. Do not infer platform access or external verification.

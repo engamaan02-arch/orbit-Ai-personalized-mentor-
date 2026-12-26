@@ -29,3 +29,7 @@ The report module separates recomputed observations from the immutable close-tim
 The [local planner](ADAPTIVE_PLANNER.md) consumes the [integration contract](PLANNER_INTEGRATION_CONTRACT.md). study/planning_rules.py validates calendar and policy inputs. study/planner.py composes the existing revision result, closed findings, content selection and reviewed graph, then schedules without writes. study/planner_views.py handles owner-scoped previews, signed acceptance, activity and launch via the existing quiz service. Templates present the decisions. The dashboard links to the active plan. No background tasks, external providers or planner-created mastery events are involved.
 
 Policy and availability changes, missed work, regrading and new evidence are handled by explicit preview and acceptance. Existing schedules stay available for comparison. Live launches recheck eligibility. The deterministic service remains authoritative for future coaching or mentor clients.
+
+## Phase 4B · local coaching
+
+study.coaching_views binds Django sessions to enrollment scope. study.coaching validates local input, confirms schedule changes and records report and mapping revisions atomically. study.coaching_plan projects occurrences onto study.planner, using its existing ranking, calendar, workload limits, locks and activity lifecycle. Student reports never call the grader. Independent verification reuses the existing quiz, revision and mastery services. See [contract](COACHING_INTEGRATION_CONTRACT.md) and [future mentor boundary](AI_INTEGRATION_CONTRACT.md).

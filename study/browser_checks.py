@@ -503,3 +503,67 @@ class PlannerBrowser(StaticLiveServerTestCase):
             expect(page.get_by_text("Plan history", exact=True)).to_be_visible()
             browser.close()
         self.assertEqual(u.attempt_set.filter(submitted__isnull=False).count(), 1)
+
+
+class CoachingBrowser(StaticLiveServerTestCase):
+    def test_import_and_report(self):
+        import json
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from .models import CoachingActivity
+
+        call_command("seed_demo")
+        password = secrets.token_urlsafe()
+        u = User.objects.create_user("coach-student", password=password)
+        Profile.objects.create(user=u, name="Learner", minutes=360)
+        dt = timezone.localtime().replace(second=0, microsecond=0) - timedelta(hours=3)
+        raw = json.dumps(
+            [
+                dict(
+                    external="mobile",
+                    subject="Physics",
+                    title="Circuits",
+                    kind="Live",
+                    minutes=30,
+                    start=dt.isoformat(),
+                    end=(dt + timedelta(minutes=30)).isoformat(),
+                )
+            ]
+        )
+        with sync_playwright() as driver:
+            browser = driver.chromium.launch(
+                channel=os.getenv("ORBIT_BROWSER", "chrome")
+            )
+            p = browser.new_page(viewport={"width": 390, "height": 844})
+            p.set_default_timeout(5000)
+            p.goto(self.live_server_url + "/login/")
+            p.locator("#id_username").fill(u.username)
+            p.locator("#id_password").fill(password)
+            p.get_by_text("Sign in", exact=True).click()
+            p.get_by_text("Coaching →", exact=True).click()
+            p.get_by_text("Add course", exact=True).click()
+            p.locator("#id_provider").fill("Local")
+            p.locator("#id_category").select_option("Offline")
+            p.locator("#id_batch").fill("Group")
+            p.locator("#id_subjects").fill("Physics")
+            p.get_by_text("Save course", exact=True).click()
+            p.get_by_text("Add or import schedule", exact=True).click()
+            p.locator("[name=raw]").fill(raw)
+            p.get_by_text("Preview import", exact=True).click()
+            p.get_by_text("Confirm schedule", exact=True).click()
+            p.get_by_text("Report progress", exact=True).click()
+            p.locator("select[name=state]").select_option("Missed")
+            p.get_by_text("Save report", exact=True).click()
+            expect(p.get_by_role("heading", name="Circuits · Missed")).to_be_visible()
+            self.assertLessEqual(
+                p.evaluate("document.documentElement.scrollWidth"), 390
+            )
+            p.get_by_text("Preview study changes", exact=True).click()
+            p.get_by_text("Preview study plan", exact=True).click()
+            p.get_by_text("Use this plan", exact=True).click()
+            expect(p.get_by_text("Rolling roadmap", exact=True)).to_be_visible()
+            browser.close()
+        self.assertEqual(CoachingActivity.objects.get().progress, "Missed")
+        self.assertFalse(u.attempt_set.exists())

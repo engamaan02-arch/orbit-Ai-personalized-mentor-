@@ -13,11 +13,14 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from . import planner
+from .coaching import change
 from .models import (
     AcademicSource,
+    CoachingActivity,
     DailyAvailability,
     Dependency,
     DiagnosticPolicy,
+    Enrollment,
     MasteryPolicy,
     Mistake,
     PlannedWork,
@@ -34,6 +37,12 @@ from .views import issue_check
 def inputs(user, mode):
     """Detect invalidation without replaying learning history on page reads."""
     queries = [
+        Enrollment.objects.filter(user=user, workspace=mode).values_list(
+            "pk", "revision"
+        ),
+        CoachingActivity.objects.filter(
+            enrollment__user=user, enrollment__workspace=mode
+        ).values_list("pk", "revision"),
         PlanningPreferences.objects.filter(user=user).values_list(),
         PlannedWork.objects.filter(user=user, workspace=mode).values_list(
             "pk", "status", "changed", "locked", "attempt_id", "reported_minutes"
@@ -311,6 +320,36 @@ def action(request, pk):
             return HttpResponse("Enter study minutes.", status=400)
         if not 0 <= minutes <= 1440:
             return HttpResponse(status=400)
+        if row.get("coaching"):
+            activity = (
+                CoachingActivity.objects.select_for_update()
+                .filter(
+                    pk=row["coaching"],
+                    enrollment__user=request.user,
+                    enrollment__workspace=record.workspace,
+                    enrollment__active=True,
+                    cancelled=False,
+                )
+                .first()
+            )
+            if (
+                not activity
+                or activity.revision != row["revision"]
+                or activity.done != row["offset"]
+            ):
+                return HttpResponse(
+                    "Coaching changed. Stop this activity and preview again.",
+                    status=409,
+                )
+            done = activity.done + row["minutes"]
+            change(
+                activity,
+                request.user,
+                "Student planner completion",
+                progress="Completed" if done == activity.minutes else "Partial",
+                done=done,
+                caught_up=activity.kind != "Homework",
+            )
         work.reported_minutes = minutes
         work.status = "Completed"
     elif command == "start" and state == "Planned":
@@ -320,6 +359,7 @@ def action(request, pk):
         task = next((r for r in today["rows"] if r.get("key") == key), None)
         if (
             not task
+            or task.get("revision") != row.get("revision")
             or live["policy"] != record.policy
             or live["mastery_policy"] != record.snapshot["mastery_policy"]
             or live["syllabus"] != record.snapshot["syllabus"]

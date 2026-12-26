@@ -45,3 +45,11 @@ Four additive tables with no personal data migration, seed operation or alterati
 |PlannedWork|Unique index on user, workspace and requirement key. Lock, activity status, reported minutes, event trail, change timestamp and nullable unique Attempt link|
 
 User-owned records follow existing account deletion and personal export scope. The planner references canonical attempts and evidence IDs. It stores no question answer key. A graded outcome remains on the linked Attempt. The migration adds four content types and 16 standard permissions on a normally initialized installation. The [controlled upgrade](DEPLOYMENT.md) passed for personal SQLite in Phase 4A.1.
+
+## 0011_coaching · isolated only
+
+- Enrollment belongs to a user, unique by user, workspace, provider and batch. Includes category, subject list, date bounds, reference, active flag, catch-up preference and revision.
+- CoachingActivity is unique by enrollment and external occurrence ID with an enrollment/start index. Stores aware start and end, estimate, source, revision, cancellation, progress, effort offset, cycle, self-reported score context and versioned mapping metadata. The review_coaching_mapping permission is separate.
+- CoachingLog records actor, enrollment, timestamp, action and JSON details indexed by enrollment and descending creation. Schedule changes preserve previous and new metadata. Student account deletion cascades through enrollments. Actor deletion on unrelated reviews clears the actor reference.
+
+Three new tables only. No alterations to legacy models, no data population. Owner export includes all three datasets.

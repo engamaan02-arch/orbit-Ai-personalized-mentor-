@@ -2,10 +2,17 @@ from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
+from study import coaching_views as coach
 from study import diagnostic_views, map_views, planner_views
 from study import views as v
 
 urlpatterns = [
+    path("coaching/", coach.overview, name="coaching"),
+    path("coaching/course/", coach.course),
+    path("coaching/course/<int:pk>/", coach.course),
+    path("coaching/schedule/<int:pk>/", coach.schedule),
+    path("coaching/schedule/<int:pk>/<int:item>/", coach.schedule),
+    path("coaching/activity/<int:pk>/", coach.update),
     path("planner/", planner_views.home, name="planner"),
     path("planner/availability/", planner_views.override),
     path("planner/settings/", planner_views.settings_page),
