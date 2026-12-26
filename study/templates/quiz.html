@@ -1,10 +1,17 @@
 {% extends "base.html" %}{% load static %}{% load academic %}{% block body %}
-<section class="compact"><small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · {{ a.question.purpose }} · 1 of 1</small>
+<section class="compact"><small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · {{ a.question.purpose }}{% if not item %} · 1 of 1{% endif %}</small>
+{% if item %}<p>Stage {{ item.stage }}/3 · {{ item.session.title }}<br>Question {{ b.used }} of up to {{ b.limit }} · <span data-seconds="{{ b.seconds }}">{{ b.seconds }}s</span> left in stage</p>
+<progress max="{{ b.limit }}" value="{{ b.used }}"></progress>
+{% endif %}
 {% if a.question.purpose == "Guided" %}<p>{{ a.question.concept.task }} Use your notes. This check is for practice only.</p>{% endif %}
 <h1>{{ a.question.stem|academic }}</h1>{% include "diagram.html" with q=a.question %}
 <form method="post" id="quiz">{% csrf_token %}<input type="hidden" name="revision" value="{{ a.revision }}">
 {% for option in a.displayed_options %}<label class="option"><input type="radio" name="answer" value="{{ forloop.counter0 }}" {% if a.displayed_answer == forloop.counter0 %}checked{% endif %}>{{ option|academic }}</label>{% endfor %}
 <button class="plain" type="button" id="clear">Clear response</button>
-<p><label>Confidence (optional)<select name="confidence"><option value="">Choose confidence</option>{% for value,label in levels %}<option {% if value == a.confidence %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label></p>
-<button id="submitAnswer">Submit answer</button> <output aria-live="polite">Ready</output> <button type="button" class="plain" hidden id="retry">Retry save</button> <a id="compare" href="{{ request.path }}" target="_blank" rel="noopener" hidden>Compare saved version in a new tab</a></form></section>
+<p><label>Confidence (optional)<select name="confidence"><option value="">Choose confidence</option>{% for value,label in levels %}<option value="{{ value }}" {% if value == a.confidence %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label></p>
+<button id="submitAnswer">Submit answer</button> <output aria-live="polite">Ready</output> <button type="button" class="plain" hidden id="retry">Retry save</button> <a id="compare" href="{{ request.path }}" target="_blank" rel="noopener" hidden>Compare saved version in a new tab</a>
+{% if item %}<div class="row"><button class="plain" name="action" value="skip">Skip</button>
+<button class="plain" name="action" value="unknown">I don’t know</button>
+<button class="plain" name="action" value="pause">Save &amp; pause</button></div>
+<p>Finish this question at your pace. The time budget limits new questions. Solutions unlock after the diagnostic.</p>{% endif %}</form></section>
 <script defer src="{% static 'quiz.js' %}"></script>{% endblock %}

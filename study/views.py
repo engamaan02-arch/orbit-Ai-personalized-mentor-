@@ -8,9 +8,18 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.timezone import localdate
 from django.views.decorators.http import require_POST
 
+from . import diagnostics as dx
 from .content import MODES
 from .engine import grade, queue
-from .models import Attempt, DailyAvailability, Mistake, Mock, Profile
+from .models import (
+    Attempt,
+    DailyAvailability,
+    DiagnosticItem,
+    DiagnosticSession,
+    Mistake,
+    Mock,
+    Profile,
+)
 
 
 @transaction.atomic
@@ -20,6 +29,8 @@ def edit(request, kind, pk=None):
     if model == Profile:
         instance = Profile.objects.filter(user=request.user).first()
     if model == Mistake:
+        if request.user.diagnostics.filter(ended=None).exists():
+            return redirect("diagnostics")
         instance = get_object_or_404(Mistake, origin__user=request.user, pk=pk)
     Form = forms.modelform_factory(
         model,
@@ -58,7 +69,10 @@ def workspace(request):
     mode = request.POST.get("workspace")
     if mode not in MODES:
         return HttpResponse(status=400)
-    if request.user.attempt_set.filter(submitted=None).exists():
+    if (
+        request.user.attempt_set.filter(submitted=None).exists()
+        or request.user.diagnostics.filter(ended=None).exists()
+    ):
         messages.warning(
             request, "Finish the active check before switching workspaces."
         )
@@ -71,6 +85,8 @@ def home(request, page="Today"):
     user = request.user
     if not hasattr(user, "profile"):
         return redirect("/settings/")
+    if user.diagnostics.filter(ended=None).exists():
+        return redirect("diagnostics")
     mode = request.session.get("workspace", "Demo")
     active = user.attempt_set.filter(submitted=None).select_related("question").first()
     if active:
@@ -81,7 +97,9 @@ def home(request, page="Today"):
         .select_related("question__concept")
         .order_by("-submitted")
     )
-    done = history.exclude(submitted=None)
+    done = history.exclude(submitted=None).exclude(
+        invalid=True, diagnostic_item__original__discarded=True
+    )
     issues = (
         Mistake.objects.filter(origin__user=user, origin__workspace=mode)
         .select_related("origin__question__concept", "origin__effective")
@@ -96,7 +114,9 @@ def home(request, page="Today"):
     if minutes is None:
         minutes = user.profile.minutes
     today = list(
-        user.attempt_set.filter(submitted__date=localdate()).select_related("question")
+        user.attempt_set.filter(submitted__date=localdate())
+        .exclude(invalid=True, diagnostic_item__original__discarded=True)
+        .select_related("question")
     )
     used = sum(5 if a.question.purpose == "Retest" else 2 for a in today)
     capacity = max(0, minutes * 4 // 5 - used)
@@ -155,6 +175,8 @@ def start(request, code):
     u = request.user
     if not hasattr(u, "profile"):
         return redirect("/settings/")
+    if u.diagnostics.filter(ended=None).exists():
+        return redirect("diagnostics")
     active = u.attempt_set.filter(submitted=None).first()
     if active:
         return redirect("quiz", active.pk)
@@ -224,6 +246,26 @@ def quiz(request, pk):
     if not a.submitted and request.session.get("workspace", "Demo") != a.workspace:
         request.session["workspace"] = a.workspace
     saving = request.POST.get("action") == "save"
+    item = DiagnosticItem.objects.filter(attempt=a).first()
+    if item:
+        s = DiagnosticSession.objects.select_for_update().get(pk=item.session_id)
+        item.session = s
+        item.attempt = a
+        if not s.ended and (a.submitted or s.state != "Running"):
+            return (
+                HttpResponse(status=409)
+                if saving
+                else redirect("diagnostic_session", s.pk)
+            )
+        if not a.submitted and not dx.eligible_delivery(item):
+            dx.discard(item)
+            dx.stop(s, "Question eligibility changed. Unsubmitted response excluded.")
+            dx.finish(s, "Partial")
+            return (
+                HttpResponse(status=409)
+                if saving
+                else redirect("diagnostic_session", s.pk)
+            )
     if a.submitted:
         if saving:
             return HttpResponse(status=409)
@@ -232,6 +274,7 @@ def quiz(request, pk):
             "result.html",
             dict(
                 a=a,
+                item=item,
                 row=result_row(request.user, a),
             ),
         )
@@ -242,29 +285,64 @@ def quiz(request, pk):
         data = form.cleaned_data
         if a.revision != data["revision"]:
             return HttpResponse("A newer response exists. Reload the quiz.", status=409)
+        previous = a.answer
+        action = request.POST.get("action")
         a.answer = (
             a.option_order[data["answer"]] if data["answer"] is not None else None
         )
         a.confidence = data["confidence"]
         a.revision += 1
+        if item:
+            if action in ("skip", "unknown"):
+                a.answer = None
+                a.confidence = "I don't know" if action == "unknown" else ""
+            if previous is not None and a.answer != previous:
+                item.changes += 1
+                item.save(update_fields=["changes"])
+            if action == "pause":
+                a.save()
+                dx.pause(s, item)
+                return redirect("diagnostic_session", s.pk)
         if saving:
             a.save()
             return JsonResponse({"revision": a.revision})
+        if item:
+            grade(a, merge=dx.open_issue(a), review_days=s.config["review_days"])
+            dx.record(item, a)
+            return redirect("diagnostic_session", s.pk)
         grade(a)
         return redirect("quiz", pk)
     return render(
         request,
         "quiz.html",
-        dict(a=a, levels=ResponseForm.base_fields["confidence"].choices),
+        dict(
+            a=a,
+            item=item,
+            b=dx.budget(s, dx.sequence(s)) if item else None,
+            levels=[
+                ("Guess", "Guessed"),
+                ("Unsure", "Unsure"),
+                ("Partially confident", "Fairly confident"),
+                ("Fully confident", "Very confident"),
+            ]
+            if item
+            else ResponseForm.base_fields["confidence"].choices,
+        ),
     )
 
 
 def export(request):
     u = request.user
+    if u.diagnostics.filter(ended=None).exists():
+        return HttpResponse(
+            "Finish or end the diagnostic first to release results.", status=409
+        )
     data = {
         name: list(q.values())
         for name, q in dict(
             profile=Profile.objects.filter(user=u),
+            diagnostics=u.diagnostics.all(),
+            diagnostic_items=DiagnosticItem.objects.filter(session__user=u),
             attempts=u.attempt_set.all(),
             mistakes=Mistake.objects.filter(origin__user=u),
             mocks=u.mock_set.all(),

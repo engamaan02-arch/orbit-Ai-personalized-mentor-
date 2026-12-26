@@ -114,6 +114,13 @@ def rehearsal():
 
     before = snapshot()
     executor = MigrationExecutor(connection)
+    version6 = [("study", "0006_knowledge_graph"), version4[1]]
+    executor.migrate(version6)
+    assert before == snapshot()
+    db = executor.loader.project_state(version6).apps
+    db.get_model("study", "Profile").objects.create(user_id=user.pk, name="Fixture")
+    before = snapshot()
+    executor = MigrationExecutor(connection)
     executor.migrate(executor.loader.graph.leaf_nodes())
     assert before == snapshot()
     assert connection.cursor().execute("PRAGMA foreign_key_check").fetchall() == []

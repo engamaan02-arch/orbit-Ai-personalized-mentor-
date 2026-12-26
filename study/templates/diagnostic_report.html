@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block body %}
+<a href="/diagnostics/">← Diagnostics</a>
+<h1>Diagnostic report</h1>
+{% if s.outdated %}<p role="status">A grade was reviewed. The original snapshot may contain outdated findings.</p>{% endif %}
+{% if archive %}<p>Original snapshot · <a href="?">See current grades</a></p>{% else %}<a href="?snapshot=1">See original snapshot</a>{% endif %}
+<section class="focus"><small>{{ s.workspace }} · {{ s.state }} · {{ s.ended|date:"j M Y" }} · {{ s.config.version }}</small>
+<h2>{% if data.independent %}{{ data.correct }} of {{ data.independent }} independent answers correct{% else %}No independent answers{% endif %}</h2>
+<p>{{ data.attempted }} answered · {{ data.assisted }} assisted · {{ data.outcomes.Skipped }} skipped · {{ data.outcomes.Unknown }} explicitly unknown · {{ data.excluded|length }} excluded</p>
+<p>{{ data.findings|length }} of {{ data.scope }} objectives sampled. {% if s.workspace == "Demo" %}Unverified demo only.{% else %}{{ s.syllabus }} · Reviewed objectives only.{% endif %} This sample cannot establish exam readiness.</p>
+{% if not data.findings %}<p>No usable responses. Check eligible inventory or try a separate workspace.</p>{% endif %}</section>
+<h2>Subject coverage</h2>
+{% for subject in data.subjects %}<div class="row"><div><h3>{{ subject.name }}</h3>{{ subject.sampled }}/{{ subject.total }} objectives sampled · {{ subject.assessed }} independently assessed</div><span>{% if subject.independent %}{{ subject.correct }}/{{ subject.independent }} independent{% else %}Not assessed independently{% endif %}</span></div>{% endfor %}
+<h2>What the evidence suggests</h2>
+<p>{{ data.strengths|length }} observed strengths · {{ data.weak|length }} with independent errors · {{ data.confirmed|length }} confirmed difficulties</p>
+{% for code,f in data.findings.items %}<section><small>{{ f.subject }} · {{ f.state }}</small><h2>{{ f.name }}</h2>
+<p>{{ f.positive|length }} correct and {{ f.negative|length }} incorrect across {{ f.families }} independent families · {% if f.confirmation %}Independent confirmation attempted{% else %}Confirmation pending{% endif %}</p>
+{% for reason in f.reasons %}<p>{{ reason }}</p>{% endfor %}
+{% for p in f.probes %}<p>Prerequisite check · {{ p.name }} · {{ p.result }}. Review the foundation if needed and recheck {{ p.original }}. A dependency alone cannot establish a cause.</p>{% endfor %}
+{% if not archive and s.state != "Cancelled" %}<p><strong>Next step</strong> · {{ f.action }}</p>{% endif %}
+<details><summary>Why this finding?</summary>
+{% for r in f.responses %}<p><a href="{% url 'quiz' r.id %}">Stage {{ r.stage }} · {{ r.result }} · View current result</a><br>
+{{ r.date|slice:":10" }} · {{ r.family }} · {{ r.confidence|default:"Confidence omitted" }} · {{ r.independent|yesno:"Independent,Excluded from independent accuracy" }} · {{ r.seconds }} s · {{ r.changes }} saved changes<br>
+{{ r.reason }}<br>Selection signals · {{ r.signals|join:", " }}{% if r.reported %}<br>Student-reported cause · {{ r.reported }}{% endif %}</p>{% endfor %}</details></section>{% endfor %}
+{% if actions %}<h2>Current corrective work</h2>
+{% for row in actions %}<section><h3>{{ row.concept.name }}</h3><p>{{ row.reason }}</p>{% include "action.html" %}</section>{% endfor %}
+{% elif switch %}<p>Switch to {{ s.workspace }} on Today for matching corrective work.</p>{% endif %}
+<details><summary>Unassessed in this sample · {{ data.unknown|length }}</summary>
+<ul>{% for code,name in data.unknown.items %}<li>{{ name }}</li>{% endfor %}</ul></details>
+<h2>Limits and stopping reasons</h2>
+{% for stop in data.stops %}<p>{{ stop.name }} · {{ stop.reason }}</p>{% endfor %}
+{% for gap in data.gaps %}<p>{{ gap }}</p>{% endfor %}
+<p>Fresh families are required for further independent checks. Review your own notes if inventory is exhausted.</p>
+<p><a href="/map/">Knowledge map</a> · <a href="/review/">Mistake notebook</a> · <a href="/practice/">Practice</a> · <a href="/">Switch workspace</a></p>
+{% endblock %}

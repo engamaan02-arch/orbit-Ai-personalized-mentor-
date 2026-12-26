@@ -5,11 +5,11 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |---|---|---|---|
 |F01|Private login, session, profile|Tested|Local account and basic profile|
 |F02|Exam configuration, syllabus hierarchy, prerequisites|In progress|Versioned 2026 unit map, internal topic groups, candidate prerequisites and comparison. Official 2027 verification pending|
-|F03|Three-day diagnostic|In progress|Short demo check and resume|
+|F03|Three-stage diagnostic|Tested|Resumable baseline, investigation and confirmation using isolated fixtures. Academic acceptance pending|
 |F04|Baseline, goals and deadline|In progress|Target and external scores|
 |F05|Daily and weekly planning|In progress|Date-specific capacity, reset and next action|
 |F06|Workspace and YouTube|Not started|Needs approved resources|
-|F07|Timed assessment runner|In progress|Untimed autosave, shuffle, retry and conflicts tested in Chrome|
+|F07|Timed assessment runner|In progress|Autosave, shuffle, retry, conflict handling and diagnostic time budgets. Full timed exam pending|
 |F08|Adaptive selection and independent mocks|In progress|Workspace isolation, approved pools, family exclusions and reservation tested. Full mock assembly pending|
 |F09|Mistake bank and corrective work|In progress|Issue-specific history, recurrence and delayed outcomes tested|
 |F10|Knowledge profile and revision|In progress|Knowledge Map, independent and guided counts, open issues and due queue|
@@ -67,3 +67,16 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |Personal 0006 upgrade|Tested|Phase 3B.1 restore, rehearsal and local migration verified|
 |Review notes and dispute filtering|Tested|Django admin History, staff evidence and candidate dispute checks|
 |Academic pilot|Blocked|No approved questions or resources. See ACADEMIC_VALIDATION.md|
+
+## Phase 3C
+
+|Capability|Status|Evidence and boundary|
+|---|---|---|
+|Preparation inputs and editable confidence|Tested|Self-report affects priority only|
+|Three-stage diagnostic and pause/resume|Tested|Synthetic reviewed cases and separate Chrome Demo runs|
+|Adaptive rank, family exclusions and reviewed probes|Tested|Direct prerequisites only, maximum one hop|
+|Evidence, snapshots, correction replay and map|Tested|Live effective grades and preserved history|
+|Staff policy, inventory and selection logs|Tested|Academic gate off by default|
+|First three-subject inventory|Blocked|Nine AI drafts awaiting rights and academic review|
+|Personal 0007 upgrade|Not started|Disposable migration rehearsal passed, authorization required|
+|Advanced mastery and retention|Deferred|Phase 3D|

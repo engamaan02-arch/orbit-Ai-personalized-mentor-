@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load academic %}{% block body %}
-<section class="compact"><small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · {{ a.question.purpose }}</small><h1>{% if a.invalid %}Invalidated{% else %}{{ a.correct|yesno:"Correct,Incorrect,Skipped" }}{% endif %}</h1>
+{% if item %}<a href="{% url 'diagnostic_session' item.session_id %}">← Diagnostic report</a>{% endif %}<section class="compact"><small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · {{ a.question.purpose }}</small><h1>{% if a.invalid %}Invalidated{% else %}{{ a.correct|yesno:"Correct,Incorrect,Skipped" }}{% endif %}</h1>
 <h3>{{ a.question.stem|academic }}</h3>{% include "diagram.html" with q=a.question %}<p>Your answer · {{ a.selected|academic }} · {{ a.confidence }}</p>
 <ol type="A">{% for option in a.displayed_options %}<li>{{ option|academic }}{% if a.displayed_answer == forloop.counter0 %} · Selected{% endif %}</li>{% endfor %}</ol>
 {% if not a.invalid %}<strong>Correct answer · {{ a.solution|academic }}</strong><p>{{ a.current.explanation|academic }}</p>{% endif %}

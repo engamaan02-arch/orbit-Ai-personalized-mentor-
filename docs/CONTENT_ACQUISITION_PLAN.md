@@ -9,3 +9,7 @@ Limit initial scope to ohm (simple resistor calculation), mole (mass to amount c
 5. The CSV is a review handoff template. There is no resource bulk loader. For approved URLs only, staff may add the link to a reviewed placement. Do not publish private links or unapproved material. Recheck links and permissions before use.
 
 A pilot can cover only the verified slice. It cannot establish readiness for the whole examination.
+
+## Phase 3C diagnostic adjustment
+
+The [diagnostic matrix](DIAGNOSTIC_CONTENT_REQUIREMENTS.md) supersedes the two-diagnostic estimate above for the adaptive pilot. Acquire **three** independent diagnostic families per P0 concept, plus one guided, two corrective retests and one retention family each. That makes **21** distinct items for the three full corrective paths, including the nine diagnostic items. Conditional foundation probes and repeat runs need additional inventory. The nine AI drafts in examples do not reduce the verified deficit. No content rights or academic review were inferred.

@@ -16,6 +16,9 @@
 {{ profile.families }} independent families · {{ profile.inventory }} fresh families · {{ profile.approved }} fresh Reviewed
 <p>Guided · {% if profile.guided %}{{ profile.assisted_correct }}/{{ profile.guided }}{% else %}No responses{% endif %}<br>Retest · {{ profile.retest }}<br>Delayed · {{ profile.retained }} passed of {{ profile.retention }}<br>Next check · {{ profile.next_check|default:"Unscheduled" }}</p>
 </section></div>
+{% if profile.finding %}<section><small>Latest diagnostic · {{ profile.finding.state }}</small><p>{{ profile.finding.action }} {{ profile.finding.confirmation|yesno:"Independent confirmation attempted,Confirmation pending" }}.</p>
+{% for probe in profile.finding.probes %}<p>Foundation check · {{ probe.name }} · {{ probe.result }}</p>{% endfor %}
+<a href="{% url 'diagnostic_session' diagnostic.session %}">Review supporting evidence →</a></section>{% endif %}
 <section><h3>Concept connections</h3><p>Arrows point from a foundation to its application. Only reviewed required links guide investigations.</p>
 {% for e in links %}<div class="row"><div><small>{{ e.kind }} · {{ e.review }}</small><p>{% if e.direction == "Outgoing" %}This concept → {% endif %}<a href="{% url 'objective' version.pk e.other %}">{{ e.name }}</a>{% if e.direction == "Incoming" %} → This concept{% endif %}</p>{{ e.rationale }}</div></div>{% empty %}<p>No dependencies recorded.</p>{% endfor %}</section>
 <section><h3>Recent assessments</h3>

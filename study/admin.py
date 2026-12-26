@@ -15,6 +15,9 @@ from .models import (
     Concept,
     Correction,
     Dependency,
+    DiagnosticItem,
+    DiagnosticPolicy,
+    DiagnosticSession,
     GradeChange,
     ImportBatch,
     Question,
@@ -393,3 +396,66 @@ class Relationships(ReviewAdmin):
     )
     list_filter = (Disputes, "version", "review", "kind")
     autocomplete_fields = ("source", "target", "version")
+
+
+@admin.register(DiagnosticPolicy)
+class Policies(ReadOnly):
+    change_list_template = "admin/diagnostic_policies.html"
+
+    def changelist_view(self, request, extra_context=None):
+        from .diagnostics import readiness
+
+        ctx = extra_context or {}
+        if request.user.has_perms(
+            [
+                "study.view_question",
+                "study.view_diagnosticpolicy",
+                "study.view_syllabusnode",
+            ]
+        ):
+            ctx["inventory"] = readiness()
+        return super().changelist_view(request, ctx)
+
+    list_display = ("version", "academic_ready", "created", "coverage")
+
+    def has_add_permission(self, request):
+        return request.user.has_perm("study.add_diagnosticpolicy")
+
+    @admin.display(description="Inventory")
+    def coverage(self, obj):
+        return format_html(
+            '<a href="{}">Check approved families</a>', reverse("admin:bank_coverage")
+        )
+
+
+@admin.register(DiagnosticSession)
+class Diagnostics(ReadOnly):
+    list_display = (
+        "id",
+        "user",
+        "workspace",
+        "stage",
+        "state",
+        "started",
+        "outdated",
+        "items",
+    )
+    list_filter = ("workspace", "state", "stage", "outdated")
+    search_fields = ("user__username",)
+    list_select_related = ("user",)
+
+    @admin.display(description="Evidence")
+    def items(self, obj):
+        return format_html(
+            '<a href="{}?session__id__exact={}">Selection log</a>',
+            reverse("admin:study_diagnosticitem_changelist"),
+            obj.pk,
+        )
+
+
+@admin.register(DiagnosticItem)
+class Selections(ReadOnly):
+    list_display = ("session", "position", "stage", "attempt", "seconds", "changes")
+    list_select_related = ("session", "attempt")
+    list_filter = ("stage",)
+    search_fields = ("attempt__question__code", "session__user__username")

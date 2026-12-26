@@ -18,3 +18,11 @@ Data export includes attempts, option orders, targets, legacy and recurrence lin
 ## Phase 3B · study 0006_knowledge_graph
 
 SyllabusVersion uses a stable slug PK, exam and exam year, document metadata, review dates, reviewer, state and optional import digest/operator. SyllabusNode holds a version-scoped slug, source locator, parent FK, level, subject, class and branch, optional resource, review and activity state. Only leaf placements link the existing Concept PK. One stable ID may have multiple placements. Dependency holds version and directed Concept FKs, typed uniqueness, a self-link check, priority, rationale and review. New models have creation/update timestamps. Indexes cover version/level/subject and version/kind/review. Question.prerequisites adds a join table alongside secondary. Existing attempt, question and grade rows require no backfill. SyllabusVersion source metadata describes the syllabus document. AcademicSource continues to control question rights.
+
+## study.0007_diagnostics
+
+- Profile gains optional exam year, three confidence choices, studied chapters, coaching status and priorities. Previous scores and experience use the existing background field. Mock remains separate. Attempt confidence adds Unsure.
+- DiagnosticPolicy has a unique version, validated rule JSON, academic gate and creation time. Staff add new versions. A built-in disabled policy works on empty databases.
+- DiagnosticSession belongs to a user and optionally protects a SyllabusVersion. One unfinished program per user is enforced by a conditional unique constraint. Workspace and start time are indexed with the user. It stores effective settings, reviewed scope, state, stage, timestamps, revision, stops, close-time report and stale flag.
+- DiagnosticItem is unique by session and position and one-to-one with Attempt. It stores the stage, reason codes, mapping context, original response snapshot, clock, elapsed seconds and observed answer changes. The delivered question, display order, current grade, issue and correction audit remain on existing relations. Owner deletion cascades through session and item data.
+- There is no import, approval, data backfill or reseed operation in 0007. See the [controlled upgrade](DEPLOYMENT.md).

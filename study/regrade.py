@@ -10,7 +10,14 @@ from django.db.models import Q
 from django.utils.timezone import localdate, now
 
 from .content import clone, event, gate, reviewer
-from .models import Attempt, Correction, GradeChange, Mistake, Question
+from .models import (
+    Attempt,
+    Correction,
+    DiagnosticSession,
+    GradeChange,
+    Mistake,
+    Question,
+)
 from .validation import digest
 
 
@@ -62,6 +69,12 @@ def reconcile(a):
     issue = Mistake.objects.filter(origin=a).first()
     active_parent = a.target if a.target_id and a.target.status != "Withdrawn" else None
     if a.correct is False:
+        if hasattr(a, "diagnostic_item"):
+            from .diagnostics import open_issue
+
+            active_parent = open_issue(a)
+            if issue:
+                issue.recurrence_of = active_parent
         if not issue:
             Mistake.objects.create(
                 origin=a,
@@ -72,7 +85,7 @@ def reconcile(a):
             issue.status = (
                 "Linked miss" if issue.recurrence_of_id else "Correction assigned"
             )
-            issue.save(update_fields=["status"])
+            issue.save(update_fields=["status", "recurrence_of"])
     elif issue:
         issue.status = "Withdrawn"
         issue.save(update_fields=["status"])
@@ -81,7 +94,11 @@ def reconcile(a):
             origin__correct=False, origin__invalid=False
         ).order_by("origin__submitted"):
             miss.recurrence_of = None
-            miss.status = "Correction assigned"
+            if hasattr(miss.origin, "diagnostic_item"):
+                from .diagnostics import open_issue
+
+                miss.recurrence_of = open_issue(miss.origin)
+            miss.status = "Linked miss" if miss.recurrence_of else "Correction assigned"
             miss.save(update_fields=["recurrence_of", "status"])
     if a.target_id and a.target.status != "Withdrawn":
         parent = a.target
@@ -160,7 +177,12 @@ def correct(pk, user, key, reason, explanation, token, confirmed=False):
         a.effective = replacement
         a.correct = None if a.invalid or a.answer is None else a.answer == key
         a.independent = not a.invalid and a.independent
-        days = settings.REVIEW_DAYS * (2 if a.question.purpose == "Retention" else 1)
+        interval = (
+            a.diagnostic_item.session.config["review_days"]
+            if hasattr(a, "diagnostic_item")
+            else settings.REVIEW_DAYS
+        )
+        days = interval * (2 if a.question.purpose == "Retention" else 1)
         a.due = (
             localdate(a.submitted) + timedelta(days=days)
             if a.correct and a.independent
@@ -172,4 +194,7 @@ def correct(pk, user, key, reason, explanation, token, confirmed=False):
         GradeChange.objects.create(
             operation=op, attempt=a, before=before, after=snapshot(a)
         )
+    DiagnosticSession.objects.filter(
+        ended__isnull=False, items__attempt_id__in=[r["pk"] for r in rows]
+    ).update(outdated=True)
     return op

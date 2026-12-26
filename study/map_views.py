@@ -3,8 +3,9 @@ from django.core import signing
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.http import Http404
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .diagnostic_report import current
 from .engine import queue
 from .graph import Graph, compare
 from .knowledge import Tree, context, profiles, supply
@@ -13,6 +14,8 @@ from .syllabus import LIMIT, load, parse
 
 
 def knowledge(request, version=None, code=None):
+    if request.user.diagnostics.filter(ended=None).exists():
+        return redirect("diagnostics")
     versions = SyllabusVersion.objects.filter(
         state__in=["Provisional", "Official"]
     ).order_by("-year", "-created")
@@ -20,11 +23,15 @@ def knowledge(request, version=None, code=None):
     v = get_object_or_404(versions, pk=selected) if selected else versions.first()
     mode = request.session.get("workspace", "Demo")
     ctx = dict(page="Knowledge map", versions=versions, version=v, mode=mode)
+    diagnostic = current(request.user, mode, v)
+    ctx.update(diagnostic=diagnostic)
     if not v:
         return render(request, "map/index.html", ctx)
     tree = Tree(v)
     rows = queue(request.user, mode)
     data = profiles(tree, request.user, mode, queue_rows=rows)
+    for k, p in data.items():
+        p["finding"] = diagnostic.get("findings", {}).get(k)
     if code:
         if code not in data:
             raise Http404

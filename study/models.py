@@ -6,12 +6,31 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models as m
 from django.utils.timezone import localdate
 
+from .diagnostic_policy import defaults, validate_rules
+
 
 def choices(words):
     return [(w, w) for w in words.split("|")]
 
 
 class Profile(m.Model):
+    exam_year = m.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(2000), MaxValueValidator(2100)],
+    )
+    physics_confidence = m.CharField(
+        max_length=12, blank=True, choices=choices("Low|Moderate|High")
+    )
+    chemistry_confidence = m.CharField(
+        max_length=12, blank=True, choices=choices("Low|Moderate|High")
+    )
+    biology_confidence = m.CharField(
+        max_length=12, blank=True, choices=choices("Low|Moderate|High")
+    )
+    studied = m.CharField("Previously studied chapters", max_length=500, blank=True)
+    coaching = m.CharField("Coaching status", max_length=150, blank=True)
+    priorities = m.CharField("Preparation priorities", max_length=400, blank=True)
     user = m.OneToOneField(User, on_delete=m.CASCADE)
     name = m.CharField(max_length=60)
     language = m.CharField(
@@ -26,7 +45,8 @@ class Profile(m.Model):
     routine = m.TextField("Coaching, rest and commitments", blank=True)
     preferences = m.TextField("Resources, teachers and study methods", blank=True)
     background = m.TextField(
-        "Previous attempts, syllabus coverage, strengths and gaps", blank=True
+        "Previous NEET scores, exam experience, preparation history, strengths and gaps",
+        blank=True,
     )
 
 
@@ -248,7 +268,9 @@ class Attempt(m.Model):
     confidence = m.CharField(
         max_length=30,
         blank=True,
-        choices=choices("Fully confident|Partially confident|Guess|I don't know"),
+        choices=choices(
+            "Fully confident|Partially confident|Unsure|Guess|I don't know"
+        ),
     )
     revision = m.PositiveIntegerField(default=0)
     correct = m.BooleanField(null=True)
@@ -583,3 +605,81 @@ class Dependency(Dated):
             SyllabusVersion.objects.select_for_update().get(pk=self.version_id)
             self.full_clean()
             super().save(*args, **kwargs)
+
+
+class DiagnosticPolicy(m.Model):
+    version = m.SlugField(unique=True)
+    rules = m.JSONField(default=defaults, validators=[validate_rules])
+    academic_ready = m.BooleanField(
+        default=False,
+        help_text="Enable Reviewed diagnostics only after academic sign-off. All content and mapping checks still apply.",
+    )
+    created = m.DateTimeField(auto_now_add=True)
+
+    def clean(self):
+        if self.version == "pilot-1":
+            raise ValidationError("The built-in pilot-1 identifier is reserved.")
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            raise ValidationError("Create a new policy version.")
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.version
+
+
+class DiagnosticSession(m.Model):
+    user = m.ForeignKey(User, on_delete=m.CASCADE, related_name="diagnostics")
+    workspace = m.CharField(max_length=12, choices=choices("Demo|Reviewed"))
+    syllabus = m.ForeignKey(SyllabusVersion, null=True, on_delete=m.PROTECT)
+    config = m.JSONField()
+    stage = m.PositiveSmallIntegerField(default=1)
+    state = m.CharField(max_length=12, default="Running")
+    stops = m.JSONField(default=list)
+    started = m.DateTimeField(auto_now_add=True)
+    paused = m.DateTimeField(null=True)
+    ended = m.DateTimeField(null=True)
+    snapshot = m.JSONField(default=dict)
+    outdated = m.BooleanField(default=False)
+    revision = m.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["user"], condition=m.Q(ended=None), name="single_diagnostic"
+            )
+        ]
+        indexes = [m.Index(fields=["user", "workspace", "-started"])]
+
+    @property
+    def title(self):
+        from .diagnostic_policy import STAGES
+
+        return STAGES[self.stage - 1]
+
+    def __str__(self):
+        return f"Diagnostic #{self.pk} · {self.workspace}"
+
+
+class DiagnosticItem(m.Model):
+    session = m.ForeignKey(DiagnosticSession, on_delete=m.CASCADE, related_name="items")
+    attempt = m.OneToOneField(
+        Attempt, on_delete=m.CASCADE, related_name="diagnostic_item"
+    )
+    stage = m.PositiveSmallIntegerField()
+    position = m.PositiveSmallIntegerField()
+    selection = m.JSONField()
+    original = m.JSONField(default=dict)
+    seconds = m.FloatField(default=0)
+    changes = m.PositiveIntegerField(default=0)
+    clock = m.DateTimeField(null=True)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["session", "position"], name="diagnostic_position"
+            )
+        ]
+        ordering = ("position",)

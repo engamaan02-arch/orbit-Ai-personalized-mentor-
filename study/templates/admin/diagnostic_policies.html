@@ -1,0 +1,12 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+{% if inventory %}
+<h2>Current policy · {{ inventory.config.version }} · {{ inventory.config.ready|yesno:"Reviewed mode enabled,Academic sign-off pending" }}</h2>
+<p>{{ inventory.syllabus|default:"No published version" }} · {{ inventory.config.rules.purposes|join:" or " }} · Before exposure, time and similarity checks</p>
+<table>
+<thead><tr><th>Subject</th><th>Baseline goal</th><th>Reviewed objectives</th><th>With inventory</th><th>With 3+ families</th><th>Eligible families</th></tr></thead>
+<tbody>{% for row in inventory.subjects %}<tr><th>{{ row.subject }}</th><td>{{ row.allocation }}</td><td>{{ row.scope }}</td><td>{{ row.covered }}</td><td>{{ row.three }}</td><td>{{ row.families }}</td></tr>{% endfor %}</tbody></table>
+<p>Adding a policy activates it for new sessions. Disabling Reviewed mode also stops outstanding reviewed deliveries. Counts alone cannot establish academic readiness.</p>
+{% endif %}
+{{ block.super }}
+{% endblock %}

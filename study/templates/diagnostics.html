@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block body %}
+<small>Assessment · Private workspace</small><h1>Diagnostics</h1>
+<div class="grid"><section class="focus">
+{% if active %}
+<small>{{ active.workspace }} · {{ active.state }}</small>
+<h2>{{ active.title }}</h2><p>Stage {{ active.stage }} of 3. Your answers are saved. Finish or end this diagnostic to unlock feedback and return to practice.</p>
+<a class="button" href="{% url 'diagnostic_session' active.pk %}">Return to diagnostic</a>
+{% elif other %}<h2>Finish your current check</h2><a href="{% url 'quiz' other.pk %}">Resume check →</a>
+{% else %}<h2>What needs a closer look?</h2>
+<p>Sample three subjects, investigate uncertain answers and check the pattern with fresh questions. Pause between questions or save an unfinished answer.</p>
+<p>Policy {{ policy.version }} · Up to {{ policy.rules.questions|join:" / " }} questions and {{ policy.rules.minutes|join:" / " }} minutes across the three stages. Leave limits blank for defaults or shorten each stage.</p>
+{% if not policy.ready %}<p>Reviewed diagnostics are unavailable until academic sign-off. Demo uses unverified examples in a separate workspace.</p>{% endif %}
+{% endif %}</section>
+<section><small>How it works</small><h3>01 · Broad baseline</h3><p>Check distinct learning objectives.</p>
+<h3>02 · Investigation</h3><p>Explore gaps and reviewed foundations.</p>
+<h3>03 · Confirmation</h3><p>Compare independent evidence. Small samples leave questions open.</p>
+<a href="/settings/">Preparation profile →</a></section></div>
+{% if not active and not other %}<section>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+<div class="grid"><div>{{ form.workspace.as_field_group }}</div><div>{{ form.questions.as_field_group }}{{ form.minutes.as_field_group }}</div></div>
+<button>Start diagnostic</button></form></section>{% endif %}
+<h2>Previous diagnostics</h2>
+{% for s in history %}<div class="row"><div><a href="{% url 'diagnostic_session' s.pk %}">{{ s.workspace }} · {{ s.started|date:"j M Y, H:i" }}</a>{% if s.outdated %} · Grade reviewed{% endif %}</div><span>{{ s.state }}</span></div>{% empty %}<p>No reports yet.</p>{% endfor %}
+{% endblock %}

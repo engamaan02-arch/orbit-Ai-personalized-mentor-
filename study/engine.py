@@ -160,7 +160,7 @@ def queue(user, workspace="Demo"):
     return sorted(rows, key=lambda r: r["priority"])
 
 
-def grade(a):
+def grade(a, *, merge=None, review_days=None):
     """Called within the locked submission transaction. Attempts retain each outcome."""
     if a.submitted:
         return
@@ -173,7 +173,9 @@ def grade(a):
     )
     passed = a.correct and a.independent
     if passed:
-        days = settings.REVIEW_DAYS * (2 if a.question.purpose == "Retention" else 1)
+        days = (settings.REVIEW_DAYS if review_days is None else review_days) * (
+            2 if a.question.purpose == "Retention" else 1
+        )
         a.due = localdate() + timedelta(days=days)
     a.save()
     issue = a.target
@@ -186,6 +188,7 @@ def grade(a):
             issue.status = "Resolved" if passed else "Reopened"
         issue.save(update_fields=["status"])
     if a.correct is False:
+        issue = issue or merge
         Mistake.objects.create(
             origin=a,
             recurrence_of=issue,

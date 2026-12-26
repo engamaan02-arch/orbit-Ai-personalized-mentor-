@@ -78,3 +78,24 @@ These timings include local template and process effects. They do not establish 
 66 Django and four Chrome cases passed with zero failures on isolated databases. New tests cover staff decision notes, disputes, history, student permissions, candidate exclusion and missing supply. Chrome also selected Physics and Not assessed, expanded both hierarchy levels, searched, checked the empty resource state and tested 390px width. Existing repeated-miss tests cover two independent errors, workspace isolation and a missing probe. Regular Django, drift, Ruff lint/format and quiz.js/math.js syntax checks passed. Deployment checks retain W004, W008, W012, W016 and W018 on local HTTP. Reused the previous graph measurements.
 
 The personal backup, temporary restore, migrated rehearsal and personal upgrade passed integrity and foreign key checks. All previous columns and links matched. The personal correction and mock tables had no rows, so populated correction history is covered by synthetic migration tests. The isolated map2 snapshot passed model validation, normalized objective name uniqueness, citation presence and graph checks including alternate required paths.
+
+## Phase 3C · 26 December 2026
+
+Baseline on isolated settings was 66 Django and four Chrome tests. Final runs passed **89 Django** (`python manage.py test`, 9.021 s) and **six Chrome** (`python manage.py test study.browser_checks`, 18.883 s). Total **95 passed, zero failures**. System checks, migration drift, Ruff lint and format, and Node syntax checks for quiz.js and math.js passed. Local runserver is for development only.
+
+- The 23 new Django cases cover profile inputs, policy validation and version freezing, quotas, eligibility, determinism, family and shape exclusion, source revocation, multi-stage transitions, time and count limits, stale saves, pause, cancel, unknown answers, confirmation, missing inventory, probe limits, contraindicating evidence, admin permissions and readiness, correction replay, invalidation, map overlays, later evidence and candidate import. Existing grading and corrective workflow tests remain included.
+- Synthetic reviewed fixture only. The learner samples three subjects, misses twice on a target, receives a reviewed foundation check, then confirms or contradicts the finding. The incorrect path tests one root per affected concept. Changing a key and then invalidating another item removes unsupported conclusions while preserving the original report. This fixture confers no real approval.
+- Two additional Chrome flows. A 390 px viewport verifies onboarding, autosave, refresh, pause/resume, explicit unknown, skip, early finish, report overflow and snapshot access after desktop resize. A 1280 px viewport completes six unverified misses, shows a partial report and three corrective tasks, then opens a fresh retest. A first test assertion called the synchronous ORM inside Playwright's async context. Moving it after browser shutdown resolved the harness error. No physical phone testing.
+- In-memory migration test now includes an explicit 0006 checkpoint with historical fixture profiles, shuffled attempts, availability, mistakes, corrections and grades. Separately used SQLite backup on the disposable graph preview and migrated only its copy. Integrity and FK checks passed. Compared old columns for 23 study/auth tables, preserving 1,342 rows. Initial whole-table equality failed solely because Django added 12 default permissions. No old row was missing or changed. This was not a rehearsal on personal data.
+
+### Selection benchmark
+
+One local `python -m study.diagnostic_benchmark` run, in-memory SQLite with three synthetic subjects and three fresh families per concept. Measured stage-two sequence read, pool and ranking after four deliveries, then report calculation with seven responses. Query capture included. Excludes setup, issuance writes, template rendering, network and concurrent load. Counts are fresh candidates before stage ranking.
+
+|Concepts|Candidates|Selection ms|SQL queries|Report ms|SQL queries|
+|---:|---:|---:|---:|---:|---:|
+|100|296|15.67|9|1.30|1|
+|500|1,496|74.02|9|1.42|1|
+|1,000|2,996|122.25|9|1.52|1|
+
+Full candidate and visible hierarchy reads grow with inventory. Single samples are measurements, not latency targets. Do not use benchmark setup or synthetic review shortcuts outside this in-memory script.

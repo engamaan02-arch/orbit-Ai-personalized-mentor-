@@ -2,10 +2,16 @@ from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
-from study import map_views
+from study import diagnostic_views, map_views
 from study import views as v
 
 urlpatterns = [
+    path("diagnostics/", diagnostic_views.overview, name="diagnostics"),
+    path(
+        "diagnostics/<int:pk>/",
+        diagnostic_views.session_page,
+        name="diagnostic_session",
+    ),
     path("map/", map_views.knowledge, name="knowledge"),
     path("map/<slug:version>/<slug:code>/", map_views.knowledge, name="objective"),
     path("admin/", admin.site.urls),

@@ -1,5 +1,5 @@
 # Local demo limits
-- The pilot is on 0005_content. Older databases need a backup and restore rehearsal before upgrade. The previous server logged a Review error. The route returned HTTP 200 on an isolated copy after upgrade. The original cause was not established.
+- The Phase 3A.1 pilot used 0005_content. Older databases need a backup and restore rehearsal before upgrade. The previous server logged a Review error. The route returned HTTP 200 on an isolated copy after upgrade. The original cause was not established.
 - Local HTTP and debug settings trigger five deployment warnings. Before hosting, configure HTTPS redirection (W008), secure session and CSRF cookies (W012, W016), disable debug (W018) and enable HSTS (W004) after verifying HTTPS. Use a production server and follow DEPLOYMENT.md.
 - Legacy snapshots retain previously recorded links and statuses, including any historical inconsistencies. Missing or overwritten links cannot be reconstructed. Legacy unfinished attempts have no inferred target. Review uncertain history manually.
 - A wrong corrective answer initially stays linked to its target. Use Edit cause & note to identify a different cause or explicitly separate a miss. Confirm the cause before taking the next check. Later edits do not rewrite earlier outcomes.
@@ -17,7 +17,15 @@
 
 ## Phase 3B limits
 
-- Current application code needs 0006_knowledge_graph. Personal SQLite has been upgraded to 0006. No syllabus was imported, so the personal map shows its empty state. For older files follow [the controlled upgrade procedure](DEPLOYMENT.md).
+- Phase 3B code needs 0006_knowledge_graph. Personal SQLite has been upgraded to 0006. No syllabus was imported, so the personal map shows its empty state. For older files follow [the controlled upgrade procedure](DEPLOYMENT.md).
 - Unit IDs and reference pages were reconciled for 2026 only. Detailed subtopics, teaching groupings and edge rationale still need human audit. Class 11/12 tags are internal. No qualified 2027 source or reviewed academic inventory was available.
 - Profiles inspect the full visible tree and learner history once per request. The unit list is paginated. Very large single units and deep histories need further measurement. Comparisons rely on placement codes. Ambiguous mappings require human resolution and a new version. No retroactive concept remapping or automatic multi-step investigation.
 - The map exposes reviewed links where supplied. No learning resources are bundled. Activity covers submitted checks only. The pilot does not assign strong mastery from sparse evidence.
+
+## Phase 3C limits
+
+- Personal SQLite is at 0006. Current code requires 0007_diagnostics. Use an isolated preview or follow [the authorization and rehearsal procedure](DEPLOYMENT.md). The personal map remains empty.
+- The default policy disables Reviewed diagnostics. The preview has six Demo diagnostic questions, two per objective. Investigation can exhaust one objective before confirmation. The remaining demo questions have separate learning and retention purposes. Nine proposed AI items are drafts only.
+- The role order and one-hop bound are fixed. Counts, time, weights and evidence thresholds are configurable. Active clocks are soft admission limits. A closed tab keeps accruing active time unless explicitly paused. Only persisted answer changes are measurable. Previously delivered families stay exposed even after cancellation.
+- Active programs reserve the learner’s assessment slot, including during pause. Close a program to review answers, access the learning queue and map, or export data. The latest non-cancelled sample is an overlay. Cumulative concept evidence remains in the usual profile. Sparse evidence, contradictory outcomes and missing inventory cannot support an exam prediction.
+- Repeated skill errors can prompt hypotheses. Content labels, prerequisite relevance and evidence thresholds need specialist validation. No real student acceptance, calibrated ability model, physical device test, concurrent production load test or external AI evaluation has been performed.

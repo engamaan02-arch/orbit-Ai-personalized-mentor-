@@ -1,0 +1,99 @@
+from django import forms
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .diagnostic_report import report
+from .diagnostics import begin, budget, policy, sequence, transition
+from .engine import queue
+from .models import DiagnosticSession
+
+
+class Limits(forms.Form):
+    workspace = forms.ChoiceField(
+        choices=[
+            ("Demo", "Demo · unverified"),
+            ("Reviewed", "Reviewed · approval required"),
+        ]
+    )
+    questions = forms.IntegerField(
+        label="Questions per stage", min_value=1, max_value=30, required=False
+    )
+    minutes = forms.IntegerField(
+        label="Minutes per stage", min_value=1, max_value=180, required=False
+    )
+
+
+def overview(request):
+    if not hasattr(request.user, "profile"):
+        return redirect("/settings/")
+    sessions = request.user.diagnostics.order_by("-started")
+    active = sessions.filter(ended=None).first()
+    mode = request.session.get("workspace", "Demo")
+    form = Limits(
+        request.POST if request.method == "POST" else None,
+        initial={"workspace": "Demo" if mode == "Demo" else "Reviewed"},
+    )
+    if form.is_valid():
+        data = form.cleaned_data
+        mode = data.pop("workspace")
+        try:
+            session = begin(request.user, mode, **data)
+        except ValidationError as exc:
+            form.add_error(None, exc)
+        except IntegrityError:
+            form.add_error(None, "Another check started. Reload to resume.")
+        else:
+            request.session["workspace"] = mode
+            return redirect("diagnostic_session", session.pk)
+    return render(
+        request,
+        "diagnostics.html",
+        dict(
+            page="Diagnostics",
+            form=form,
+            active=active,
+            policy=policy(),
+            history=sessions.exclude(ended=None),
+            other=request.user.attempt_set.filter(submitted=None).first(),
+        ),
+    )
+
+
+def session_page(request, pk):
+    s = get_object_or_404(DiagnosticSession, user=request.user, pk=pk)
+    if request.method == "POST":
+        try:
+            rev = int(request.POST["revision"])
+        except (ValueError, KeyError):
+            return HttpResponse(status=400)
+        transition(request.user, pk, request.POST.get("command"), rev)
+        return redirect("diagnostic_session", pk)
+    ctx = dict(page="Diagnostic", s=s)
+    if s.ended:
+        archive = request.GET.get("snapshot") == "1"
+        ctx.update(data=s.snapshot if archive else report(s), archive=archive)
+        if (
+            not archive
+            and s.state != "Cancelled"
+            and not request.user.diagnostics.filter(ended=None).exists()
+        ):
+            if request.session.get("workspace", "Demo") == s.workspace:
+                ctx["actions"] = [
+                    row
+                    for row in queue(request.user, s.workspace)
+                    if row["concept"].pk in ctx["data"]["findings"]
+                    and row["issue"]
+                    and row["mode"]
+                ]
+            else:
+                ctx["switch"] = True
+        return render(request, "diagnostic_report.html", ctx)
+    items = sequence(s)
+    if items and not items[-1].attempt.submitted and s.state == "Running":
+        return redirect("quiz", items[-1].attempt_id)
+    ctx.update(
+        b=budget(s, items), submitted=sum(bool(i.attempt.submitted) for i in items)
+    )
+    return render(request, "diagnostic_stage.html", ctx)

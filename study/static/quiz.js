@@ -54,4 +54,20 @@ window.addEventListener('beforeunload', event => {
     event.returnValue = true;
   }
 });
-form.onsubmit = () => !pending && !dirty && confirm(form.elements.answer.value ? 'Submit this answer?' : 'Submit unanswered?');
+form.onsubmit = event => {
+  if (pending || dirty || conflict) return false;
+  const action = event.submitter?.value;
+  if (action === 'pause') return true;
+  if (action === 'skip' || action === 'unknown') return confirm('Continue without an answer?');
+  return confirm(form.elements.answer.value ? 'Submit this answer?' : 'Submit unanswered?');
+};
+const timer = document.querySelector('[data-seconds]');
+if (timer) {
+  const deadline = Date.now() + Number(timer.dataset.seconds) * 1000;
+  const tick = () => {
+    const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    timer.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+  };
+  tick();
+  setInterval(tick, 1000);
+}

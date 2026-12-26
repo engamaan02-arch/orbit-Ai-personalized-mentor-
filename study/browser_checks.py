@@ -282,3 +282,103 @@ class MapChecks(StaticLiveServerTestCase):
                 mobile.evaluate("document.documentElement.scrollWidth"), 390
             )
             browser.close()
+
+
+class DiagnosticBrowser(StaticLiveServerTestCase):
+    def test_diagnostic_mobile_to_report(self):
+        call_command("seed_demo")
+        password = secrets.token_urlsafe()
+        user = User.objects.create_user("fixture", password=password)
+        with sync_playwright() as driver:
+            browser = driver.chromium.launch(
+                channel=os.getenv("ORBIT_BROWSER", "chrome")
+            )
+            page = browser.new_page(viewport={"width": 390, "height": 844})
+            page.set_default_timeout(6000)
+            page.on("dialog", lambda d: d.accept())
+            page.goto(self.live_server_url + "/login/")
+            page.locator("#id_username").fill(user.username)
+            page.locator("#id_password").fill(password)
+            page.get_by_text("Sign in", exact=True).click()
+            page.locator("#id_name").fill("Synthetic")
+            page.locator("#id_exam_year").fill("2027")
+            page.get_by_text("Save changes").click()
+            page.get_by_text("Diagnostics →").click()
+            page.get_by_role("button", name="Start diagnostic").click()
+            expect(page.locator("#quiz")).to_be_visible()
+            page.locator("input[name=answer]").first.check()
+            expect(page.locator("output")).to_have_text("Saved")
+            page.locator("select[name=confidence]").select_option("Unsure")
+            expect(page.locator("#quiz input[name=revision]")).to_have_value("2")
+            page.locator("button[value=pause]").click()
+            page.reload()
+            page.locator("button[value=resume]").click()
+            expect(page.locator("input[name=answer]").first).to_be_checked()
+            page.locator("#submitAnswer").click()
+            page.locator("button[value=next]").click()
+            page.locator("button[value=unknown]").click()
+            page.locator("button[value=next]").click()
+            page.locator("button[value=skip]").click()
+            page.get_by_text("End early", exact=True).click()
+            page.locator("button[value=finish]").click()
+            expect(page.locator("h1")).to_have_text("Diagnostic report")
+            page.locator("summary").first.click()
+            expect(
+                page.get_by_text("1 explicitly unknown", exact=False)
+            ).to_be_visible()
+            self.assertLessEqual(
+                page.evaluate("document.documentElement.scrollWidth"), 390
+            )
+            page.set_viewport_size({"width": 1280, "height": 800})
+            page.reload()
+            page.get_by_text("See original snapshot").click()
+            expect(page.get_by_text("See current grades")).to_be_visible()
+            browser.close()
+        self.assertEqual(user.diagnostics.get().state, "Partial")
+
+    def test_complete_demo(self):
+        call_command("seed_demo")
+        password = secrets.token_urlsafe()
+        user = User.objects.create_user("fixture", password=password)
+        Profile.objects.create(user=user, name="Fixture")
+        answers = {
+            q.stem: q.options[q.key]
+            for q in Question.objects.filter(purpose="Diagnostic")
+        }
+        with sync_playwright() as driver:
+            browser = driver.chromium.launch(
+                channel=os.getenv("ORBIT_BROWSER", "chrome")
+            )
+            page = browser.new_page(viewport={"width": 1280, "height": 800})
+            page.set_default_timeout(6000)
+            page.on("dialog", lambda d: d.accept())
+            page.goto(self.live_server_url + "/login/")
+            page.locator("#id_username").fill(user.username)
+            page.locator("#id_password").fill(password)
+            page.get_by_text("Sign in", exact=True).click()
+            page.get_by_text("Diagnostics →").click()
+            page.get_by_role("button", name="Start diagnostic").click()
+            for _ in range(6):
+                key = answers[page.locator("h1").inner_text().strip()]
+                wrong = next(
+                    label
+                    for label in page.locator(".option").all()
+                    if label.inner_text().strip() != key
+                )
+                wrong.click()
+                expect(page.locator("output")).to_have_text("Saved")
+                page.locator("#submitAnswer").click()
+                page.locator("button[value=next]").click()
+            expect(page.locator("h1")).to_have_text("Diagnostic report")
+            expect(page.get_by_text("Repeated difficulty", exact=False)).to_have_count(
+                3
+            )
+            expect(
+                page.get_by_role("button", name="Start retest", exact=False)
+            ).to_have_count(3)
+            expect(page.get_by_text("Current corrective work")).to_be_visible()
+            page.locator("input[name=completed]").first.check()
+            page.get_by_role("button", name="Start retest", exact=False).first.click()
+            expect(page.locator("#quiz")).to_be_visible()
+            browser.close()
+        self.assertEqual(user.diagnostics.get().state, "Partial")

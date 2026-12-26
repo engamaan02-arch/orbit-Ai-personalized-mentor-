@@ -13,3 +13,9 @@ study/validation.py holds deterministic structural rules. study/imports.py perfo
 ## Phase 3B
 
 The Django monolith adds a versioned adjacency list. study/syllabus.py validates bounded files and bulk writes one draft in level order. study/graph.py traverses snapshots and compares versions. study/knowledge.py combines concept placements with the existing queue and inventory. study/map_views.py serves the student tree and staff inventory. No background worker or external inference is required. See [service contracts](KNOWLEDGE_GRAPH.md).
+
+## Phase 3C
+
+[Diagnostics](DIAGNOSTIC_ENGINE.md) is a state machine inside the existing Django app. The policy module validates staff settings. The diagnostics service snapshots scope and configuration, calls bank eligibility, reads reviewed graph edges and records a deterministic selection. Diagnostic views own program transitions. The quiz view owns canonical response saves and grading. DiagnosticItem only links that attempt to a stage and stores its selection, active clock and original outcome. No second grade ledger exists.
+
+The report module separates recomputed observations from the immutable close-time snapshot. The map reads the current overlay alongside ordinary evidence. The correction transaction marks historical reports stale. Read interfaces are private Python functions intended for future internal consumers. No external inference service or background worker is needed.
