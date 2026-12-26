@@ -1,10 +1,11 @@
 {% extends "base.html" %}{% load academic %}{% block body %}
-<small>{% now "l, j F" %} · {{ workspace }} workspace</small> · <a href="/diagnostics/">Diagnostics →</a> · <a href="/learning/">Learning profile &amp; revisions →</a>
+<small>{% now "l, j F" %} · {{ workspace }} workspace</small> · <a href="/diagnostics/">Diagnostics →</a> · <a href="/planner/">Study planner →</a> · <a href="/learning/">Learning profile &amp; revisions →</a>
 <form class="switch" method="post" action="/workspace/">{% csrf_token %}<label>Workspace<select name="workspace">{% for m in modes %}<option {% if workspace == m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></label><button>Switch</button></form>
 {% if workspace == "Independent" %}<p>Independent checks consume reserved questions. Each check is one item, without an exam score.</p>{% endif %}
 {% if workspace != "Demo" and not available and not active %}<p role="status">No fresh approved questions available here. Select Demo for separate unverified examples.</p>{% endif %}
 {% if page == "Today" %}
 <h1>Hello, {{ user.profile.name }}</h1>
+{% if study_plan %}<section><small>Accepted plan · version {{ study_plan.generation }}</small><h2>{{ study_plan.snapshot.days.0.study }} planned minutes</h2><p>Check remaining work and review changes before starting. The quick practice queue below is separate.</p><a class="button" href="/planner/">Open today's plan</a></section>{% endif %}
 <div class="grid"><section class="focus">
 {% if active %}<small>In progress</small><h2>Continue your {{ active.question.purpose|lower }}</h2><p>Your last saved response is ready.</p><a class="button" href="/quiz/{{ active.pk }}/">Resume →</a>
 {% elif task %}<small>Up next · {{ task.concept.subject }} · {{ task.minutes }} min</small>

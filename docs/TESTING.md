@@ -143,3 +143,61 @@ Four new regressions initially failed. Replay now orders by absolute submission 
 Isolated Django and separate Chrome suites passed before and after upgrade. Final 120 Django in 6.029 s plus seven Chrome in 14.306 s, zero failures. Existing responsive checks use browser viewports only. The new exit action was exercised via Django client. Django system check, drift, Ruff checks, formatting and both JavaScript syntax checks passed. Deployment checks retained W004, W008, W012, W016 and W018. No benchmark reruns.
 
 Personal backup, independent restore, rehearsal and live database passed integrity and foreign key checks. All prior values across 30 tables matched, including five existing attempts. Personal diagnostic sessions and grade changes were empty. Populated examples remain covered by synthetic migration tests. Expected additions only, no pending migration. Anonymous home, learning profile, concept, map, diagnostics, policy admin and preview learning requests reached login with HTTP 200 after redirects. Authenticated workflow checks used isolated fixtures.
+
+## Phase 4A · 27 December 2026
+
+Recovered baseline 120 Django and seven previous Chrome cases. Final isolated run **147 Django passed in 7.240 s**, **eight separate Chrome passed in 15.896 s**, **155 passed, zero failures**. Targeted development run passed 27 planner cases plus study.test_upgrade. Commands used the existing virtual environment with PYTHONPATH=.audit:. and DJANGO_SETTINGS_MODULE=isolated for tests. Django created disposable test databases.
+
+- `python manage.py test study.test_planner study.test_upgrade`, then `python manage.py test` and separately `python manage.py test study.browser_checks`.
+- `python manage.py check` and `python manage.py makemigrations --check --dry-run` passed on the 0010 demo settings. Deployment check retained five local HTTP warnings documented in [deployment](DEPLOYMENT.md). Ruff check and format check passed across 88 files. Node syntax checks passed on study/static/quiz.js and study/static/math.js.
+- Chrome on a live test server exercised sign-in, planner preview, protection, acceptance, quiz autosave, submission, change notice and regeneration with history at 390 and 1280 CSS pixels. No physical device was tested. Anonymous port 8004 checks reached login from /, /planner/, /planner/settings/, /learning/, /map/, /diagnostics/ and /admin/study/planningpolicy/.
+- In-memory synthetic upgrade restored a 0009 backup before applying only 0010. All old study and auth model fields matched, including historical assessment, retest, diagnostic and learning records. Integrity and foreign keys passed. The original connection stayed at 0009. An additional restored demo database matched old rows across 28 study and auth tables with the expected permissions added. No personal migration or personal database copy.
+
+### Synthetic scenarios
+
+A, B and F exercise the scheduler with 11 synthetic 30-minute requirements, 60-minute sessions, 10-minute breaks, 09:00–16:00 window and 11:30–12:00 commitment. The scoring fixture labels its eight overdue jobs due0 through due7 in descending fixture priority. The other cases exercise Django services and routes. These results establish software behavior only.
+
+|Case|Result|
+|---|---|
+|A · six hours|288 minutes budget. Lesson, due0, correction, due1 through due6. 270 study minutes, 30 inserted break minutes, separate commitment. Test and due7 deferred|
+|B · two hours|96 minutes budget. Lesson, due0 and correction use 90 study minutes and 10 break minutes. Eight requirements deferred|
+|C · missed day|Three unfinished two-minute checks placed one on the reduced day and two on the next. No attempt or failure created|
+|D · independent miss|Submitted quiz preserved. Eight-minute correction appeared before reassessment. Diagnostic scenario independently went from a wrong response through correction, guided practice and fresh retest to a forecast retention check|
+|E · prerequisite|Unknown ohm received investigation priority. Reviewed Required edge blocked p12-3. Removing review released the dependency. Missing placement and cycle cases failed closed|
+|F · revision pressure|Alternating first opportunities kept the lesson and a due review within the first two slots. A separate five-day-old success generated an overdue check that launched and submitted once|
+|G · missing inventory|Reviewed workload zero with visible blocks. Source revocation after acceptance prevented a launch|
+|H · rest|Monday capacity zero. Three checks moved to Tuesday. Dated overrides including zero worked|
+|I · completed work|Submitted item left the regenerated schedule and retained its linked attempt. Reported correction survived regeneration without adding a grade|
+|J · protected task|Last check retained as sole two-minute item in reduced capacity. Stale edits rejected|
+|K · deadline|Six minutes of known tasks against two available minutes before cutoff. Four-minute shortfall and two deferrals|
+|L · regrading|Controlled invalidation removed the unsupported current correction. The older snapshot retained the original suggestion|
+|M · isolation|Demo diagnostic failure left the empty Reviewed plan unchanged|
+
+### Planner service measurements
+
+Run `python -m study.planner_benchmark` in the project environment. Single local in-memory SQLite observations, milliseconds. Each service call made **33 SQL queries**. Measurement includes service reads and scheduling, excluding fixture setup, HTTP, signing, template rendering and persistence. Each mapped concept has two successful independent attempts and one fresh retention question. The second run retains 100 prior unmapped concepts, hence 600 total objectives. No unrelated benchmark was rerun.
+
+|Mapped concepts / questions / attempts|Daily|Seven days|Replan 360 to 120 min|Backlog with previous day|
+|---|---:|---:|---:|---:|
+|100 / 300 / 200|25.23|22.77|22.50|23.02|
+|500 / 1500 / 1000|127.74|138.17|142.48|145.07|
+
+The larger daily run placed 288 one-minute checks. Its roadmap placed 500 minutes. Timings are observations on this machine, without a production latency guarantee.
+
+## Phase 4A.1 · 27 December 2026
+
+Initial targeted run reproduced expired-window acceptance, equivalent generation duplication and missing lock conflict reporting. After fixes 31 planner tests passed. Isolated full suite passed 151 Django in 8.216 s and eight separate Chrome tests in 16.842 s, zero failures or errors. Chrome also saved preferences before preview at mobile width. No physical device or simultaneous writer stress test. System checks, migration drift, Ruff lint and format, quiz.js and math.js syntax passed. Five local HTTP deployment warnings unchanged. Reused the Phase 4A timings above because the scheduler and query strategy are unchanged.
+
+|Scenario|Verified behavior|
+|---|---|
+|A and B|Six and two hours gave 270/288 and 90/96 study minutes, separately 30 and 10 minutes of breaks|
+|C|Missed day redistributed three checks across two days, one then two|
+|D|Diagnostic miss prioritized correction before independent retest. Self-report added no assessment or mastery credit|
+|E|Failed overdue retention produced exactly one corrective learning task|
+|F|Completed study and submitted and active assessment references survived regeneration|
+|G|Protected check retained when feasible. Zero capacity produced a warning and moved it to the next day|
+|H|Missing Reviewed supply gave zero executable minutes|
+|I|Rest day remained empty. Weekly rows respected daily capacity|
+|J|Repeated equivalent acceptance retained one version. Stale tab and expired window rejected|
+
+Post-upgrade personal system check and migration plan passed. The first query-only probe rejected SQLite BEGIN IMMEDIATE on preferences. Retried student views inside a rollback-only transaction including dashboard, planner, preferences, learning and map, all returned 200. Anonymous live routes reached login including admin and isolated planner. No personal policy publisher is configured. Staff authorization tested on fixtures. No personal academic records created.

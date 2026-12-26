@@ -20,6 +20,7 @@ from .models import (
     LearningEvent,
     Mistake,
     Mock,
+    PlanningPreferences,
     Profile,
     Question,
 )
@@ -161,6 +162,11 @@ def home(request, page="Today"):
             due=sum(r["mode"] == "Retention" for r in rows),
             minutes=minutes,
             mocks=user.mock_set.order_by("-date", "-pk"),
+            study_plan=user.studyplan_set.filter(day=localdate(), workspace=mode)
+            .order_by("-generation")
+            .first()
+            if page == "Today"
+            else None,
             completed=sum(a.workspace == mode for a in today),
             capacity=capacity,
         ),
@@ -475,6 +481,9 @@ def export(request):
             diagnostic_items=DiagnosticItem.objects.filter(session__user=u),
             attempts=u.attempt_set.all(),
             learning_events=LearningEvent.objects.filter(attempt__user=u),
+            plans=u.studyplan_set.all(),
+            planned_work=u.plannedwork_set.all(),
+            planning_preferences=PlanningPreferences.objects.filter(user=u),
             mistakes=Mistake.objects.filter(origin__user=u),
             mocks=u.mock_set.all(),
             availability=u.dailyavailability_set.all(),

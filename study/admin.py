@@ -21,6 +21,7 @@ from .models import (
     GradeChange,
     ImportBatch,
     MasteryPolicy,
+    PlanningPolicy,
     Question,
     ReviewEvent,
     SyllabusNode,
@@ -397,6 +398,14 @@ class Relationships(ReviewAdmin):
     )
     list_filter = (Disputes, "version", "review", "kind")
     autocomplete_fields = ("source", "target", "version")
+
+
+@admin.register(PlanningPolicy)
+class PlannerPolicies(ReadOnly):
+    list_display = ("version",)
+
+    def has_add_permission(self, request):
+        return request.user.has_perm("study.add_planningpolicy")
 
 
 @admin.register(MasteryPolicy)

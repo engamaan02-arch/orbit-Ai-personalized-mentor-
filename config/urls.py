@@ -2,10 +2,16 @@ from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
-from study import diagnostic_views, map_views
+from study import diagnostic_views, map_views, planner_views
 from study import views as v
 
 urlpatterns = [
+    path("planner/", planner_views.home, name="planner"),
+    path("planner/availability/", planner_views.override),
+    path("planner/settings/", planner_views.settings_page),
+    path("planner/preview/", planner_views.generate),
+    path("planner/<int:pk>/", planner_views.home),
+    path("planner/<int:pk>/action/", planner_views.action),
     path("learning/", v.learning),
     path("learning/<slug:code>/", v.learning),
     path("revise/<slug:code>/", v.revise),

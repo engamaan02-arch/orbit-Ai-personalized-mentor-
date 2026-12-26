@@ -446,3 +446,60 @@ class RevisionBrowser(StaticLiveServerTestCase):
             expect(page.locator("#quiz")).to_be_visible()
             browser.close()
         self.assertEqual(user.diagnostics.get().state, "Partial")
+
+
+class PlannerBrowser(StaticLiveServerTestCase):
+    def test_plan_replan_and_execute(self):
+        from unittest.mock import patch
+
+        from django.utils import timezone
+
+        call_command("seed_demo")
+        password = secrets.token_urlsafe()
+        u = User.objects.create_user("planning", password=password)
+        Profile.objects.create(user=u, name="Planner")
+        # Leave room in today's windows even for a test started near midnight.
+        at = timezone.localtime().replace(hour=9, minute=0, second=0, microsecond=0)
+        with (
+            patch("django.utils.timezone.now", return_value=at),
+            sync_playwright() as driver,
+        ):
+            browser = driver.chromium.launch(
+                channel=os.getenv("ORBIT_BROWSER", "chrome")
+            )
+            page = browser.new_page(viewport={"width": 390, "height": 844})
+            page.set_default_timeout(6000)
+            page.goto(self.live_server_url + "/login/")
+            page.locator("#id_username").fill(u.username)
+            page.locator("#id_password").fill(password)
+            page.get_by_text("Sign in", exact=True).click()
+            page.get_by_text("Study planner →").click()
+            page.get_by_text("Planning preferences", exact=True).click()
+            page.locator("#id_weekend_minutes").fill("60")
+            page.get_by_text("Save changes", exact=True).click()
+            page.get_by_text("Preview study plan", exact=True).click()
+            expect(page.get_by_text("Rolling roadmap", exact=True)).to_be_visible()
+            self.assertLessEqual(
+                page.evaluate("document.documentElement.scrollWidth"), 390
+            )
+            page.get_by_text("Use this plan", exact=True).click()
+            page.get_by_text("Protect task", exact=True).last.click()
+            page.get_by_text("Preview study plan", exact=True).click()
+            page.get_by_text("Use this plan", exact=True).click()
+            expect(page.get_by_text("Unlock", exact=True).first).to_be_visible()
+            page.get_by_text("Start task", exact=True).first.click()
+            page.locator("input[name=answer]").first.check()
+            expect(page.locator("output")).to_have_text("Saved")
+            page.on("dialog", lambda d: d.accept())
+            page.locator("#submitAnswer").click()
+            page.wait_for_selector("#quiz", state="detached")
+            page.set_viewport_size({"width": 1280, "height": 800})
+            page.goto(self.live_server_url + "/planner/")
+            expect(
+                page.get_by_text("Planning inputs changed.", exact=False)
+            ).to_be_visible()
+            page.get_by_text("Preview study plan", exact=True).click()
+            page.get_by_text("Use this plan", exact=True).click()
+            expect(page.get_by_text("Plan history", exact=True)).to_be_visible()
+            browser.close()
+        self.assertEqual(u.attempt_set.filter(submitted__isnull=False).count(), 1)

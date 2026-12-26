@@ -72,3 +72,39 @@ Next recommended milestone is 3D.1 controlled upgrade and acceptance with separa
 ## Phase 3D.1 · 27 December 2026
 
 Authorized personal 0008 → 0009 upgrade passed. Stopped the personal server, verified SQLite API backup and independent restore, rehearsed only 0009, checked original equality and applied the same plan. Prior keys and values across 30 tables survived. Personal 8000 and separate Demo 8003 restarted. No imports or reseeding. Fixed unordered evidence replay, elapsed-time calculation across offset changes, premature interval growth and explicit revision exit. Isolated acceptance passed 120 Django and seven Chrome cases. See [tests](TESTING.md) and [planner inputs](PLANNER_INTEGRATION_CONTRACT.md). Engineering can proceed on isolated fixtures with direction. Academic review, rights, placements and inventory remain outstanding. Phase 4A has not started.
+
+## Phase 4A recovery · 27 December 2026
+
+Recovered 0010, policy and preference models, scheduling service, preview and task routes and templates. The interrupted baseline finished with 120 Django passes. System check and drift passed on isolated settings. Personal SQLite verified read-only at 0009. No planner tests yet. Fix the inventory name collision, stale input handling, carried work, prerequisite validity and schedule constraints next. Remaining work includes targeted scenarios, browser coverage, restored upgrade rehearsal, measurements, isolated preview and documentation.
+
+### Planner service and workflow checkpoint
+
+Fixed missing-inventory lookup and reused eligible guided inventory. Added graph validation, daily deferral expiry, balance and stability controls, dated overrides, policy and evidence change detection, protected activity and an override trail in pending 0010. Isolated check and migration drift passed. Planner acceptance unverified. Next run synthetic scheduling, preview, execution and regrade cases, then Chrome, rehearsal, measurements and docs.
+
+### Synthetic workflow checkpoint
+
+22 planner cases and the restored 0009 to 0010 migration rehearsal passed (23/23). The first run found repeated guided work displacing a retest, a malformed multiline fixture and a break expectation that ignored an existing commitment. Fixed and reran. Next verify responsive Chrome execution, provision the separate preview, benchmark and finish acceptance. Personal schema remains untouched.
+
+### Planner acceptance checkpoint
+
+27 planner cases and one restored migration case pass. Targeted Chrome passed at 390 and 1280 CSS pixels before final adjustments. Replanning carries consumed category budgets and break estimates. Added moved-time details, resource gaps and activity history. Existing demo preview copied into .audit/planner-preview.sqlite3 via SQLite backup. Reviewed and applied only 0010 to this copy. Integrity and foreign keys passed, all old rows across 28 study and auth tables matched plus 16 new permissions. Personal 0009 unchanged. Next run full regression, separate Chrome, final benchmark, static checks, preview route checks and complete the handoff docs.
+
+### Phase 4A engineering acceptance · 27 December 2026
+
+Recovered the interrupted implementation in place. Completed preferences, versioned policy, daily and rolling planning, capacity and prerequisites, dated exceptions, protection, backlog, signed acceptance, activity history, existing quiz integration and stale evidence checks. [Planner guide](ADAPTIVE_PLANNER.md) and [acceptance results](TESTING.md) cover scenarios A–M, regression and timings.
+
+Final isolated acceptance passed 147 Django and eight Chrome cases, zero failures. Checks, migration drift, Ruff, JavaScript and restored-copy rehearsal passed. Five expected deployment warnings remain. Dedicated demo preview on 127.0.0.1 port 8004 uses 0010 and separate cookies. Personal SQLite verified read-only at 0009. No personal migration, import or reseed. No public deployment, runtime AI or Phase 4B work.
+
+Next checkpoint is separately authorized Phase 4A.1. Read [deployment](DEPLOYMENT.md), verify the 0009 ledger, stop writers, create and verify a fresh backup, restore and rehearse only 0010 before any personal upgrade. [Known issues](KNOWN_ISSUES.md) include estimate limits and the separate academic block. Local approved questions and reviewed resource links remain zero.
+
+## Phase 4A.1 · audit checkpoint
+
+Verified 147 + 8 prior results, personal 0009 and only four additive models in pending 0010. Reproduced expired-window acceptance, redundant identical generations and missing protected-work conflict notice. Fixed all three. 31 isolated planner tests pass including failed retention producing one correction. Next run full checks, stop writers, verify backup and rehearsal before applying 0010.
+
+### 4A.1 rehearsal checkpoint
+
+151 Django and eight Chrome passed. Stopped 8000 and 8004 and verified no database handles. Private SQLite API backup backups/pre-4a1-20261227-025948-IST/db.sqlite3 and independent restore matched the personal 0009 original. Rehearsal of only 0010 preserved every existing field across 32 tables with integrity, foreign keys and expected additions verified. Next recompare original to backup and apply same guarded migration, verify routes and finish documentation.
+
+### Phase 4A.1 final acceptance · 27 December 2026
+
+Applied only 0010 after successful restore rehearsal and fresh original comparison. All earlier fields across 32 tables matched. Integrity and foreign keys passed. No migrations pending. Personal 8000 and demo 8004 restarted. Student route checks passed. Staff policy tested on fixtures only. 151 Django and eight Chrome passed with zero failures. See TESTING.md for A–J and deployment warnings. Personal inventory contains 24 Demo, zero approved or pending questions, zero reviewed links, placements or dependencies. Nine offline drafts still need specialist review. Engineering can proceed under separate direction using the new COACHING_INTEGRATION_CONTRACT.md. No Phase 4B implementation or external connection.

@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/Django-5.2-0b7256?style=flat-square&logo=django&logoColor=white" alt="Django 5.2">
     <img src="https://img.shields.io/badge/SQLite-local-17645e?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
     <img src="https://img.shields.io/badge/KaTeX-local-18847d?style=flat-square" alt="KaTeX">
-    <img src="https://img.shields.io/badge/Phase-3D%20engineering%20tested-217a55?style=flat-square" alt="Phase 3D engineering tested">
+    <img src="https://img.shields.io/badge/Phase-4A%20engineering%20tested-217a55?style=flat-square" alt="Phase 4A engineering tested">
     <img src="https://img.shields.io/badge/last%20verified-127%20passed%20%7C%200%20failed-149e78?style=flat-square" alt="127 tests passed, zero failed in last recorded run">
   </p>
   <p>
@@ -17,7 +17,7 @@
   </p>
 </div>
 
-> **Current boundary** · Orbit runs locally with an unverified demonstration inventory. The [three-stage diagnostic engine](docs/DIAGNOSTIC_ENGINE.md) passed isolated engineering checks. The [learning profile and revision queue](docs/MASTERY_ENGINE.md) passed isolated engineering checks. The Phase 3D.1 personal upgrade through 0009 passed. No reviewed academic questions or runtime AI service are bundled.
+> **Current boundary** · Orbit runs locally with an unverified demonstration inventory. The [three-stage diagnostic engine](docs/DIAGNOSTIC_ENGINE.md) passed isolated engineering checks. The [learning profile and revision queue](docs/MASTERY_ENGINE.md) passed isolated engineering checks. The [adaptive planner](docs/ADAPTIVE_PLANNER.md) passed isolated engineering checks. The controlled personal upgrade through 0010 passed. No reviewed academic questions or runtime AI service are bundled.
 
 ## Overview
 
@@ -51,7 +51,7 @@ flowchart LR
 | Adaptive knowledge assessment | Partial | Rule-based concept evidence from independent attempts, limited to imported concepts |
 | Three-stage diagnostic system | Implemented | Resumable baseline, reviewed investigation and confirmation tested with isolated fixtures. Academic pilot pending |
 | Academic knowledge graph | Partial | [Versioned hierarchy and map](docs/KNOWLEDGE_GRAPH.md), reviewed dependency traversal and candidate 2026 taxonomy |
-| Intelligent daily planner | Partial | Today recommendations and saved time capacity, with no complete calendar engine |
+| Intelligent daily planner | Engineering tested | Daily scheduling, rolling roadmap, evidence changes and capacity limits |
 | Mistake analysis engine | Partial | Scoped mistake records, student cause confirmation and recurrence |
 | Corrective learning loop | Partial | Corrective task, fresh independent retest and delayed check in the demo flow |
 | Spaced revision and retention checks | Partial | Policy-based intervals and revision queue tested on isolated fixtures. Longitudinal validation pending |
@@ -65,7 +65,7 @@ flowchart LR
 | Learning resource integration | Planned | Resource workspace and approved segments are pending |
 | Performance analytics | Partial | Practice, confidence, mistakes and external mock entry, with limited coverage |
 | Exam readiness tracking | Planned | No validated readiness prediction |
-| Deadline-aware preparation | Partial | Local capacity and target fields, without verified 2027 exam date or full planner |
+| Deadline-aware preparation | Partial | Local capacity and target fields, optional exam horizon and provisional estimates |
 
 ## Architecture
 
@@ -84,7 +84,7 @@ flowchart TB
     C --> DB
     G --> DB
     V --> K["Knowledge map and prerequisite graph"] --> DB
-    F["Future extensions · AI orchestration, RAG, adaptive planning"] -. planned .-> V
+    F["Future extensions · AI orchestration, RAG"] -. planned .-> V
     classDef planned fill:#263e46,stroke:#79aaa6,color:#f4fbf9,stroke-dasharray: 5 5
     class F planned
 ```
@@ -125,7 +125,7 @@ Screenshots below were captured with synthetic accounts and an isolated test dat
 - Autosave supports refresh, network retry and stale response conflict handling.
 - Disposable migration rehearsals and SQLite backup procedures protect personal records.
 - A recorded query optimization held the Today view at **13 queries** in both three- and 30-concept fixtures.
-- The Phase 3D.1 run recorded **120 Django and seven Chrome tests passing**, zero failures. [Test details](docs/TESTING.md).
+- The Phase 4A run recorded **147 Django and eight Chrome tests passing**, zero failures. [Test details](docs/TESTING.md).
 
 A single in-memory SQLite benchmark measured search page two at **10.9 ms / 9 queries**, coverage at **27.4 ms / 24 queries**, and reviewed selection at **5.0 ms / 4 queries** with 10,000 synthetic versions. This is a local measurement, without concurrent load or PostgreSQL. [Method and full results](docs/TESTING.md).
 
@@ -140,7 +140,7 @@ A single in-memory SQLite benchmark measured search page two at **10.9 ms / 9 qu
 | Academic knowledge graph | Implemented services, provisional mapping under review |
 | Intelligent three-stage diagnostic engine | Engineering tested, academic acceptance pending |
 | Mastery and retention intelligence | Engineering tested on synthetic evidence |
-| Adaptive planning | Partial |
+| Adaptive planning | Engineering tested, personal upgrade verified |
 | AI mentor and retrieval-augmented generation | Planned |
 | Learning resource integration | Planned |
 | Advanced mock intelligence | Planned |
@@ -193,7 +193,7 @@ python manage.py runserver 127.0.0.1:8000
 
 Open [localhost:8000](http://127.0.0.1:8000/) and sign in as `student` with the password chosen during setup. On later launches, activate the environment and start the server. Use `python manage.py changepassword student` if needed. For staff content review, create a separate local administrator with `python manage.py createsuperuser` and open [Django Admin](http://127.0.0.1:8000/admin/).
 
-**Existing personal database.** Current code requires `study.0009_learning_history`. The controlled personal upgrade passed on 27 December 2026. No provisional data was imported into the personal workspace. See [academic readiness](docs/ACADEMIC_VALIDATION.md). For an older database, stop the server and follow the [backup, restore rehearsal and migration guide](docs/DEPLOYMENT.md) before launching current code against existing records. Do not reset or reseed a personal workspace.
+**Existing personal database.** Current code requires `study.0010_adaptive_planner`. Phase 4A.1 verified the controlled personal upgrade to that schema. No provisional data was imported into the personal workspace. See [academic readiness](docs/ACADEMIC_VALIDATION.md). For an older database, stop the server and follow the [backup, restore rehearsal and migration guide](docs/DEPLOYMENT.md) before launching current code against existing records. Do not reset or reseed a personal workspace.
 
 Environment variables override defaults. See [.env.example](.env.example). There is no automatic dotenv loading and no shared password. A local signing key and SQLite files are ignored by Git. Optional browser test dependencies are in [requirements-browser.txt](requirements-browser.txt). To try the demo loop, set available minutes, start a Physics diagnostic, select confidence, review a mistake, complete the suggested exercise and answer a fresh retest. [Verification guide](docs/TESTING.md).
 

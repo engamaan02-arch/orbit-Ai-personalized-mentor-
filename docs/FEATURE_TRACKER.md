@@ -95,3 +95,15 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |Planner inputs|Documented|PLANNER_INTEGRATION_CONTRACT.md. Phase 4A has not started.|
 |Academic use|Blocked|33 P0 families and three resources still needed|
 |Educational effectiveness|Unknown|Synthetic scenarios only|
+
+## Phase 4A · isolated engineering acceptance
+
+|Capability|Status|Scope|
+|---|---|---|
+|Adaptive daily planning and roadmap|Passed|Configurable capacity, commitments, sessions, breaks, reviewed dependencies and explainable priority|
+|Replanning, backlog and task execution|Passed|Versioned preview, protected work, dated exceptions, history, existing quiz and live eligibility|
+|Policy administration and planner contract|Passed|Validated append-only versions and [service contract](PLANNER_INTEGRATION_CONTRACT.md)|
+|Regression and migration rehearsal|Passed|147 Django and eight Chrome, restored synthetic SQLite and demo copy|
+|Personal upgrade|Verified|Phase 4A.1 reached 0010 with 32 earlier tables preserved. 151 Django and eight Chrome tests passed. Coaching contract documented only.|
+|Academic pilot|Blocked|Zero approved questions and reviewed learning links. No educational effectiveness claim|
+|Coaching sync and runtime AI|Unstarted|Outside Phase 4A|

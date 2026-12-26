@@ -23,3 +23,9 @@ The report module separates recomputed observations from the immutable close-tim
 ## Phase 3D
 
 [Learning profile](MASTERY_ENGINE.md) uses study/mastery.py for eligible replay and study/revision.py for task ranking. The existing quiz, content gates, issue targeting and regrade transaction remain authoritative. Study views own authentication context and delivery. The map reuses the same replay function. Grading and regrading append a compact event within the existing atomic write. Profile and map reads do not write state. No external provider or worker is required.
+
+## Phase 4A · Adaptive study planning
+
+The [local planner](ADAPTIVE_PLANNER.md) consumes the [integration contract](PLANNER_INTEGRATION_CONTRACT.md). study/planning_rules.py validates calendar and policy inputs. study/planner.py composes the existing revision result, closed findings, content selection and reviewed graph, then schedules without writes. study/planner_views.py handles owner-scoped previews, signed acceptance, activity and launch via the existing quiz service. Templates present the decisions. The dashboard links to the active plan. No background tasks, external providers or planner-created mastery events are involved.
+
+Policy and availability changes, missed work, regrading and new evidence are handled by explicit preview and acceptance. Existing schedules stay available for comparison. Live launches recheck eligibility. The deterministic service remains authoritative for future coaching or mentor clients.

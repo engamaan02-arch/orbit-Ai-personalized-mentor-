@@ -6,7 +6,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models as m
 from django.utils.timezone import localdate
 
-from . import mastery_policy
+from . import mastery_policy, planning_rules
 from .diagnostic_policy import defaults, validate_rules
 
 
@@ -49,6 +49,105 @@ class Profile(m.Model):
         "Previous NEET scores, exam experience, preparation history, strengths and gaps",
         blank=True,
     )
+
+
+class PlanningPreferences(m.Model):
+    user = m.OneToOneField(User, on_delete=m.CASCADE)
+    examination = m.CharField(max_length=100, default="NEET")
+    exam_date = m.DateField(null=True, blank=True)
+    syllabus_target = m.DateField(null=True, blank=True)
+    weekend_minutes = m.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        validators=[MaxValueValidator(1440)],
+        help_text="Leave blank to use your daily setting.",
+    )
+    windows = m.TextField(
+        default="* 00:00-24:00",
+        max_length=2000,
+        validators=[planning_rules.periods],
+        help_text="One local time range per line, e.g. Mon,Wed 09:00-12:00.",
+    )
+    commitments = m.TextField(
+        blank=True,
+        max_length=2000,
+        validators=[planning_rules.periods],
+        help_text="Unavailable time ranges in the same format.",
+    )
+    rest_days = m.CharField(
+        blank=True, max_length=40, help_text="Comma-separated weekdays, e.g. Sat,Sun."
+    )
+    subject_order = m.CharField(
+        blank=True, max_length=60, help_text="Comma-separated subject preferences."
+    )
+    session_minutes = m.PositiveSmallIntegerField(
+        default=45, validators=[MinValueValidator(1), MaxValueValidator(1440)]
+    )
+    break_minutes = m.PositiveSmallIntegerField(
+        default=10, validators=[MinValueValidator(1), MaxValueValidator(180)]
+    )
+
+    def clean(self):
+        for field, allowed in (
+            ("rest_days", planning_rules.DAYS),
+            ("subject_order", planning_rules.SUBJECTS),
+        ):
+            parts = [s.strip() for s in getattr(self, field).split(",") if s.strip()]
+            if len(set(parts)) != len(parts) or set(parts) - set(allowed):
+                raise ValidationError(
+                    {field: "Choose distinct values from " + ", ".join(allowed)}
+                )
+
+
+class PlanningPolicy(m.Model):
+    version = m.SlugField(unique=True)
+    rules = m.JSONField(
+        default=planning_rules.defaults, validators=[planning_rules.validate_rules]
+    )
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding or self.version == "planning-v1":
+            raise ValidationError("Create a new named policy version.")
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+
+class StudyPlan(m.Model):
+    user = m.ForeignKey(User, on_delete=m.CASCADE)
+    workspace = m.CharField(max_length=20)
+    day = m.DateField()
+    generation = m.PositiveIntegerField()
+    policy = m.SlugField()
+    created = m.DateTimeField(auto_now_add=True)
+    reason = m.CharField(max_length=200)
+    snapshot = m.JSONField()
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["user", "workspace", "day", "generation"],
+                name="unique_daily_generation",
+            )
+        ]
+
+
+class PlannedWork(m.Model):
+    user = m.ForeignKey(User, on_delete=m.CASCADE)
+    workspace = m.CharField(max_length=20)
+    key = m.CharField(max_length=220)
+    locked = m.BooleanField(default=False)
+    status = m.CharField(max_length=20, default="Planned")
+    attempt = m.OneToOneField("Attempt", null=True, on_delete=m.SET_NULL)
+    reported_minutes = m.PositiveSmallIntegerField(null=True)
+    events = m.JSONField(default=list)
+    changed = m.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["user", "workspace", "key"], name="unique_requirement"
+            )
+        ]
 
 
 class Concept(m.Model):

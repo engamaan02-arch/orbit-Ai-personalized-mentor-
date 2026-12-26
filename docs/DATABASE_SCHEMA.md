@@ -32,3 +32,16 @@ SyllabusVersion uses a stable slug PK, exam and exam year, document metadata, re
 0008 parks paused diagnostic attempts while preserving one unparked active attempt per owner and global user/family uniqueness.
 
 0009_learning_history adds Attempt.learning_context with an empty dictionary for legacy rows, correction acknowledgement and optional revision policy and due time. MasteryPolicy stores unique version, validated JSON rules, optional aware horizon and creation time. LearningEvent references its attempt with cascade deletion, event key, applied policy name, before and after JSON and recorded timestamp. The unique attempt/event pair prevents duplicate outcomes. Owner filtering uses attempt.user. The existing question, concept, family and foreign key indexes support evidence joins. Export includes learning events. No backfill of invented transitions.
+
+## 0010_adaptive_planner · isolated acceptance
+
+Four additive tables with no personal data migration, seed operation or alterations to historical tables.
+
+|Model|Scope and integrity|
+|---|---|
+|PlanningPreferences|One per user. Exam label, optional exam and syllabus dates, weekend override, weekly windows, commitments, rest days, subject order and break settings. Reuses Profile and DailyAvailability|
+|PlanningPolicy|Unique version and validated JSON rules. Newest published primary key applies. Reserved built-in planning-v1|
+|StudyPlan|Unique index on user, workspace, local day and generation. Created time, reason, policy, inputs, preserved outcomes, forecast and decision snapshot|
+|PlannedWork|Unique index on user, workspace and requirement key. Lock, activity status, reported minutes, event trail, change timestamp and nullable unique Attempt link|
+
+User-owned records follow existing account deletion and personal export scope. The planner references canonical attempts and evidence IDs. It stores no question answer key. A graded outcome remains on the linked Attempt. The migration adds four content types and 16 standard permissions on a normally initialized installation. The [controlled upgrade](DEPLOYMENT.md) passed for personal SQLite in Phase 4A.1.

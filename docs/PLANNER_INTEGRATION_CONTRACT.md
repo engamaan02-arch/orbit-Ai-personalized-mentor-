@@ -1,6 +1,6 @@
-# Phase 4A input contract · 3D.1
+# Phase 4A planner integration contract
 
-This describes local Python reads. No planner, external service or new route is activated. Bind every read to the authenticated owner. Select a validated workspace on the server. Use one aware UTC instant for mastery and queue reads, and the configured local date for daily availability. Preserve unknowns and never pool Demo, Reviewed and Independent.
+The Phase 4A planner consumes local Python services. Bind every read to the authenticated owner. Select a validated workspace on the server. Use one aware UTC instant for mastery and queue reads, and the configured local date for daily availability. Preserve unknowns and never pool Demo, Reviewed and Independent.
 
 |Input|Existing source|Interpretation|
 |---|---|---|
@@ -18,6 +18,22 @@ This describes local Python reads. No planner, external service or new route is 
 
 Use the states already returned by plan for a full queue. Do not serialize ORM objects, raw question records, answers or private preparation text. Respect diagnostic result locks. Recheck the live task at POST /revise/<code>/ with item and CSRF, plus completed=yes for retests. Refresh on 409. Recommendations do not reserve inventory. Use the current policy version and syllabus ID when comparing snapshots.
 
-## Remaining dependencies
+## Planner output
 
-Daily capacity currently lives in a view. There is no shared calendar, reliable resource completion or duration feed, official exam horizon, calibrated workload estimate or multi-day constraint model. Diagnostic and ordinary queue reads use live time and inventory. The optional instant does not reconstruct historical approvals. Legacy issue dates can differ from the concept schedule. No approved P0 inventory or reviewed graph exists locally. Future engineering may use isolated fixtures with explicit direction.
+Call `study.planner.build(user, mode, at=aware_instant, horizon=7)` with the authenticated owner and validated workspace. The service returns JSON-compatible data and does not accept or execute the plan. Omitting horizon uses the current policy. Existing students without a saved planning profile use default windows and their existing minutes. The browser preview adds an input digest. A saved StudyPlan holds a point-in-time copy.
+
+|Field|Interpretation|
+|---|---|
+|days|Date, remaining capacity, study and break minutes, subject and category totals, ordered rows|
+|rows|Break or key, concept code and name, subject, kind, group, minutes, start and end, priority, reasons, allocation, explanation, requires, deps, due, item, issue, supporting evidence IDs, state, criteria, availability, lock and carry flags|
+|blocked, deferred|Separate reasons for academic or workflow restrictions and work that did not fit|
+|preserved, active, delta|Existing outcomes and attempt references, open assessment, added, removed and moved work|
+|preferences, defaults, overrides, consumed, spent|Owner's window and capacity inputs and budget accounting. Observed diagnostic seconds are separate|
+|policy, rules, mastery_policy, syllabus, workspace, base|Provenance and previous daily version ID|
+|coverage, objectives, workload, capacity, shortfall, study_days, horizon, horizon_end, target_capacity, estimated_finish|Independent coverage, eligible minutes and provisional local-date feasibility|
+
+## Integration boundaries
+
+Future coaching or external commitments can supply local occupied ranges after student confirmation. Future authorized resource tracking can supply observed durations and completion provenance separately from self-reports. A future mentor can read a minimized set of reasons and timing decisions and propose changes for preview. Retrieval recommendations still require source permission and review. All writes remain subject to deterministic planning, approval, owner and assessment checks. No account synchronization, runtime AI, retrieval, or external provider is enabled.
+
+Capacity, category estimates and priority are heuristic. The optional instant does not reconstruct historical approvals. The review queue is concept-level and legacy issue dates can differ. No approved pilot inventory, verified 2027 syllabus, authoritative exam date or general active-time feed is available locally.
