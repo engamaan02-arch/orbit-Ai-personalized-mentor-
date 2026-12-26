@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load academic %}{% block body %}
-<small>{% now "l, j F" %} · {{ workspace }} workspace</small> · <a href="/diagnostics/">Diagnostics →</a>
+<small>{% now "l, j F" %} · {{ workspace }} workspace</small> · <a href="/diagnostics/">Diagnostics →</a> · <a href="/learning/">Learning profile &amp; revisions →</a>
 <form class="switch" method="post" action="/workspace/">{% csrf_token %}<label>Workspace<select name="workspace">{% for m in modes %}<option {% if workspace == m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></label><button>Switch</button></form>
 {% if workspace == "Independent" %}<p>Independent checks consume reserved questions. Each check is one item, without an exam score.</p>{% endif %}
 {% if workspace != "Demo" and not available and not active %}<p role="status">No fresh approved questions available here. Select Demo for separate unverified examples.</p>{% endif %}

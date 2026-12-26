@@ -26,3 +26,9 @@ SyllabusVersion uses a stable slug PK, exam and exam year, document metadata, re
 - DiagnosticSession belongs to a user and optionally protects a SyllabusVersion. One unfinished program per user is enforced by a conditional unique constraint. Workspace and start time are indexed with the user. It stores effective settings, reviewed scope, state, stage, timestamps, revision, stops, close-time report and stale flag.
 - DiagnosticItem is unique by session and position and one-to-one with Attempt. It stores the stage, reason codes, mapping context, original response snapshot, clock, elapsed seconds and observed answer changes. The delivered question, display order, current grade, issue and correction audit remain on existing relations. Owner deletion cascades through session and item data.
 - There is no import, approval, data backfill or reseed operation in 0007. See the [controlled upgrade](DEPLOYMENT.md).
+
+## study.0008 and study.0009
+
+0008 parks paused diagnostic attempts while preserving one unparked active attempt per owner and global user/family uniqueness.
+
+0009_learning_history adds Attempt.learning_context with an empty dictionary for legacy rows, correction acknowledgement and optional revision policy and due time. MasteryPolicy stores unique version, validated JSON rules, optional aware horizon and creation time. LearningEvent references its attempt with cascade deletion, event key, applied policy name, before and after JSON and recorded timestamp. The unique attempt/event pair prevents duplicate outcomes. Owner filtering uses attempt.user. The existing question, concept, family and foreign key indexes support evidence joins. Export includes learning events. No backfill of invented transitions.

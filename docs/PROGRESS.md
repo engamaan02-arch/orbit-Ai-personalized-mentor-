@@ -62,3 +62,13 @@ Verified the Phase 3B.1 baseline and the installed personal schema read-only. Th
 ## Phase 3C.1 · 27 December 2026
 
 Completed engineering acceptance. Added bounded server timing, pause and practice isolation, conflict handling and migration 0008. Authorized SQLite backup, independent restore, rehearsal and personal 0006 → 0007 → 0008 passed. All original values across 27 tables matched. Preview on 8002 uses its own upgraded file. No personal seed or import. See [acceptance](TESTING.md) and [reviewer packet](ACADEMIC_REVIEWER_PACKET.md). Zero approved questions. Specialist review, rights, placements and prerequisite validation remain open. Phase 3D awaits direction.
+
+## Phase 3D · 27 December 2026
+
+Verified the 3C.1 handoff, personal 0008 ledger read-only and 92 Django plus six Chrome baseline records. Implemented [mastery and retention](MASTERY_ENGINE.md), versioned policies, timestamps, delayed checks, revision priority, correction replay, learning history, student pages, map summaries and acquisition worksheets. Existing grading and delivery services remain in use. [Acceptance](TESTING.md) passed 115 Django and seven Chrome tests on isolated data. Synthetic 0008 backup, restore and 0009 rehearsal passed. An independent copy of the disposable graph preview runs on loopback port 8003 with 0009. Personal data remains on 0008. Do not launch this code against that file.
+
+Next recommended milestone is 3D.1 controlled upgrade and acceptance with separate authorization. Academic delivery is blocked by zero approved questions, missing independent specialist review, resources, rights and reviewed mapping. No Phase 4A, runtime AI or public deployment.
+
+## Phase 3D.1 · 27 December 2026
+
+Authorized personal 0008 → 0009 upgrade passed. Stopped the personal server, verified SQLite API backup and independent restore, rehearsed only 0009, checked original equality and applied the same plan. Prior keys and values across 30 tables survived. Personal 8000 and separate Demo 8003 restarted. No imports or reseeding. Fixed unordered evidence replay, elapsed-time calculation across offset changes, premature interval growth and explicit revision exit. Isolated acceptance passed 120 Django and seven Chrome cases. See [tests](TESTING.md) and [planner inputs](PLANNER_INTEGRATION_CONTRACT.md). Engineering can proceed on isolated fixtures with direction. Academic review, rights, placements and inventory remain outstanding. Phase 4A has not started.

@@ -187,13 +187,20 @@ def grade(a, *, merge=None, review_days=None):
     if issue:
         if a.question.purpose == "Retest":
             issue.status = "Provisionally resolved" if passed else "Correction assigned"
-        elif a.question.purpose == "Retention":
+        elif a.question.purpose == "Retention" and a.independent:
             issue.status = "Resolved" if passed else "Reopened"
         issue.save(update_fields=["status"])
     if a.correct is False:
+        if not issue and not merge and a.learning_context.get("revision"):
+            from .diagnostics import open_issue
+
+            merge = open_issue(a)
         issue = issue or merge
         Mistake.objects.create(
             origin=a,
             recurrence_of=issue,
             status="Linked miss" if issue else "Correction assigned",
         )
+    from .mastery import log
+
+    log(a)

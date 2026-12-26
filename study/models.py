@@ -6,6 +6,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models as m
 from django.utils.timezone import localdate
 
+from . import mastery_policy
 from .diagnostic_policy import defaults, validate_rules
 
 
@@ -231,7 +232,29 @@ def original_order():
     return [0, 1, 2, 3]
 
 
+class MasteryPolicy(m.Model):
+    version = m.SlugField(unique=True)
+    rules = m.JSONField(
+        default=mastery_policy.defaults, validators=[mastery_policy.validate]
+    )
+    horizon = m.DateTimeField(
+        null=True, blank=True, help_text="Optional planning deadline, set manually."
+    )
+    created = m.DateTimeField(auto_now_add=True)
+
+    def clean(self):
+        if self.version == "evidence-v1":
+            raise ValidationError("Reserved built-in version.")
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            raise ValidationError("Publish a new policy version.")
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+
 class Attempt(m.Model):
+    learning_context = m.JSONField(default=dict, editable=False)
     parked = m.BooleanField(default=False, editable=False)
     workspace = m.CharField(max_length=20, default="Demo", db_index=True)
     effective = m.ForeignKey(
@@ -298,6 +321,20 @@ class Attempt(m.Model):
     @property
     def solution(self):
         return "Invalidated" if self.invalid else self.current.options[self.current.key]
+
+
+class LearningEvent(m.Model):
+    attempt = m.ForeignKey(Attempt, on_delete=m.CASCADE, related_name="learning_events")
+    event = m.CharField(max_length=80)
+    policy = m.SlugField()
+    before = m.JSONField()
+    after = m.JSONField()
+    recorded = m.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(fields=["attempt", "event"], name="one_learning_event")
+        ]
 
 
 class Mistake(m.Model):

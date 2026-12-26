@@ -81,4 +81,17 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |Personal 0007 and 0008 upgrade|Tested|Backup, restore, rehearsal and all old fields verified on 27 December|
 |Bounded clock and paused practice|Tested|Shared clock, saved item, conflict guard, hidden feedback|
 |Reviewer packet|Prepared|Nine drafts awaiting specialist decisions|
-|Advanced mastery and retention|Deferred|Phase 3D|
+|Advanced mastery and retention|Engineering tested|Phase 3D isolated acceptance below|
+
+## Phase 3D
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Concept evidence, versioned policy and history|Engineering tested|Eligible attempts, retrospective rules, grade changes and invalidation|
+|Retention and revision|Engineering tested|Independent single checks, active and blocked queue, configurable intervals and horizon|
+|Learning profile and Knowledge Map|Engineering tested|Workspace-specific evidence and distinct concept denominators|
+|Personal upgrade|Verified|3D.1 restored, rehearsed and applied 0009. Prior values preserved.|
+|Revision recovery and clock boundaries|Tested|Explicit end, chronological replay, elapsed UTC delay and evidence threshold|
+|Planner inputs|Documented|PLANNER_INTEGRATION_CONTRACT.md. Phase 4A has not started.|
+|Academic use|Blocked|33 P0 families and three resources still needed|
+|Educational effectiveness|Unknown|Synthetic scenarios only|

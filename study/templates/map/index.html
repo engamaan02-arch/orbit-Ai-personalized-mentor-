@@ -6,6 +6,8 @@
 {% if version %}
 <section class="focus"><small>{{ version.organization }} · {{ version.year }} · {{ version.state }}</small>
 <h2>{{ stats.independent|default:0 }} of {{ stats.total }} concepts assessed independently</h2>
+<p>Policy evidence · {{ stats.unassessed }} without independent evidence · {{ stats.demonstrated }} demonstrated · {{ stats.verified }} retained · {{ stats.reopened }} reopened</p>
+{% for subject,counts in subject_stats.items %}<p>{{ subject }} · {{ counts.demonstrated }}/{{ counts.total }} demonstrated · {{ counts.unassessed }} without independent evidence · {{ counts.verified }} retained</p>{% endfor %}
 <p>Filtered view · {{ stats.activity|default:0 }} with activity · {{ stats.inventory|default:0 }} with fresh {{ mode|lower }} inventory · {{ stats.approved|default:0 }} with fresh Reviewed inventory · {{ stats.retention|default:0 }} with delayed evidence</p>
 <p>{{ stats.correct|default:0 }} correct / {{ stats.responses|default:0 }} independent answers · {{ stats.open|default:0 }} concepts with open mistakes · {{ stats.due|default:0 }} due</p>
 <a href="{{ version.url }}">{{ version.title }}</a> · {% if version.year != 2027 or version.state != "Official" %}Provisional for 2027{% endif %}
@@ -21,9 +23,9 @@
 <button>Apply filters</button><a href="?version={{ version.pk }}">Clear</a></form>
 {% for unit,chapters,c in units %}
 <details class="branch" {% if filters.q %}open{% endif %}><summary>{{ unit.subject }} · {{ unit.name }} <span>{{ c.independent }}/{{ c.total }} assessed</span></summary>
-{% for chapter,topics in chapters.items %}<details {% if filters.q %}open{% endif %}><summary>{{ chapter.name }} · Chapter · {{ chapter.metrics.independent }}/{{ chapter.metrics.total }} assessed</summary>
+{% for chapter,topics in chapters.items %}<details {% if filters.q %}open{% endif %}><summary>{{ chapter.name }} · Chapter · {{ chapter.metrics.independent }}/{{ chapter.metrics.total }} assessed · {{ chapter.metrics.unassessed }} without eligible evidence · {{ chapter.metrics.verified }} retained</summary>
 {% for topic,items in topics.items %}<h3>{{ topic.name }} · {{ topic.metrics.independent }}/{{ topic.metrics.total }} assessed</h3>
-{% for n,p in items %}<div class="row"><div><a href="{% url 'objective' version.code n.concept_id %}">{{ n.name }}</a><br>{{ n.review }} · {% if p.independent %}{{ p.correct }}/{{ p.independent }} independent{% else %}No independent evidence{% endif %} · {{ p.inventory }} fresh families · {{ p.open }} open · {{ p.retention }} delayed checks</div><span>{{ p.status }}{% if p.finding %} · {{ p.finding.state }}{% endif %}</span></div>{% endfor %}
+{% for n,p in items %}<div class="row"><div><a href="{% url 'objective' version.code n.concept_id %}">{{ n.name }}</a><br>{{ n.review }} · {% if p.independent %}{{ p.correct }}/{{ p.independent }} independent{% else %}No independent evidence{% endif %} · {{ p.inventory }} fresh families · {{ p.open }} open · {{ p.retention }} delayed checks</div><span>{{ p.learning.state }} · {{ p.learning.retention }}{% if p.learning.ready %} · Revision due{% endif %}<br>{{ p.status }}{% if p.finding %} · {{ p.finding.state }}{% endif %}</span></div>{% endfor %}
 {% endfor %}</details>{% endfor %}</details>
 {% empty %}<p>No objectives match. Clear filters or choose another version.</p>{% endfor %}
 <div class="row">{% if units.has_previous %}<a href="?{{ params }}&amp;page={{ units.previous_page_number }}">← Previous</a>{% endif %}Page {{ units.number }} of {{ units.paginator.num_pages }}{% if units.has_next %}<a href="?{{ params }}&amp;page={{ units.next_page_number }}">Next →</a>{% endif %}</div>

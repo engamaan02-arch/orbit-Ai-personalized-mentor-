@@ -19,3 +19,7 @@ The Django monolith adds a versioned adjacency list. study/syllabus.py validates
 [Diagnostics](DIAGNOSTIC_ENGINE.md) is a state machine inside the existing Django app. The policy module validates staff settings. The diagnostics service snapshots scope and configuration, calls bank eligibility, reads reviewed graph edges and records a deterministic selection. Diagnostic views own program transitions. The quiz view owns canonical response saves and grading. DiagnosticItem only links that attempt to a stage and stores its selection, active clock and original outcome. No second grade ledger exists.
 
 The report module separates recomputed observations from the immutable close-time snapshot. The map reads the current overlay alongside ordinary evidence. The correction transaction marks historical reports stale. Read interfaces are private Python functions intended for future internal consumers. No external inference service or background worker is needed.
+
+## Phase 3D
+
+[Learning profile](MASTERY_ENGINE.md) uses study/mastery.py for eligible replay and study/revision.py for task ranking. The existing quiz, content gates, issue targeting and regrade transaction remain authoritative. Study views own authentication context and delivery. The map reuses the same replay function. Grading and regrading append a compact event within the existing atomic write. Profile and map reads do not write state. No external provider or worker is required.

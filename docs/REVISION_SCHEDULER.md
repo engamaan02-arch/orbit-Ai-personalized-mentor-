@@ -1,0 +1,10 @@
+# Revision scheduler
+
+Defaults are 3, 7, 14 and 30 days. This conservative pilot starts with the existing three-day review delay. No optimal interval is claimed. Administrators can supply one to twelve strictly increasing integer intervals from 1 to 365 days. The first interval bounds the minimum delay and the evidence window must cover the longest interval.
+
+1. Start at the first interval after independent success. A delayed pass advances only when the updated evidence window meets the active sufficiency threshold and confidence is not Unsure. A delayed miss moves one step back. Clamp at both ends. Other independent misses reset the step to the first level.
+2. Reanchor to each qualifying independent submission once a success exists. Non-independent activity can postpone a due check until the minimum delay has elapsed. A staff-specified future horizon can shorten a review while preserving the minimum gap. No official date is inferred. A past horizon no longer clips new reviews.
+3. Compare aware timestamps. At or after the deadline the review is due. Overdue duration uses whole elapsed days. Time never creates a miss. Policy changes recompute dates on read.
+4. POST /revise/<code>/ with the current item ID and CSRF token. Retests require explicit correction confirmation. Recompute owner, active slot, diagnostic reservation, inventory, rights and freshness under the start transaction. A stale start returns 409. Exposure excludes family, code, fingerprint and numerical shape where available. Delivery rechecks eligibility. A withdrawn revision closes without evidence. Normal quiz resume, response revision and canonical grading apply. End without grading explicitly clears the selection and submits a skip. The slot becomes available and exposure remains recorded.
+
+The concept schedule uses timestamps. Older issue-specific Practice and diagnostic workflows keep their own calendar due records and frozen diagnostic assumptions. These can differ from the current concept schedule after a policy change. Consult Learning profile for the current review recommendation.

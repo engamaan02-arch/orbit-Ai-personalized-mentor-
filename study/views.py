@@ -2,6 +2,7 @@ from random import SystemRandom
 
 from django import forms
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db import transaction
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -16,9 +17,11 @@ from .models import (
     DailyAvailability,
     DiagnosticItem,
     DiagnosticSession,
+    LearningEvent,
     Mistake,
     Mock,
     Profile,
+    Question,
 )
 
 
@@ -224,6 +227,10 @@ def start(request, code):
         return redirect("/practice/")
     if q.purpose == "Retest" and request.POST.get("completed") != "yes":
         return HttpResponse("Complete the correction first.", status=400)
+    return issue_check(u, mode, q, row["issue"])
+
+
+def issue_check(u, mode, q, target, **context):
     order = list(range(4))
     if q.shuffle_safe:
         SystemRandom().shuffle(order)
@@ -231,7 +238,8 @@ def start(request, code):
         workspace=mode,
         question=q,
         family=q.family,
-        target=row["issue"],
+        target=target,
+        learning_context=dict(correction=q.purpose == "Retest", **context),
         option_order=order,
     )
     return redirect("quiz", a.pk)
@@ -244,6 +252,82 @@ def result_row(user, a):
     return next(
         (r for r in rows if r["issue"] and r["issue"].pk == target),
         rows[0] if rows else None,
+    )
+
+
+def learning(request, code=None):
+    from .revision import plan
+
+    u = request.user
+    if u.diagnostics.filter(ended=None, state="Running").exists():
+        return redirect("diagnostics")
+    mode = request.session.get("workspace", "Demo")
+    data = plan(u, mode, code=code)
+    if code and code not in data["states"]:
+        return HttpResponse(status=404)
+    history = []
+    if code:
+        history = (
+            LearningEvent.objects.filter(
+                attempt__user=u,
+                attempt__workspace=mode,
+                attempt__question__concept_id=code,
+            )
+            .exclude(
+                attempt__diagnostic_item__isnull=False,
+                attempt__diagnostic_item__session__ended=None,
+            )
+            .order_by("-pk")
+        )
+    return render(
+        request,
+        "learning.html",
+        dict(
+            page="Learning profile",
+            mode=mode,
+            data=data,
+            blocked=Paginator(data["blocked"], 20).get_page(request.GET.get("page")),
+            detail=data["states"].get(code),
+            history=history,
+        ),
+    )
+
+
+@require_POST
+@transaction.atomic
+def revise(request, code):
+    from .revision import plan
+
+    u = request.user
+    if not hasattr(u, "profile"):
+        return redirect("/settings/")
+    mode = request.session.get("workspace", "Demo")
+    data = plan(u, mode, code=code)
+    task = data["states"].get(code)
+    if (
+        not task
+        or task["bucket"] != "actionable"
+        or str(task["question_id"]) != request.POST.get("item")
+    ):
+        return HttpResponse(
+            "Revision changed or blocked. Reload your learning profile.", status=409
+        )
+    q = Question.objects.get(pk=task["question_id"])
+    if q.purpose == "Retest" and request.POST.get("completed") != "yes":
+        return HttpResponse("Complete the correction first.", status=400)
+    issue = (
+        get_object_or_404(Mistake, origin__user=u, pk=task["issue_id"])
+        if task["issue_id"]
+        else None
+    )
+    return issue_check(
+        u,
+        mode,
+        q,
+        issue,
+        revision=True,
+        policy=data["policy"],
+        due=task["due"].isoformat() if task["due"] else None,
     )
 
 
@@ -266,6 +350,21 @@ def quiz(request, pk):
         and request.session.get("workspace", "Demo") != a.workspace
     ):
         request.session["workspace"] = a.workspace
+    if not a.submitted and a.learning_context.get("revision"):
+        from .mastery import catalog, eligible
+
+        version, mapping = catalog(a.workspace)
+        if (a.workspace != "Demo" and not dx.policy()["ready"]) or not eligible(
+            a.workspace, version, mapping
+        ).filter(pk=a.question_id).exists():
+            from django.utils.timezone import now
+
+            a.invalid = True
+            a.submitted = now()
+            a.save(update_fields=["invalid", "submitted"])
+            return HttpResponse(
+                "Review no longer eligible. Response excluded.", status=409
+            )
     saving = request.POST.get("action") == "save"
     item = DiagnosticItem.objects.filter(attempt=a).first()
     pulse = request.method == "POST" and request.POST.get("action") == "heartbeat"
@@ -320,6 +419,9 @@ def quiz(request, pk):
         )
         a.confidence = data["confidence"]
         a.revision += 1
+        if action == "skip" and a.learning_context.get("revision"):
+            a.answer = None
+            a.confidence = ""
         if item:
             if action in ("skip", "unknown"):
                 a.answer = None
@@ -372,6 +474,7 @@ def export(request):
             diagnostics=u.diagnostics.all(),
             diagnostic_items=DiagnosticItem.objects.filter(session__user=u),
             attempts=u.attempt_set.all(),
+            learning_events=LearningEvent.objects.filter(attempt__user=u),
             mistakes=Mistake.objects.filter(origin__user=u),
             mocks=u.mock_set.all(),
             availability=u.dailyavailability_set.all(),

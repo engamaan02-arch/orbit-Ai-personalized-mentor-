@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 
 from django.db.models import Count, Q
-from django.utils.timezone import localdate
+from django.utils.timezone import now
 
 from .content import inventory
 from .engine import queue
@@ -49,7 +49,9 @@ class Tree:
             for n in (self.nodes.values() if rows is None else rows)
             if n.concept_id
         }
-        metrics = Counter(total=len(keys))
+        metrics = Counter(
+            total=len(keys), unassessed=0, demonstrated=0, verified=0, reopened=0
+        )
         for key in keys:
             for field in (
                 "independent",
@@ -61,6 +63,11 @@ class Tree:
                 "due",
             ):
                 metrics[field] += bool(profiles[key][field])
+            learning = profiles[key]["learning"]
+            metrics["unassessed"] += not learning["independent"]
+            metrics["demonstrated"] += learning["sufficient"]
+            metrics["verified"] += learning["retained"]
+            metrics["reopened"] += learning["reopened"]
             metrics["correct"] += profiles[key]["correct"]
             metrics["responses"] += profiles[key]["independent"]
         return dict(metrics)
@@ -97,13 +104,35 @@ def profiles(tree, user, mode, *, queue_rows=None):
     for a in (
         user.attempt_set.filter(workspace=mode, submitted__isnull=False, invalid=False)
         .exclude(diagnostic_item__session__ended=None, diagnostic_item__isnull=False)
-        .select_related("question")
+        .select_related("question", "effective", "diagnostic_item")
         .order_by("-submitted", "-id")
     ):
         history[a.question.concept_id].append(a)
+    from .mastery import eligible, evidence, policy, replay
+
+    p = policy()
+    at = now()
+    valid_ids = {
+        key
+        for key, node in tree.concepts.items()
+        if mode == "Demo"
+        or all(x.review == "Reviewed" for x in tree.ancestors(node) + [node])
+    }
+    allowed = set(
+        eligible(mode, tree.version, valid_ids)
+        .filter(pk__in={a.current.pk for group in history.values() for a in group})
+        .values_list("pk", flat=True)
+    )
     result = {}
     for key, n in tree.concepts.items():
         items = history[key]
+        # Raw checks from other syllabus versions remain historical activity.
+        if mode != "Demo":
+            items = [
+                a
+                for a in items
+                if a.current.syllabus != tree.version.pk or a.current.pk in allowed
+            ]
         direct = [a for a in items if a.independent]
         guided = [
             a for a in items if a.question.purpose == "Guided" and a.answer is not None
@@ -122,9 +151,11 @@ def profiles(tree, user, mode, *, queue_rows=None):
             status = "Reopened weakness"
         elif not direct and not issues:
             status = "Insufficient evidence"
-        due_dates = [r["due"] for r in choices if r["due"]]
+        learning = replay(
+            [evidence(a) for a in reversed(items) if a.current.pk in allowed], p, at
+        )
         last = next((a for a in items if a.question.purpose == "Retest"), None)
-        delayed = [a for a in direct if a.question.purpose == "Retention"]
+
         result[key] = dict(
             code=key,
             name=n.name,
@@ -138,10 +169,11 @@ def profiles(tree, user, mode, *, queue_rows=None):
             latest=items[0].submitted if items else None,
             open=len(issues),
             interventions=[(i.pk, i.status) for i in issues],
-            retention=len(delayed),
-            retained=sum(bool(a.correct) for a in delayed),
-            due=any(d <= localdate() for d in due_dates),
-            next_check=min(due_dates, default=None),
+            learning=learning,
+            retention=learning["passed"] + learning["failed"],
+            retained=learning["passed"],
+            due=learning["ready"],
+            next_check=learning["due"],
             retest=(
                 ("Passed" if last.correct and last.independent else "Unconfirmed")
                 if last

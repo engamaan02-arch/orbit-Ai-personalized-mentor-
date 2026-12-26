@@ -111,6 +111,12 @@ def knowledge(request, version=None, code=None):
             grades=sorted({n.grade for n in tree.nodes.values() if n.grade}),
             strands=sorted({n.strand for n in tree.nodes.values() if n.strand}),
             stats=tree.coverage(data, selected_nodes),
+            subject_stats={
+                subject: tree.coverage(
+                    data, [n for n in selected_nodes if n.subject == subject]
+                )
+                for subject in sorted({n.subject for n in selected_nodes})
+            },
             mapping=tree.mapping(),
         ),
     )

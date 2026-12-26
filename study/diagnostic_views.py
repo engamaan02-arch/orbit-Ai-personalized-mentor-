@@ -77,7 +77,13 @@ def session_page(request, pk):
     ctx = dict(page="Diagnostic", s=s)
     if s.ended:
         archive = request.GET.get("snapshot") == "1"
-        ctx.update(data=s.snapshot if archive else report(s), archive=archive)
+        live = report(s)
+        ctx.update(
+            data=s.snapshot if archive else live,
+            archive=archive,
+            eligibility_changed=set(live["excluded"])
+            != set(s.snapshot.get("excluded", [])),
+        )
         if (
             not archive
             and s.state != "Cancelled"

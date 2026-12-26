@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% block body %}
 <a href="/diagnostics/">← Diagnostics</a>
 <h1>Diagnostic report</h1>
+{% if eligibility_changed %}<p role="status">Evidence eligibility changed. The original snapshot may be outdated.</p>{% endif %}
 {% if s.outdated %}<p role="status">A grade was reviewed. The original snapshot may contain outdated findings.</p>{% endif %}
 {% if archive %}<p>Original snapshot · <a href="?">See current grades</a></p>{% else %}<a href="?snapshot=1">See original snapshot</a>{% endif %}
 <section class="focus"><small>{{ s.workspace }} · {{ s.state }} · {{ s.ended|date:"j M Y" }} · {{ s.config.version }}</small>

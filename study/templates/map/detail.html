@@ -3,6 +3,7 @@
 <a href="/map/?version={{ version.pk }}">← Knowledge map</a>
 <p><small>{{ version }} · {{ mode }} · {{ node.review }} objective</small></p>
 <h1>{{ node.name }}</h1>
+<p>{{ profile.learning.state }} · {{ profile.learning.retention }}{% if profile.learning.ready %} · Revision due{% endif %} · <a href="/learning/{{ node.concept_id }}/">Review learning evidence</a></p>
 {% for path in paths %}<p>{% for n in path %}{{ n.name }}{% if not forloop.last %} › {% endif %}{% endfor %}</p>{% endfor %}
 <p>{{ node.description }} · Class {{ node.grade|default:"unassigned" }} {{ node.strand }}</p>
 <div class="grid"><section class="focus"><small>Next action · {{ profile.status }}</small><h2>{{ profile.evidence }}</h2>

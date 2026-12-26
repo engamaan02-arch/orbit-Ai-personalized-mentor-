@@ -108,6 +108,7 @@ def reconcile(a):
                 submitted__isnull=False,
                 question__purpose__in=["Retest", "Retention"],
             )
+            .exclude(question__purpose="Retention", independent=False)
             .order_by("-submitted", "-pk")
             .first()
         )
@@ -146,6 +147,9 @@ def correct(pk, user, key, reason, explanation, token, confirmed=False):
         )
     if not rows or q.state not in ("Approved", "Disputed", "Demo", "Archived"):
         raise ValidationError("Select a delivered version.")
+    from . import mastery
+
+    old_states = {a.pk: mastery.snapshot(a) for a in affected(q)}
     replacement = None
     if key is not None:
         if not q.demo:
@@ -191,6 +195,7 @@ def correct(pk, user, key, reason, explanation, token, confirmed=False):
         a.save(update_fields=["invalid", "effective", "correct", "independent", "due"])
         if before["correct"] != a.correct or a.invalid:
             reconcile(a)
+        mastery.log(a, f"correction-{op.pk}", old_states[a.pk])
         GradeChange.objects.create(
             operation=op, attempt=a, before=before, after=snapshot(a)
         )

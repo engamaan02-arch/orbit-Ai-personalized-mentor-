@@ -105,3 +105,41 @@ Full candidate and visible hierarchy reads grow with inventory. Single samples a
 Before and after upgrade, isolated runs passed 92 Django and six Chrome cases with zero failures. Three additional Django cases cover duplicate heartbeats, reconnect and refresh, pause gaps, practice conflicts, duplicate submission, retained answers and hidden results. Extended mobile Chrome exercised a heartbeat via visibility change and practice navigation before resume. Closed-tab timeout simulated by advancing server time. No physical device or prolonged network trial. Existing Demo and Reviewed isolation tests passed. Django check, migration drift, Ruff lint and format, quiz.js and math.js syntax passed. Deployment check retained W004, W008, W012, W016 and W018 on local HTTP. No benchmark reruns.
 
 Backup and restored copy matched personal data. Both upgrades preserved every previous field across 27 tables and passed integrity and foreign keys. Expected additions were two migration entries, three content types and twelve permissions. Personal inventory remains 24 Demo and zero Approved. Anonymous requests to personal home, both diagnostic routes and personal question and policy admin reached login with HTTP 200 after redirects.
+
+## Phase 3D · 27 December 2026
+
+Isolated final runs passed **115 Django tests in 7.272 s and seven Chrome cases in 14.296 s**, zero failures. The previous 92 Django and six browser cases remain. New coverage includes 23 cases in study/test_mastery.py and a mobile revision browser case exercising overdue display, save, refresh, submit and history. The migration test restores a synthetic SQLite API backup of 0008 to an independent in-memory connection and applies 0009 there. Prior auth and study values including diagnostic snapshot, delivery, grades, issue history, mock-free account and retest links matched. Integrity and foreign keys passed. No personal copy or migration.
+
+Django check, migration drift, Ruff lint and format, quiz.js and math.js syntax passed. Deployment check retained W004, W008, W012, W016 and W018 on local HTTP. Anonymous learning, concept, map and policy requests on 8003 reached login after redirects. Chrome used its separate test server.
+
+### Synthetic scenarios
+
+|Scenario|Observed result|
+|---|---|
+|A|Unassessed → Learning after diagnostic miss → correction confirmed and retest passed → independent practice reached Independently demonstrated → day 3 retention pass → Retained under policy, seven-day interval. Later misses preserved one resolved root and one new correction root.|
+|B|Two initial successes then failed delayed check → Conflicting evidence, minimum three days. A later failure at the 30-day ceiling reduced the interval to 14.|
+|C|Two consecutive independent misses after demonstrated performance → Weakness reopened. A fresh retest is required, blocked when inventory runs out.|
+|D|Three submissions simulated with the same family → one independent family, Developing. Database uniqueness additionally prevents duplicate delivery.|
+|E|One error following two successes → Conflicting evidence. Further investigation is needed.|
+|F|Synthetic Reviewed success with no eligible retention family → visible blocked task.|
+|G|Invalidating the only pass → Unassessed and no due date. Replaying confirmation created no duplicate. A separate key change created a corrective retest requirement.|
+|H|Demo success left Reviewed and another owner's independent counts at zero.|
+
+### Local in-memory measurement
+
+Run `python -m study.mastery_benchmark` in the project environment. Each concept has three synthetic versions in separate families, two independent successes five days earlier and one fresh retention item. Times are milliseconds / SQL queries from one run. Queue includes eligibility and ranking. Map includes tree, profiles and coverage. Write includes transaction, issuance, grading and history for one concept.
+
+|Concepts|Items|Prior attempts|Profile|Queue|Map|Write|
+|---:|---:|---:|---:|---:|---:|---:|
+|100|300|200|9.94 / 5|14.11 / 13|17.83 / 9|7.81 / 19|
+|500|1500|1000|46.87 / 5|51.67 / 13|76.59 / 9|15.84 / 19|
+
+These measurements exclude rendering, network, production concurrency and large individual histories. The benchmark asserts in-memory SQLite and does not confer approvals. No unrelated benchmarks were run.
+
+## Phase 3D.1 · 27 December 2026
+
+Four new regressions initially failed. Replay now orders by absolute submission time and ID. A 23-hour spring transition fails the delay check and 24 elapsed hours passes. Two successes cannot extend a three-success policy. Interrupted revision exit clears a saved selection, preserves exposure and releases the slot. A fifth regression verified historical credit and event preservation after 91 days. All 28 focused cases passed.
+
+Isolated Django and separate Chrome suites passed before and after upgrade. Final 120 Django in 6.029 s plus seven Chrome in 14.306 s, zero failures. Existing responsive checks use browser viewports only. The new exit action was exercised via Django client. Django system check, drift, Ruff checks, formatting and both JavaScript syntax checks passed. Deployment checks retained W004, W008, W012, W016 and W018. No benchmark reruns.
+
+Personal backup, independent restore, rehearsal and live database passed integrity and foreign key checks. All prior values across 30 tables matched, including five existing attempts. Personal diagnostic sessions and grade changes were empty. Populated examples remain covered by synthetic migration tests. Expected additions only, no pending migration. Anonymous home, learning profile, concept, map, diagnostics, policy admin and preview learning requests reached login with HTTP 200 after redirects. Authenticated workflow checks used isolated fixtures.

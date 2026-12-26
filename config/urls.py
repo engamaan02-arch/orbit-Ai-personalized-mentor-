@@ -6,6 +6,9 @@ from study import diagnostic_views, map_views
 from study import views as v
 
 urlpatterns = [
+    path("learning/", v.learning),
+    path("learning/<slug:code>/", v.learning),
+    path("revise/<slug:code>/", v.revise),
     path("diagnostics/", diagnostic_views.overview, name="diagnostics"),
     path(
         "diagnostics/<int:pk>/",

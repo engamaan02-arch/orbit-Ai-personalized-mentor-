@@ -1,0 +1,13 @@
+<section style="overflow-wrap:anywhere">
+<small>{% if s.syllabus %}{{ s.syllabus }} · {% endif %}{{ s.level }} priority · {{ s.retention }}</small>
+<h3><a href="/learning/{{ s.code }}/">{{ s.name }}</a> · {{ s.state }}</h3>
+{% if s.due %}<p>{% if s.overdue %}{{ s.overdue }} days overdue{% elif s.ready %}Revision due{% else %}Next review{% endif %} · {{ s.due }} · {{ s.interval }} day interval</p>{% endif %}
+<p>{{ s.reasons|join:" " }}</p>
+{% if s.priority_notes %}<p>{{ s.priority_notes|join:" " }}</p>{% endif %}
+<strong>{{ s.action }}</strong>{% if s.seconds %} · about {{ s.seconds }} seconds{% endif %}
+{% if s.blocks %}<p>{{ s.blocks|join:" · " }}</p>{% endif %}
+{% if s.bucket == "actionable" %}
+<form action="/revise/{{ s.code }}/" method="post">{% csrf_token %}<input type="hidden" name="item" value="{{ s.question_id }}">
+{% if s.required == "Retest" %}<p><a href="/review/">Review the correction</a></p><label><input type="checkbox" name="completed" value="yes" required> I completed the correction and will answer independently</label>{% endif %}
+<button>Start {{ s.required|lower }} check</button></form>{% endif %}
+</section>

@@ -124,9 +124,25 @@ def report(session):
     groups = defaultdict(list)
     probes = []
     excluded = []
-    for item in sequence(session):
+    items = sequence(session)
+    allowed = None
+    if session.workspace == "Reviewed":
+        from .mastery import catalog as live_catalog
+        from .mastery import eligible
+
+        version, mapping = live_catalog(session.workspace, session.syllabus)
+        allowed = set(
+            eligible(session.workspace, version, mapping)
+            .filter(
+                pk__in=[i.attempt.effective_id or i.attempt.question_id for i in items]
+            )
+            .values_list("pk", flat=True)
+        )
+    for item in items:
         a = item.attempt
-        if a.invalid:
+        if a.invalid or (
+            allowed is not None and (a.effective_id or a.question_id) not in allowed
+        ):
             excluded.append(a.pk)
         elif a.submitted:
             row = observation(item)

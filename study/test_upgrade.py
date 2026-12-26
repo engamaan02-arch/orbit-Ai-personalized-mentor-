@@ -121,8 +121,56 @@ def rehearsal():
     db.get_model("study", "Profile").objects.create(user_id=user.pk, name="Fixture")
     before = snapshot()
     executor = MigrationExecutor(connection)
-    executor.migrate(executor.loader.graph.leaf_nodes())
+    version8 = [("study", "0008_paused_attempt"), version4[1]]
+    executor.migrate(version8)
     assert before == snapshot()
+    db = executor.loader.project_state(version8).apps
+    session = db.get_model("study", "DiagnosticSession").objects.create(
+        user_id=user.pk,
+        workspace="Demo",
+        state="Finished",
+        ended=now(),
+        config={"policy": "synthetic"},
+        snapshot={"evidence": [origin.pk]},
+    )
+    db.get_model("study", "DiagnosticItem").objects.create(
+        session=session,
+        attempt_id=origin.pk,
+        stage=1,
+        position=1,
+        selection={"reason": "fixture"},
+        original={"correct": False},
+        seconds=12.5,
+    )
+    before = snapshot()
+    import sqlite3
+    from contextlib import closing
+
+    original = connection.connection
+    with closing(sqlite3.connect(":memory:")) as backup:
+        original.backup(backup)
+        restored = connection.get_new_connection(connection.get_connection_params())
+        backup.backup(restored)
+        for handle in (original, backup, restored):
+            assert handle.execute("pragma integrity_check").fetchall() == [("ok",)]
+            assert not handle.execute("pragma foreign_key_check").fetchall()
+    connection.connection = restored
+    connection.init_connection_state()
+    assert snapshot() == before
+    executor = MigrationExecutor(connection)
+    targets = executor.loader.graph.leaf_nodes()
+    assert [
+        (m.name, back)
+        for m, back in executor.migration_plan(targets)
+        if m.app_label == "study"
+    ] == [("0009_learning_history", False)]
+    executor.migrate(targets)
+    assert before == snapshot()
+    assert restored.execute("pragma integrity_check").fetchall() == [("ok",)]
+    assert not original.execute(
+        "select 1 from django_migrations where name='0009_learning_history'"
+    ).fetchall()
+    original.close()
     assert connection.cursor().execute("PRAGMA foreign_key_check").fetchall() == []
     from study.models import Attempt, Mistake, Question
 

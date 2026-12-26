@@ -348,6 +348,58 @@ class DiagnosticBrowser(StaticLiveServerTestCase):
             browser.close()
         self.assertEqual(user.diagnostics.get().state, "Partial")
 
+
+class RevisionBrowser(StaticLiveServerTestCase):
+    def test_mobile_delayed_delivery(self):
+        from datetime import timedelta
+
+        from django.utils.timezone import now
+
+        call_command("seed_demo")
+        password = secrets.token_urlsafe()
+        user = User.objects.create_user("revision", password=password)
+        Profile.objects.create(user=user, name="Revision")
+        q = Question.objects.get(family="demo-ohm-0")
+        old = now() - timedelta(days=5)
+        a = Attempt.objects.create(
+            user=user,
+            question=q,
+            family=q.family,
+            submitted=old,
+            independent=True,
+            answer=q.key,
+            correct=True,
+        )
+        Attempt.objects.filter(pk=a.pk).update(started=old)
+        with sync_playwright() as driver:
+            browser = driver.chromium.launch(
+                channel=os.getenv("ORBIT_BROWSER", "chrome")
+            )
+            page = browser.new_page(viewport={"width": 390, "height": 844})
+            page.set_default_timeout(5000)
+            page.goto(self.live_server_url + "/login/")
+            page.locator("#id_username").fill(user.username)
+            page.locator("#id_password").fill(password)
+            page.get_by_text("Sign in", exact=True).click()
+            page.locator('a[href="/learning/"]').click()
+            page.get_by_text("2 days overdue", exact=False).wait_for()
+            self.assertLessEqual(
+                page.evaluate("document.documentElement.scrollWidth"), 390
+            )
+            page.get_by_text("Start retention check").click()
+            page.locator("#quiz").wait_for()
+            page.locator("input[name=answer]").first.check()
+            expect(page.locator("output")).to_have_text("Saved")
+            page.reload()
+            expect(page.locator("input[name=answer]").first).to_be_checked()
+            page.on("dialog", lambda dialog: dialog.accept())
+            page.locator("#submitAnswer").click()
+            page.get_by_text("Learning evidence and revision schedule").click()
+            expect(page.get_by_text("Revision history")).to_be_visible()
+            expect(page.get_by_text("Recorded changes")).to_be_visible()
+            browser.close()
+        self.assertEqual(user.attempt_set.filter(submitted__isnull=False).count(), 2)
+
     def test_complete_demo(self):
         call_command("seed_demo")
         password = secrets.token_urlsafe()

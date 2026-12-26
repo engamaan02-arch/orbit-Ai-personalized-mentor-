@@ -288,7 +288,7 @@ class Diagnostics(DiagnosticFixture, TestCase):
         self.assertContains(self.client.get(self.url), "Start retest", count=3)
 
 
-class Academic(DiagnosticFixture, TestCase):
+class AcademicFixture(DiagnosticFixture):
     @classmethod
     def setUpTestData(cls):
         super().setUpTestData()
@@ -335,6 +335,8 @@ class Academic(DiagnosticFixture, TestCase):
         for q in commit("q.json", payload(*rows), "test").question_set.all():
             decide(q.pk, cls.staff, "Approved", "Synthetic fixture only")
 
+
+class Academic(AcademicFixture, TestCase):
     def test_reviewed_probe_and_confirmation(self):
         self.start("Reviewed")
         f = self.run_session(

@@ -10,6 +10,7 @@
 <button class="plain" type="button" id="clear">Clear response</button>
 <p><label>Confidence (optional)<select name="confidence"><option value="">Choose confidence</option>{% for value,label in levels %}<option value="{{ value }}" {% if value == a.confidence %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label></p>
 <button id="submitAnswer">Submit answer</button> <output aria-live="polite">Ready</output> <button type="button" class="plain" hidden id="retry">Retry save</button> <a id="compare" href="{{ request.path }}" target="_blank" rel="noopener" hidden>Compare saved version in a new tab</a>
+{% if a.learning_context.revision %}<p>Return later to resume, or end this check to free your practice slot. The question will stay in your exposure history.</p><button type="submit" class="plain" name="action" value="skip">End without grading</button>{% endif %}
 {% if item %}<div class="row"><button class="plain" name="action" value="skip">Skip</button>
 <button class="plain" name="action" value="unknown">I don’t know</button>
 <button class="plain" name="action" value="pause">Save &amp; pause</button></div>

@@ -9,4 +9,5 @@
 {% if a.due %}<p>Revision scheduled by this attempt · {{ a.due|date:"j M Y" }}</p>{% endif %}
 {% if row %}<hr><small>Current next step · {{ row.status }}</small>
 {% if row.mode %}<p>{{ row.reason }}</p>{% endif %}{% include "action.html" %}{% else %}<p>Fresh questions required.</p>{% endif %}
+<p><a href="/learning/{{ a.question.concept_id }}/">Learning evidence and revision schedule</a></p>
 <p><a href="/">Back to Today</a></p></section>{% endblock %}

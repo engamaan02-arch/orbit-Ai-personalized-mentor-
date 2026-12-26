@@ -13,3 +13,17 @@ A pilot can cover only the verified slice. It cannot establish readiness for the
 ## Phase 3C diagnostic adjustment
 
 The [diagnostic matrix](DIAGNOSTIC_CONTENT_REQUIREMENTS.md) supersedes the two-diagnostic estimate above for the adaptive pilot. Acquire **three** independent diagnostic families per P0 concept, plus one guided, two corrective retests and one retention family each. That makes **21** distinct items for the three full corrective paths, including the nine diagnostic items. Conditional foundation probes and repeat runs need additional inventory. The nine AI drafts in examples do not reduce the verified deficit. No content rights or academic review were inferred.
+
+## Phase 3D · minimum P0 exercise and follow-up stock
+
+The table supersedes the earlier 21-item target. Each cell counts separate families, except the last column which counts permitted resources.
+
+|Target|Diagnostic|Guided|Practice|Mixed application|Retest|Retention|Total families|Resources|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|ohm|3|1|1|1|2|3|11|1|
+|mole|3|1|1|1|2|3|11|1|
+|cell|3|1|1|1|2|3|11|1|
+
+Zero approved. Acquire 33 independent families and three corrective resources. The nine diagnostic drafts still need review. The other 24 slots are listed in [acquisition worksheet](../examples/retention_acquisition.csv). These are planning slots, not questions. The three retention slots allow an initial review, a later check and one further attempt. Repeated misses and extended schedules need more stock. Keep mock reserves and P1 probes separate.
+
+Use [blank import CSV](../examples/retention_candidates.csv) and [resource worksheet](../examples/resource_review.csv). Give mixed applications purpose Practice and topic Mixed. Use topic Chapter for chapter context. Verify mapping version, learning objective, difficulty, classified skill, time estimate, plausible distractors, independent solution, explanation, appropriate delay, permissions, family independence and leakage from guided material. Record a specialist decision, evidence and date per version. Combine related variants into one family. Follow [question import](QUESTION_IMPORT_GUIDE.md) and [staff review](CONTENT_REVIEW_WORKFLOW.md). The planning CSV must never be imported as content. No authorizations are implied.
