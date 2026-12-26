@@ -99,3 +99,9 @@ One local `python -m study.diagnostic_benchmark` run, in-memory SQLite with thre
 |1,000|2,996|122.25|9|1.52|1|
 
 Full candidate and visible hierarchy reads grow with inventory. Single samples are measurements, not latency targets. Do not use benchmark setup or synthetic review shortcuts outside this in-memory script.
+
+## Phase 3C.1 · 27 December 2026
+
+Before and after upgrade, isolated runs passed 92 Django and six Chrome cases with zero failures. Three additional Django cases cover duplicate heartbeats, reconnect and refresh, pause gaps, practice conflicts, duplicate submission, retained answers and hidden results. Extended mobile Chrome exercised a heartbeat via visibility change and practice navigation before resume. Closed-tab timeout simulated by advancing server time. No physical device or prolonged network trial. Existing Demo and Reviewed isolation tests passed. Django check, migration drift, Ruff lint and format, quiz.js and math.js syntax passed. Deployment check retained W004, W008, W012, W016 and W018 on local HTTP. No benchmark reruns.
+
+Backup and restored copy matched personal data. Both upgrades preserved every previous field across 27 tables and passed integrity and foreign keys. Expected additions were two migration entries, three content types and twelve permissions. Personal inventory remains 24 Demo and zero Approved. Anonymous requests to personal home, both diagnostic routes and personal question and policy admin reached login with HTTP 200 after redirects.

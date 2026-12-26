@@ -23,3 +23,7 @@ A wrong answer creates a traceable mistake even for a guess. A matching open roo
 A staff key correction or invalidation follows [the existing protocol](REGRADING.md). The transaction updates effective grades, deadlines and mistakes, marks closed reports containing the affected attempt outdated and preserves delivered order, original outcome, selection rationale and the report snapshot. Live reports recalculate findings and exclude invalidated attempts. A remaining valid linked miss can become the single actionable correction when its root is withdrawn. New independent practice suppresses old findings on the current map. Historical links still resolve to the original session.
 
 Never combine Demo and Reviewed accuracy, student self-report and measured evidence, or diagnostic success and overall readiness. No score prediction is generated.
+
+## Paused practice
+
+Only linked diagnostic items contribute to session findings. Ordinary attempts retain their own workspace, grading and exposure history and can inform subsequent ranking as usual. Sampled concepts stay out of the practice queue until closure. Session grades stay hidden from progress, notebook, map and quiz review. Export waits for closure.

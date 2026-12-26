@@ -58,3 +58,7 @@ Verified the Phase 3B.1 baseline and the installed personal schema read-only. Th
 - [Engineering workflow](DIAGNOSTIC_ENGINE.md) is usable on disposable fixtures. An ignored preview on 127.0.0.1 port 8002 uses a migrated copy of the separate provisional graph preview. Use the existing local preview credentials in the ignored .env.graph-preview while that server is running. This preview is disposable. Neither its accounts nor its map were imported into personal data.
 - Academic pilot blocked. Zero approved resources or questions, no reviewed map or required dependencies. Nine original AI candidate drafts passed isolated pending-import checks. They require rights evidence, independent solutions and specialist approval. Read [requirements](DIAGNOSTIC_CONTENT_REQUIREMENTS.md).
 - Next checkpoint is separately authorized **Phase 3C.1** migration and acceptance, plus qualified academic review. Do not start Phase 3D, external AI or deployment automatically.
+
+## Phase 3C.1 · 27 December 2026
+
+Completed engineering acceptance. Added bounded server timing, pause and practice isolation, conflict handling and migration 0008. Authorized SQLite backup, independent restore, rehearsal and personal 0006 → 0007 → 0008 passed. All original values across 27 tables matched. Preview on 8002 uses its own upgraded file. No personal seed or import. See [acceptance](TESTING.md) and [reviewer packet](ACADEMIC_REVIEWER_PACKET.md). Zero approved questions. Specialist review, rights, placements and prerequisite validation remain open. Phase 3D awaits direction.

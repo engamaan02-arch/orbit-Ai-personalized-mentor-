@@ -5,7 +5,7 @@
 <p>{{ submitted }} responses saved in this diagnostic. This stage has {{ b.remaining }} question slots and {{ b.seconds }} seconds left.</p>
 <p>Continue to check for fresh questions or finish your report. Feedback appears after the diagnostic.</p>
 <form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ s.revision }}">
-{% if s.state == "Paused" %}<button name="command" value="resume">Resume</button>{% else %}
+{% if s.state == "Paused" %}<p><a href="/practice/">Practice other concepts</a> while paused. Finish any practice check before resuming.</p><button name="command" value="resume">Resume</button>{% else %}
 <button name="command" value="next">Continue</button> <button class="plain" name="command" value="pause">Pause</button>{% endif %}
 <details><summary>End early</summary><p>Submitted responses stay in your history. An unfinished response will be discarded. Seen families remain used.</p>
 <button name="command" value="finish">Finish with a partial report</button>

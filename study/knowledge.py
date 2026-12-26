@@ -96,6 +96,7 @@ def profiles(tree, user, mode, *, queue_rows=None):
     history = defaultdict(list)
     for a in (
         user.attempt_set.filter(workspace=mode, submitted__isnull=False, invalid=False)
+        .exclude(diagnostic_item__session__ended=None, diagnostic_item__isnull=False)
         .select_related("question")
         .order_by("-submitted", "-id")
     ):

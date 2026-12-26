@@ -78,5 +78,7 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |Evidence, snapshots, correction replay and map|Tested|Live effective grades and preserved history|
 |Staff policy, inventory and selection logs|Tested|Academic gate off by default|
 |First three-subject inventory|Blocked|Nine AI drafts awaiting rights and academic review|
-|Personal 0007 upgrade|Not started|Disposable migration rehearsal passed, authorization required|
+|Personal 0007 and 0008 upgrade|Tested|Backup, restore, rehearsal and all old fields verified on 27 December|
+|Bounded clock and paused practice|Tested|Shared clock, saved item, conflict guard, hidden feedback|
+|Reviewer packet|Prepared|Nine drafts awaiting specialist decisions|
 |Advanced mastery and retention|Deferred|Phase 3D|

@@ -29,9 +29,16 @@ def edit(request, kind, pk=None):
     if model == Profile:
         instance = Profile.objects.filter(user=request.user).first()
     if model == Mistake:
-        if request.user.diagnostics.filter(ended=None).exists():
+        if request.user.diagnostics.filter(ended=None, state="Running").exists():
             return redirect("diagnostics")
-        instance = get_object_or_404(Mistake, origin__user=request.user, pk=pk)
+        instance = get_object_or_404(
+            Mistake.objects.exclude(
+                origin__diagnostic_item__isnull=False,
+                origin__diagnostic_item__session__ended=None,
+            ),
+            origin__user=request.user,
+            pk=pk,
+        )
     Form = forms.modelform_factory(
         model,
         exclude=["user", "origin", "status", "retest", "retention"],
@@ -70,8 +77,8 @@ def workspace(request):
     if mode not in MODES:
         return HttpResponse(status=400)
     if (
-        request.user.attempt_set.filter(submitted=None).exists()
-        or request.user.diagnostics.filter(ended=None).exists()
+        request.user.attempt_set.filter(submitted=None, parked=False).exists()
+        or request.user.diagnostics.filter(ended=None, state="Running").exists()
     ):
         messages.warning(
             request, "Finish the active check before switching workspaces."
@@ -85,10 +92,14 @@ def home(request, page="Today"):
     user = request.user
     if not hasattr(user, "profile"):
         return redirect("/settings/")
-    if user.diagnostics.filter(ended=None).exists():
+    if user.diagnostics.filter(ended=None, state="Running").exists():
         return redirect("diagnostics")
     mode = request.session.get("workspace", "Demo")
-    active = user.attempt_set.filter(submitted=None).select_related("question").first()
+    active = (
+        user.attempt_set.filter(submitted=None, parked=False)
+        .select_related("question")
+        .first()
+    )
     if active:
         mode = active.workspace
     rows = queue(user, mode)
@@ -97,11 +108,17 @@ def home(request, page="Today"):
         .select_related("question__concept")
         .order_by("-submitted")
     )
-    done = history.exclude(submitted=None).exclude(
-        invalid=True, diagnostic_item__original__discarded=True
+    done = (
+        history.exclude(submitted=None)
+        .exclude(diagnostic_item__session__ended=None, diagnostic_item__isnull=False)
+        .exclude(invalid=True, diagnostic_item__original__discarded=True)
     )
     issues = (
         Mistake.objects.filter(origin__user=user, origin__workspace=mode)
+        .exclude(
+            origin__diagnostic_item__isnull=False,
+            origin__diagnostic_item__session__ended=None,
+        )
         .select_related("origin__question__concept", "origin__effective")
         .prefetch_related("checks__question")
         .order_by("-pk")
@@ -175,9 +192,9 @@ def start(request, code):
     u = request.user
     if not hasattr(u, "profile"):
         return redirect("/settings/")
-    if u.diagnostics.filter(ended=None).exists():
+    if u.diagnostics.filter(ended=None, state="Running").exists():
         return redirect("diagnostics")
-    active = u.attempt_set.filter(submitted=None).first()
+    active = u.attempt_set.filter(submitted=None, parked=False).first()
     if active:
         return redirect("quiz", active.pk)
     mode = request.session.get("workspace", "Demo")
@@ -243,10 +260,17 @@ class ResponseForm(forms.Form):
 @transaction.atomic
 def quiz(request, pk):
     a = get_object_or_404(Attempt.objects.select_for_update(), user=request.user, pk=pk)
-    if not a.submitted and request.session.get("workspace", "Demo") != a.workspace:
+    if (
+        not a.submitted
+        and not a.parked
+        and request.session.get("workspace", "Demo") != a.workspace
+    ):
         request.session["workspace"] = a.workspace
     saving = request.POST.get("action") == "save"
     item = DiagnosticItem.objects.filter(attempt=a).first()
+    pulse = request.method == "POST" and request.POST.get("action") == "heartbeat"
+    if pulse and (not item or a.submitted or a.parked):
+        return HttpResponse(status=409)
     if item:
         s = DiagnosticSession.objects.select_for_update().get(pk=item.session_id)
         item.session = s
@@ -266,6 +290,10 @@ def quiz(request, pk):
                 if saving
                 else redirect("diagnostic_session", s.pk)
             )
+        if not a.submitted:
+            dx.heartbeat(item)
+            if pulse:
+                return JsonResponse(dx.budget(s, dx.sequence(s)))
     if a.submitted:
         if saving:
             return HttpResponse(status=409)

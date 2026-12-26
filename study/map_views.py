@@ -14,7 +14,7 @@ from .syllabus import LIMIT, load, parse
 
 
 def knowledge(request, version=None, code=None):
-    if request.user.diagnostics.filter(ended=None).exists():
+    if request.user.diagnostics.filter(ended=None, state="Running").exists():
         return redirect("diagnostics")
     versions = SyllabusVersion.objects.filter(
         state__in=["Provisional", "Official"]

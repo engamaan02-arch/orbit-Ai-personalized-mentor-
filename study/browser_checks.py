@@ -310,7 +310,19 @@ class DiagnosticBrowser(StaticLiveServerTestCase):
             expect(page.locator("output")).to_have_text("Saved")
             page.locator("select[name=confidence]").select_option("Unsure")
             expect(page.locator("#quiz input[name=revision]")).to_have_value("2")
+            with page.expect_response(
+                lambda r: (
+                    r.request.method == "POST"
+                    and "action" in (r.request.post_data or "")
+                    and "heartbeat" in r.request.post_data
+                )
+            ) as pulse:
+                page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+            assert pulse.value.status == 200
             page.locator("button[value=pause]").click()
+            page.get_by_text("Practice other concepts").click()
+            expect(page).to_have_url(self.live_server_url + "/practice/")
+            page.go_back()
             page.reload()
             page.locator("button[value=resume]").click()
             expect(page.locator("input[name=answer]").first).to_be_checked()

@@ -232,6 +232,7 @@ def original_order():
 
 
 class Attempt(m.Model):
+    parked = m.BooleanField(default=False, editable=False)
     workspace = m.CharField(max_length=20, default="Demo", db_index=True)
     effective = m.ForeignKey(
         Question, null=True, on_delete=m.PROTECT, related_name="corrected_attempts"
@@ -282,7 +283,9 @@ class Attempt(m.Model):
         constraints = [
             m.UniqueConstraint(fields=["user", "family"], name="fresh_family"),
             m.UniqueConstraint(
-                fields=["user"], condition=m.Q(submitted=None), name="single_active"
+                fields=["user"],
+                condition=m.Q(submitted=None, parked=False),
+                name="single_active",
             ),
         ]
 

@@ -33,3 +33,5 @@ Reserve four fresh families per proposed path for this scenario, including a sep
 3. Run `python manage.py import_questions examples/diagnostic_candidates.csv --dry-run` in a disposable environment with the concepts and source registered. A missing reference must fail. Use the [import workflow](QUESTION_IMPORT_GUIDE.md) after resolving all errors. Imported items enter Pending.
 4. Have a qualified specialist independently solve each item, check distractors, explanation, difficulty, family overlap, mapping and suitability across stages. Review every placement and required edge independently. Apply [the checklist](ACADEMIC_REVIEW_CHECKLIST.md). Retain reviewer evidence and rights records.
 5. Inspect policy inventory, run a supervised isolated trial and authorize a versioned policy only after sign-off. No real academic pilot can proceed yet.
+
+The [P0 reviewer packet](ACADEMIC_REVIEWER_PACKET.md) contains independent worksheets, proposed keys, screening observations and decision fields. All nine remain unapproved.

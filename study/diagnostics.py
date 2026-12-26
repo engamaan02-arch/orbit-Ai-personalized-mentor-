@@ -150,10 +150,23 @@ def eligible_delivery(item):
     )
 
 
-def elapsed(item):
+HEARTBEAT_LIMIT = 30
+
+
+def elapsed(item, at=None):
     return item.seconds + (
-        max(0, (now() - item.clock).total_seconds()) if item.clock else 0
+        min(HEARTBEAT_LIMIT, max(0, ((at or now()) - item.clock).total_seconds()))
+        if item.clock
+        else 0
     )
+
+
+def heartbeat(item):
+    at = now()
+    if item.clock and at > item.clock:
+        item.seconds = elapsed(item, at)
+        item.clock = at
+        item.save(update_fields=["seconds", "clock"])
 
 
 def budget(session, items):
@@ -478,6 +491,7 @@ def pause(session, item):
         item.seconds = elapsed(item)
         item.clock = None
         item.save()
+        Attempt.objects.filter(pk=item.attempt_id).update(parked=True)
     session.state = "Paused"
     session.paused = now()
     session.revision += 1
@@ -497,9 +511,12 @@ def transition(user, pk, command, revision):
         return session
     session.revision += 1
     if command == "resume" and session.state == "Paused":
+        if user.attempt_set.filter(submitted=None, parked=False).exists():
+            raise ValidationError("Finish your current practice check before resuming.")
         session.paused = None
         session.state = "Running"
         if item:
+            Attempt.objects.filter(pk=item.attempt_id).update(parked=False)
             item.clock = now()
             item.save()
         session.save()
@@ -522,7 +539,7 @@ def discard(item):
     item.original = {"discarded": True}
     item.save()
     Attempt.objects.filter(pk=item.attempt_id).update(
-        answer=None, confidence="", invalid=True, submitted=now()
+        answer=None, confidence="", parked=False, invalid=True, submitted=now()
     )
 
 

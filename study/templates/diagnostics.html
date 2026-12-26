@@ -3,7 +3,7 @@
 <div class="grid"><section class="focus">
 {% if active %}
 <small>{{ active.workspace }} · {{ active.state }}</small>
-<h2>{{ active.title }}</h2><p>Stage {{ active.stage }} of 3. Your answers are saved. Finish or end this diagnostic to unlock feedback and return to practice.</p>
+<h2>{{ active.title }}</h2><p>Stage {{ active.stage }} of 3. Your answers are saved. Pause to practice other concepts. End the diagnostic to unlock feedback.</p>
 <a class="button" href="{% url 'diagnostic_session' active.pk %}">Return to diagnostic</a>
 {% elif other %}<h2>Finish your current check</h2><a href="{% url 'quiz' other.pk %}">Resume check →</a>
 {% else %}<h2>What needs a closer look?</h2>

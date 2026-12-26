@@ -5,7 +5,7 @@ from django.conf import settings
 from django.utils.timezone import localdate, now
 
 from .content import first_items
-from .models import Concept, Mistake
+from .models import Concept, DiagnosticItem, Mistake
 
 
 def queue(user, workspace="Demo"):
@@ -40,7 +40,10 @@ def queue(user, workspace="Demo"):
             issues[issue.origin.question.concept_id].append(issue)
     fresh = first_items(user, workspace)
     rows = []
-    concepts = Concept.objects.all()
+    reserved = DiagnosticItem.objects.filter(session__user=user, session__ended=None)
+    concepts = Concept.objects.exclude(
+        pk__in=reserved.values("attempt__question__concept_id")
+    )
     if workspace == "Demo":
         from django.db.models import Q
 

@@ -4,14 +4,14 @@ Orbit can run a three-stage sample over multiple sittings. There is no calendar 
 
 ## Try the workflow
 
-1. Use a **disposable database at study.0007_diagnostics**. See [upgrade precautions](DEPLOYMENT.md) before touching existing records. The personal file was left at 0006.
+1. Use a **disposable database at study.0008_paused_attempt**. See [upgrade precautions](DEPLOYMENT.md) before touching existing records. The personal file reached 0008 on 27 December.
 2. Sign in. Complete the name, language and time fields under `/settings/`. Optionally add exam year, target, previous scores, experience, strengths, subject confidence, chapters, coaching, resources and priorities. Record a completed mock under `/mock/`. Neither source creates an assessment.
 3. Open `/diagnostics/`. Choose Demo for unverified examples. Reviewed requires separate sign-off. Each limit is a per-stage cap. Leave both blank for policy defaults. If another quiz is open, resume it first.
 4. Use `/quiz/<attempt>/` to answer, choose confidence, skip, explicitly say you do not know, or save and pause. Changes save against an attempt revision. Refresh restores order, answer and confidence. Wait for save acknowledgement. A stale tab must reload.
-5. Continue after each submission. Stage changes happen when the server selects the next item. A pause stops active question time. Time between items is free. Closing a browser without pausing leaves the current clock running. Finish early for a partial report, or cancel to stop and retain submitted work. Either discards the open response, marks it invalid and preserves exposure.
+5. Continue after each submission. Stage changes happen when the server selects the next item. A pause stops active question time. Time between items is free. After the last contact, up to 30 seconds can still count. Finish early for a partial report, or cancel to stop and retain submitted work. Either discards the open response, marks it invalid and preserves exposure.
 6. `/diagnostics/<session>/` resumes an open item or shows stage controls. After closing, this address shows the report, evidence drill-downs and available corrective work. Add `?snapshot=1` to view the original summary. Each result link opens the current grade and audit history. Switch back to the corresponding workspace on Today to access live actions. Check `/review/`, `/practice/` and `/map/`. A published map is optional for Demo.
 
-One active diagnostic is allowed per user. While open, including while paused, the learning pages route back to Diagnostics and export waits for closure. This prevents early solution review. Submitted responses are graded inside the existing transaction. A duplicate submission cannot grade twice. The session revision separately guards progress controls. A new session never clears history. Workspace exposure checks remain global so changing mode cannot recycle a seen family.
+One active diagnostic is allowed per user. Running sessions redirect study pages. Pause preserves the attempt and releases its slot. Practice excludes concepts sampled in the open session. Finish any ordinary check before resuming. Session results and export wait for closure. This prevents early solution review. Submitted responses are graded inside the existing transaction. A duplicate submission cannot grade twice. The session revision separately guards progress controls. A new session never clears history. Workspace exposure checks remain global so changing mode cannot recycle a seen family.
 
 ## Staff
 

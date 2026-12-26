@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/badge/SQLite-local-17645e?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
     <img src="https://img.shields.io/badge/KaTeX-local-18847d?style=flat-square" alt="KaTeX">
     <img src="https://img.shields.io/badge/Phase-3C%20engineering%20tested-217a55?style=flat-square" alt="Phase 3C engineering tested">
-    <img src="https://img.shields.io/badge/last%20verified-95%20passed%20%7C%200%20failed-149e78?style=flat-square" alt="95 tests passed, zero failed in last recorded run">
+    <img src="https://img.shields.io/badge/last%20verified-98%20passed%20%7C%200%20failed-149e78?style=flat-square" alt="98 tests passed, zero failed in last recorded run">
   </p>
   <p>
     <a href="#overview">Overview</a> · <a href="#features">Features</a> · <a href="#architecture">Architecture</a> ·
@@ -17,7 +17,7 @@
   </p>
 </div>
 
-> **Current boundary** · Orbit runs locally with an unverified demonstration inventory. The [three-stage diagnostic engine](docs/DIAGNOSTIC_ENGINE.md) passed isolated engineering checks. Personal migration to 0007 is pending. No reviewed academic questions or runtime AI service are bundled.
+> **Current boundary** · Orbit runs locally with an unverified demonstration inventory. The [three-stage diagnostic engine](docs/DIAGNOSTIC_ENGINE.md) passed isolated engineering checks. Phase 3C.1 personal upgrade through 0008 passed. No reviewed academic questions or runtime AI service are bundled.
 
 ## Overview
 
@@ -193,7 +193,7 @@ python manage.py runserver 127.0.0.1:8000
 
 Open [localhost:8000](http://127.0.0.1:8000/) and sign in as `student` with the password chosen during setup. On later launches, activate the environment and start the server. Use `python manage.py changepassword student` if needed. For staff content review, create a separate local administrator with `python manage.py createsuperuser` and open [Django Admin](http://127.0.0.1:8000/admin/).
 
-**Existing personal database.** Current code requires `study.0007_diagnostics`. The personal file is still on 0006. Complete the separately authorized upgrade before running this code on that file. No provisional data was imported into the personal workspace. See [academic readiness](docs/ACADEMIC_VALIDATION.md). For an older database, stop the server and follow the [backup, restore rehearsal and migration guide](docs/DEPLOYMENT.md) before launching current code against existing records. Do not reset or reseed a personal workspace.
+**Existing personal database.** Current code requires `study.0008_paused_attempt`. The personal upgrade passed on 27 December 2026. No provisional data was imported into the personal workspace. See [academic readiness](docs/ACADEMIC_VALIDATION.md). For an older database, stop the server and follow the [backup, restore rehearsal and migration guide](docs/DEPLOYMENT.md) before launching current code against existing records. Do not reset or reseed a personal workspace.
 
 Environment variables override defaults. See [.env.example](.env.example). There is no automatic dotenv loading and no shared password. A local signing key and SQLite files are ignored by Git. Optional browser test dependencies are in [requirements-browser.txt](requirements-browser.txt). To try the demo loop, set available minutes, start a Physics diagnostic, select confidence, review a mistake, complete the suggested exercise and answer a fresh retest. [Verification guide](docs/TESTING.md).
 

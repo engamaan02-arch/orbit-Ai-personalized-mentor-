@@ -63,11 +63,35 @@ form.onsubmit = event => {
 };
 const timer = document.querySelector('[data-seconds]');
 if (timer) {
-  const deadline = Date.now() + Number(timer.dataset.seconds) * 1000;
+  let deadline = Date.now() + Number(timer.dataset.seconds) * 1000;
   const tick = () => {
+    if (deadline === null) return;
     const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
     timer.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
   };
   tick();
   setInterval(tick, 1000);
+  let sending = false;
+  async function heartbeat() {
+    if (document.hidden || sending) return;
+    sending = true;
+    try {
+      const body = new FormData();
+      body.set('action', 'heartbeat');
+      body.set('csrfmiddlewaretoken', form.elements.csrfmiddlewaretoken.value);
+      const response = await fetch(location.href, {method: 'POST', body});
+      if (!response.ok || response.redirected) throw Error();
+      const {seconds} = await response.json();
+      deadline = Date.now() + seconds * 1000;
+      tick();
+    } catch {
+      timer.textContent = 'Reconnecting…';
+      deadline = null;
+    } finally {
+      sending = false;
+    }
+  }
+  setInterval(heartbeat, 10000);
+  document.addEventListener('visibilitychange', heartbeat);
+  window.addEventListener('online', heartbeat);
 }

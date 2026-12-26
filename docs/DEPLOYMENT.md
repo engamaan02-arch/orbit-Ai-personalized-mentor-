@@ -35,11 +35,15 @@ The earlier 0005 checkpoint is historical. Use matching code and a reviewed migr
 
 Only after successful rehearsal and confirming the original still matches the backup, use the same targeted command with the original settings, verify again and check showmigrations. No reseeding. Syllabus data is a separate draft import. Follow [the import guide](SYLLABUS_IMPORT_GUIDE.md) with approved inputs. Keep backups outside source control.
 
-## Pending Phase 3C upgrade from 0006 to 0007
+## Historical Phase 3C procedure from 0006 to 0007
 
-The personal database remains on 0006_knowledge_graph. Run current code only against an isolated 0007 database until a separately authorized upgrade. Do not use a preview as a replacement for personal data.
+This historical procedure covered 0007 alone. Use the 3C.1 target below for current code. Do not use a preview as a replacement for personal data.
 
 1. Stop writers and verify the configured SQLite path, installed migrations and `python manage.py migrate study 0007_diagnostics --plan`. Inspect the exact migration. Expect only 0007. Stop on unexpected operations.
 2. Create a new private timestamped backup with SQLite's backup API. Verify integrity and foreign keys. Restore via the API to a separate empty path. Compare every original column, identity, relationship and grade. Keep the original and its backup untouched.
 3. Point isolated settings at the restored file. Assert the actual connection path before `python manage.py migrate study 0007_diagnostics`. Verify the result, migration ledger, integrity and foreign keys. Compare all pre-existing values including graph history, profile, availability, mocks, questions, display order, attempts, mistakes and corrections. Django may add content types and twelve default permissions for the three new models. No existing permission may disappear.
 4. Stop on any unexplained difference. Only after authorization and successful rehearsal run the identical reviewed target on the personal database, repeat comparisons and run the isolated acceptance suite. Do not seed or import candidates. Retain the verified backup and previous matching code for recovery.
+
+## Phase 3C.1 · verified 27 December 2026
+
+Personal and preview now require study.0008_paused_attempt. For a separately authorized 0006 upgrade follow the safeguards above with `python manage.py migrate study 0008_paused_attempt --plan` and target `python manage.py migrate study 0008_paused_attempt` on the restore first. Expect only 0007 then 0008. From 0007 expect only 0008. Verify parked flags match unfinished paused diagnostic items, family uniqueness and one unparked unfinished attempt per owner. Compare every prior value and check SQLite integrity and foreign keys before and after. Retain the private pre-3C.1 backup with matching 0006 code for recovery. The data migration is forward only.

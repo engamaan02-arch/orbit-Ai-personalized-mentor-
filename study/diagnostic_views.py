@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.http import HttpResponse
@@ -68,7 +69,10 @@ def session_page(request, pk):
             rev = int(request.POST["revision"])
         except (ValueError, KeyError):
             return HttpResponse(status=400)
-        transition(request.user, pk, request.POST.get("command"), rev)
+        try:
+            transition(request.user, pk, request.POST.get("command"), rev)
+        except ValidationError as exc:
+            messages.warning(request, exc.messages[0])
         return redirect("diagnostic_session", pk)
     ctx = dict(page="Diagnostic", s=s)
     if s.ended:

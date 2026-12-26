@@ -34,3 +34,9 @@ Sum the active signals. History includes submitted valid non-guided attempts in 
 Exact ties use shorter estimated time, code, version then primary key. Stable inputs yield the same selection. Display order is randomized once for shuffle-safe items and then stored. The selection log explains past decisions. Rebuilding an old candidate pool from a changed live bank is outside this version.
 
 Stage stops include time or question caps, subject allocation reached, no further investigation indicated, all available targets checked, insufficient remaining time and no eligible inventory. Each stop records its stage and timestamp. Empty stages advance without forcing a response. Pause is a resumable state. Early finish, loss of eligibility or a coverage shortfall yields a partial report. A finished sample says nothing about whole-syllabus completeness.
+
+## Active time · 3C.1
+
+A visible quiz sends a CSRF-protected POST every 10 seconds and on reconnect or becoming visible. Delivery or resume starts one server clock per item. Under the SQLite immediate transaction, quiz refresh, save and heartbeat add the nonnegative server interval capped at 30 seconds and advance the same timestamp. Concurrent tabs share that timestamp. Pause, discard and submission settle the last interval and clear the clock. Heartbeats never change response revisions. No unload event is required.
+
+Elapsed seconds retain fractions. The browser shows whole seconds and resynchronizes on successful contact. After closure or hiding, at most 30 seconds count beyond the last server contact unless another tab stays active. Long offline intervals can undercount and a visible idle tab counts. Pause explicitly for breaks. Historical settled durations remain intact.

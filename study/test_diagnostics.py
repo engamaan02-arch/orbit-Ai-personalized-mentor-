@@ -2,12 +2,13 @@
 
 from datetime import timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.test import TestCase
-from django.utils.timezone import localdate, now
+from django.utils.timezone import localdate
 
 from .content import decide
 from .diagnostic_policy import defaults
@@ -185,12 +186,67 @@ class Diagnostics(DiagnosticFixture, TestCase):
         self.start()
         self.assertEqual(self.u.diagnostics.count(), 2)
 
+    def test_heartbeat_bounds_refresh_tabs_and_pause(self):
+        self.start()
+        item = self.s.items.get()
+        url = f"/quiz/{item.attempt_id}/"
+        origin = item.clock
+        pulse = dict(action="heartbeat")
+        with patch("study.diagnostics.now") as clock:
+            clock.return_value = origin + timedelta(seconds=10)
+            for _ in range(2):
+                self.assertEqual(self.client.post(url, pulse).status_code, 200)
+            clock.return_value += timedelta(seconds=5)
+            self.client.get(url)
+            clock.return_value += timedelta(hours=2)
+            self.client.post(url, pulse)
+            self.move("pause")
+            clock.return_value += timedelta(hours=1)
+            self.assertEqual(self.client.post(url, pulse).status_code, 409)
+            self.move("resume")
+            clock.return_value += timedelta(seconds=4)
+            self.submit()
+        item.refresh_from_db()
+        self.assertEqual(item.seconds, 49)
+        self.assertEqual(item.attempt.revision, 1)
+
+    def test_paused_practice_conflict_and_preservation(self):
+        self.start()
+        a = self.s.items.get().attempt
+        self.client.post(f"/quiz/{a.pk}/", dict(action="pause", answer=1, revision=0))
+        self.s.refresh_from_db()
+        rows = self.client.get("/practice/").context["rows"]
+        self.assertNotIn(a.question.concept_id, [r["concept"].pk for r in rows])
+        q = next(r["question"] for r in rows if r["question"])
+        url = self.client.post(f"/start/{q.concept_id}/", dict(item=q.pk)).url
+        self.move("resume")
+        self.assertEqual(self.s.state, "Paused")
+        for _ in range(2):
+            self.client.post(url, dict(answer=0, revision=0))
+        self.move("resume")
+        a.refresh_from_db()
+        self.assertEqual(self.s.state, "Running")
+        self.assertEqual(a.answer, a.option_order[1])
+        self.assertFalse(a.parked)
+        self.assertEqual(self.s.items.count(), 1)
+        self.assertEqual(self.u.attempt_set.count(), 2)
+        self.assertEqual(self.u.attempt_set.get(question=q).revision, 1)
+
+    def test_pause_hides_submitted_results(self):
+        self.start()
+        a = self.submit(False)
+        self.move("pause")
+        for url in ("/", "/review/", "/progress/", "/map/"):
+            self.assertNotContains(self.client.get(url), a.question.explanation)
+        self.assertEqual(self.client.get(self.quiz).url, self.url)
+        self.assertEqual(self.client.get("/export/").status_code, 409)
+
     def test_time_and_question_budget(self):
         self.start(minutes=1)
         self.assertTrue(self.s.ended)
         self.assertIn("Remaining time", self.s.stops[0]["reason"])
         self.start(questions=1)
-        self.s.items.update(clock=now() - timedelta(minutes=10))
+        self.s.items.update(seconds=600)
         self.submit()
         self.move()
         self.assertEqual(self.s.stops[0]["reason"], "Time budget reached")
