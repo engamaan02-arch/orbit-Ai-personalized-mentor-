@@ -184,3 +184,16 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Bilingual & formula retrieval|`Benchmarked`|`36` docs, `124` chunks/embeddings, `9/10` exact top-1 (`10/10` concept), `21.87 ms` avg|
 |Interactive staff setup & pending ingest CLI|`Implemented & tested`|Groups configured; `0` interactive staff users created yet|
 |Content expansion (`Pending` drafts)|`Imported / Staged`|`123` Pending Qs (`116` fam), `36` lessons, `70/265` objectives covered, `22` formulas, `21` misconceptions, `0` Approved|
+
+## Phase 5D.4 · Large-Scale Expansion & Historical Metadata
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Staff accounts (`orbit_uploader`/`orbit_reviewer`)|`Verified`|Owner-created, least privilege, `student`/`demo` untouched|
+|Personal DB Pending RAG corpus|`Persisted`|`36` docs, `124` chunks, `124` local embeddings (`₹0`, `0` approved)|
+|Pending Question Bank (`500+` checkpoint)|`Imported Pending`|`513` Pending (`506` families, `0` dupes, `0` Approved, `24` Demo untouched)|
+|Objective coverage|`209 / 265 (78.9%)`|`33` doc+Q substantive, `176` partial, `56` uncovered|
+|Formulas / Misconceptions / Concepts|`90` / `65` / `265`|Canonical v1.0 JSON packs verified|
+|Historical NEET/AIPMT metadata (`2010–2026`)|`23` sessions verified|`0` papers acquired, `0` answer keys acquired (rights pending)|
+|100-query retrieval eval|`Benchmarked`|`92.2%` Top-1, `95.6%` Top-5, `10/10` off-topic rejected, typo `1/3`|
+|Dual-backend regression|`Passed`|SQLite `103/103` + PostgreSQL 17.12 `103/103`|

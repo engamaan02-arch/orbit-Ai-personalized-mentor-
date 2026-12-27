@@ -509,3 +509,11 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
 - **Screening re-run (`123` Pending Qs):** `77 Passed`, `46 Warnings`, `0 Failed` (`22` `phy_manual_review`, `22` `chem_manual_review`, `1` `bio_unsupported_claim`, `1` `explanation_alignment` — down from `7`).
 - **36-lesson disposable RAG benchmark (`ORBIT_AI_MODE=offline`):** `ingest_pending_lessons` imported `36/36` pending docs (incl. reused `ohm`, `mole`, `cell`), verified `scope_docs('Reviewed') == []` while pending, dual-reviewed + embedded `124` chunks (`offline/feature-hash/1/256`, ₹0): **`9/10` exact top-1** (`10/10` concept-level incl. Hindi `विद्युतधारा प्रतिरोध` → `ohm-en`), **`21.87 ms` avg latency**, **`18.3` avg SQL queries**, formula search returned `['ohm-en', 'ohm-en', 'ohm-hinglish']`.
 - **Personal `db.sqlite3` preservation:** `13/13` pre-existing tables exact SHA-256 match against `pre-5d3-20261228-020129-IST`; `PRAGMA integrity_check = ok`, `0` FK errors; `123` Pending / `24` Demo / `0` Approved.
+
+## Phase 5D.4 Acceptance Checks (28 December 2026)
+
+- **Fresh SQLite regression:** **`103/103`** (`2.670 s`).
+- **Fresh PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`103/103`** (`4.566 s`) — closes the Phase 5D.3 PG acceptance gap. *(Do not add to historical `608/608` dual-backend total.)*
+- **Personal `db.sqlite3` preservation:** `13/13` pre-existing tables exact SHA-256 match vs `pre-5d4-20261228-021130-IST`; `PRAGMA integrity_check = ok`, `0` FK errors; `2,260,992` bytes (`0600`).
+- **Dedup & screening (`537` total = `24` Demo + `513` Pending):** **`537/537` unique fingerprints & shapes (`0` dup groups)**; screening: **`235 Passed`, `278 Warnings`, `0 Errors`**.
+- **100-query retrieval eval (`36` docs / `124` chunks / `124` local embeddings):** **`83/90 (92.2%)` Top-1**, **`86/90 (95.6%)` Top-5**, **`10/10` off-topic rejected**, **`12.13 ms` avg**, **`20.9` avg SQL**.

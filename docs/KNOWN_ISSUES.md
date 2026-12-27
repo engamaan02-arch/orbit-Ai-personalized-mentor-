@@ -120,3 +120,8 @@ Gemini public free-model eligibility and India support do not establish actual p
 - **Resolved:** `demo-v1` concept version provenance block on reused `ohm`/`mole`/`cell` (fixed in `intelligence/documents.py`, verified in `test_phase5d3.py` and 36-lesson disposable benchmark).
 - **Reduced:** `explanation_alignment` false-positive screening warnings dropped `7 → 1` (`intelligence/qi_screening.py`).
 - **Still open:** Personal DB still has **`0` interactive staff/reviewer accounts** (groups configured; owner must run `setup_academic_staff` interactively); **`0` approved questions/docs/resources**; **`0` authorized historical NEET/AIPMT papers**; `195/265` syllabus objectives remain uncovered (`70/265` have draft docs or Pending Qs); NEET UG 2027 official syllabus still unpublished; OpenStax 2e AI/LLM clause & NCERT MoA block remain enforced; local dense semantic model (`all-MiniLM-L6-v2` / `bge-small-en-v1.5`) evaluated on paper only (not downloaded).
+
+## Phase 5D.4 Status Updates (28 December 2026)
+
+- **Closed:** Staff account blocker resolved (`orbit_uploader` & `orbit_reviewer` live); `36` Pending docs + `124` chunks + `124` local embeddings persisted in personal `db.sqlite3`; `500+` Pending MCQ checkpoint passed (`513` / `506` families); Phase 5D.3 PostgreSQL gap closed (`103/103` PG 17.12).
+- **Still open:** **`0` approved questions/docs/edges/resources**; **`0` authorized historical question papers & official answer keys** (`23` metadata sessions verified only); `bio_unsupported_claim` (`96`) on chapters lacking full lesson docs; typo recall weak (`1/3`) without fuzzy or local dense embeddings; `56/265` objectives still uncovered; `176/265` partial (`Q` or `doc` only); NEET UG 2027 official syllabus still unpublished.
