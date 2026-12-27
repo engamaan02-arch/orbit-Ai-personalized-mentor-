@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load static %}{% block body %}
+<small>{{ workspace }} workspace · Private pilot</small>
+<h1>Source lab</h1>
+<p>Look up a passage in permitted learning material. Quotes stay in their original language. No external API calls.</p>
+<details><summary>Provider availability</summary>{% for p in providers %}<p>{{ p.provider }} · {{ p.model }} {{ p.version }} · {{ p.available|yesno:"available,disabled" }}</p>{% endfor %}</details>
+{% if active %}
+<section><form id="ask" method="post">{% csrf_token %}
+<label>Question<input maxlength="500" name="query" required autocomplete="off" placeholder="Ask about a concept"></label>
+<div class="grid"><label>Purpose<select name="purpose">{% for p in purposes %}<option value="{{ p }}">{{ p|capfirst }}</option>{% endfor %}</select></label>
+<label>Guidance language<select name="language">{% for lang in languages %}<option {% if lang == "Hinglish" %}selected{% endif %}>{{ lang }}</option>{% endfor %}</select></label></div>
+<button>Find evidence</button> <output aria-live="polite"></output></form></section>
+{% if result %}<section role="status" style="overflow-wrap:anywhere">
+{% if result.evidence %}<small>{{ result.uncertainty }} · {{ result.concept }}</small>
+<h2>{{ result.label }}</h2><blockquote>{{ result.answer }}</blockquote>
+{% for ref in result.citations %}<p>Source · {{ ref.title }} · v{{ ref.version }} · {{ ref.source }} · {{ ref.provider }} {{ ref.edition }}{% if ref.page %} · page {{ ref.page }}{% endif %} · passage {{ ref.position }} · {{ ref.headings|join:" / " }}</p>{% endfor %}
+{% if result.candidate %}<h3>{{ result.review }}</h3><p>{{ result.candidate }}</p>{% endif %}<p>{{ result.action }}</p>
+{% elif result.status == "insufficient" %}Insufficient evidence. No eligible matching passage in this workspace.
+{% elif result.status == "quota" %}Quota exhausted. You can still use the <a href="/planner/">study planner</a>.
+{% elif result.status == "assessment" %}Finish the current or paused assessment first.
+{% elif result.status == "invalid" %}Enter a short learning question without instructions or secrets.
+{% else %}Evidence unavailable · {{ result.status }}. Try again later.{% endif %}</section>{% endif %}
+<h2>My recent usage</h2>
+{% for row in history %}<p>{{ row.created }} · {{ row.model }} · {{ row.purpose }} · {{ row.status }}{% if row.cached %} · cached{% endif %}{% if row.alert %} · check limits{% endif %}
+<br>{{ row.latency_ms }} ms · estimated units in {{ row.estimated_input }} / out {% if row.status == "ok" and not row.cached %}{{ row.estimated_output }}{% else %}—{% endif %}
+{% if row.provider == "Groq" or row.provider == "Gemini" %}{% if row.charged %} · reported {{ row.provider }} tokens in {{ row.reported_input|default_if_none:"unknown" }} / out {{ row.reported_output|default_if_none:"unknown" }}{% endif %}{% endif %}
+ · {{ row.charged|yesno:"one quota unit,no quota used" }}</p>{% empty %}<p>No requests yet.</p>{% endfor %}
+<script src="{% static 'ai_lab.js' %}" defer></script>
+{% else %}<p role="status">AI disabled for this environment or workspace. <a href="/">Return to study</a></p>{% endif %}
+{% endblock %}

@@ -63,6 +63,7 @@ REVIEW_DAYS = max(1, int(os.getenv("REVIEW_DAYS", "3")))
 
 INSTALLED_APPS = [
     "study",
+    "intelligence",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -127,6 +128,14 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = "en-us"
 
 TIME_ZONE = "Asia/Kolkata"
+
+# Explicit opt-in. Never activate network access through environment flags.
+ORBIT_AI_MODE = os.getenv("ORBIT_AI_MODE", "off")
+ORBIT_AI_STOP = os.getenv("ORBIT_AI_STOP", "0") != "0"
+ORBIT_AI_LIMITS = {}
+ORBIT_AI_EMBEDDING = os.getenv("ORBIT_AI_EMBEDDING", "1")
+ORBIT_AI_VECTOR = os.getenv("ORBIT_AI_VECTOR", "portable")
+
 
 USE_I18N = True
 

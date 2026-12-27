@@ -63,3 +63,7 @@ IDs include string keys as well as numeric sequences. Test transfer preserves th
 ## 4C.1 managed development comparison
 
 The orbit namespace has the same 29 migration entries, 39 tables, 354 columns, 157 constraints, 166 indexes and 35 sequences as the empty local PostgreSQL baseline. The 157 constraints include 39 primary keys, 51 foreign keys, 34 checks and 33 unique constraints. No new application migration was added. Synthetic application rows were checked separately from database metadata.
+
+## Phase 5A · intelligence.0001_foundation
+
+Six additive models depend on study.0011_coaching and the Django auth user. Document links an uploader, source, concept and optional syllabus placement. Source/code/version is unique with one current edition per source/code. Decision preserves reviewer attribution. Chunk preserves document order and passage digest. Embedding stores exact model identity, width, digest and JSON vector with uniqueness per chunk/model. Gate serializes quota changes. Usage stores scoped request metadata without prompt bodies. No extension DDL or data migration. Both persistent databases reached this schema during Phase 5A.1.

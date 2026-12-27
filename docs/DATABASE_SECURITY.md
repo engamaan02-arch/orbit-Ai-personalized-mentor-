@@ -39,3 +39,7 @@ Runtime SELECT was scoped to 38 tables, INSERT to 20 and UPDATE to 13 tables plu
 PUBLIC and the managed anon, authenticated, authenticator and service_role identities lack access to the private schema and its tables and sequences. No application publication was observed. The owner verified Data API OFF in the dashboard. An unauthenticated HTTP 401 alone cannot establish that setting. Authorization depends on Django ownership, role restrictions and schema isolation. No per-user RLS was installed. Keep all new tables private and review their grants explicitly.
 
 Recovery used read-only transactions to compare the existing schema and all synthetic backup rows. The three local profiles sharing the development signing key were atomically replaced per file at mode 0600. The old signature and a tampered new payload were rejected. No signing values or DB passwords appear in these instructions.
+
+## Phase 5A.1 development delta
+
+Owner reconfirmed Data API OFF and development-only scope. Both guarded sessions used matching project references and verify-full TLS. The bootstrap login created only the dedicated orbit_vector namespace and installed pgvector 0.8.2 there. No schema CREATE granted to application logins. Both have USAGE. PUBLIC and API identities were checked for access denial. The private orbit search path stays unchanged. Application schema now has 45 tables, with runtime SELECT on 44 excluding django_migrations. See [AI grants](AI_SECURITY.md). No direct API or per-user RLS changes.

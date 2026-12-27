@@ -116,4 +116,28 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |4C.0 Architecture audit|Documentation complete|[Compatibility findings](POSTGRESQL_COMPATIBILITY_AUDIT.md)|
 |4C PostgreSQL and Supabase Foundation|Offline acceptance passed|[179 Django and 9 Chrome on each engine, 9 PostgreSQL extras](TESTING.md). [Hosted results in 4C.1](SUPABASE_SETUP.md)|
 |4C.1 PostgreSQL Security, Compatibility and Migration Acceptance|Development acceptance passed|184 Django and 9 Chrome per backend plus 10 PostgreSQL extras. Private schema, roles, verified TLS and synthetic restore checked. [Limits](KNOWN_ISSUES.md)|
-|5A AI integration|Not started|[Engineering handoff](PHASE_5A_HANDOFF.md). Separate authorization required. Real academic use remains blocked|
+|5A AI integration|Offline foundation accepted on disposable databases|[446 checks](TESTING.md). No external provider or native pgvector acceptance. Real academic use remains blocked|
+|5A.1 Controlled acceptance|Persistent migrations and native exact-search acceptance passed|[447 local test executions](TESTING.md), separate hosted rollback probes. No eligible external route. [Handoff](PHASE_5A_HANDOFF.md)|
+|5A.2 Provider preparation|Offline checks and secure placeholders complete|[External activation blocked](AI_PROVIDER_SETUP.md) pending eligibility, adapter and explicit authorization|
+|5A.3 Groq synthetic integration|Partial live acceptance, budget exhausted|468 local passes, 3/5 live validations passed, ₹0 owner-confirmed. [Report](AI_EVALUATION.md). No student activation or Phase 5B|
+
+## Phase 5A.4 · offline acceptance
+
+- Implemented usage capture before response validation, partial usage handling, idempotent finalization, distinct refusal categories and stricter science and citation contracts.
+- Verified 505 local executions on SQLite, PostgreSQL, native pgvector and Chrome with synthetic transport. No fresh provider usage.
+- Pending explicit authorization and two targeted live passes. Phase 5B and academic use remain blocked. [Evidence and retest](AI_EVALUATION.md#proposed-live-retest--authorization-required).
+## Phase 5A.4 targeted live acceptance
+
+The owner authorized two synthetic Groq calls. Both science and English RAG passed live validation with 297 provider reported input and 97 completion tokens total. The earlier failed results remain historical. No further live allowance exists. Phase 5B and academic use remain blocked.
+
+## Phase 5A.5 offline multi-provider foundation
+
+Gemini Flash-Lite candidate, shared quota counting, deterministic routing, data classification, REST adapter, response accounting, exact RAG citations and multimodal integration contract are implemented. Full isolated acceptance recorded 533/533 passing executions. Final focused intelligence suite passed 65/65 on SQLite and 65/65 on PostgreSQL after thought signature handling was added. These runs overlap the full suite. Live Gemini transport remains disabled. Free account, age and privacy eligibility and exact project quotas must be verified before isolated adult developer smoke approval. Google audience terms block the student-facing application. No Phase 5B.
+
+## Phase 5A.6 preparation
+
+Offline credential loading passed on the existing private file. Proposed live acceptance includes authentication plus text, structured JSON, native grounded RAG and a conditional synthetic image. Await separate explicit authorization. Live Gemini remains disabled.
+
+## Phase 5A.6 live fixture acceptance
+
+Gemini authentication, text, structured JSON, native grounded RAG and fixed synthetic image understanding passed live (4/4 requests). Local affected suites passed 68 each and native suite 3. The original Groq acceptance remains preserved. The external allowance is consumed. Student-facing Gemini, academic approval and Phase 5B remain gated.

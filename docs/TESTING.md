@@ -336,3 +336,110 @@ Five warm reads after a warmup per operation. The original hosted measurements u
 |Planner|7792.38|21.96|28|
 
 One initial verified connection took 1447 ms. The warm service timings exclude connection setup and browser rendering. The observed round trips warrant measuring a closer application host and reducing sequential SQL requests before deployment. No load or production latency guarantee follows.
+
+## Phase 5A · final isolated acceptance
+
+The prior 4C.1 record was 396 passes. The new foundation adds 23 common cases per backend, one Chrome case per backend and two PostgreSQL-specific checks.
+
+|Final suite|SQLite|Loopback PostgreSQL 17.12|
+|---|---:|---:|
+|Common Django|207 passed|207 passed|
+|Separate Chrome|10 passed|10 passed|
+|PostgreSQL concurrency, transfer, recovery and migration|—|12 passed|
+
+446 test executions, zero failures, zero skips. This counts repeated cross-engine cases. Both system checks and migration drift checks passed. Ruff check and format check, JavaScript syntax for ai_lab.js, math.js and quiz.js, and git diff whitespace checks passed. The initial missing diagnostic setup in one test was corrected. Chrome needed loopback access and passed on rerun. Browser sizes are emulated. No physical device, external API or hosted inference tests ran.
+
+Both additive upgrade rehearsals preserved 110 synthetic rows in auth and study and passed constraint checks. PostgreSQL logical restoration reported 30 ledger entries. Independent benchmark runs passed and are excluded from the total. See [A–L, measurements and reproduction](AI_EVALUATION.md).
+
+## Phase 5A.1 · 27 December 2026
+
+The previous 446 passes were independently recovered from logs. The following were run again after restricting gateway finalization to explicit columns. Do not add the old baseline to these figures.
+
+|Fresh final run|Passed|Failed|Skipped|
+|---|---:|---:|---:|
+|SQLite common Django|207|0|0|
+|SQLite Chrome|10|0|0|
+|PostgreSQL common Django|207|0|0|
+|PostgreSQL Chrome|10|0|0|
+|PostgreSQL transfer, recovery, race and migration|12|0|0|
+|PostgreSQL native acceptance|1|0|0|
+|Total local executions|447|0|0|
+
+Earlier focused 23 tests, setup and 44-row restore rehearsal, duplicate native development runs, and separate hosted SQL and transaction checks are excluded. Both backend system and migration drift checks passed. Ruff lint, formatting and relevant JS syntax passed. Existing five local deployment warnings remain. Chrome used browser viewports. No physical device or external AI test.
+
+Hosted checks were separate from the destructive Django test runner. A verified runtime connection exercised native temporary storage, exact ordering, invalid inputs, least privilege and quota accounting. A separate migrator connection ran the synthetic corpus workflow in a rollback-only transaction. Final read-only checks verified the historical manifests, empty AI tables and no pending migration. [Measurements](AI_EVALUATION.md).
+
+## Phase 5A.2
+
+Five focused in-memory SQLite cases passed, zero failures or skips. Covered missing adapters and configuration policy, strict model approval, quota exhaustion with planner availability, embedding versions and redacted usage. No full suite or external requests.
+
+## Phase 5A.3 · 28 December 2026
+
+New local executions counted once per backend. The prior Phase 5A.1 447 and 5A.2 five were not added. Both common suites ran again after the parser and journal changes. The unaffected Chrome and PostgreSQL extras used their results from this session.
+
+|Suite|Passed|Failed|Skipped|
+|---|---:|---:|---:|
+|SQLite Django|217|0|0|
+|PostgreSQL Django|217|0|0|
+|SQLite / PostgreSQL Chrome|10 + 10|0|0|
+|PostgreSQL concurrency, transfer and restore|12|0|0|
+|Native PostgreSQL and mocked Groq flow|2|0|0|
+|Total local|468|0|0|
+
+Separate opt-in external test execution stopped twice (unsupported science format, then citation rejection). Only unattempted requests were continued. The final Hinglish case passed. Across all five live responses, three passed and two were rejected. See [details](AI_EVALUATION.md). No real quota exhaustion. Django checks, migration drift, Ruff lint and formatting, whitespace and AI JS syntax passed. No schema changes. Native lab stopped.
+
+The new common tests cover the fixed request set, mock HTTP status handling, credential safety, disabled and unavailable paths, fail-closed limits, structured and invalid replies, usage redaction, closed journals and accounting after validation errors. UI remains the existing offline lab with provider/model availability, language choice, submit/loading state, result, citations and owner history. No browser external activation.
+
+## Phase 5A.4 · 28 December 2026
+
+Offline reliability acceptance. Four new reproductions failed on the original code. After the repair, 51 focused SQLite cases passed. These overlap the following final run and are excluded from its total. The previous phase's 468 are historical only.
+
+|Fresh run|Passed|Failed|Skipped|
+|---|---:|---:|---:|
+|SQLite Django|235|0|0|
+|SQLite Chrome|10|0|0|
+|PostgreSQL 17.12 Django|235|0|0|
+|PostgreSQL Chrome|10|0|0|
+|PostgreSQL concurrency and recovery|13|0|0|
+|Native pgvector with mock generation|2|0|0|
+|Total executions|505|0|0|
+
+Both backends passed Django checks and migration drift checks. Ruff lint, format check (152 files), AI lab JavaScript syntax and git diff whitespace checks passed. The synthetic restoration exercised 110 rows. Native three-chunk retrieval took 3.73 ms median with seven SQL queries. Two mocked end-to-end grounded calls took 18 and 17 ms. These are local observations. The disposable test database was removed by Django and the private lab was verified and stopped. No persistent migrations or external inference.
+
+Repeat the focused run with `ORBIT_ENV=test .venv/bin/python manage.py test intelligence.test_reliability intelligence.test_groq intelligence.tests`. The standard isolated commands also run the separate study and intelligence browser suites, PostgreSQL checks including intelligence.postgres_checks and native checks with ORBIT_NATIVE_TEST=1. Never include intelligence.groq_smoke in regression. Local logs for this run are under .audit/phase5a4.
+
+Coverage includes usage on rejected content, malformed JSON and duplicate keys, incorrect citations and quotes, missing usage, explicit zero, HTTP error metadata, length termination and reasoning subsets, timeout, retry identities, duplicate finalization, kill switch, no external fallback, atomic reservation, workspace and owner isolation. The PostgreSQL race settled one reservation twice concurrently with exactly one circuit increment. Live acceptance remains 3/5 pending new permission.
+## Phase 5A.4 authorized targeted live retest
+
+After owner approval, a fresh two slot synthetic test ran on the disposable native PostgreSQL database. The final live test passed 1/1, containing science and English RAG subchecks. Exactly two Groq calls were made, both accepted. Two preparatory test invocations failed locally before any journal or network send because the native test flag was absent and the private audit directory needed mode 0700. The focused mock suite after the two slot guard change passed 29/29. The earlier 505/505 offline result predates it.
+
+|Live case|Validation|Input tokens|Completion tokens|Gateway latency|
+|---|---|---:|---:|---:|
+|Science equation|Passed|115|51|754 ms|
+|English RAG citation|Passed|182|46|691 ms|
+
+The journal has mode 0600 and exactly two reservations, two usage events and two success outcomes. Django destroyed the disposable test database. The private PostgreSQL lab was stopped. Provider currency usage is unavailable in the API response. The original historical 3/5 result is preserved.
+
+## Phase 5A.5 · offline acceptance · 28 December 2026
+
+All inference was mocked. The full local runs used disposable SQLite and PostgreSQL 17.12 test databases and separate installed Chrome tests.
+
+|Run|Passed|Failed|Skipped|
+|---|---:|---:|---:|
+|SQLite Django|248|0|0|
+|PostgreSQL Django|248|0|0|
+|SQLite Chrome|10|0|0|
+|PostgreSQL Chrome|10|0|0|
+|PostgreSQL concurrency and recovery|14|0|0|
+|Native pgvector workflows including Gemini fixture|3|0|0|
+|Full acceptance executions|533|0|0|
+
+After the full Django runs started, the parser was updated to discard documented opaque thought signature metadata while refusing thought text and tool output. The final focused intelligence suite on each backend ran 65 tests and passed 65/65, including that new test. These overlap prior suites and must not be added to the full total. The single newly added test was verified on both engines. Django system and migration drift checks passed for both databases. Ruff lint and formatting (156 files), JavaScript syntax and git diff whitespace checks passed.
+
+The mock provider cases covered text, JSON, duplicate schema keys, citation and quote binding, partial/unknown/zero usage, separate thought accounting, length termination, timeout, HTTP error metadata and credential redaction. They also checked free-only model selection, priority, pre-dispatch unavailability, no fallback after a charged response or a quota refusal, private classification denial, Reviewed/Demo separation, owner-scoped cache behavior, quota/kill switch and preservation of Groq. The PostgreSQL test admitted one of two concurrent global reservations across different external providers. Native pgvector retrieval passed with local embeddings and mocked Gemini generation plus existing Groq and native checks. The test database was removed and the private loopback cluster was verified and stopped. Logs are under .audit/phase5a5. No new external response or currency charge was generated, no persistent database migration was needed.
+
+## Phase 5A.6 acceptance
+
+Affected offline intelligence suites passed 68/68 on SQLite and 68/68 on isolated PostgreSQL. Native pgvector suite passed 3/3. These 139 passing executions are separate from and overlap the historical Phase 5A.5 full regression baseline. The new tests decoded the fixed PNG dimensions and selected pixels, rejected arbitrary media and incorrect image results, exercised the complete four-case mock runner and fifth-call guard, and verified that the runner stops on a rejected response without losing provider usage. Ruff lint, formatting (157 files) and whitespace checks passed. No model migrations.
+
+The explicit opt-in PostgreSQL live test passed 1/1 containing four successful Gemini cases. See AI_EVALUATION.md for provider usage and latency. No failures in the executed acceptance suites. Test database removed, local lab verified at zero auth users and 29 baseline migrations and stopped. The full historical suite was not rerun. Local logs are under .audit/phase5a6, with SQLite focus log at .audit/phase5a6-offline.log.

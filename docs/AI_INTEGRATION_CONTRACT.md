@@ -1,6 +1,6 @@
 # Future mentor read contract
 
-No runtime AI, retrieval or external transfer is implemented. The following are internal Python sources, not a public API. Authenticate the owner and select an allowed workspace on the server before every read.
+Phase 5A added [offline extractive retrieval](RAG_ARCHITECTURE.md). External transfer remains disabled. The older inventory below describes the starting point. The following are internal Python sources, not a public API. Authenticate the owner and select an allowed workspace on the server before every read.
 
 |Need|Source and trust|
 |---|---|
@@ -30,7 +30,7 @@ These are internal reads. The caller must derive user and workspace from the aut
 |study.coaching.records(user,mode), CoachingActivity.result|Schedule, reported progress, assignment deadline, coverage proposal and aggregate score|User-entered or imported schedule metadata. Scores and attendance are unverified. Mapping review confers no knowledge credit|
 |StudyPlan and PlannedWork scoped by user and workspace, study.planner.build(user,mode,at=instant)|Accepted schedule, work status, capacity, fixed and flexible time, conflicts, blocks and deferrals|Accepted versions are history. Preview estimates reflect live constraints. Verify stale inputs before explaining actions|
 
-## Existing retrieval and missing grounding
+## Historical baseline before Phase 5A
 
 Django currently filters structured inventory, graph placements, reviewed links and owner records. There is no approved searchable lesson corpus, passage index, embedding store, ranker or citation verifier. A link is not a licensed passage. Before academic retrieval, establish permission for processing, reviewed text and stable passage IDs, source edition and location, concept and syllabus mapping, content hashes, versioned indexing, revocation and cache invalidation. Require evidence that returned passages support each claim. With no eligible support, return a content gap and abstain from academic advice.
 
@@ -61,8 +61,14 @@ Local PostgreSQL 17.12 reported no vector entry in pg_available_extensions. On t
 
 For future design, bind each licensed document version to source, permission scope, immutable digest, validity, reviewer decision and private object identity. Bind chunks to that version, ordered page or section spans and extraction version. Embeddings need their own model and preprocessing identity. Filter by authorization, workspace, syllabus and active approval before ranking, and recheck before citing. Store citation spans and versions. Revocation must remove retrieval eligibility immediately and invalidate affected caches, derivatives and stale citations. Keep student notes and owner-scoped conversations separate from the shared corpus. Record consent, retention, deletion, metered usage and cost controls independently. No AI access or schema was implemented.
 
-## Phase 5A handoff · separate approval required
+## Historical Phase 4C.1 handoff
 
 Django ORM, Django sessions and owner/workspace authorization remain the single application boundary. SQLite personal data stays local. The PostgreSQL lab demonstrates migration compatibility and synthetic application recovery. Development namespace, TLS, runtime grants, extension availability and synthetic application recovery were verified. Production recovery remains untested. No AI connection, corpus ingestion, model selection or embeddings have started.
 
 Before separately authorized Phase 5A work require a signed-off database and recovery decision, permission-tested service access and independent academic rights review. Keep restricted documents and student context separate. An approved version and citation spans must survive retrieval and revocation checks. Vector search is a possible index over authorized metadata. It must never supply an access decision. No raw credentials, unrestricted SQL, unreviewed claims or student records may cross a provider boundary. Review the [handoff](PHASE_5A_HANDOFF.md) first.
+
+## Phase 5A implemented boundary
+
+[Source lab](AI_ARCHITECTURE.md) supersedes the earlier pre-implementation inventory. Use intelligence.rag.answer with the authenticated owner, the selected Demo or Reviewed workspace, query, purpose and guidance language. Success returns status, evidence flag, verbatim answer, concept, model identity, uncertainty, guidance and citations. On refusal callers receive a safe status and empty citations. No actions are executed. Staff candidate proposals remain outside the bank.
+
+The context builder supplies only state, sufficiency, retention, due readiness and corrective status for relevant concept requests. Planning purposes use the latest local-day generation and scheduled coaching count. Other context sources listed above are potential future inputs. Do not transmit full records. Adapters receive only the separately constructed local request. See [security](AI_SECURITY.md), [budgets](AI_BUDGET_POLICY.md) and [future provider requirements](AI_PROVIDER_SETUP.md).

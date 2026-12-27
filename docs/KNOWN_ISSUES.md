@@ -63,3 +63,26 @@
 ## Phase 4C.1 remaining limitations
 
 A verified Ireland session still measured 193 ms median SQL round trips and 7.79 s for the 28-query synthetic planner. Use a closer application host and measure service round trips before wider use. The Data API setting is owner-confirmed. The private schema and object denials were verified independently. No per-student RLS policy, horizontal scaling, failure under load or production hosting was tested. Logical application recovery excludes secrets, roles, grants, sessions and storage. Native pg_dump and pg_restore utilities were unavailable locally. Deployment warnings W004, W008, W012, W016 and W018 are unchanged on local settings. Academic acceptance remains blocked.
+
+## Historical Phase 5A limits before 5A.1
+
+* No external route is approved. No keys or billing are needed. The extractive fixture cannot solve arbitrary problems or translate sources. Free account eligibility and a strict zero-spend guarantee remain unverified. See [provider review](AI_PROVIDER_SETUP.md).
+* Native pgvector execution remains unverified. The private hosted runtime lacks database CREATE and extensions schema usage and creation privileges. The extension is available there but uninstalled. Local PostgreSQL lacks the package. Portable synthetic tests are the accepted scope.
+* A bounded corpus, small alias vocabulary and literal support checks cannot establish academic correctness. OCR, robust hostile-upload isolation, automatic derivative erasure on permission changes, large-corpus operations, content evaluation and hosted latency testing remain open. Unreviewed content is ineligible. There are zero approved academic questions and resources in the last accepted inventory.
+* Both persistent targets remain at the pre-AI schema. Use disabled mode there pending [5A.1](PHASE_5A_HANDOFF.md). Real pilot and production remain blocked.
+
+## Phase 5A.1 · current limitations
+
+The persistent migration and native exact ranking gaps above have closed for development. External models remain disabled. No remote embeddings or inference, specialist approval, large corpus validation, production restore protection or Phase 5B authorization. The real pilot is still blocked. Very small native ORM retrieval took 2.21 s median from this client through Ireland. Reduce round trips and profile near the database before wider use. Table storage remains JSONB, native fixed-width storage was exercised only in temporary probes. Real-world latency, dense vector footprint and search relevance remain unverified.
+
+## Phase 5A.3 · partial external acceptance
+
+The fixed synthetic route worked on Groq Free. The five calls are exhausted. Two of five failed validation, one science format and one exact citation or text comparison. The initial science rejection lost per-call usage metadata. Aggregate upper bounds and the fix are in [evaluation](AI_EVALUATION.md). The owner confirmed ₹0. No broad scientific reliability, multilingual accuracy, privacy suitability for minors, shared production quota coordinator, approved lesson corpus or free hosting capacity was established. The web route remains offline only. Do not authorize student use from this smoke result.
+
+## Phase 5A.4
+
+The third historical live attempt has no recoverable exact counts. The two rejected answers were never retained. New accounting and validation passed offline only. The original journal is closed and must not be replayed. Live behavior of the revised prompts and strict citation schema remains unverified. The test runner is single-host and has no shared production token ledger. Missing usage remains unknown and consumes the reserved allowance. The fixture grammar does not validate general physics explanations. No student traffic or academic rollout is approved.
+
+## Phase 5A.5
+
+Gemini public free-model eligibility and India support do not establish actual project entitlements. Account-level quotas, adult developer eligibility, privacy terms, exact response modelVersion and native provider payload behavior require verification before any live test. Google's terms prohibit use in an application directed at or likely to be accessed by minors, and the unpaid service may use inputs and outputs for improvement. Gemini student-facing activation is blocked. The current REST transport is hard disabled. Image/PDF handling is a documented future contract. Remote embeddings and production-grade distributed live budgeting remain unavailable. Approved academic inventory and syllabus review blockers still apply.

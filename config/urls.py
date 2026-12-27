@@ -2,11 +2,13 @@ from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
+from intelligence.views import lab
 from study import coaching_views as coach
 from study import diagnostic_views, map_views, planner_views
 from study import views as v
 
 urlpatterns = [
+    path("ai/", lab, name="ai_lab"),
     path("coaching/", coach.overview, name="coaching"),
     path("coaching/course/", coach.course),
     path("coaching/course/<int:pk>/", coach.course),

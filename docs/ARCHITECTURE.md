@@ -43,3 +43,7 @@ SQLite keeps IMMEDIATE writes. PostgreSQL uses ordinary READ COMMITTED transacti
 ## Phase 4C.1 · development access
 
 config.supabase_settings is an explicit development entry point. It loads one protected role profile, applies the standard Django settings and removes the temporary environment values. Connection checks enforce verified PostgreSQL transport, database and role identity, trusted search path and privilege separation. The migration graph and all grading services remain shared with SQLite. [Hosted security](DATABASE_SECURITY.md) and [recovery limits](CLOUD_DATABASE_MIGRATION_PLAN.md) describe the tested scope.
+
+## Phase 5A
+
+[Offline source lab](AI_ARCHITECTURE.md) adds an opt-in Django app with staff document services, owner-scoped reads, budget controls and validated extractive responses. Existing learning services retain all decision authority. No external inference, new backend or browser database client.

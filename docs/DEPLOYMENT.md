@@ -89,3 +89,13 @@ Local check --deploy still reports W004 HSTS, W008 HTTPS redirect, W012 secure s
 ## Phase 4C.1 synthetic development boundary
 
 The verified hosted configuration is opt-in. Use the [existing project procedure](SUPABASE_SETUP.md) and restricted runtime identity. Do not expose this debug environment publicly. Secure cookies require HTTPS for actual hosted browser sessions. Chrome regression used isolated loopback servers. Database workloads measured via the Ireland pooler are separate from browser results. No personal cutover, production deployment or AI access has been authorized.
+
+## Phase 5A · historical pre-upgrade state
+
+Keep ORBIT_AI_MODE=off on personal and hosted environments. The lab does not query its own tables when disabled. The additive intelligence migration has only been rehearsed on disposable databases. Do not migrate either persistent target automatically. Use the [controlled 5A.1 procedure](PHASE_5A_HANDOFF.md), verify backup, restore, history and runtime grants, and explicitly authorize each target. No hosted role, Data API setting, extension, bucket or provider credentials changed. Keep the local .env.ai file ignored and private. See [provider setup](AI_PROVIDER_SETUP.md). Production release and existing deployment hardening remain separate.
+
+## Phase 5A.1 · completed controlled upgrade
+
+Personal SQLite and the synthetic hosted development schema are both migrated. No pending migrations. Keep ORBIT_AI_MODE=off by default. The previous upgrade instructions are history. Personal backup backups/pre-5a1-20261227-192813-IST/db.sqlite3 has private before and accepted manifests. Stop local writers, preserve current files, use SQLite backup API to a fresh path and compare integrity, foreign keys and manifests before any separately authorized switch. Never overwrite newer work with a pre-upgrade copy.
+
+The hosted 44-row auth and study logical fixture and 39-table pre-upgrade fingerprints are protected under .audit/phase5a1/cloud-20261227-193419. The fixture was independently restored to an empty old schema before forward migration. This is an application-only recovery aid. It excludes full physical backup, roles, grants and managed state. Reconstruct the migration ledger through Django, verify fixture parity on an isolated database, then recheck grants, extensions, sequences and owners. Never load a fixture over the hosted target. Stop on ambiguous migration outcomes, inspect the ledger and permissions before retrying. Keep AI disabled on failure. The original loopback server was restarted at 127.0.0.1:8000. No public deployment.

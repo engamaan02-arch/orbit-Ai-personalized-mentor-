@@ -59,3 +59,7 @@ Only the disposable test database is subject to automatic teardown. Keep recover
 ## Phase 4C.1 local extension
 
 With the verified disposable PostgreSQL test environment above, use `python manage.py test study.postgres_checks study.postgres_recovery`. The second module restores an application-level logical backup into a new private schema inside the test database. Never run the test runner or the recovery class against the persistent development project. The [hosted preflight](SUPABASE_SETUP.md) is a separate operator step.
+
+## Local native test · 5A.1
+
+Only in the project-private 17.12 cluster, the [official pgvector v0.8.2](https://github.com/pgvector/pgvector/tree/v0.8.2) sources were built with the existing PostgreSQL 17 headers and Apple tooling. Control, SQL and bundle were placed in the ignored private distribution. No system install or parent database extension was needed. After verifying the loopback lab and test database vacancy, use the guarded PostgreSQL test environment above with `ORBIT_NATIVE_TEST=1 python manage.py test intelligence.native_checks` as a separate command. It requires this lab's owner-only admin.key for provisioning solely in test_orbit_lab, checks cluster path and database identity and uses the ordinary test login for the scenario. Never set it on hosted profiles. The test runner disposes of the entire isolated test database. The lab was stopped after acceptance.
