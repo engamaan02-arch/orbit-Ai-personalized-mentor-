@@ -12,6 +12,7 @@ from django.views.decorators.http import require_POST
 from . import diagnostics as dx
 from .content import MODES
 from .engine import grade, queue
+from .locking import lock_student
 from .models import (
     Attempt,
     CoachingActivity,
@@ -200,6 +201,7 @@ def time_today(request):
 @require_POST
 @transaction.atomic
 def start(request, code):
+    lock_student(request.user)
     u = request.user
     if not hasattr(u, "profile"):
         return redirect("/settings/")
@@ -306,6 +308,7 @@ def learning(request, code=None):
 def revise(request, code):
     from .revision import plan
 
+    lock_student(request.user)
     u = request.user
     if not hasattr(u, "profile"):
         return redirect("/settings/")
@@ -351,6 +354,7 @@ class ResponseForm(forms.Form):
 
 @transaction.atomic
 def quiz(request, pk):
+    lock_student(request.user)
     a = get_object_or_404(Attempt.objects.select_for_update(), user=request.user, pk=pk)
     if (
         not a.submitted

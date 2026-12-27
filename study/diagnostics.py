@@ -11,6 +11,7 @@ from django.utils.timezone import now
 from .content import inventory
 from .diagnostic_policy import STAGES, SUBJECTS, defaults
 from .knowledge import Tree
+from .locking import lock_student
 from .models import (
     Attempt,
     Concept,
@@ -434,6 +435,7 @@ def advance(session):
 
 @transaction.atomic
 def begin(user, mode, minutes=None, questions=None, version=None):
+    lock_student(user)
     if mode not in ("Demo", "Reviewed") or not hasattr(user, "profile"):
         raise ValidationError("Choose a workspace and complete your profile.")
     if (
@@ -500,6 +502,7 @@ def pause(session, item):
 
 @transaction.atomic
 def transition(user, pk, command, revision):
+    lock_student(user)
     session = DiagnosticSession.objects.select_for_update().get(user=user, pk=pk)
     if session.ended or session.revision != revision:
         return session

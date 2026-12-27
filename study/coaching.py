@@ -10,6 +10,7 @@ from django.core.validators import URLValidator
 from django.db import transaction
 from django.utils import timezone
 
+from .locking import lock_student
 from .models import CoachingActivity as Activity
 from .models import CoachingLog, Enrollment
 
@@ -243,6 +244,7 @@ def preview(course, raw):
 
 @transaction.atomic
 def confirm(course, user, raw, expected, origin="JSON"):
+    lock_student(user)
     course = Enrollment.objects.select_for_update().get(
         pk=course.pk, user=user, workspace=course.workspace
     )
@@ -423,6 +425,7 @@ def scores(result, subjects):
 
 @transaction.atomic
 def report(a, user, revision, state, minutes=0, outcome="", result=None):
+    lock_student(user)
     a = (
         Activity.objects.select_for_update()
         .select_related("enrollment")

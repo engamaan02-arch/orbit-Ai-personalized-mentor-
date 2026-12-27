@@ -1,6 +1,9 @@
 .venv/
 .env*
 !.env.example
+!.env.*.example
+*.env
+.envrc
 *.sqlite3*
 __pycache__/
 *.pyc
@@ -9,3 +12,37 @@ __pycache__/
 .local-key
 backups/
 .audit/
+
+# Local credentials and provider state
+.pgpass
+pgpass.conf
+.pg_service.conf
+.supabase/
+supabase/.temp/
+supabase/.branches/
+secrets/
+credentials.json
+*.key
+*.p12
+*.pfx
+*.pem
+
+# Database copies, student exports and local diagnostics
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.dump
+*.backup
+*.sql
+*.sql.gz
+*.dump.gz
+*.pgdump
+*.log
+*.log.*
+logs/
+study.json
+exports/
+private-artifacts/
+/Orbit*.zip
+/deliverables/*.zip

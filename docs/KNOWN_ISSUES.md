@@ -52,3 +52,14 @@
 - Recurrence uses fixed seven-day offsets. Changes to individual occurrences require manual edits. Course dates are import bounds. Flexible duplicate matching uses exact metadata, so near matches need student review. Large histories and simultaneous writers have no stress-test guarantee.
 - Preview is required after progress changes. Very short slots can defer chunks. Fixed classes may themselves conflict with rest, breaks or one another. Estimated workload and priority have no educational calibration.
 - Academic acceptance remains blocked. Existing five local deployment warnings remain. Mobile testing used a Chrome viewport only.
+
+## Phase 4C · remaining limits
+
+- The simultaneous-start IntegrityError reproduced on PostgreSQL is fixed in the exercised path. Two independent connections and one local collation do not establish production concurrency, Unicode equivalence or sustained load behavior. Recheck competing staff edits, assessment starts during revocation, pooled state and timeouts on the intended platform.
+- The extracted local PostgreSQL package has no pg_dump or pg_restore. Logical synthetic parity passed. Physical disaster recovery and a PostgreSQL archive restore remain separate acceptance work. No personal cutover loader exists.
+- Phase 4C.1 resolved the initial hosted connection and permission checks. PostgreSQL 17.12 lab lacked vector. The managed catalog lists it without installation.
+- Academic gates stay closed. The last accepted inventory had zero approved questions, reviewed learning links, reviewed syllabus placements and dependencies. Synthetic approvals only exist during tests. The provisional syllabus, specialist review, permissions and pilot content requirements are unchanged.
+
+## Phase 4C.1 remaining limitations
+
+A verified Ireland session still measured 193 ms median SQL round trips and 7.79 s for the 28-query synthetic planner. Use a closer application host and measure service round trips before wider use. The Data API setting is owner-confirmed. The private schema and object denials were verified independently. No per-student RLS policy, horizontal scaling, failure under load or production hosting was tested. Logical application recovery excludes secrets, roles, grants, sessions and storage. Native pg_dump and pg_restore utilities were unavailable locally. Deployment warnings W004, W008, W012, W016 and W018 are unchanged on local settings. Academic acceptance remains blocked.

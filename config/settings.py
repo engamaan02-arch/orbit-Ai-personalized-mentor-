@@ -12,7 +12,12 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 import os
 import secrets
+import sys
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+
+from .database import HOSTED, database
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -22,7 +27,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 
+DATABASES = {
+    "default": database(os.environ, BASE_DIR, testing=sys.argv[1:2] == ["test"])
+}
+ORBIT_ENV = os.getenv("ORBIT_ENV", "local")
+TEST_RUNNER = "config.test_runner.IsolatedRunner"
+DEBUG = ORBIT_ENV not in HOSTED
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+if not DEBUG and (not SECRET_KEY or len(SECRET_KEY) < 50):
+    raise ImproperlyConfigured(
+        "Set a dedicated random DJANGO_SECRET_KEY (50+ characters)"
+    )
+if not SECRET_KEY and DATABASES["default"]["NAME"] in (":memory:", "orbit_lab"):
+    SECRET_KEY = secrets.token_urlsafe(48)
 if not SECRET_KEY:
     key_path = BASE_DIR / ".local-key"
     if not key_path.exists():
@@ -31,8 +48,12 @@ if not SECRET_KEY:
         ) as key:
             key.write(secrets.token_urlsafe(48))
     SECRET_KEY = key_path.read_text().strip()
-DEBUG = True
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+if not DEBUG:
+    ALLOWED_HOSTS = os.getenv("ORBIT_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if any(not h or "*" in h for h in ALLOWED_HOSTS):
+        raise ImproperlyConfigured("Explicit hosts required")
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/login/"
@@ -79,18 +100,6 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "config.wsgi.application"
-
-
-# Database
-# https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "OPTIONS": {"transaction_mode": "IMMEDIATE"},
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
-}
 
 
 # Password validation

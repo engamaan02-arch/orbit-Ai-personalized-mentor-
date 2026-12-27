@@ -1,6 +1,6 @@
 # Cloud database migration and recovery blueprint
 
-Status is proposed. No database transfer occurred in Phase 4C.0. SQLite is the current source of truth. The [audit](POSTGRESQL_COMPATIBILITY_AUDIT.md) and [architecture](SUPABASE_ARCHITECTURE.md) define the risks and roles.
+Phase 4C completed a synthetic transfer locally. Phase 4C.1 created the managed development schema and tested synthetic recovery. Any personal cutover remains a proposal. SQLite is the current source of truth. The [audit](POSTGRESQL_COMPATIBILITY_AUDIT.md) and [architecture](SUPABASE_ARCHITECTURE.md) define the risks and roles.
 
 ## Phase 4C · foundation
 
@@ -29,3 +29,39 @@ Status is proposed. No database transfer occurred in Phase 4C.0. SQLite is the c
 ## Recovery and cutover
 
 A rehearsal failure leaves SQLite authoritative. Quarantine the target, investigate, correct and repeat on a fresh isolated database. Before any separately authorized cutover, verify a PostgreSQL backup and independent restore, agree recovery objectives and a rollback window, freeze writes, repeat the final comparison and run read-only smoke checks. Switch one application target at a time. Before new writes, rollback means restoring the old settings and verified SQLite service. After PostgreSQL accepts writes, freeze both stores and preserve both backups. Reconcile the delta or recover PostgreSQL before reopening. Blindly reverting to stale SQLite could lose work. Never synchronize two writable copies automatically.
+
+## Offline transfer evidence
+
+Run `python manage.py test study.postgres_checks.Transfer` only with the lab test configuration. The test launches study.postgres_fixture in a new process with in-memory SQLite. Its input is generated locally. It runs SQLite integrity and foreign-key checks, serializes study models and synthetic users to a private temporary fixture preserving timestamp microseconds, then loads it into a fresh migrated PostgreSQL test target. Repeated independent runs passed. The final comparison covered 110 serialized rows spanning 21 populated models, including user hashes, question versions, concept associations, synthetic approval states, attempts, diagnostic history, corrective and regrade records, learning transitions, a delayed response with a due date, plan/work records and coaching history. Related IDs are compared in the serialized fields. Automatic relation rows are represented by membership. The loader uses Django sequence reset and checks next values for 27 sequences plus a new user insert. The revision queue is derived from evidence. No current student records were read for this transfer.
+
+This is a regression fixture, unsuitable for personal migration. Framework-generated permissions, group assignments, sessions, third-party extensions and a full managed restore need independent rehearsal.
+
+## Recovery procedure for a future authorized change
+
+1. Stop writers. Record the exact source, target, schema, ledger, timestamp, operator and rollback point. Require encrypted private storage with restrictive permissions, retention, access logs and a tested decryption path. Keep a second protected copy. Never put backup contents or passwords in version control.
+2. SQLite source only after separate approval. Open the verified source with mode=ro, call the SQLite backup API into a new timestamped file in a private directory, run PRAGMA integrity_check and foreign_key_check, restore via the backup API into another new disposable file and compare key sets, relationships and ledger. Preserve the original and journal files. See [deployment](DEPLOYMENT.md).
+3. PostgreSQL requires compatible trusted client tools and a verified direct connection to the intended database. Use a protected password file or secret manager and verified TLS for managed endpoints. Record roles, extensions, default privileges, policies and grants separately. Include every application schema and required dependencies. For a dedicated database, a reviewed shell with PGHOST, PGPORT, PGUSER and PGDATABASE set to the approved source can use the following pattern. Make archive a fresh private path and restore_db a newly created empty, separately verified disposable database. Use a clean restore connection environment for the restore command.
+
+```sh
+umask 077
+pg_dump --format=custom --file="$archive" --dbname="$PGDATABASE"
+pg_restore --list "$archive"
+pg_restore --exit-on-error --single-transaction --no-owner --no-privileges --dbname="$restore_db" "$archive"
+```
+
+4. Stop on every failure. Check archive integrity and inspect contents before executing trusted SQL. For managed shared databases, restrict the dump to approved application schemas and separately inventory dependencies. Exclude provider-managed internals. Restore as the intended schema owner, reapply audited grants, verify row and field manifests, constraints, sequence next values, schema ownership, authentication, denial tests and read-only smoke checks. Verify object bytes separately. Never use clean or overwrite options against a live target.
+5. On migration failure freeze affected writes and capture the migration plan and ledger. Verify transactional rollback. For non-atomic changes or unknown state, restore into a **new** target, reconcile post-backup changes and verify before switching. Disposable database recreation is allowed only after positive identification of the isolated test target. Preserve personal and production sources. No pg_dump archive restore was executed in Phase 4C.
+
+## Phase 4C.1 execution gate
+
+Authorization covers the existing Ireland development project and synthetic workloads. Local rehearsal confirmed the existing 29-entry migration graph and a separate-schema logical restore. The recovery regression starts with a generated fixture on the disposable PostgreSQL server, snapshots PostgreSQL records, migrates another empty schema, loads the backup, compares canonical rows and relationships, checks constraints, authentication and a new generated ID, then verifies the original schema is unchanged. The temporary archive contains only synthetic application rows and synthetic users. It excludes provider metadata, grants, sessions and storage. A native pg_dump or hosted backup restore is still unverified.
+
+After successful preflight, independently verify the target in the dashboard. Require empty Orbit identifiers or a separately reconciled partial state. Review migrate --plan with the migration role after checking schema resolution. Earlier data operations in study 0002, 0003, 0005 and 0008 preserve history and the Demo source. 0008 replaces the active-slot constraint. Stop on unexpected state, conflicting tables, migrations or grants. Compare columns and types, keys, constraints, sequence ownership, partial indexes and ledger against the local reference. Verify runtime privileges on a new connection. Run only approved, owner-scoped synthetic smoke operations on the persistent development target. Never invoke Django test, flush, destructive recovery, bulk imports or unmanaged SQL table creation there. Rehearse restoration outside the persistent target and review rollback before sign-off.
+
+## Completed 4C.1 development migration and recovery
+
+The project was empty of Orbit objects at provisioning. The reviewed 29 forward migrations ran as the restricted migrator in the private schema. No subsequent rebuild or replay occurred. Recovery found no partial migrations. A schema manifest compared normalized definitions, keys, validation flags, indexes, identity sequences and migration names with the local PostgreSQL reference. The data check covered two synthetic owners, 24 Demo questions and two submissions. Personal SQLite stayed local.
+
+A read-only repeatable-read export of synthetic Django application data was permitted only after checking owner identifiers, disabled passwords, workspace, model counts and Demo provenance. The private logical fixture .audit/pg4c1/synthetic-backup.json contains 44 serialized records across 14 models. A fresh disposable local PostgreSQL test database applied the same migrations, loaded that fixture and matched the original values including references, snapshots and plan. Constraint checks and a new generated ID passed. During recovery the hosted snapshot also matched the backup again. Keep the archive private. The one-off local restore harness is in ignored .audit/pg4c1/restore_demo.py on this machine.
+
+This exercise covers Django application records only. It excludes a native archive, point-in-time recovery, the managed cluster and provider configuration. Keep the protected role and grant inventory, review the separate native restore procedure before production, and never restore over the persistent development schema. Failure during retries must trigger identity, migration ledger and fixture checks before any new write.

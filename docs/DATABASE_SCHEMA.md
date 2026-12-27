@@ -53,3 +53,13 @@ User-owned records follow existing account deletion and personal export scope. T
 - CoachingLog records actor, enrollment, timestamp, action and JSON details indexed by enrollment and descending creation. Schedule changes preserve previous and new metadata. Student account deletion cascades through enrollments. Actor deletion on unrelated reviews clears the actor reference.
 
 Three new tables only. No alterations to legacy models, no data population. Owner export includes all three datasets.
+
+## Phase 4C · unchanged logical schema
+
+No migration file or model change. An empty PostgreSQL 17.12 lab applied 29 migrations including all 11 study migrations through 0011_coaching. PostgreSQL public schema inspection returned 39 tables, 39 primary keys, 51 foreign keys, 34 checks, 33 unique constraints and 166 indexes including framework objects. All reported constraints were validated and indexes valid. The two partial unique indexes for single_active and single_diagnostic were verified separately. Hosted objects belong in a private schema. Raw SQLite and PostgreSQL index counts need not match.
+
+IDs include string keys as well as numeric sequences. Test transfer preserves these and checks sequence advancement, ordered option arrays, JSON objects, datetime precision, grade changes and links. PostgreSQL stores JSONField as jsonb. Never depend on object key order. There are no current study DecimalFields. Integer marks and minutes remain integers. No extension, document, embedding or AI usage schema was added.
+
+## 4C.1 managed development comparison
+
+The orbit namespace has the same 29 migration entries, 39 tables, 354 columns, 157 constraints, 166 indexes and 35 sequences as the empty local PostgreSQL baseline. The 157 constraints include 39 primary keys, 51 foreign keys, 34 checks and 33 unique constraints. No new application migration was added. Synthetic application rows were checked separately from database metadata.

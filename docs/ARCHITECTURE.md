@@ -33,3 +33,13 @@ Policy and availability changes, missed work, regrading and new evidence are han
 ## Phase 4B · local coaching
 
 study.coaching_views binds Django sessions to enrollment scope. study.coaching validates local input, confirms schedule changes and records report and mapping revisions atomically. study.coaching_plan projects occurrences onto study.planner, using its existing ranking, calendar, workload limits, locks and activity lifecycle. Student reports never call the grader. Independent verification reuses the existing quiz, revision and mastery services. See [contract](COACHING_INTEGRATION_CONTRACT.md) and [future mentor boundary](AI_INTEGRATION_CONTRACT.md).
+
+## Phase 4C · single database selection
+
+[Explicit settings](POSTGRESQL_SETUP.md) keep the original SQLite default and select one PostgreSQL target per process. The optional Psycopg wheel is confined to PostgreSQL environments. Django login, database sessions, permission checks and Python grading continue to apply on both engines. No second auth system or browser database client.
+
+SQLite keeps IMMEDIATE writes. PostgreSQL uses ordinary READ COMMITTED transactions. Within atomic writes, study.locking.lock_student locks the existing user before checking active slots, diagnostic transitions, quiz writes, plan acceptance, task actions, course registration, import and progress. This protects first writes where a child row might not exist. Regrade serializes by question, then locks attempts and related issues in primary-key order before rechecking the preview. Constraints, signatures and revision checks remain in place. These locks cover specific paths. They do not establish global serializability across background imports, staff actions or every profile edit.
+
+## Phase 4C.1 · development access
+
+config.supabase_settings is an explicit development entry point. It loads one protected role profile, applies the standard Django settings and removes the temporary environment values. Connection checks enforce verified PostgreSQL transport, database and role identity, trusted search path and privilege separation. The migration graph and all grading services remain shared with SQLite. [Hosted security](DATABASE_SECURITY.md) and [recovery limits](CLOUD_DATABASE_MIGRATION_PLAN.md) describe the tested scope.

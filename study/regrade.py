@@ -133,6 +133,20 @@ def correct(pk, user, key, reason, explanation, token, confirmed=False):
         if (previous.replacement.key if previous.replacement else None) == key:
             return previous
         raise ValidationError("Already corrected. Review the replacement.")
+    # Lock delivered attempts before rechecking the signed preview. PostgreSQL
+    # cannot lock the nullable side of the attempt-to-target outer join.
+    attempts = list(
+        affected(q).select_for_update(of=("self",)).select_related("question")
+    )
+    list(
+        Mistake.objects.select_for_update()
+        .filter(
+            Q(pk__in=[a.target_id for a in attempts if a.target_id])
+            | Q(origin_id__in=[a.pk for a in attempts])
+        )
+        .order_by("pk")
+        .values_list("pk", flat=True)
+    )
     rows, expected = preview(q, key)
     if token != expected or any(not r["submitted"] for r in rows):
         raise ValidationError(
@@ -149,7 +163,7 @@ def correct(pk, user, key, reason, explanation, token, confirmed=False):
         raise ValidationError("Select a delivered version.")
     from . import mastery
 
-    old_states = {a.pk: mastery.snapshot(a) for a in affected(q)}
+    old_states = {a.pk: mastery.snapshot(a) for a in attempts}
     replacement = None
     if key is not None:
         if not q.demo:
@@ -175,7 +189,7 @@ def correct(pk, user, key, reason, explanation, token, confirmed=False):
     event(
         q, user, "Correction" if replacement else "Invalidated", reason, operation=op.pk
     )
-    for a in list(affected(q).select_for_update().select_related("question", "target")):
+    for a in attempts:
         before = snapshot(a)
         a.invalid = key is None
         a.effective = replacement

@@ -4,7 +4,6 @@ import os
 from time import perf_counter
 
 import django
-from django.conf import settings
 
 
 def fixture(size):
@@ -54,7 +53,9 @@ def fixture(size):
 
 def run():
     os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
-    settings.DATABASES["default"]["NAME"] = ":memory:"
+    from config.disposable import use_memory
+
+    use_memory()
     django.setup()
     from django.contrib.auth.models import User
     from django.core.exceptions import ValidationError

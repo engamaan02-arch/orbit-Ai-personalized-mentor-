@@ -260,3 +260,79 @@ Four failures reproduced before fixes. Case variants could duplicate enrollments
 Reran only study.coaching_benchmark because shared work selection now sorts progress. Same 100-activity fixture. Preview 12.71 ms / 2 SQL, confirmation 17.44 / 11, retrieval 1.27 / 1, projection 3.58 / 1, week 29.28 / 34, replan 28.39 / 34. Single in-memory observations.
 
 Authenticated personal dashboard, coaching, course form, planner, learning and map rendered in a rollback-only probe. Live unauthenticated requests reached login on 8000 and 8005. Import and administrative acceptance used isolated fixtures. No personal staff reviewer was available.
+
+## Phase 4C offline acceptance · 27 December 2026
+
+Use [lab instructions](POSTGRESQL_SETUP.md). Final runs were separate, with no filters on the common suite and no skipped tests.
+
+|Target|Django|Chrome|Additional PostgreSQL checks|Failed|Skipped|
+|---|---:|---:|---:|---:|---:|
+|SQLite memory|179 in 8.983 s|9 in 18.157 s|N/A|0|0|
+|PostgreSQL 17.12|179 in 12.588 s|9 in 20.302 s|9 in 2.495 s|0|0|
+
+The common suite includes the previous 172 Django cases plus five settings/runner and two portability tests. It exercises authentication, bank and source eligibility, correction, diagnostics, autosave, evidence, revision, planning, coaching, staff permissions, ownership and workspace separation. The legacy upgrade subprocess intentionally stays in-memory SQLite. The populated restore test uses SQLite backup APIs there and a PostgreSQL logical issue round trip on PostgreSQL. Browser checks used Chrome desktop and mobile viewports. No physical device claim.
+
+The additional study.postgres_checks run includes seven two-connection races, one populated migration and one transfer. Independent backend PIDs and a barrier exercise starts, submission, duplicate evidence, plan acceptance plus stale task action, case-variant enrollment, repeated import plus stale progress, and correction replay. The initial simultaneous start triggered fresh_family. After owner locking both starts redirected with one attempt. One grade, one repeated event, one accepted plan and one correction survived their respective races. Stale updates were rejected. A populated private schema exercised migrations 0005 and 0008 through 0011. See [transfer scope](CLOUD_DATABASE_MIGRATION_PLAN.md).
+
+Both Django system checks and migration drift checks passed. Ruff lint and format, JavaScript syntax for math.js and quiz.js, and Python dependency consistency passed. Deployment warnings remain recorded in DEPLOYMENT.md.
+
+### PostgreSQL measurements
+
+One synthetic Reviewed student, 100 concepts, 300 questions, 200 submitted attempts, 100 coaching activities. One warmup and five timed reads per operation with Django query capture, median milliseconds. Query counts were constant across the five observations.
+
+|Operation|ms|SQL|
+|---|---:|---:|
+|One owner-scoped assessment and related versions/target|0.65|1|
+|Mastery states|25.27|5|
+|Revision queue|31.01|13|
+|Adaptive plan|43.95|34|
+|Coaching schedule|1.33|1|
+
+The explicit study.postgres_benchmark test passed separately and is excluded from regression totals. These observations measure local ORM/service execution. No equivalent SQLite series was collected. They exclude rendering and cloud latency.
+
+## Phase 4C.1 · offline recheck
+
+Previous 4C logs independently showed 179 common Django cases and 9 Chrome cases per engine with 9 PostgreSQL extras. The 4C.1 run added four offline bootstrap tests and a local recovery case.
+
+|Backend|Django|Chrome|Extra|Final failures|Skipped|
+|---|---:|---:|---:|---:|---:|
+|SQLite memory|183 in 8.626 s|9 in 17.713 s|0|0|0|
+|PostgreSQL 17.12|183 in 12.819 s|9 in 19.436 s|10 in 3.646 s|0|0|
+
+394 executions across backends. The 10 extras cover seven two-connection races, populated upgrade, synthetic transfer and separate-schema restore. The first PostgreSQL invocation stopped before connecting due to an incorrect local key path. The first recovery test lost its cursor when loaddata closed the autocommit connection. Scoped atomic loads preserved the connection and the full extra group then passed. The restore compared 110 synthetic rows with 29 migrations. Transfer verified 21 populated models and 27 sequences. Disposable cluster catalog reported 354 columns and 35 sequences in public including framework objects.
+
+System and drift checks passed on both. Ruff lint and format and node --check for math.js and quiz.js passed. Five local deployment warnings remain. Logs are private under .audit/pg4c1. The corrected extra run is pg-recovery.log. This was the interim offline checkpoint. The final results below supersede these counts.
+
+## Phase 4C.1 final acceptance · 27 December 2026
+
+|Suite|Passed|Failed|Skipped|Evidence|
+|---|---:|---:|---:|---|
+|SQLite Django|184|0|0|Recovery run, 17.516 s|
+|SQLite Chrome|9|0|0|Recovery run, 27.365 s|
+|PostgreSQL Django|184|0|0|Completed before interruption, 24.330 s|
+|PostgreSQL Chrome|9|0|0|Completed before interruption, 26.567 s|
+|Additional PostgreSQL checks|10|0|0|Completed before interruption, 3.557 s|
+
+**396 regression executions** across the two engines. The final common suite includes the role-profile separation test. Recovery collected the existing PostgreSQL exit status and mgaccept logs and completed the interrupted SQLite runs. No application code changed after that PostgreSQL run. A separate synthetic cloud-backup restore test passed again and is excluded from 396. Local checks, migration drift, Ruff lint and formatting and JavaScript syntax checks passed. The earlier approval review hit the usage limit before the SQLite run could start. It produced no test failure. Five loopback deployment warnings remain.
+
+### Hosted verification
+
+- Previous authorized work verified TLS and negative certificate tests, an empty namespace, two role logins, 29 forward migrations and matching schema definitions. Successful and failed authentication used synthetic credentials. Two synthetic users were left with unusable passwords. One competing request returned 302 and the other 200, yielding one recorded submission, learning event and issue.
+- A completed Demo diagnostic retained its snapshot. A second workspace test originally expected no concepts at all. Reviewed actually lists unknown concepts. The corrected check verified unassessed states, no Demo events, no retention and blocked Reviewed delivery. A corrective retest followed by a simulated four-day delay gave one delayed success and a seven-day interval in a rolled-back transaction.
+- One enrollment and one 60-minute synthetic class remained after repeated import. The first schedule attempt observed a conflict on the default 30-minute profile. With 360 minutes explicitly configured the plan reserved 60 minutes and reported 240 independent minutes under the buffer policy. Seven daily capacity checks passed. A draft graph probe and a staff-only invalidation preserved historical snapshots and rolled back cleanly. No specialist approval was issued.
+- Recovery reverified the existing private schema, ledger consistency, both identities, TLS, permissions, signature rotation, owner and workspace denial, unique evidence, corrective recommendation, diagnostic ownership, coaching, plan isolation, cleared environment secrets and a new pooled connection. All 44 logical backup records matched the live synthetic source and a fresh local restore. No cloud tests invoked the Django test runner. The focused operator checks are separate from the regression totals.
+
+### Matched performance comparison
+
+Five warm reads after a warmup per operation. The original hosted measurements used the Irish Session pooler. The local measurements below used the same restored synthetic records during recovery. The dataset contained two users, three concepts, 24 questions, two attempts, one class and one plan. SQL counts were constant in five reads per target. The original 100-concept offline benchmark has a different workload.
+
+|Operation|Cloud median ms|Restored local median ms|SQL per read|
+|---|---:|---:|---:|
+|SELECT 1|193.02|0.10|1|
+|Assessment|196.00|1.28|1|
+|Mastery|1014.76|4.63|4|
+|Revision|2326.01|9.81|9|
+|Coaching|212.55|0.80|1|
+|Planner|7792.38|21.96|28|
+
+One initial verified connection took 1447 ms. The warm service timings exclude connection setup and browser rendering. The observed round trips warrant measuring a closer application host and reducing sequential SQL requests before deployment. No load or production latency guarantee follows.

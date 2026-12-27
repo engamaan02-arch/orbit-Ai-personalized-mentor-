@@ -20,9 +20,10 @@ class Upgrade(SimpleTestCase):
 
 def rehearsal():
     import django
-    from django.conf import settings
 
-    settings.DATABASES["default"]["NAME"] = ":memory:"
+    from config.disposable import use_memory
+
+    use_memory()
     django.setup()
     from django.core.management import call_command
     from django.db import connection

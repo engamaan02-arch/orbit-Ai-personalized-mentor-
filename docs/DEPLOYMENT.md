@@ -79,3 +79,13 @@ For older installations get separate authorization, identify the personal databa
 ### 4B.1 acceptance · 27 December 2026
 
 Stopped 8000 and 8005, confirmed no open database handle and made a private SQLite API backup at backups/pre-4b1-20261227-032332-IST/db.sqlite3. Independent restoration and rehearsal of only 0011 passed. Rechecked original equality before application. All old fields and keys across 36 tables matched, three empty tables and expected permissions, content types and ledger entry added. Integrity OK, foreign keys clean, no migrations pending. Both loopback servers restarted. Personal student views returned 200 in a rollback-only transaction. No enrollment was created.
+
+## Phase 4C · local lab only
+
+The historical SQLite commands above must only be used in a verified local environment with separate upgrade authorization. This milestone requires no personal migration. Keep SQLite authoritative and use clean process environments when switching backends. [Lab instructions](POSTGRESQL_SETUP.md), [database boundaries](DATABASE_SECURITY.md), [recovery](CLOUD_DATABASE_MIGRATION_PLAN.md) and [manual hosted checkpoint](SUPABASE_SETUP.md) govern future work.
+
+Local check --deploy still reports W004 HSTS, W008 HTTPS redirect, W012 secure session cookies, W016 secure CSRF cookies and W018 DEBUG. These warnings apply to loopback development. Hosted settings disable debug and require a distinct signing key and secure cookies. Production still needs an HTTPS endpoint, trusted proxy and host configuration, CSRF review, staged HSTS, static delivery, rate limiting, least-privilege verification, monitoring and tested recovery. No deployment or hosted connection occurred.
+
+## Phase 4C.1 synthetic development boundary
+
+The verified hosted configuration is opt-in. Use the [existing project procedure](SUPABASE_SETUP.md) and restricted runtime identity. Do not expose this debug environment publicly. Secure cookies require HTTPS for actual hosted browser sessions. Chrome regression used isolated loopback servers. Database workloads measured via the Ireland pooler are separate from browser results. No personal cutover, production deployment or AI access has been authorized.

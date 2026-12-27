@@ -14,6 +14,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from . import coaching
+from .locking import lock_student
 from .models import CoachingActivity, CoachingLog, Enrollment
 from .planner_views import digest, inputs, latest, scope
 
@@ -89,6 +90,9 @@ def overview(request):
 
 @transaction.atomic
 def course(request, pk=None):
+    if request.method == "POST":
+        # Serialize case-insensitive duplicate checks, including the first batch.
+        lock_student(request.user)
     if scope(request)["workspace"] == "Independent":
         return HttpResponse("Choose Demo or Reviewed for coaching.", status=400)
     instance = (

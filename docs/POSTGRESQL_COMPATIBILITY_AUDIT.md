@@ -1,6 +1,8 @@
 # Phase 4C.0 · PostgreSQL compatibility audit
 
-**Decision:** proceed to isolated engineering. PostgreSQL compatibility and Supabase connectivity remain untested. Evidence is source inspection and read-only SQLite catalog queries. The recorded 4B.1 baseline is 172 Django and nine Chrome passes on SQLite. No suite was rerun.
+**Phase 4C update** Local PostgreSQL 17.12 and SQLite passed [offline acceptance](TESTING.md). [Phase 4C.1](TESTING.md) subsequently verified the hosted development schema. The following findings describe the earlier 4C.0 baseline.
+
+**Original decision** Proceed to isolated engineering. Evidence is source inspection and read-only SQLite catalog queries. The recorded 4B.1 baseline is 172 Django and nine Chrome passes on SQLite. No suite was rerun.
 
 ## Current inventory
 
@@ -31,3 +33,9 @@
 |Medium · query and index behavior|Check text collation, Unicode case folding, exact vs iexact, trailing spaces, nullable sorting and ties. Enrollment view uses iexact while its unique constraint uses raw strings. Preflight collisions before adding normalized uniqueness. Exercise conditional unique indexes, checks and large IN and bulk writes. Review plans for owner, date and workspace filters on synthetic data before adding indexes.|
 
 The [migration plan](CLOUD_DATABASE_MIGRATION_PLAN.md) defines acceptance. [Django database notes](https://docs.djangoproject.com/en/5.2/ref/databases/) cover backend and pooling differences.
+
+## Phase 4C disposition
+
+The [environment selector](../config/database.py) and optional requirements-postgres.txt isolate SQLite options from Psycopg. The resolved runner guard checks the target before test setup. Standalone SQLite benchmarks and the legacy migration subprocess explicitly require in-memory SQLite. Regrade now locks attempts and related issues separately. Owner locks close the reproduced concurrent first-start race without relaxing fresh_family or single_active. The same parent protects first plan acceptance and course creation. See [architecture](ARCHITECTURE.md).
+
+All existing migrations replayed locally. The populated predecessor test covered a legacy question reference and an unfinished paused attempt. No released migration edits were required. JSON null, ordered array lookup, a microsecond instant at Kolkata midnight, ASCII exact and insensitive matching, uniqueness rollback, sequences and FK checks passed. No study DecimalField requires conversion. UTF8 with C collation does not establish parity for every managed collation or Unicode normalization. Inspect actual data and managed version before any transfer. The [remaining risks](KNOWN_ISSUES.md) include permission, concurrency and recovery limits.

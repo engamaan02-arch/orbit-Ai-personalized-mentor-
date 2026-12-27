@@ -14,6 +14,7 @@ from django.views.decorators.http import require_POST
 
 from . import planner
 from .coaching import change
+from .locking import lock_student
 from .models import (
     AcademicSource,
     CoachingActivity,
@@ -224,6 +225,9 @@ def home(request, pk=None):
 @require_POST
 @transaction.atomic
 def generate(request):
+    if request.POST.get("token"):
+        # A first generation has no plan row to lock.
+        lock_student(request.user)
     if not hasattr(request.user, "profile"):
         return redirect("/settings/")
     if request.user.diagnostics.filter(ended=None, state="Running").exists():
@@ -286,6 +290,7 @@ def generate(request):
 @require_POST
 @transaction.atomic
 def action(request, pk):
+    lock_student(request.user)
     record = get_object_or_404(StudyPlan, **scope(request), pk=pk)
     key = request.POST.get("key", "")
     row = next(

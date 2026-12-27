@@ -41,7 +41,7 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |Content|CSV/JSON dry-run, deduplication, review, key corrections|In progress|Phase 3A import, review, coverage and regrading tested on synthetic data. No reviewed academic bank yet|
 |Assessment|Chapter, topic, concept, adaptive, weakness, timed subject, mixed, PYQ, custom, coaching, simulation and OMR|In progress|One-item demo, reviewed and independent checks. Full papers pending|
 |Study|Calendar, weekly review, timer, diagrams, math, external logs|Not started|Pending|
-|Operations|PostgreSQL, HTTPS, jobs, monitoring and acceptance|Not started|Local development only|
+|Operations|PostgreSQL, HTTPS, jobs, monitoring and acceptance|PostgreSQL verified locally|Hosting and operational acceptance pending|
 
 ## Phase 3A engineering acceptance
 |Subset|Status|Evidence|
@@ -114,6 +114,6 @@ Statuses apply to the complete requirement. See TESTING.md for the subset exerci
 |Phase|Status|Gate|
 |---|---|---|
 |4C.0 Architecture audit|Documentation complete|[Compatibility findings](POSTGRESQL_COMPATIBILITY_AUDIT.md)|
-|4C PostgreSQL and Supabase Foundation|Planned|Offline compatibility fixes and synthetic PostgreSQL first. Managed development requires authorization|
-|4C.1 PostgreSQL Security, Compatibility and Migration Acceptance|Planned|Dual-backend regression, concurrent writes, permission isolation, verified restore and rollback|
-|5A AI integration|Deferred until database gates pass|Separate direction and academic eligibility required for real use|
+|4C PostgreSQL and Supabase Foundation|Offline acceptance passed|[179 Django and 9 Chrome on each engine, 9 PostgreSQL extras](TESTING.md). [Hosted results in 4C.1](SUPABASE_SETUP.md)|
+|4C.1 PostgreSQL Security, Compatibility and Migration Acceptance|Development acceptance passed|184 Django and 9 Chrome per backend plus 10 PostgreSQL extras. Private schema, roles, verified TLS and synthetic restore checked. [Limits](KNOWN_ISSUES.md)|
+|5A AI integration|Not started|[Engineering handoff](PHASE_5A_HANDOFF.md). Separate authorization required. Real academic use remains blocked|

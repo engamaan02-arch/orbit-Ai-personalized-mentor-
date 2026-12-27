@@ -10,7 +10,9 @@ def main():
     os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
     from django.conf import settings
 
-    settings.DATABASES["default"]["NAME"] = ":memory:"
+    from config.disposable import use_memory
+
+    use_memory()
     settings.ALLOWED_HOSTS = ["testserver"]
     django.setup()
     from django.contrib.auth.models import User

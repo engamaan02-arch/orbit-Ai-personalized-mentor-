@@ -415,6 +415,22 @@ class Backup(TransactionTestCase):
                 "revision": 0,
             },
         )
+        if connection.vendor == "postgresql":
+            from django.core import serializers
+
+            from .models import Mistake
+
+            data = serializers.serialize("json", Mistake.objects.all())
+            Mistake.objects.all().delete()
+            for record in serializers.deserialize("json", data):
+                record.save()
+            connection.check_constraints()
+            issue = Mistake.objects.select_related("origin").get()
+            self.assertEqual(
+                (issue.origin.family, issue.origin.correct, issue.status),
+                (q.family, False, "Correction assigned"),
+            )
+            return
         with (
             sqlite3.connect(":memory:") as backup,
             sqlite3.connect(":memory:") as restored,
