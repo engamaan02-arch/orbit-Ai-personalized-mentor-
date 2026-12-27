@@ -33,4 +33,10 @@ Mentor-only pilot minimum: **3–6 independently reviewed priority concepts**, e
    - Standard SI units preserved unchanged (`V`, `A`, `Ω`, `mol`, `g/mol`, `M`).
    - Verified scientific term pairs (e.g., potential difference ↔ विभवांतर, current ↔ विद्युत धारा, cell organelle ↔ कोशिकांग).
    - Specialist sign-off required before student delivery.
-8. **Coverage reporting:** Use `/admin/study/question/coverage/` (`study.bank_views.coverage`) and `/qi/` staff dashboard.
+8. **Coverage reporting:** Use `/admin/study/question/coverage/` (`study.bank_views.coverage`) and `/qi/` staff dashboard. See [PHASE_5D_CONTENT_POPULATION_PLAN.md](PHASE_5D_CONTENT_POPULATION_PLAN.md) and [PHASE_5D1_HANDOFF.md](PHASE_5D1_HANDOFF.md) (plus [CONTENT_RIGHTS_MATRIX.md](CONTENT_RIGHTS_MATRIX.md), [NCERT_ACQUISITION_PLAN.md](NCERT_ACQUISITION_PLAN.md), [PYQ_ACQUISITION_PLAN.md](PYQ_ACQUISITION_PLAN.md), [ACADEMIC_REVIEW_WORKFLOW.md](ACADEMIC_REVIEW_WORKFLOW.md)).
+
+## Phase 5D.2 Actual Population Snapshot (28 December 2026)
+
+- Personal `db.sqlite3` backed up (`backups/pre-5d2-20261228-015042-IST/db.sqlite3`) and populated with provisional `nmc-2026-map2` syllabus (`3` subjects, `50` units, `50` chapters, `99` topics, `265` concepts, `14` candidate edges), `9` `AcademicSource` records (`verified=False`), and **`78` Pending original draft questions** (`71` distinct families; P0 `ohm`/`mole`/`cell`: `42` Qs / `35` independent families; `36` priority chapter expansion Qs). **`0` Approved.**
+- Local ignored staging (`.audit/content-staging/`, `3.47 MB`): `21` original Orbit lesson docs (`6` P0 EN+Hinglish + `15` priority chapter summaries), `94` chunks, `94` local `offline/feature-hash/1/256` embeddings (`₹0`), `1` formula sheet, `4` consolidated review packets, and `3` AI-excluded OpenStax 2e reference chapters (`2.27 MB` with preface license snapshots).
+- Details & next steps: [PHASE_5D2_HANDOFF.md](PHASE_5D2_HANDOFF.md).

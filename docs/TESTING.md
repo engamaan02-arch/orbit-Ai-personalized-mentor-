@@ -479,3 +479,25 @@ Zero application code changed since Phase 5B.5 (`582/582` remains the dual-backe
 |Total dual-backend executions|608|0|0|Private PG lab stopped cleanly|
 
 Standalone `python -m intelligence.rehearsal`: `sqlite unchanged synthetic rows 110 added tables 15`. Ruff clean (`114 files already formatted`). Private permissions tightened (`db.sqlite3` `0600`, `.audit` `0700`). See [QUESTION_INTELLIGENCE_EVALUATION.md](QUESTION_INTELLIGENCE_EVALUATION.md).
+
+## Phase 5C.1 · post-upgrade acceptance · 28 December 2026
+
+Zero app code changed since Phase 5C (`608/608` remains the dual-backend baseline). Executed after controlled persistent upgrades (`ORBIT_AI_MODE=off`):
+
+- **Focused post-upgrade SQLite regression** (`intelligence.test_qi`, `intelligence.test_mentor`, `study.test_content`, `study.test_database`, `study.test_portability`, `study.test_supabase_preflight`): **64/64 passed** in `3.172 s` *(overlaps historical `608/608` — not added)*.
+- **Static checks:** `manage.py check` clean, `check --deploy` retains 5 expected local warnings (`W004`, `W008`, `W012`, `W016`, `W018`), `makemigrations --check --dry-run` no drift, Ruff clean (`114 files formatted`), 4 JS checks OK.
+- **Persistent probes:** SQLite rolled-back auth probe (`student /qi/→403`, `/mentor/→200 AI disabled`, temp `staff /qi/, import, coverage, admin→200`); Supabase `orbit_runtime` rollback-only probe (`3/3` QI tables readable, `12/12` API-role denials, DDL/ledger denied, `pgvector 0.8.2` cosine order `[(2, 1.0), (3, 0.6), (1, 0.0)]`, `0` residual rows). See [PHASE_5C1_MIGRATION_ACCEPTANCE.md](PHASE_5C1_MIGRATION_ACCEPTANCE.md).
+
+## Phase 5D.1 · disposable syllabus & pilot draft verification · 28 December 2026
+
+- **SQLite (`:memory:`) syllabus rehearsal:** `nmc-2026-map2` dry-run (`Preview`) → import (`Imported draft`) → repeat (`Already imported`); `3` subjects, `50` units, `50` chapters, `99` topics, `265` concepts (`ohm`/`mole`/`cell` reused), `14` candidate edges, `dx.scope("Reviewed") == {}`.
+- **PostgreSQL 17.12 (`syl_rehearsal` schema) syllabus rehearsal:** Identical counts, idempotent repeat, `check_constraints()` clean, `dx.scope("Reviewed") == {}`, schema dropped, local PG lab stopped.
+- **9 pilot drafts in-memory preview (`examples/diagnostic_candidates.csv`):** `9 candidates | {'Warning': 9, 'Info': 9}` (`0` structural errors, `9` unverified-source warnings). Zero persistent writes.
+
+## Phase 5D.2 Acceptance Checks (28 December 2026)
+
+- **Personal SQLite syllabus rehearsal & import:** Restored backup `pre-5d2-20261228-015042-IST` → `Imported draft` → `Already imported` (idempotent). Same on personal `db.sqlite3`. All pre-existing tables exact SHA-256 match (`auth_user`, `auth_permission`, `django_content_type`, `django_migrations`, `django_session`, `intelligence_mentorsession`, `study_attempt`, `study_mistake`, `study_profile`, `24` Demo Qs, `ohm`/`mole`/`cell`). `PRAGMA integrity_check = ok`, `0` FK errors.
+- **Question screening & dedup (`78` Pending + `24` Demo = `102`):** `qi_screening.screen_candidate()` with pending original docs cited: **`38 Passed`, `40 Warnings`, `0 Failed`**. Dedup: `0` fingerprint duplicates, `0` shape duplicates, `0` same-concept cosine `>= 0.85`. `7` conceptual overlaps from `diag9` mapped to parent starter-pack families (`71` distinct Pending families; `35` distinct P0 families).
+- **Disposable end-to-end RAG check (backup copy + `ORBIT_AI_MODE=offline`):** `15/15` non-`demo-v1` chapter docs ingested → verified invisible while `pending` (`scope_docs == []`) → dual-reviewed → locally indexed (`46` chunks, `46` embeddings, ₹0) → exact hybrid hits (`phy-u04-work-energy`, `chem-u04-thermodynamics`, `bio-u03c-cell-cycle`). `6` P0 docs correctly blocked by `concept.version == "demo-v1"` gate.
+- **Focused Django checks (disposable test DB):** `manage.py check` clean (`0` issues). `study.test_content`, `study.test_graph`, `intelligence.test_qi`: **`50/50`** (`2.457 s`). `intelligence.tests`, `intelligence.test_mentor`, `study.test_database`: **`46/46`** (`2.364 s`). (Do not add to historical `608/608` total — overlapping focused suites.)
+- **Live loopback HTTP smoke (`127.0.0.1:8000`, `ORBIT_AI_MODE=off`):** `/`, `/mentor/`, `/qi/`, `/ai/`, `/admin/`, `/admin/study/question/`, `/admin/study/question/import/`, `/admin/study/question/coverage/` all returned `302` auth redirects.

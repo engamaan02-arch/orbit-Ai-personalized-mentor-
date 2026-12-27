@@ -99,9 +99,18 @@ Gemini public free-model eligibility and India support do not establish actual p
 
 ## Phase 5C · offline Question Intelligence limits
 
-- `intelligence.0003_question_intelligence` (3 additive tables) is pending on both personal `db.sqlite3` and Supabase dev (both remain on 31 migrations / 51 tables). `/qi/` safely shows a migration notice when tables are absent.
+- Both personal `db.sqlite3` (`0600`) and Supabase dev were upgraded to **32 migrations / 54 tables** (`intelligence.0003_question_intelligence`) in Phase 5C.1 with `ORBIT_AI_MODE=off`. Personal DB has `0` staff accounts, `24` Demo questions, `0` approved content/syllabus/docs/chunks/embeddings (explaining why Demo questions repeat). Native `pg_dump`/PITR remain unavailable.
+- **Phase 5D.1 curriculum/rights limits:** Official NEET UG 2027 syllabus is unpublished as of 28 Dec 2026 (`nmc-2026-map2` provisional). NCERT textbook redistribution/ingestion/hosting is prohibited without formal MoA. `45` Biology and `5` Chemistry concepts still lack strand tags. NTA PYQ reproduction rights remain unverified. OpenStax exact per-book license (`CC BY 4.0` vs `CC BY-NC-SA`) must be checked before ingestion.
 - Automated screening (`qi_screening.py`) covers simple Physics/Chemistry formulas and Biology term overlap only — unsupported equations/mechanisms/numericals require specialist verification.
 - Paraphrase similarity uses local 256-dim feature hashing (`terms()` synonym list is small), so false positives on shared templates and false negatives on novel paraphrases are possible.
 - Difficulty estimates are uncalibrated heuristics (`difficulty_calibrated=False`); no IRT/psychometric calibration exists.
 - Offline synthetic generator produces fixture drafts only, not genuine NEET exam-grade questions.
 - Private permissions tightened: `db.sqlite3` (`0600`) and `.audit/` (`0700`) resolved. Tracked historical ZIPs in Git remain untouched.
+
+## Phase 5D.2 Findings (28 December 2026)
+
+- **OpenStax 2e AI/LLM ingestion restriction (confirmed from live official prefaces):** *College Physics 2e*, *Chemistry 2e*, and *Biology 2e* are `CC BY-NC-SA 4.0` AND explicitly prohibit LLM training or **ingestion into generative AI offerings** without prior written permission. Quarantined strictly as `EXCLUDED_HUMAN_REFERENCE_ONLY`; **not** ingested into RAG/embeddings.
+- **Reused `demo-v1` concept version blocks `Reviewed` lesson docs on `ohm`/`mole`/`cell`:** `study.syllabus.load(..., reuse=yes)` preserves `concept.version == "demo-v1"` for the 3 seeded concepts, and `intelligence.documents.provenance()` rejects `concept.version == "demo-v1"` for `Reviewed` documents (`6` P0 EN+Hinglish docs skipped in disposable RAG check). Needs an explicit Reviewed-version concept promotion or new concept code policy in Phase 5D.3 (do not mutate `demo-v1` silently).
+- **Personal DB `0` staff/reviewer accounts:** Blocks in-app `Document` ingestion & review until owner manually creates `content_uploader` and `academic_reviewer` accounts (see [ACADEMIC_REVIEW_WORKFLOW.md](ACADEMIC_REVIEW_WORKFLOW.md)).
+- **`40/78` Pending drafts carry heuristic screening warnings** (`phy_manual_review`, `chem_manual_review`, `explanation_alignment`), normal for draft stage before specialist sign-off (`0` Errors).
+- **Remaining content gap:** `78` Pending Qs cover `3` P0 concepts + `15` priority chapter units (`21` docs); ~`230+` of the `265` syllabus objectives still have `0` questions/docs (`ACADEMIC_COVERAGE.csv`). Official **NEET UG 2027** syllabus still unpublished.

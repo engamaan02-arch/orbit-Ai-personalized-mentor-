@@ -54,20 +54,82 @@ def words(text):
 
 
 def terms(text):
-    # Tiny controlled vocabulary for paraphrase tests, never a learned model.
+    # Controlled scientific synonym & bilingual vocabulary for zero-cost retrieval.
+    # Preserves deterministic offline/feature-hash/1/256 identity (not a learned model).
     aliases = {
         "voltage": "voltage",
         "volts": "voltage",
+        "volt": "voltage",
         "resistor": "resistance",
+        "resistors": "resistance",
+        "ohms": "ohm",
+        "ohmic": "ohm",
         "potentialdifference": "voltage",
+        "conductance": "conductance",
+        "current": "current",
+        "ampere": "current",
+        "molarity": "concentration",
+        "moles": "mole",
+        "mol": "mole",
+        "molecules": "molecule",
+        "atoms": "atom",
+        "stoichiometric": "stoichiometry",
+        "enthalpy": "enthalpy",
+        "entropy": "entropy",
+        "spontaneous": "spontaneity",
+        "equilibrium": "equilibrium",
+        "catalysts": "catalyst",
+        "mitochondria": "mitochondrion",
+        "mitochondrial": "mitochondrion",
+        "ribosomes": "ribosome",
+        "ribosomal": "ribosome",
+        "lysosomes": "lysosome",
+        "lysosomal": "lysosome",
+        "chloroplasts": "chloroplast",
+        "chloroplast": "chloroplast",
+        "prokaryotes": "prokaryote",
+        "prokaryotic": "prokaryote",
+        "eukaryotes": "eukaryote",
+        "eukaryotic": "eukaryote",
+        "enzymes": "enzyme",
+        "enzymatic": "enzyme",
+        "meiosis": "meiosis",
+        "mitosis": "mitosis",
         "विद्युतधारा": "current",
+        "धारा": "current",
+        "विभवांतर": "voltage",
+        "प्रतिरोध": "resistance",
         "वेग": "velocity",
         "गति": "speed",
+        "त्वरण": "acceleration",
+        "ऊर्जा": "energy",
+        "शक्ति": "power",
+        "कार्य": "work",
+        "बल": "force",
+        "मोल": "mole",
+        "मोलर": "molar",
+        "सांद्रता": "concentration",
+        "साम्यावस्था": "equilibrium",
+        "कोशिका": "cell",
+        "माइटोकॉन्ड्रिया": "mitochondrion",
+        "राइबोसोम": "ribosome",
+        "लाइसोसोम": "lysosome",
+        "हरितलवक": "chloroplast",
+        "प्रोटीन": "protein",
+        "एंजाइम": "enzyme",
     }
-    return [
-        aliases.get(w, w)
-        for w in words(text.casefold().replace("potential difference", "voltage"))
-    ]
+    norm = (
+        text.casefold()
+        .replace("potential difference", "voltage")
+        .replace("molar mass", "molar_mass")
+        .replace("drift velocity", "drift_velocity")
+        .replace("limiting reagent", "limiting_reagent")
+        .replace("gibbs energy", "gibbs")
+        .replace("free energy", "gibbs")
+        .replace("crossing over", "crossing_over")
+        .replace("oxidative phosphorylation", "oxidative_phosphorylation")
+    )
+    return [aliases.get(w, w) for w in words(norm)]
 
 
 def local_vector(text, dimensions):

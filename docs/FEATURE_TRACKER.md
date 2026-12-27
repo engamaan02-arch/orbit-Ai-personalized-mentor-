@@ -157,4 +157,18 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Regression acceptance|Passed|`582/582` across SQLite + PostgreSQL 17.12 + native `pgvector` + Chrome; zero skips|
 |5B.6 persistent upgrade & acceptance|Passed (both targets)|`db.sqlite3` & Supabase dev upgraded `30 → 31` (`intelligence.0002_mentor`), `42/42` data tables matched, `orbit_runtime` minimal DML, `pgvector 0.8.2` verified, `ORBIT_AI_MODE=off`. See [record](PHASE_5B6_MIGRATION_ACCEPTANCE.md)|
 |5B.7 external/academic pilot|Blocked|Requires provider legal clearance, ₹0/budget policy, and reviewed academic corpus|
-|5C Question Intelligence (offline)|Engineering accepted|3 additive models (`0003_question_intelligence`), 9 strategies, Physics/Chem/Bio screening, family dedup, pending-only `study.imports` handoff, `/qi/` staff UI, `608/608` dual-backend passes. Persistent DBs untouched (31 migrations); academic/provider gates closed|
+|5C Question Intelligence (offline)|Engineering accepted|3 additive models (`0003_question_intelligence`), 9 strategies, Physics/Chem/Bio screening, family dedup, pending-only `study.imports` handoff, `/qi/` staff UI, `608/608` dual-backend passes|
+|5C.1 QI persistent upgrade & acceptance|Passed (both targets)|`db.sqlite3` (`0600`) & Supabase dev upgraded `31 → 32` (`54` tables), `48/48` data tables matched, minimal `orbit_runtime` DML, `pgvector 0.8.2` verified, `ORBIT_AI_MODE=off`. See [record](PHASE_5C1_MIGRATION_ACCEPTANCE.md)|
+|5D NEET content population plan|Blueprint complete|[PHASE_5D_CONTENT_POPULATION_PLAN.md](PHASE_5D_CONTENT_POPULATION_PLAN.md). Zero real content ingested/approved; Phase 6 unstarted|
+|5D.1 Syllabus verification & staging|Staging & rehearsals passed|NEET 2027 unpublished (`nmc-2026-map2` provisional); NCERT ingestion blocked; `.audit/content-staging/` (`0700`) + SQLite/PG rehearsals passed; 9 pilot drafts previewed; persistent DBs untouched. See [PHASE_5D1_HANDOFF.md](PHASE_5D1_HANDOFF.md)|
+
+## Phase 5D.2 · Actual Knowledge Base Population
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Personal provisional 2026 syllabus|`Imported draft`|`nmc-2026-map2` (`265` concepts, `14` candidate edges, `0` reviewed, idempotent)|
+|OpenStax 2e license audit & reference|`Verified (AI-excluded)`|`CC BY-NC-SA 4.0` + AI/LLM clause; `3` prefaces & `3` chapters quarantined locally for human reference only|
+|Starter pack + diagnostic + expansion Qs|`Imported Pending`|`78` Pending (`71` distinct families; P0 `35` independent families / `42` Qs); `0` Approved; `24` Demo untouched|
+|Original lesson corpus, chunks & local embeddings|`Staged & disposable-RAG tested`|`21` original docs, `94` chunks, `94` local 256-dim embeddings (`₹0`); personal DB has `0` staff accounts|
+|Consolidated review packets|`Prepared`|Questions (78), Lessons (21), Edges (14), Hinglish terminology QA (11 terms)|
+|Academic approval / Reviewed workspace|`Blocked`|`0` approved items; `0` staff/reviewer accounts in personal DB; `demo-v1` concept version gate on P0 docs|

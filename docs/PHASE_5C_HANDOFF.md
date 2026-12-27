@@ -1,13 +1,13 @@
 # Phase 5C Handoff · Offline Acceptance Complete
 
 **Date:** 28 December 2026  
-**Scope:** Offline AI Question Intelligence, generation, subject/distractor screening, family/duplicate intelligence, staff `/qi/` workspace, canonical pending-import handoff, academic content acquisition toolkit, and local private-artifact permission hardening (`db.sqlite3` `0600`, `.audit/` `0700`).
+**Scope:** Offline AI Question Intelligence, generation, subject/distractor screening, family/duplicate intelligence, staff `/qi/` workspace, canonical pending-import handoff, academic content acquisition toolkit, local private-artifact permission hardening (`db.sqlite3` `0600`, `.audit/` `0700`), and **Phase 5C.1 controlled persistent upgrades**.
 
-## Persistent database state (UNTOUCHED in Phase 5C)
+## Persistent database state (upgraded in Phase 5C.1)
 
-- Personal `db.sqlite3`: **31 migrations / 51 tables** (`study.0011_coaching`, `intelligence.0001_foundation`, `intelligence.0002_mentor`), mode **`0600`**, `integrity: ok`.
-- Supabase dev (`orbit`): **31 migrations / 51 tables**, `ORBIT_AI_MODE=off`, `ORBIT_AI_STOP=1`.
-- **Pending migration:** `intelligence.0003_question_intelligence` (3 additive tables: `GenerationRequest`, `QuestionCandidate`, `CandidateReviewEvent`). **Do NOT apply automatically.** Rehearse and authorize separately via backup → restore → rehearse → apply.
+- Personal `db.sqlite3`: **32 migrations / 54 tables** (`study.0011_coaching`, `intelligence.0001_foundation`, `intelligence.0002_mentor`, `intelligence.0003_question_intelligence`), mode **`0600`**, `integrity: ok`.
+- Supabase dev (`orbit`): **32 migrations / 54 tables**, `ORBIT_AI_MODE=off`, `ORBIT_AI_STOP=1`, minimal `orbit_runtime` DML + `12/12` API-role denials, `pgvector 0.8.2` verified.
+- See [PHASE_5C1_MIGRATION_ACCEPTANCE.md](PHASE_5C1_MIGRATION_ACCEPTANCE.md) and [PHASE_5D_CONTENT_POPULATION_PLAN.md](PHASE_5D_CONTENT_POPULATION_PLAN.md).
 
 ## What is ready offline vs blocked
 

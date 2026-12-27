@@ -128,8 +128,9 @@ def provenance(source, concept, resource, catalog):
         and source.checked
         and source.checked <= timezone.localdate()
         and version
+        and version.pk != "demo-v1"
         and source.syllabus == version.pk
-        and concept.version != "demo-v1"
+        and node.get("placement")
     ):
         raise Failure("rights")
     if resource and not (
@@ -149,10 +150,15 @@ def provenance(source, concept, resource, catalog):
         edition=source.edition,
         provider=source.provider,
         syllabus=source.syllabus,
+        syllabus_version=version.pk if version else "demo-v1",
         checked=source.checked.isoformat() if source.checked else None,
         placement=node,
         concept=concept.pk,
         version=concept.version,
+        concept_origin_version=concept.version,
+        reused_from_demo=(
+            concept.version == "demo-v1" and source.category != "Demo"
+        ),
         resource=resource.pk if resource else None,
     )
 

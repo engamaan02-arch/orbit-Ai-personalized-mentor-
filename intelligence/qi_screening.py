@@ -398,12 +398,26 @@ def screen_candidate(
             )
         )
 
-    # Contradictory explanation check (correct answer's key terms absent from explanation)
+    # Contradictory explanation check (correct answer's key terms/stems absent from explanation)
     exp_words = set(words(explanation)) - STOP
     key_words = set(words(options[key])) - STOP
+    exp_stems = {w.rstrip("s") for w in exp_words}
+    key_stems = {w.rstrip("s") for w in key_words}
+    irregular = {
+        "mitochondrion": {"mitochondria", "mitochondrial"},
+        "halves": {"half"},
+        "prokaryote": {"prokaryotic", "prokaryotes"},
+        "eukaryote": {"eukaryotic", "eukaryotes"},
+        "lysosome": {"lysosomal", "lysosomes"},
+        "ribosome": {"ribosomal", "ribosomes"},
+        "chloroplast": {"chloroplasts", "photosynthetic"},
+    }
+    expanded_key = set(key_words) | key_stems
+    for kw in key_words:
+        expanded_key |= irregular.get(kw, set())
     if (
         key_words
-        and not key_words.intersection(exp_words)
+        and not expanded_key.intersection(exp_words | exp_stems)
         and not re.search(r"\d", options[key])
     ):
         findings.append(

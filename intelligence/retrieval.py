@@ -190,7 +190,12 @@ def retrieve(user, workspace, query, *, limit=3, method="hybrid", **filters):
             sims = similarities(rows, vector)
     ranked = []
     for c in candidates:
-        lexical = len(literal.intersection(words(c.text))) / max(1, len(literal))
+        heading_text = " ".join(c.headings or [])
+        body_words = set(words(c.text))
+        heading_words = set(words(heading_text))
+        literal_hit = len(literal.intersection(body_words)) / max(1, len(literal))
+        heading_hit = len(literal.intersection(heading_words)) / max(1, len(literal))
+        lexical = min(1.0, literal_hit + 0.15 * heading_hit)
         similarity = max(0, sims.get(c.pk, 0))
         score = {
             "keyword": lexical,
@@ -203,3 +208,15 @@ def retrieve(user, workspace, query, *, limit=3, method="hybrid", **filters):
     for score, c in sorted(ranked, key=lambda pair: (-pair[0], pair[1].pk)):
         found.setdefault(c.digest, c)
     return list(found.values())[:limit]
+
+
+FORMULA_MARKER = re.compile(
+    r"(?:=|\\frac|\\tfrac|\\Delta|\\Omega|\\rho|\\lambda|\\hbar|V=IR|n=m/M|\$[A-Za-z_\\])"
+)
+
+
+def search_formulas(user, workspace, query, *, limit=5, **filters):
+    """Zero-cost formula-focused lookup restricted to authorized workspace chunks."""
+    hits = retrieve(user, workspace, query, limit=min(8, limit * 2), method="hybrid", **filters)
+    formula_hits = [c for c in hits if FORMULA_MARKER.search(c.text)]
+    return (formula_hits or hits)[:limit]
