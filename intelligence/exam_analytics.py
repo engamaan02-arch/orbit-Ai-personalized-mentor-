@@ -22,7 +22,9 @@ def analyse_exam_patterns(
     exams = {r["exam_id"]: validate_record("historical_exam", r) for r in exam_records}
     keys = [validate_record("answer_key", r) for r in key_records]
 
-    origins = {e["data_origin"] for e in exams.values()} | {k["data_origin"] for k in keys}
+    origins = {e["data_origin"] for e in exams.values()} | {
+        k["data_origin"] for k in keys
+    }
     if not origins:
         return {
             "status": "no_data",
@@ -105,7 +107,8 @@ def analyse_exam_patterns(
         "answer_key_status_distribution": dict(status_dist.most_common()),
         "repeated_concept_patterns": repeated_concepts,
         "top_concept_pairs": [
-            {"pair": list(pair), "count": cnt} for pair, cnt in combo_freq.most_common(10)
+            {"pair": list(pair), "count": cnt}
+            for pair, cnt in combo_freq.most_common(10)
         ],
         "syllabus_version_changes": syllabus_changes or {},
         "limitations": [

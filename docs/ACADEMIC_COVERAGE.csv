@@ -1,13 +1,13 @@
 subject,strand,grade,unit_code,unit_name,topic_code,concept_id,concept_name,staged_pending_docs,demo_questions,pending_questions,pending_distinct_families,approved_questions,reviewed_resources,review_state
-Biology,,11,b1,1 · Living diversity,b1-t1,b1-1,Apply taxonomic ranks and naming rules,0,0,0,0,0,0,Uncovered (syllabus only)
-Biology,,11,b1,1 · Living diversity,b1-t1,b1-2,Distinguish kingdoms by cell organisation,0,0,0,0,0,0,Uncovered (syllabus only)
-Biology,,11,b1,1 · Living diversity,b1-t1,b1-3,Classify viruses viroids and lichens,0,0,0,0,0,0,Uncovered (syllabus only)
+Biology,,11,b1,1 · Living diversity,b1-t1,b1-1,Apply taxonomic ranks and naming rules,0,0,2,2,0,0,Pending drafts staged
+Biology,,11,b1,1 · Living diversity,b1-t1,b1-2,Distinguish kingdoms by cell organisation,1,0,0,0,0,0,Pending drafts staged
+Biology,,11,b1,1 · Living diversity,b1-t1,b1-3,Classify viruses viroids and lichens,0,0,2,2,0,0,Pending drafts staged
 Biology,,11,b1,1 · Living diversity,b1-t2,b1-4,Separate plant groups by life traits,0,0,0,0,0,0,Uncovered (syllabus only)
 Biology,,11,b1,1 · Living diversity,b1-t2,b1-5,Classify animals using body plans,0,0,0,0,0,0,Uncovered (syllabus only)
 Biology,,11,b2,2 · Organism structure,b2-t1,b2-1,Identify modified plant organs,0,0,0,0,0,0,Uncovered (syllabus only)
-Biology,,11,b2,2 · Organism structure,b2-t1,b2-2,Compare tissue arrangements in roots stems and leaves,0,0,0,0,0,0,Uncovered (syllabus only)
+Biology,,11,b2,2 · Organism structure,b2-t1,b2-2,Compare tissue arrangements in roots stems and leaves,1,0,2,2,0,0,Pending drafts staged
 Biology,,11,b2,2 · Organism structure,b2-t1,b2-3,Classify inflorescences and floral families,0,0,0,0,0,0,Uncovered (syllabus only)
-Biology,,11,b2,2 · Organism structure,b2-t2,b2-4,Distinguish animal tissues,0,0,0,0,0,0,Uncovered (syllabus only)
+Biology,,11,b2,2 · Organism structure,b2-t2,b2-4,Distinguish animal tissues,0,0,1,1,0,0,Pending drafts staged
 Biology,,11,b2,2 · Organism structure,b2-t2,b2-5,Relate frog organs to body systems,0,0,0,0,0,0,Uncovered (syllabus only)
 Biology,,11,b3,3 · Cells,b3-t1,b3-1,Compare prokaryotic and eukaryotic organisation,1,0,1,1,0,0,Pending drafts staged
 Biology,,11,b3,3 · Cells,b3-t1,cell,Match organelles to cellular functions,2,8,14,11,0,0,Pending drafts staged
@@ -27,14 +27,14 @@ Biology,Zoology,11,b5,5 · Human systems,b5-t2,b5-3,Explain nephron function and
 Biology,Zoology,11,b5,5 · Human systems,b5-t2,b5-4,Relate contractile proteins to movement,0,0,1,1,0,0,Pending drafts staged
 Biology,Zoology,11,b5,5 · Human systems,b5-t3,b5-5,Interpret nerve impulse transmission,0,0,0,0,0,0,Uncovered (syllabus only)
 Biology,Zoology,11,b5,5 · Human systems,b5-t3,b5-6,Match endocrine glands hormones and disorders,0,0,0,0,0,0,Uncovered (syllabus only)
-Biology,,12,b6,6 · Reproductive systems,b6-t1,b6-1,Trace pollination and double fertilisation,0,0,0,0,0,0,Uncovered (syllabus only)
-Biology,,12,b6,6 · Reproductive systems,b6-t1,b6-2,Distinguish apomixis and polyembryony,0,0,0,0,0,0,Uncovered (syllabus only)
+Biology,,12,b6,6 · Reproductive systems,b6-t1,b6-1,Trace pollination and double fertilisation,1,0,2,2,0,0,Pending drafts staged
+Biology,,12,b6,6 · Reproductive systems,b6-t1,b6-2,Distinguish apomixis and polyembryony,0,0,1,1,0,0,Pending drafts staged
 Biology,,12,b6,6 · Reproductive systems,b6-t1,b6-3,Trace human gamete development,0,0,0,0,0,0,Uncovered (syllabus only)
 Biology,,12,b6,6 · Reproductive systems,b6-t2,b6-4,Interpret the menstrual cycle,0,0,0,0,0,0,Uncovered (syllabus only)
 Biology,,12,b6,6 · Reproductive systems,b6-t2,b6-5,Sequence fertilisation implantation and development,0,0,0,0,0,0,Uncovered (syllabus only)
 Biology,,12,b6,6 · Reproductive systems,b6-t2,b6-6,Distinguish reproductive health concepts,0,0,0,0,0,0,Uncovered (syllabus only)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-1,Predict outcomes of Mendelian crosses,0,0,0,0,0,0,Uncovered (syllabus only)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-2,Recognise non-Mendelian inheritance,0,0,0,0,0,0,Uncovered (syllabus only)
+Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-1,Predict outcomes of Mendelian crosses,1,0,4,4,0,0,Pending drafts staged
+Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-2,Recognise non-Mendelian inheritance,0,0,1,1,0,0,Pending drafts staged
 Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-3,Infer linkage and sex-linked inheritance,0,0,0,0,0,0,Uncovered (syllabus only)
 Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-4,Distinguish chromosomal and single gene disorders,0,0,0,0,0,0,Uncovered (syllabus only)
 Biology,,12,b7,7 · Inheritance and evolution,b7-t2,b7-5,Relate nucleic acid structure to inheritance,0,0,0,0,0,0,Uncovered (syllabus only)
@@ -78,10 +78,10 @@ Chemistry,Physical,11,c4,4 · Chemical energetics,c4-t1,c4-2,Calculate enthalpy 
 Chemistry,Physical,11,c4,4 · Chemical energetics,c4-t1,c4-3,Compare heat capacities,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Physical,11,c4,4 · Chemical energetics,c4-t2,c4-4,Predict spontaneity using Gibbs energy,1,0,1,1,0,0,Pending drafts staged
 Chemistry,Physical,11,c4,4 · Chemical energetics,c4-t2,c4-5,Relate Gibbs energy to equilibrium,0,0,0,0,0,0,Uncovered (syllabus only)
-Chemistry,Physical,12,c5,5 · Solutions,c5-t1,c5-1,Convert concentration units,0,0,0,0,0,0,Uncovered (syllabus only)
-Chemistry,Physical,12,c5,5 · Solutions,c5-t1,c5-2,Predict vapour pressure using mole fractions,0,0,0,0,0,0,Uncovered (syllabus only)
+Chemistry,Physical,12,c5,5 · Solutions,c5-t1,c5-1,Convert concentration units,0,0,1,1,0,0,Pending drafts staged
+Chemistry,Physical,12,c5,5 · Solutions,c5-t1,c5-2,Predict vapour pressure using mole fractions,1,0,1,1,0,0,Pending drafts staged
 Chemistry,Physical,12,c5,5 · Solutions,c5-t1,c5-3,Distinguish ideal and nonideal solutions,0,0,0,0,0,0,Uncovered (syllabus only)
-Chemistry,Physical,12,c5,5 · Solutions,c5-t2,c5-4,Infer molar mass from colligative properties,0,0,0,0,0,0,Uncovered (syllabus only)
+Chemistry,Physical,12,c5,5 · Solutions,c5-t2,c5-4,Infer molar mass from colligative properties,0,0,1,1,0,0,Pending drafts staged
 Chemistry,Physical,12,c5,5 · Solutions,c5-t2,c5-5,Interpret a van’t Hoff factor,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t1,c6-1,Identify dynamic phase equilibrium,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t1,c6-2,Compare reaction quotient with equilibrium constant,0,0,1,1,0,0,Pending drafts staged
@@ -89,19 +89,19 @@ Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t1,c6-3,Predict an equilibr
 Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t2,c6-4,Calculate acid or base pH,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t2,c6-5,Explain buffer action and hydrolysis,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t2,c6-6,Determine precipitation from solubility product,0,0,0,0,0,0,Uncovered (syllabus only)
-Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t1,c7-1,Assign oxidation numbers,0,0,0,0,0,0,Uncovered (syllabus only)
+Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t1,c7-1,Assign oxidation numbers,1,0,2,2,0,0,Pending drafts staged
 Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t1,c7-2,Balance a redox equation,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t2,c7-3,Compare electrolyte conductivities,0,0,0,0,0,0,Uncovered (syllabus only)
-Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t2,c7-4,Calculate cell potential from concentration,0,0,0,0,0,0,Uncovered (syllabus only)
+Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t2,c7-4,Calculate cell potential from concentration,0,0,2,2,0,0,Pending drafts staged
 Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t2,c7-5,Relate cell voltage to Gibbs energy,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t2,c7-6,Distinguish battery and fuel cell operation,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Physical,12,c8,8 · Reaction rates,c8-t1,c8-1,Infer order from rate data,0,0,0,0,0,0,Uncovered (syllabus only)
-Chemistry,Physical,12,c8,8 · Reaction rates,c8-t1,c8-2,Compare zero and first order half lives,0,0,0,0,0,0,Uncovered (syllabus only)
-Chemistry,Physical,12,c8,8 · Reaction rates,c8-t2,c8-3,Relate activation energy to temperature dependence,0,0,0,0,0,0,Uncovered (syllabus only)
+Chemistry,Physical,12,c8,8 · Reaction rates,c8-t1,c8-2,Compare zero and first order half lives,1,0,2,2,0,0,Pending drafts staged
+Chemistry,Physical,12,c8,8 · Reaction rates,c8-t2,c8-3,Relate activation energy to temperature dependence,0,0,1,1,0,0,Pending drafts staged
 Chemistry,Physical,12,c8,8 · Reaction rates,c8-t2,c8-4,Explain the collision factor,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-1,Locate an element from its electronic configuration,0,0,0,0,0,0,Uncovered (syllabus only)
-Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-2,Compare atomic and ionic radii,0,0,0,0,0,0,Uncovered (syllabus only)
-Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-3,Explain ionisation and electron affinity trends,0,0,0,0,0,0,Uncovered (syllabus only)
+Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-2,Compare atomic and ionic radii,1,0,3,3,0,0,Pending drafts staged
+Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-3,Explain ionisation and electron affinity trends,0,0,2,2,0,0,Pending drafts staged
 Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-4,Predict periodic valency trends,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Inorganic,11/12,c10,10 · Main group chemistry,c10-t1,c10-1,Compare group 13 to 18 valence shells,0,0,0,0,0,0,Uncovered (syllabus only)
 Chemistry,Inorganic,11/12,c10,10 · Main group chemistry,c10-t1,c10-2,Explain anomalous first member behaviour,0,0,0,0,0,0,Uncovered (syllabus only)
@@ -171,39 +171,39 @@ Physics,,11,p4,4 · Work and energy,p4-t2,p4-2,Compare kinetic and spring energy
 Physics,,11,p4,4 · Work and energy,p4-t1,p4-3,Calculate power from a work interval,0,0,1,1,0,0,Pending drafts staged
 Physics,,11,p4,4 · Work and energy,p4-t2,p4-4,Classify a collision by energy conservation,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p5,5 · Rotation,p5-t1,p5-1,Locate a two-body centre of mass,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p5,5 · Rotation,p5-t2,p5-2,Compute torque about an axis,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p5,5 · Rotation,p5-t1,p5-3,Use the parallel axis theorem,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p5,5 · Rotation,p5-t2,p5-4,Apply angular momentum conservation,0,0,0,0,0,0,Uncovered (syllabus only)
+Physics,,11,p5,5 · Rotation,p5-t2,p5-2,Compute torque about an axis,1,0,1,1,0,0,Pending drafts staged
+Physics,,11,p5,5 · Rotation,p5-t1,p5-3,Use the parallel axis theorem,0,0,1,1,0,0,Pending drafts staged
+Physics,,11,p5,5 · Rotation,p5-t2,p5-4,Apply angular momentum conservation,0,0,1,1,0,0,Pending drafts staged
 Physics,,11,p5,5 · Rotation,p5-t2,p5-5,Check rigid body equilibrium,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-1,Scale surface gravity with height or depth,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-2,Apply Kepler period scaling,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-3,Compare escape and orbital speed,0,0,0,0,0,0,Uncovered (syllabus only)
+Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-1,Scale surface gravity with height or depth,0,0,1,1,0,0,Pending drafts staged
+Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-2,Apply Kepler period scaling,0,0,1,1,0,0,Pending drafts staged
+Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-3,Compare escape and orbital speed,1,0,1,1,0,0,Pending drafts staged
 Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-4,Relate satellite energy to radius,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p7,7 · Matter and heat,p7-t1,p7-1,Read elastic modulus from stress and strain,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p7,7 · Matter and heat,p7-t1,p7-2,Compare pressures in a fluid column,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p7,7 · Matter and heat,p7-t1,p7-3,Apply Bernoulli continuity constraints,0,0,0,0,0,0,Uncovered (syllabus only)
+Physics,,11,p7,7 · Matter and heat,p7-t1,p7-2,Compare pressures in a fluid column,0,0,1,1,0,0,Pending drafts staged
+Physics,,11,p7,7 · Matter and heat,p7-t1,p7-3,Apply Bernoulli continuity constraints,1,0,1,1,0,0,Pending drafts staged
 Physics,,11,p7,7 · Matter and heat,p7-t1,p7-4,Predict terminal speed scaling,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p7,7 · Matter and heat,p7-t1,p7-5,Explain capillary rise,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p7,7 · Matter and heat,p7-t2,p7-6,Calculate thermal expansion,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p7,7 · Matter and heat,p7-t2,p7-7,Balance heat in a phase change,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p7,7 · Matter and heat,p7-t2,p7-8,Distinguish heat transfer modes,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p8,8 · Thermal processes,p8-t1,p8-1,Identify equilibrium using the zeroth law,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p8,8 · Thermal processes,p8-t1,p8-2,Balance heat work and internal energy,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p8,8 · Thermal processes,p8-t2,p8-3,Contrast isothermal and adiabatic paths,0,0,0,0,0,0,Uncovered (syllabus only)
+Physics,,11,p8,8 · Thermal processes,p8-t1,p8-2,Balance heat work and internal energy,1,0,1,1,0,0,Pending drafts staged
+Physics,,11,p8,8 · Thermal processes,p8-t2,p8-3,Contrast isothermal and adiabatic paths,0,0,1,1,0,0,Pending drafts staged
 Physics,,11,p8,8 · Thermal processes,p8-t2,p8-4,Classify reversible and irreversible processes,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-1,Relate gas pressure to molecular speeds,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-2,Calculate RMS speed,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-3,Use equipartition to infer heat capacity,0,0,0,0,0,0,Uncovered (syllabus only)
+Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-2,Calculate RMS speed,1,0,1,1,0,0,Pending drafts staged
+Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-3,Use equipartition to infer heat capacity,0,0,1,1,0,0,Pending drafts staged
 Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-4,Interpret mean free path,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p10,10 · Periodic motion and waves,p10-t1,p10-1,Relate SHM displacement and acceleration,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,11,p10,10 · Periodic motion and waves,p10-t1,p10-2,Find pendulum period,0,0,0,0,0,0,Uncovered (syllabus only)
+Physics,,11,p10,10 · Periodic motion and waves,p10-t1,p10-2,Find pendulum period,1,0,1,1,0,0,Pending drafts staged
 Physics,,11,p10,10 · Periodic motion and waves,p10-t1,p10-3,Compare kinetic and potential energy in SHM,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p10,10 · Periodic motion and waves,p10-t2,p10-4,Identify wave speed from phase,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p10,10 · Periodic motion and waves,p10-t2,p10-5,Determine standing modes in pipes and strings,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,11,p10,10 · Periodic motion and waves,p10-t2,p10-6,Compute beat frequency,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,12,p11,11 · Electric fields,p11-t1,p11-1,Superpose Coulomb forces,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,12,p11,11 · Electric fields,p11-t1,p11-2,Interpret electric flux using Gauss symmetry,0,0,0,0,0,0,Uncovered (syllabus only)
-Physics,,12,p11,11 · Electric fields,p11-t1,p11-3,Compute dipole torque,0,0,0,0,0,0,Uncovered (syllabus only)
+Physics,,12,p11,11 · Electric fields,p11-t1,p11-2,Interpret electric flux using Gauss symmetry,1,0,1,1,0,0,Pending drafts staged
+Physics,,12,p11,11 · Electric fields,p11-t1,p11-3,Compute dipole torque,0,0,1,1,0,0,Pending drafts staged
 Physics,,12,p11,11 · Electric fields,p11-t2,p11-4,Find potential differences,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,12,p11,11 · Electric fields,p11-t2,p11-5,Combine capacitors,0,0,0,0,0,0,Uncovered (syllabus only)
 Physics,,12,p11,11 · Electric fields,p11-t2,p11-6,Calculate stored energy with a dielectric,0,0,0,0,0,0,Uncovered (syllabus only)

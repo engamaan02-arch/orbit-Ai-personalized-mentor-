@@ -172,3 +172,15 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Original lesson corpus, chunks & local embeddings|`Staged & disposable-RAG tested`|`21` original docs, `94` chunks, `94` local 256-dim embeddings (`₹0`); personal DB has `0` staff accounts|
 |Consolidated review packets|`Prepared`|Questions (78), Lessons (21), Edges (14), Hinglish terminology QA (11 terms)|
 |Academic approval / Reviewed workspace|`Blocked`|`0` approved items; `0` staff/reviewer accounts in personal DB; `demo-v1` concept version gate on P0 docs|
+
+## Phase 5D.3 · Academic Knowledge Engine & JSON Content Foundation
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Version-aware `demo-v1` concept provenance|`Tested`|`ohm`/`mole`/`cell` stay `demo-v1`; `Reviewed` requires reviewed `SyllabusNode` placement|
+|Canonical JSON Schema (`v1.0`, 11 types)|`Implemented & verified`|`13` checksummed packs round-trip verified (`intelligence/academic_schema.py`)|
+|Historical pattern analytics|`Engineering tested`|Deterministic Python; `data_origin='synthetic'` guard; `0` real PYQs ingested|
+|Unified AI tool contract (`12` tools)|`Tested`|Read-only, owner-scoped, assessment-guarded (`intelligence/academic_tools.py`)|
+|Bilingual & formula retrieval|`Benchmarked`|`36` docs, `124` chunks/embeddings, `9/10` exact top-1 (`10/10` concept), `21.87 ms` avg|
+|Interactive staff setup & pending ingest CLI|`Implemented & tested`|Groups configured; `0` interactive staff users created yet|
+|Content expansion (`Pending` drafts)|`Imported / Staged`|`123` Pending Qs (`116` fam), `36` lessons, `70/265` objectives covered, `22` formulas, `21` misconceptions, `0` Approved|

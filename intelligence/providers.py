@@ -69,8 +69,6 @@ def terms(text):
         "current": "current",
         "ampere": "current",
         "molarity": "concentration",
-        "moles": "mole",
-        "mol": "mole",
         "molecules": "molecule",
         "atoms": "atom",
         "stoichiometric": "stoichiometry",
@@ -118,17 +116,7 @@ def terms(text):
         "प्रोटीन": "protein",
         "एंजाइम": "enzyme",
     }
-    norm = (
-        text.casefold()
-        .replace("potential difference", "voltage")
-        .replace("molar mass", "molar_mass")
-        .replace("drift velocity", "drift_velocity")
-        .replace("limiting reagent", "limiting_reagent")
-        .replace("gibbs energy", "gibbs")
-        .replace("free energy", "gibbs")
-        .replace("crossing over", "crossing_over")
-        .replace("oxidative phosphorylation", "oxidative_phosphorylation")
-    )
+    norm = text.casefold().replace("potential difference", "voltage")
     return [aliases.get(w, w) for w in words(norm)]
 
 

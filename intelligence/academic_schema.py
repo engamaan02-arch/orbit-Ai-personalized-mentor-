@@ -18,7 +18,13 @@ ALLOWED_REVIEW_STATES = frozenset(
     {"draft", "pending_review", "needs_revision", "rejected", "approved", "demo"}
 )
 ALLOWED_ORIGIN_TYPES = frozenset(
-    {"original", "official_reference", "open_license_ref", "synthetic", "authorized_pyq"}
+    {
+        "original",
+        "official_reference",
+        "open_license_ref",
+        "synthetic",
+        "authorized_pyq",
+    }
 )
 
 RECORD_SCHEMAS: dict[str, dict[str, tuple[str, ...]]] = {
@@ -69,11 +75,25 @@ RECORD_SCHEMAS: dict[str, dict[str, tuple[str, ...]]] = {
             "source_code",
             "review_state",
         ),
-        "optional": ("topic", "syllabus_version", "sha256", "chunk_count", "tags", "notes"),
+        "optional": (
+            "topic",
+            "syllabus_version",
+            "sha256",
+            "chunk_count",
+            "tags",
+            "notes",
+        ),
     },
     "formula": {
         "required": ("id", "concept_id", "subject", "name", "expression", "variables"),
-        "optional": ("units", "dimensions", "conditions", "example", "source_refs", "review_state"),
+        "optional": (
+            "units",
+            "dimensions",
+            "conditions",
+            "example",
+            "source_refs",
+            "review_state",
+        ),
     },
     "misconception": {
         "required": ("id", "concept_id", "subject", "statement", "correction"),
@@ -168,7 +188,16 @@ RECORD_SCHEMAS: dict[str, dict[str, tuple[str, ...]]] = {
             "can_redistribute",
             "verified",
         ),
-        "optional": ("year", "edition", "exam", "syllabus", "license", "ai_rag_allowed", "checked", "notes"),
+        "optional": (
+            "year",
+            "edition",
+            "exam",
+            "syllabus",
+            "license",
+            "ai_rag_allowed",
+            "checked",
+            "notes",
+        ),
     },
     "historical_pattern_stats": {
         "required": (
@@ -188,9 +217,9 @@ class SchemaValidationError(ValueError):
 
 
 def canonical_checksum(payload: Any) -> str:
-    encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode(
-        "utf-8"
-    )
+    encoded = json.dumps(
+        payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    ).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
 
 
@@ -214,7 +243,9 @@ def validate_record(record_type: str, record: dict[str, Any]) -> dict[str, Any]:
 
     for field in ("subject",):
         if field in record and record[field] not in ALLOWED_SUBJECTS:
-            raise SchemaValidationError(f"{record_type}: invalid subject {record[field]!r}")
+            raise SchemaValidationError(
+                f"{record_type}: invalid subject {record[field]!r}"
+            )
 
     if "review_state" in record and record["review_state"] not in ALLOWED_REVIEW_STATES:
         raise SchemaValidationError(
@@ -230,10 +261,14 @@ def validate_record(record_type: str, record: dict[str, Any]) -> dict[str, Any]:
         if record["answer"] not in ("A", "B", "C", "D"):
             raise SchemaValidationError("question: answer must be A, B, C, or D")
         if not SLUG_RE.match(str(record["family"])):
-            raise SchemaValidationError(f"question: invalid family slug {record['family']!r}")
+            raise SchemaValidationError(
+                f"question: invalid family slug {record['family']!r}"
+            )
         opts = [str(record[k]).strip() for k in ("a", "b", "c", "d")]
         if any(not o for o in opts) or len({o.casefold() for o in opts}) != 4:
-            raise SchemaValidationError("question: requires 4 distinct non-empty options")
+            raise SchemaValidationError(
+                "question: requires 4 distinct non-empty options"
+            )
 
     if record_type == "historical_exam":
         year = record["year"]
@@ -241,8 +276,16 @@ def validate_record(record_type: str, record: dict[str, Any]) -> dict[str, Any]:
             raise SchemaValidationError(f"historical_exam: invalid year {year!r}")
 
     if record_type == "answer_key":
-        if record["status"] not in ("official", "revised", "dropped", "multiple_accepted", "pending"):
-            raise SchemaValidationError(f"answer_key: invalid status {record['status']!r}")
+        if record["status"] not in (
+            "official",
+            "revised",
+            "dropped",
+            "multiple_accepted",
+            "pending",
+        ):
+            raise SchemaValidationError(
+                f"answer_key: invalid status {record['status']!r}"
+            )
         if not isinstance(record["accepted_answers"], list):
             raise SchemaValidationError("answer_key: accepted_answers must be a list")
 
@@ -250,13 +293,23 @@ def validate_record(record_type: str, record: dict[str, Any]) -> dict[str, Any]:
         if record["source_concept"] == record["target_concept"]:
             raise SchemaValidationError("concept_relation: self-edge not allowed")
 
-    if "sha256" in record and record["sha256"] and not SHA256_RE.match(record["sha256"]):
+    if (
+        "sha256" in record
+        and record["sha256"]
+        and not SHA256_RE.match(record["sha256"])
+    ):
         raise SchemaValidationError(f"{record_type}: invalid sha256 checksum")
 
     return record
 
 
-def build_pack(record_type: str, pack_id: str, records: list[dict[str, Any]], *, meta: dict | None = None) -> dict[str, Any]:
+def build_pack(
+    record_type: str,
+    pack_id: str,
+    records: list[dict[str, Any]],
+    *,
+    meta: dict | None = None,
+) -> dict[str, Any]:
     """Wrap validated records in a versioned, checksummed portable JSON envelope."""
     validated = [validate_record(record_type, r) for r in records]
     checksum = canonical_checksum(validated)
@@ -276,7 +329,9 @@ def verify_pack(pack: dict[str, Any]) -> list[dict[str, Any]]:
     if not isinstance(pack, dict):
         raise SchemaValidationError("Pack must be a JSON object")
     if pack.get("schema_version") != SCHEMA_VERSION:
-        raise SchemaValidationError(f"Unsupported schema_version: {pack.get('schema_version')!r}")
+        raise SchemaValidationError(
+            f"Unsupported schema_version: {pack.get('schema_version')!r}"
+        )
     rtype = pack.get("record_type")
     records = pack.get("records")
     if not isinstance(records, list):
@@ -284,5 +339,7 @@ def verify_pack(pack: dict[str, Any]) -> list[dict[str, Any]]:
     if pack.get("count") != len(records):
         raise SchemaValidationError("count mismatch")
     if canonical_checksum(records) != pack.get("checksum_sha256"):
-        raise SchemaValidationError("checksum_sha256 mismatch — pack altered or corrupted")
+        raise SchemaValidationError(
+            "checksum_sha256 mismatch — pack altered or corrupted"
+        )
     return [validate_record(rtype, r) for r in records]

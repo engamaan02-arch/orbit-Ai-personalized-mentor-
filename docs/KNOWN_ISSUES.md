@@ -114,3 +114,9 @@ Gemini public free-model eligibility and India support do not establish actual p
 - **Personal DB `0` staff/reviewer accounts:** Blocks in-app `Document` ingestion & review until owner manually creates `content_uploader` and `academic_reviewer` accounts (see [ACADEMIC_REVIEW_WORKFLOW.md](ACADEMIC_REVIEW_WORKFLOW.md)).
 - **`40/78` Pending drafts carry heuristic screening warnings** (`phy_manual_review`, `chem_manual_review`, `explanation_alignment`), normal for draft stage before specialist sign-off (`0` Errors).
 - **Remaining content gap:** `78` Pending Qs cover `3` P0 concepts + `15` priority chapter units (`21` docs); ~`230+` of the `265` syllabus objectives still have `0` questions/docs (`ACADEMIC_COVERAGE.csv`). Official **NEET UG 2027** syllabus still unpublished.
+
+## Phase 5D.3 Status Updates (28 December 2026)
+
+- **Resolved:** `demo-v1` concept version provenance block on reused `ohm`/`mole`/`cell` (fixed in `intelligence/documents.py`, verified in `test_phase5d3.py` and 36-lesson disposable benchmark).
+- **Reduced:** `explanation_alignment` false-positive screening warnings dropped `7 → 1` (`intelligence/qi_screening.py`).
+- **Still open:** Personal DB still has **`0` interactive staff/reviewer accounts** (groups configured; owner must run `setup_academic_staff` interactively); **`0` approved questions/docs/resources**; **`0` authorized historical NEET/AIPMT papers**; `195/265` syllabus objectives remain uncovered (`70/265` have draft docs or Pending Qs); NEET UG 2027 official syllabus still unpublished; OpenStax 2e AI/LLM clause & NCERT MoA block remain enforced; local dense semantic model (`all-MiniLM-L6-v2` / `bge-small-en-v1.5`) evaluated on paper only (not downloaded).

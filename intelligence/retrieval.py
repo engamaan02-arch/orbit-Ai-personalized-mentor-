@@ -217,6 +217,8 @@ FORMULA_MARKER = re.compile(
 
 def search_formulas(user, workspace, query, *, limit=5, **filters):
     """Zero-cost formula-focused lookup restricted to authorized workspace chunks."""
-    hits = retrieve(user, workspace, query, limit=min(8, limit * 2), method="hybrid", **filters)
+    hits = retrieve(
+        user, workspace, query, limit=min(8, limit * 2), method="hybrid", **filters
+    )
     formula_hits = [c for c in hits if FORMULA_MARKER.search(c.text)]
     return (formula_hits or hits)[:limit]

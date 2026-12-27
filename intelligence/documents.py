@@ -156,9 +156,7 @@ def provenance(source, concept, resource, catalog):
         concept=concept.pk,
         version=concept.version,
         concept_origin_version=concept.version,
-        reused_from_demo=(
-            concept.version == "demo-v1" and source.category != "Demo"
-        ),
+        reused_from_demo=(concept.version == "demo-v1" and source.category != "Demo"),
         resource=resource.pk if resource else None,
     )
 

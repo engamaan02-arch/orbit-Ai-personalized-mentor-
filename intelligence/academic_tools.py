@@ -22,7 +22,8 @@ from study.models import (
 from .exam_analytics import analyse_exam_patterns as _analyse_patterns
 from .gateway import validate_owner
 from .providers import Failure, enabled
-from .retrieval import retrieve, search_formulas as _search_formulas
+from .retrieval import retrieve
+from .retrieval import search_formulas as _search_formulas
 
 
 def _guard_assessment(user):
@@ -33,9 +34,11 @@ def _guard_assessment(user):
         raise Failure("assessment")
 
 
-def search_academic_content(user, workspace: str, query: str, *, limit: int = 4, **filters) -> dict[str, Any]:
+def search_academic_content(
+    user, workspace: str, query: str, *, limit: int = 4, **filters
+) -> dict[str, Any]:
     """Authorized RAG chunk search (respects Reviewed/Demo gates)."""
-    validate_owner(user, workspace, "tool_search")
+    validate_owner(user, workspace, "search")
     if not enabled():
         return {"status": "disabled", "workspace": workspace, "results": []}
     hits = retrieve(user, workspace, query, limit=limit, method="hybrid", **filters)
@@ -56,7 +59,9 @@ def search_academic_content(user, workspace: str, query: str, *, limit: int = 4,
     }
 
 
-def get_concept(concept_id: str, *, syllabus_version: str | None = None) -> dict[str, Any] | None:
+def get_concept(
+    concept_id: str, *, syllabus_version: str | None = None
+) -> dict[str, Any] | None:
     """Return canonical concept identity + syllabus placement provenance."""
     c = Concept.objects.filter(pk=concept_id).first()
     if not c:
@@ -89,9 +94,11 @@ def get_concept(concept_id: str, *, syllabus_version: str | None = None) -> dict
     }
 
 
-def search_formulas(user, workspace: str, query: str, *, limit: int = 5, **filters) -> dict[str, Any]:
+def search_formulas(
+    user, workspace: str, query: str, *, limit: int = 5, **filters
+) -> dict[str, Any]:
     """Formula-focused retrieval over authorized workspace documents."""
-    validate_owner(user, workspace, "tool_formula")
+    validate_owner(user, workspace, "search")
     if not enabled():
         return {"status": "disabled", "workspace": workspace, "results": []}
     hits = _search_formulas(user, workspace, query, limit=limit, **filters)
@@ -110,7 +117,9 @@ def search_formulas(user, workspace: str, query: str, *, limit: int = 5, **filte
     }
 
 
-def search_pyqs(*, concept_id: str | None = None, subject: str | None = None) -> dict[str, Any]:
+def search_pyqs(
+    *, concept_id: str | None = None, subject: str | None = None
+) -> dict[str, Any]:
     """Return ONLY authorized PYQ sources/questions (currently 0 — rights pending)."""
     qs = Question.objects.filter(
         reference__category="Official paper",
@@ -141,7 +150,9 @@ def analyse_exam_patterns(
     return _analyse_patterns(exam_records, key_records, **kwargs)
 
 
-def get_prerequisites(concept_id: str, *, workspace: str = "Reviewed") -> dict[str, Any]:
+def get_prerequisites(
+    concept_id: str, *, workspace: str = "Reviewed"
+) -> dict[str, Any]:
     """Return prerequisite edges (strictly distinguishing Reviewed vs Candidate)."""
     ver = SyllabusVersion.objects.order_by("-year", "-created").first()
     if not ver:
@@ -174,9 +185,11 @@ def get_prerequisites(concept_id: str, *, workspace: str = "Reviewed") -> dict[s
     }
 
 
-def get_student_mastery(user, workspace: str, *, concept_id: str | None = None) -> dict[str, Any]:
+def get_student_mastery(
+    user, workspace: str, *, concept_id: str | None = None
+) -> dict[str, Any]:
     """PRIVATE owner-scoped read-only delegation to study.mastery.states()."""
-    validate_owner(user, workspace, "tool_mastery")
+    validate_owner(user, workspace, "explain")
     data = mastery.states(user, workspace, code=concept_id)
     return {
         "status": "ok",
@@ -188,9 +201,11 @@ def get_student_mastery(user, workspace: str, *, concept_id: str | None = None) 
 
 def get_student_mistakes(user, workspace: str, *, limit: int = 10) -> dict[str, Any]:
     """PRIVATE owner-scoped recent open mistakes (never reveals answer keys)."""
-    validate_owner(user, workspace, "tool_mistakes")
+    validate_owner(user, workspace, "mistake")
     rows = list(
-        user.mistake_set.filter(question__state="Demo" if workspace == "Demo" else "Approved")
+        user.mistake_set.filter(
+            question__state="Demo" if workspace == "Demo" else "Approved"
+        )
         .select_related("question", "question__concept")
         .order_by("-created")[: max(1, min(20, limit))]
     )
@@ -211,12 +226,16 @@ def get_student_mistakes(user, workspace: str, *, limit: int = 10) -> dict[str, 
     }
 
 
-def select_questions(user, workspace: str, concept_id: str, *, purpose: str = "Practice") -> dict[str, Any]:
+def select_questions(
+    user, workspace: str, concept_id: str, *, purpose: str = "Practice"
+) -> dict[str, Any]:
     """Count eligible non-leaking questions (blocks active assessments; NEVER returns answer keys)."""
-    validate_owner(user, workspace, "tool_select")
+    validate_owner(user, workspace, "explain")
     _guard_assessment(user)
     ver, _ = mastery.catalog(workspace)
-    eligible = mastery.eligible(workspace, ver, [concept_id], user=user).filter(purpose=purpose)
+    eligible = mastery.eligible(workspace, ver, [concept_id], user=user).filter(
+        purpose=purpose
+    )
     return {
         "status": "ok",
         "workspace": workspace,
@@ -230,7 +249,7 @@ def select_questions(user, workspace: str, concept_id: str, *, purpose: str = "P
 
 def get_revision_schedule(user, workspace: str) -> dict[str, Any]:
     """PRIVATE owner-scoped delegation to existing study.revision."""
-    validate_owner(user, workspace, "tool_revision")
+    validate_owner(user, workspace, "revision")
     queue = revision.queue(user, workspace) if hasattr(revision, "queue") else []
     return {
         "status": "ok",
@@ -243,10 +262,14 @@ def get_revision_schedule(user, workspace: str) -> dict[str, Any]:
 
 def analyse_mock_test(user, workspace: str) -> dict[str, Any]:
     """PRIVATE owner-scoped summary of submitted mock/attempt history (no keys)."""
-    validate_owner(user, workspace, "tool_mock")
+    validate_owner(user, workspace, "explain")
     _guard_assessment(user)
     qs = user.attempt_set.filter(submitted__isnull=False)
-    by_purpose = dict(qs.values("question__purpose").annotate(n=Count("id")).values_list("question__purpose", "n"))
+    by_purpose = dict(
+        qs.values("question__purpose")
+        .annotate(n=Count("id"))
+        .values_list("question__purpose", "n")
+    )
     return {
         "status": "ok",
         "privacy": "PRIVATE",
@@ -258,7 +281,7 @@ def analyse_mock_test(user, workspace: str) -> dict[str, Any]:
 
 def propose_study_plan(user, workspace: str) -> dict[str, Any]:
     """Proposal-only read of current StudyPlan (never mutates plans directly)."""
-    validate_owner(user, workspace, "tool_plan")
+    validate_owner(user, workspace, "planning")
     latest = (
         StudyPlan.objects.filter(user=user, workspace=workspace)
         .order_by("-day", "-generation")
