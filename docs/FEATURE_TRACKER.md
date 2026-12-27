@@ -141,3 +141,20 @@ Offline credential loading passed on the existing private file. Proposed live ac
 ## Phase 5A.6 live fixture acceptance
 
 Gemini authentication, text, structured JSON, native grounded RAG and fixed synthetic image understanding passed live (4/4 requests). Local affected suites passed 68 each and native suite 3. The original Groq acceptance remains preserved. The external allowance is consumed. Student-facing Gemini, academic approval and Phase 5B remain gated.
+
+## Phase 5B.0 · mentor architecture blueprint
+
+Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTATION_PLAN.md) and updated [AI_MENTOR_INTEGRATION_CONTRACT.md](AI_MENTOR_INTEGRATION_CONTRACT.md). No Phase 5B code, migration, provider activation, database change or external call. Academic and student-facing provider gates remain closed.
+
+## Phase 5B.1–5B.5 · offline AI Mentor acceptance
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Schema & memory (`intelligence.0002_mentor`)|Engineering tested|6 additive models, disposable SQLite & PG rehearsals only; persistent DBs untouched|
+|Context intelligence & privacy guards|Engineering tested|`DataClass.PRIVATE` fails closed externally; zero PII/free text in `external_safe`|
+|9 teaching modes & adaptive strategy|Engineering tested|Offline source-grounded composition; `diagram` text/caption only|
+|`/mentor/` UI & Chrome acceptance|Engineering tested|`390×844` and `1440×900` Chrome; KaTeX `trust: false`; no full UI redesign|
+|Regression acceptance|Passed|`582/582` across SQLite + PostgreSQL 17.12 + native `pgvector` + Chrome; zero skips|
+|5B.6 persistent upgrade & acceptance|Passed (both targets)|`db.sqlite3` & Supabase dev upgraded `30 → 31` (`intelligence.0002_mentor`), `42/42` data tables matched, `orbit_runtime` minimal DML, `pgvector 0.8.2` verified, `ORBIT_AI_MODE=off`. See [record](PHASE_5B6_MIGRATION_ACCEPTANCE.md)|
+|5B.7 external/academic pilot|Blocked|Requires provider legal clearance, ₹0/budget policy, and reviewed academic corpus|
+|5C Question Intelligence (offline)|Engineering accepted|3 additive models (`0003_question_intelligence`), 9 strategies, Physics/Chem/Bio screening, family dedup, pending-only `study.imports` handoff, `/qi/` staff UI, `608/608` dual-backend passes. Persistent DBs untouched (31 migrations); academic/provider gates closed|

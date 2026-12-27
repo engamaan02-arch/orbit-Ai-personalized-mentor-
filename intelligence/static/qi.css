@@ -1,0 +1,12 @@
+.qi-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.qi-head h1{margin:4px 0 0}
+.qi-badge{background:var(--wash);color:var(--link);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.qi-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;text-align:center}
+.qi-stats b{display:block;font-size:24px}
+.qi-grid{display:grid;gap:12px}
+.qi-muted{color:var(--muted);font-size:13px}
+.qi-key{color:var(--link);font-weight:600}
+.qi-finding{border-left:4px solid var(--line);padding:8px 12px;margin:8px 0;font-size:14px}
+.qi-error{border-color:#bd503b}
+.qi-warning{border-color:#c69c5b}
+@media(min-width:800px){.qi-grid{grid-template-columns:1fr 1fr 1fr}}

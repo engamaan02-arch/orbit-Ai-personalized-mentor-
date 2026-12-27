@@ -135,6 +135,9 @@ ORBIT_AI_STOP = os.getenv("ORBIT_AI_STOP", "0") != "0"
 ORBIT_AI_LIMITS = {}
 ORBIT_AI_EMBEDDING = os.getenv("ORBIT_AI_EMBEDDING", "1")
 ORBIT_AI_VECTOR = os.getenv("ORBIT_AI_VECTOR", "portable")
+ORBIT_MENTOR_RETENTION_DAYS = max(
+    7, min(365, int(os.getenv("ORBIT_MENTOR_RETENTION_DAYS", "90")))
+)
 
 
 USE_I18N = True

@@ -2,6 +2,8 @@ from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
+from intelligence import mentor_views as mentor
+from intelligence import qi_views as qi
 from intelligence.views import lab
 from study import coaching_views as coach
 from study import diagnostic_views, map_views, planner_views
@@ -9,6 +11,38 @@ from study import views as v
 
 urlpatterns = [
     path("ai/", lab, name="ai_lab"),
+    path("qi/", qi.qi_dashboard, name="qi_dashboard"),
+    path("qi/<int:candidate_id>/", qi.qi_detail, name="qi_detail"),
+    path("qi/<int:candidate_id>/review/", qi.qi_review, name="qi_review"),
+    path("qi/<int:candidate_id>/handoff/", qi.qi_handoff, name="qi_handoff"),
+    path("mentor/", mentor.mentor_home, name="mentor"),
+    path("mentor/new/", mentor.mentor_new, name="mentor_new"),
+    path("mentor/preferences/", mentor.mentor_preferences, name="mentor_preferences"),
+    path("mentor/<int:session_id>/", mentor.mentor_home, name="mentor_session"),
+    path(
+        "mentor/session/<int:session_id>/delete/",
+        mentor.mentor_delete_session,
+        name="mentor_delete_session",
+    ),
+    path(
+        "mentor/session/<int:session_id>/summary/",
+        mentor.mentor_edit_summary,
+        name="mentor_edit_summary",
+    ),
+    path("mentor/memory/note/", mentor.mentor_add_note, name="mentor_add_note"),
+    path(
+        "mentor/memory/note/<int:note_id>/",
+        mentor.mentor_manage_note,
+        name="mentor_manage_note",
+    ),
+    path(
+        "mentor/memory/clear/", mentor.mentor_clear_memory, name="mentor_clear_memory"
+    ),
+    path(
+        "mentor/turn/<int:turn_id>/feedback/",
+        mentor.mentor_feedback,
+        name="mentor_feedback",
+    ),
     path("coaching/", coach.overview, name="coaching"),
     path("coaching/course/", coach.course),
     path("coaching/course/<int:pk>/", coach.course),

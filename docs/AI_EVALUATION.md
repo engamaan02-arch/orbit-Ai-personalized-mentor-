@@ -152,3 +152,7 @@ Four authorized requests completed using Gemini GenerateContent on gemini-3.1-fl
 |Total|4/4|1,164|61|—|
 
 The provider reported zero thought tokens in these responses. All counters matched the provider totals and the scoped SQL usage outcomes. The one-shot journal recorded exactly four reservations, four durable usage events and four successful outcomes. Zero retries or additional requests. Free plan and billing disabled were confirmed by the owner. The API provided no currency charge and no independent receipt was inspected. Only these four synthetic checks were evaluated, including exact quotation and the single simple image. The student-facing age/audience and academic gates remain in effect.
+
+## Phase 5B · Mentor offline acceptance (28 December 2026)
+
+All 16 synthetic scenarios (A–P) plus revocation, false-mastery-claim, proposal/redirect, PG concurrency (`request_id` idempotency + sequential ordering), dual-backend `0001→0002` migration rehearsals, and Chrome desktop/mobile (`1440×900` / `390×844`) passed offline with zero external calls. Full details and benchmarks: [MENTOR_EVALUATION.md](MENTOR_EVALUATION.md).

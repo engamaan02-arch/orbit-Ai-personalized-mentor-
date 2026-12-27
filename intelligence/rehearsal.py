@@ -41,13 +41,15 @@ def rehearse():
     targets = executor.loader.graph.leaf_nodes()
     plan = executor.migration_plan(targets)
     assert [(m.app_label, m.name, back) for m, back in plan] == [
-        ("intelligence", "0001_foundation", False)
+        ("intelligence", "0001_foundation", False),
+        ("intelligence", "0002_mentor", False),
+        ("intelligence", "0003_question_intelligence", False),
     ]
     executor.migrate(targets)
     connection.check_constraints()
     assert snapshot() == before
     added = set(connection.introspection.table_names()) - tables
-    assert len(added) == 6 and all(t.startswith("intelligence_") for t in added)
+    assert len(added) == 15 and all(t.startswith("intelligence_") for t in added)
     print(
         connection.vendor,
         "unchanged synthetic rows",

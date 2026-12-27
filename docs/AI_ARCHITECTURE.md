@@ -22,3 +22,7 @@ No arbitrary prompt endpoint, live chat, question generation, AI writes to acade
 The existing interfaces now model the Gemini Flash-Lite candidate and its declared capabilities, published free eligibility, synthetic-only privacy boundary, context capacity and fixture limits. The adapter implements the official GenerateContent REST JSON contract using Python's existing HTTPS library. The existing gateway owns reservations, response validation, circuit state and usage settlement. The provider reads Gemini usageMetadata separately from completion parsing and records candidate and thought counts in its private journal. The shared RAG pipeline preserves the same local embeddings, source versions and citation IDs.
 
 Only explicitly installed acceptance adapters participate in remote-style synthetic tests. Existing web behavior stays local. The Gemini REST transport has an activation guard that remains disabled. This foundation adds no AI SDK, embedding API, persistent schema or student-facing provider selector. See [routing contract](AI_PROVIDER_ROUTING.md).
+
+## Phase 5B · AI Mentor orchestration layer
+
+Added `/mentor/` inside `intelligence` (`0002_mentor`, 6 additive tables, memory service, minimized read-only `study` context builder, strict validators & leak guard, 9 teaching modes, and read-only `MentorFeedbackAdmin`). Runs strictly offline (`DataClass.PRIVATE`). See [MENTOR_ARCHITECTURE.md](MENTOR_ARCHITECTURE.md) and [MENTOR_MEMORY_POLICY.md](MENTOR_MEMORY_POLICY.md).

@@ -1,0 +1,299 @@
+{% extends "base.html" %}{% load static %}
+{% block body %}
+<link rel="stylesheet" href="{% static 'mentor.css' %}">
+<div class="mentor-head">
+  <div>
+    <small>{{ workspace }} workspace · Private pilot</small>
+    <h1>AI Mentor</h1>
+  </div>
+  <span class="mentor-badge">{% if active %}Offline guidance · no external AI calls{% else %}AI disabled{% endif %}</span>
+</div>
+
+{% if blocked_workspace %}
+  <section role="status">
+    <p>AI Mentor is unavailable in the Independent workspace to protect reserved assessments.</p>
+    <p><a href="/">Switch workspace on Today →</a></p>
+  </section>
+{% elif db_error %}
+  <section role="status">
+    <p>Mentor storage is unavailable on this database. Apply the reviewed migration on a disposable environment first.</p>
+    <p><a href="/">Return to study →</a></p>
+  </section>
+{% else %}
+
+{% if not academic_ready %}
+  <section class="mentor-banner" role="status">
+    <strong>Academic approval required</strong> · Reviewed mentor tutoring stays restricted until specialist review, rights clearance and approved lesson passages are completed. Switch to Demo for isolated unverified examples.
+  </section>
+{% endif %}
+
+{% if assessment_locked %}
+  <section class="mentor-banner" role="status">
+    <strong>Assessment in progress</strong> · Finish or end your active/paused assessment or diagnostic first. Mentor answers are blocked to preserve independent assessment integrity.
+    <a href="/diagnostics/">Diagnostics →</a> · <a href="/">Today →</a>
+  </section>
+{% endif %}
+
+<div class="mentor-layout">
+  <aside class="mentor-sidebar" aria-label="Conversations and memory">
+    <section>
+      <div class="mentor-row">
+        <h3>Sessions</h3>
+        <form method="post" action="{% url 'mentor_new' %}">
+          {% csrf_token %}
+          <input type="hidden" name="mode" value="{{ selected_mode }}">
+          {% if selected_concept %}<input type="hidden" name="concept" value="{{ selected_concept }}">{% endif %}
+          <button type="submit" class="mentor-btn-sm">+ New</button>
+        </form>
+      </div>
+      {% if sessions %}
+        <ul class="mentor-list">
+          {% for s in sessions %}
+            <li class="{% if current_session and current_session.pk == s.pk %}is-active{% endif %}">
+              <a href="{% url 'mentor_session' s.pk %}">{{ s.title|truncatechars:42 }}</a>
+              <small>{{ s.mode }}</small>
+              <form method="post" action="{% url 'mentor_delete_session' s.pk %}" class="mentor-inline">
+                {% csrf_token %}
+                <button type="submit" class="plain" aria-label="Delete session {{ s.title }}">Delete</button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="mentor-muted">No conversations yet in {{ workspace }}.</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <details>
+        <summary>Preferences</summary>
+        <form method="post" action="{% url 'mentor_preferences' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <label>Language
+            <select name="language">
+              {% for lang in languages %}<option value="{{ lang }}" {% if pref.language == lang %}selected{% endif %}>{{ lang }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>Difficulty
+            <select name="difficulty">
+              {% for d in difficulties %}<option value="{{ d }}" {% if pref.difficulty == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>Hint style
+            <select name="hint_style">
+              {% for h in hint_styles %}<option value="{{ h }}" {% if pref.hint_style == h %}selected{% endif %}>{{ h }}</option>{% endfor %}
+            </select>
+          </label>
+          <label class="mentor-check">
+            <input type="checkbox" name="memory_enabled" {% if pref.memory_enabled %}checked{% endif %}> Use conversation memory
+          </label>
+          <button type="submit" class="mentor-btn-sm">Save</button>
+        </form>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>Memory notes ({{ notes|length }})</summary>
+        <p class="mentor-muted">Unverified student notes only — never changes mastery.</p>
+        <form method="post" action="{% url 'mentor_add_note' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          {% if selected_concept %}<input type="hidden" name="concept" value="{{ selected_concept }}">{% endif %}
+          <label>Note type
+            <select name="kind">
+              <option value="preference">Preference</option>
+              <option value="confusion_note">Confusion note</option>
+              <option value="goal_note">Goal note</option>
+            </select>
+          </label>
+          <label>Text<textarea name="text" maxlength="500" placeholder="e.g. Prefer step-by-step SI units" required></textarea></label>
+          <button type="submit" class="mentor-btn-sm">Add note</button>
+        </form>
+        {% for n in notes %}
+          <div class="mentor-note {% if not n.active %}is-dim{% endif %}">
+            <small>{{ n.kind }}{% if n.concept %} · {{ n.concept.name }}{% endif %}</small>
+            <p>{{ n.text }}</p>
+            <form method="post" action="{% url 'mentor_manage_note' n.pk %}" class="mentor-inline">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button type="submit" name="action" value="{% if n.active %}toggle_off{% else %}toggle_on{% endif %}" class="plain">{% if n.active %}Pause{% else %}Enable{% endif %}</button>
+              <button type="submit" name="action" value="delete" class="plain">Remove</button>
+            </form>
+          </div>
+        {% endfor %}
+        {% if sessions or notes %}
+          <form method="post" action="{% url 'mentor_clear_memory' %}" class="mentor-clear">
+            {% csrf_token %}
+            <input type="hidden" name="confirm" value="yes">
+            <button type="submit" class="plain">Clear all {{ workspace }} mentor memory</button>
+          </form>
+        {% endif %}
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>Provider availability</summary>
+        {% for p in providers %}
+          <p class="mentor-muted">{{ p.provider }} · {{ p.model }} · {% if p.available %}available (offline){% else %}disabled{% endif %}</p>
+        {% endfor %}
+      </details>
+    </section>
+  </aside>
+
+  <div class="mentor-main">
+    {% if context_card %}
+      <section class="mentor-context" aria-label="Student learning context">
+        <div class="mentor-row">
+          <small>Orbit evidence (read-only · separate from chat)</small>
+          {% if context_card.concept %}<small>{{ context_card.concept.subject }} · {{ context_card.concept.name }}</small>{% endif %}
+        </div>
+        <div class="mentor-pills">
+          <span>State: {{ context_card.mastery.state }}</span>
+          <span>Retention: {{ context_card.mastery.retention }}</span>
+          {% if context_card.mistakes.count %}<span>Mistakes: {{ context_card.mistakes.count }}</span>{% endif %}
+          {% if context_card.prerequisite_gaps %}<span>Prereq gaps: {{ context_card.prerequisite_gaps|length }}</span>{% endif %}
+          {% if context_card.plan.exists %}<span>Plan gen: {{ context_card.plan.generation }}</span>{% endif %}
+          {% if context_card.plan.coaching_backlog %}<span>Coaching backlog reported</span>{% endif %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if current_session and current_session.summary and current_session.summary.text %}
+      <section>
+        <details>
+          <summary>Session summary (unverified memory)</summary>
+          <p>{{ current_session.summary.text }}</p>
+          <form method="post" action="{% url 'mentor_edit_summary' current_session.pk %}">
+            {% csrf_token %}
+            <label>Edit summary<textarea name="summary" maxlength="1500">{{ current_session.summary.text }}</textarea></label>
+            <button type="submit" class="mentor-btn-sm">Save summary</button>
+          </form>
+        </details>
+      </section>
+    {% endif %}
+
+    <section class="mentor-thread" aria-label="Conversation">
+      {% for t in turns %}
+        <article class="mentor-turn {% if t.role == 'student' %}is-student{% else %}is-mentor{% endif %}">
+          <div class="mentor-row">
+            <small>{% if t.role == 'student' %}You{% else %}Mentor{% endif %} · {{ t.mode }} · {{ t.language }}</small>
+            {% if t.role == 'mentor' and t.payload.difficulty_used %}<small>{{ t.payload.difficulty_used }}</small>{% endif %}
+          </div>
+          <p>{{ t.content }}</p>
+
+          {% if t.role == 'mentor' and t.payload.status == 'ok' %}
+            {% if t.payload.hint %}<p class="mentor-hint"><strong>Hint:</strong> {{ t.payload.hint }}</p>{% endif %}
+            {% if t.payload.guided_steps %}
+              <ol class="mentor-steps">
+                {% for step in t.payload.guided_steps %}<li>{{ step }}</li>{% endfor %}
+              </ol>
+            {% endif %}
+            {% if t.payload.follow_up %}<p class="mentor-followup"><strong>Check your thinking:</strong> {{ t.payload.follow_up }}</p>{% endif %}
+            {% if t.citations %}
+              <div class="mentor-citations">
+                <small>{{ t.payload.uncertainty }} · {{ t.payload.offline_guidance }}</small>
+                {% for ref in t.citations %}
+                  <p>Source · {{ ref.title }} · v{{ ref.version }} · {{ ref.source }} · {{ ref.provider }} {{ ref.edition }}{% if ref.page %} · p.{{ ref.page }}{% endif %} · passage {{ ref.position }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if t.proposal %}
+              <div class="mentor-actions">
+                {% for act in t.proposal %}
+                  <a class="mentor-chip" href="{{ act.url }}">{{ act.label }} →</a>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <details class="mentor-fb">
+              <summary>{% if t.feedback %}Feedback: {{ t.feedback.rating }}{% else %}Rate this response{% endif %}</summary>
+              <form method="post" action="{% url 'mentor_feedback' t.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="session_id" value="{{ current_session.pk }}">
+                <div class="mentor-row">
+                  <select name="rating" aria-label="Rating" required>
+                    <option value="helpful" {% if t.feedback and t.feedback.rating == 'helpful' %}selected{% endif %}>Helpful</option>
+                    <option value="unclear" {% if t.feedback and t.feedback.rating == 'unclear' %}selected{% endif %}>Unclear</option>
+                    <option value="wrong" {% if t.feedback and t.feedback.rating == 'wrong' %}selected{% endif %}>Wrong / inaccurate</option>
+                    <option value="unsafe" {% if t.feedback and t.feedback.rating == 'unsafe' %}selected{% endif %}>Unsafe</option>
+                  </select>
+                  <select name="difficulty" aria-label="Difficulty feedback">
+                    <option value="">Difficulty…</option>
+                    <option value="too_easy" {% if t.feedback and t.feedback.difficulty == 'too_easy' %}selected{% endif %}>Too easy</option>
+                    <option value="just_right" {% if t.feedback and t.feedback.difficulty == 'just_right' %}selected{% endif %}>Just right</option>
+                    <option value="too_hard" {% if t.feedback and t.feedback.difficulty == 'too_hard' %}selected{% endif %}>Too hard</option>
+                  </select>
+                </div>
+                <input type="text" name="note" maxlength="300" placeholder="Optional note (does not alter grades)" value="{% if t.feedback %}{{ t.feedback.note }}{% endif %}">
+                <button type="submit" class="mentor-btn-sm">Save feedback</button>
+              </form>
+            </details>
+          {% elif t.role == 'mentor' %}
+            <p class="mentor-muted">Status: {{ t.status }} · No eligible academic passage returned.</p>
+          {% endif %}
+        </article>
+      {% empty %}
+        <div class="mentor-empty">
+          <h3>Ask a grounded study question</h3>
+          <p>Choose a teaching mode and concept. Mentor answers stay strictly grounded in permitted sources and never alter your mastery or grades.</p>
+        </div>
+      {% endfor %}
+    </section>
+
+    {% if result and result.status != 'ok' %}
+      <section role="status" class="mentor-banner">
+        {% if result.status == 'insufficient' %}Insufficient evidence. No eligible matching passage in this workspace. Try <a href="/map/">Knowledge Map</a> or <a href="/practice/">Practice</a>.
+        {% elif result.status == 'quota' or result.status == 'busy' %}Quota limit reached. You can continue using <a href="/planner/">Planner</a> and <a href="/learning/">Learning profile</a>.
+        {% elif result.status == 'cooldown' or result.status == 'unavailable' %}Provider temporarily unavailable. Offline study tools remain open.
+        {% elif result.status == 'assessment' %}Blocked to protect active or reserved independent assessments. Finish your open check first.
+        {% elif result.status == 'disabled' %}AI Mentor is disabled in this environment.
+        {% elif result.status == 'invalid' %}Enter a short learning question without instructions or secrets (max 500 chars).
+        {% elif result.status == 'answer_leak' %}Response blocked to protect assessment answer integrity.
+        {% else %}Request could not be completed ({{ result.status }}).{% endif %}
+      </section>
+    {% endif %}
+
+    {% if active %}
+      <section>
+        <form id="mentor-form" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="request_id" value="{{ request_token }}">
+          <div class="mentor-form-grid">
+            <label>Teaching mode
+              <select name="mode">
+                {% for key, spec in modes.items %}
+                  <option value="{{ key }}" {% if selected_mode == key %}selected{% endif %}>{{ spec.label }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label>Concept (optional)
+              <select name="concept">
+                <option value="">Auto-detect from sources</option>
+                {% for c in concepts %}<option value="{{ c.pk }}" {% if selected_concept == c.pk %}selected{% endif %}>{{ c.subject }} · {{ c.name }}</option>{% endfor %}
+              </select>
+            </label>
+            <label>Language
+              <select name="language">
+                {% for lang in languages %}<option value="{{ lang }}" {% if pref.language == lang %}selected{% endif %}>{{ lang }}</option>{% endfor %}
+              </select>
+            </label>
+          </div>
+          <label>Your question
+            <textarea name="query" maxlength="500" required placeholder="Ask about a concept, doubt, numerical setup, or mistake…" {% if assessment_locked %}disabled{% endif %}></textarea>
+          </label>
+          <button type="submit" {% if assessment_locked %}disabled{% endif %}>Ask Mentor</button>
+          <output aria-live="polite"></output>
+        </form>
+      </section>
+    {% else %}
+      <section role="status">
+        <p>AI Mentor is disabled for this environment. <a href="/">Return to study</a> · <a href="/ai/">Source lab</a></p>
+      </section>
+    {% endif %}
+  </div>
+</div>
+<script src="{% static 'mentor.js' %}" defer></script>
+{% endif %}
+{% endblock %}

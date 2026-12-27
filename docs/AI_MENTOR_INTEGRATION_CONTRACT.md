@@ -29,3 +29,18 @@ Use the existing provider-independent gateway and RAG services. The new Gemini c
 ## Phase 5A.6 verified developer fixture behavior
 
 Gemini completed four live synthetic calls, covering authentication/text, JSON, validated citation and a simple generated image. This does not establish student-submitted image support, broad visual understanding or private data eligibility. The Google audience restriction remains a deployment blocker. Existing deterministic services and local embeddings remain authoritative. There is no remaining external allowance and Phase 5B has not begun.
+
+## Phase 5B.0 · blueprint & contract update (28 December 2026)
+
+Design only — see [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTATION_PLAN.md). No Phase 5B code, migration, provider change or external call is authorized yet.
+
+- **Layering:** Add mentor orchestration inside `intelligence/` (`mentor_modes.py`, `mentor_context.py`, `mentor_memory.py`, `mentor_validate.py`, `mentor.py`, `mentor_views.py`) over existing `study` read APIs and `intelligence` RAG/gateway services. No duplicate learning engines.
+- **Memory vs evidence:** Proposed `MentorSession`, `MentorTurn`, `MentorSummary`, `MentorMemoryNote`, `MentorPreference`, and `MentorFeedback` (`intelligence.0002_mentor`) store conversation/preference state only. AI conclusions never mutate `study.Attempt`, `study.Mistake`, `study.mastery`, `study.DiagnosticSession`, `study.StudyPlan`, or academic approvals.
+- **Data classification:** Student context, mistakes, plans, coaching reports, and memory notes default to `DataClass.PRIVATE` (offline-only). Existing external profiles (`GROQ`, `GEMINI`) accept `DataClass.SYNTHETIC` only, so real student context fails closed at `intelligence.gateway.dispatch`.
+- **Teaching modes:** 9 structured modes (`learn_basics`, `doubt`, `hint`, `numerical`, `mistake`, `quick_revision`, `socratic`, `diagram`, `why_wrong`). Active/paused assessments and reserved items block hints and answers; `diagram` stays text-grounded only until multimedia upload security and eligible provider terms exist.
+- **Actions & fallbacks:** Mentor may emit link-only proposals to existing transactional `study` endpoints. On `disabled`, `insufficient`, `quota`, `busy`, `cooldown`, `unavailable`, or `assessment`, return safe deterministic states without fabricating general knowledge.
+- **Academic & provider gates:** ₹0 budget, Gemini student-facing activation blocked, Groq student-data transfer unapproved, and reviewed academic corpus still empty. Implementation starts only under separate direction beginning at Phase 5B.1.
+
+## Phase 5B.1–5B.5 · implemented offline boundary (28 December 2026)
+
+Implemented in `intelligence/` (`0002_mentor`, `mentor_modes.py`, `mentor_memory.py`, `mentor_context.py`, `mentor_validate.py`, `mentor.py`, `mentor_views.py`, `admin.py`, `mentor.html`, `mentor.{css,js}`). Accepted offline (`582/582` across SQLite + PostgreSQL 17.12 + native `pgvector 0.8.2` + Chrome; see [MENTOR_EVALUATION.md](MENTOR_EVALUATION.md)). Persistent SQLite and Supabase dev remain untouched at 30 migrations pending separate **5B.6** authorization. Student-facing external AI and academic pilot remain blocked.

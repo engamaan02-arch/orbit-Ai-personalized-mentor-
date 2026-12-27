@@ -86,3 +86,22 @@ The third historical live attempt has no recoverable exact counts. The two rejec
 ## Phase 5A.5
 
 Gemini public free-model eligibility and India support do not establish actual project entitlements. Account-level quotas, adult developer eligibility, privacy terms, exact response modelVersion and native provider payload behavior require verification before any live test. Google's terms prohibit use in an application directed at or likely to be accessed by minors, and the unpaid service may use inputs and outputs for improvement. Gemini student-facing activation is blocked. The current REST transport is hard disabled. Image/PDF handling is a documented future contract. Remote embeddings and production-grade distributed live budgeting remain unavailable. Approved academic inventory and syllabus review blockers still apply.
+
+## Phase 5B · offline Mentor limits
+
+- Both personal `db.sqlite3` and Supabase dev were upgraded to **31 migrations / 51 tables** (`intelligence.0002_mentor`) in Phase 5B.6 with `ORBIT_AI_MODE=off`. Native `pg_dump`/`pg_restore` remain unavailable locally (Supabase Free lacks managed PITR). Dashboard Data API OFF remains owner-confirmed (SQL API-role denials verified `24/24`).
+- Offline deterministic templates ground quotes faithfully but are **not** generative tutoring; Hindi/Hinglish terminology requires specialist glossary review.
+- `mentor_validate.detect_false_premise` covers a small heuristic set of physics relations only (not general scientific reasoning).
+- `diagram` mode is text/caption-grounded only (no live student image uploads).
+- `mentor_ask_persist` executes 58 SQL queries locally (22.65 ms in-memory SQLite); over remote Ireland Session pooler latency this will need query reduction or closer hosting before live student UX.
+- `db.sqlite3` (`0644`) and `.audit/` (`0755`) permissions remain owner-configurable hardening items; browser checks used desktop Chrome viewports only (no physical-device claim).
+- Student-facing Gemini/Groq activation, ₹0 API budget, and zero approved academic inventory remain unchanged blockers.
+
+## Phase 5C · offline Question Intelligence limits
+
+- `intelligence.0003_question_intelligence` (3 additive tables) is pending on both personal `db.sqlite3` and Supabase dev (both remain on 31 migrations / 51 tables). `/qi/` safely shows a migration notice when tables are absent.
+- Automated screening (`qi_screening.py`) covers simple Physics/Chemistry formulas and Biology term overlap only — unsupported equations/mechanisms/numericals require specialist verification.
+- Paraphrase similarity uses local 256-dim feature hashing (`terms()` synonym list is small), so false positives on shared templates and false negatives on novel paraphrases are possible.
+- Difficulty estimates are uncalibrated heuristics (`difficulty_calibrated=False`); no IRT/psychometric calibration exists.
+- Offline synthetic generator produces fixture drafts only, not genuine NEET exam-grade questions.
+- Private permissions tightened: `db.sqlite3` (`0600`) and `.audit/` (`0700`) resolved. Tracked historical ZIPs in Git remain untouched.

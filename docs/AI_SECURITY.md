@@ -40,3 +40,11 @@ The gateway checks request classification on every external route. The fixture b
 ## Phase 5A.6 synthetic image boundary
 
 The adapter creates a fixed 256 × 256 RGB PNG of a centered blue square on white from standard-library code. It accepts only the fixed image step with an exact payload and independently regenerates and compares the canonical body at the network boundary. No arbitrary image file, upload, URL, image metadata or student content enters the adapter. The one-shot runner activates the transport guard only in the scoped invocation and stores only numeric metadata and terminal statuses in the private journal. The known synthetic response was accepted. No student-facing media support was enabled.
+
+## Phase 5B · Mentor security boundary
+
+- `/mentor/` requires authentication (`LoginRequiredMiddleware`), CSRF, `never_cache`, `sensitive_post_parameters`, safe internal `next` redirects (`_safe_next`), and Django auto-escaping with KaTeX `trust: false` (HTML/script patterns rejected before persistence).
+- `DataClass.PRIVATE` fails closed against `GROQ` and `GEMINI` adapters; zero student context, memory notes, or free text leave Orbit.
+- Active/paused attempts and diagnostics block all Mentor modes (only `Guided` attempts permitted in `hint` mode); reserved (`Mock`/`Simulation`/`Sectional`) question shapes and `answer key` patterns are blocked.
+- False mastery claims are rejected unless `mastery.sufficient=True`; arbitrary proposal URLs are rejected; `Independent` workspace is blocked.
+- Session/note mutations require `(owner, workspace)` and `lock_student()`; `delete_session()` preserves anonymized `Usage` accounting.

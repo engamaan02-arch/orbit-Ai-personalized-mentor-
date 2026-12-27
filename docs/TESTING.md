@@ -443,3 +443,39 @@ The mock provider cases covered text, JSON, duplicate schema keys, citation and 
 Affected offline intelligence suites passed 68/68 on SQLite and 68/68 on isolated PostgreSQL. Native pgvector suite passed 3/3. These 139 passing executions are separate from and overlap the historical Phase 5A.5 full regression baseline. The new tests decoded the fixed PNG dimensions and selected pixels, rejected arbitrary media and incorrect image results, exercised the complete four-case mock runner and fifth-call guard, and verified that the runner stops on a rejected response without losing provider usage. Ruff lint, formatting (157 files) and whitespace checks passed. No model migrations.
 
 The explicit opt-in PostgreSQL live test passed 1/1 containing four successful Gemini cases. See AI_EVALUATION.md for provider usage and latency. No failures in the executed acceptance suites. Test database removed, local lab verified at zero auth users and 29 baseline migrations and stopped. The full historical suite was not rerun. Local logs are under .audit/phase5a6, with SQLite focus log at .audit/phase5a6-offline.log.
+
+## Phase 5B.1–5B.5 · offline AI Mentor acceptance · 28 December 2026
+
+|Suite|Passed|Failed|Skipped|Notes|
+|---|---:|---:|---:|---|
+|SQLite Django (`manage.py test`)|270|0|0|22.824 s; updated `test_mentor.py` cache isolation re-verified 18/18 (2.194 s, overlapping)|
+|SQLite Chrome (`study`, `intelligence`, `mentor` browser checks)|11|0|0|30.448 s; `390×844` & `1440×900`|
+|PostgreSQL 17.12 Django (`manage.py test`)|270|0|0|30.467 s|
+|PostgreSQL 17.12 extras + Mentor concurrency/upgrade|17|0|0|13.626 s; idempotent `request_id`, turn order, `0001→0002` & `rehearsal`|
+|PostgreSQL 17.12 native `pgvector 0.8.2`|3|0|0|0.905 s; typed `0.17 ms`/1 SQL, 3-chunk `3.66 ms`/7 SQL|
+|PostgreSQL 17.12 Chrome|11|0|0|34.645 s|
+|Total dual-backend executions|582|0|0|Local loopback lab stopped cleanly after run|
+
+Standalone `python -m intelligence.rehearsal`: `sqlite unchanged synthetic rows 110 added tables 12`. `ruff check intelligence config study` clean, `ruff format --check` `104 files already formatted`, `node --check` passed on `mentor.js`, `ai_lab.js`, `quiz.js`, `math.js`. Personal `db.sqlite3` untouched (`761856` bytes, mtime `1798379899`). See [MENTOR_EVALUATION.md](MENTOR_EVALUATION.md) for scenarios A–P and benchmark timings.
+
+## Phase 5B.6 · post-upgrade acceptance · 28 December 2026
+
+Zero application code changed since Phase 5B.5 (`582/582` remains the dual-backend baseline). Executed after controlled persistent upgrades (`ORBIT_AI_MODE=off`):
+
+- **Focused post-upgrade SQLite regression** (`intelligence.test_mentor`, `study.test_database`, `study.test_portability`, `study.test_supabase_preflight`): **30/30 passed** in 1.391 s *(overlaps Phase 5B.5 baseline — not added)*.
+- **Static checks:** `manage.py check` clean (0 issues), `check --deploy` retains 5 expected local HTTP warnings (`W004`, `W008`, `W012`, `W016`, `W018`), `makemigrations --check --dry-run` no drift, `ruff check` & `ruff format --check` (`104 files`) clean, all 4 JS syntax checks OK.
+- **Persistent probes:** Non-destructive rolled-back authenticated `/mentor/` HTTP 200 (`AI disabled`) + all 10 routes OK; live loopback `http://127.0.0.1:8000/mentor/` → `302 /login/?next=/mentor/` → `200`; Supabase `orbit_runtime` rollback-only probe (`6/6` Mentor tables readable, `24/24` API-role denials, DDL/ledger denied, `pgvector 0.8.2` cosine order `[(2, 1.0), (3, 0.6), (1, 0.0)]`, `0` residual rows). See [PHASE_5B6_MIGRATION_ACCEPTANCE.md](PHASE_5B6_MIGRATION_ACCEPTANCE.md).
+
+## Phase 5C · offline Question Intelligence acceptance · 28 December 2026
+
+|Suite|Passed|Failed|Skipped|Notes|
+|---|---:|---:|---:|---|
+|SQLite Django (`manage.py test`)|281|0|0|26.353 s *(post-lock-fix `test_qi` re-verified 11/11 in 0.820 s, overlapping)*|
+|SQLite Chrome (`study`, `intelligence`, `mentor`, `qi`)|12|0|0|`11/11` full + `QiBrowserChecks` fixed `1/1` (1.978 s)|
+|PostgreSQL 17.12 Django (`manage.py test`)|281|0|0|32.123 s|
+|PG 17.12 extras + Mentor/QI concurrency & upgrades|19|0|0|`17/17` + `qi_postgres_checks` `2/2` (1.825 s)|
+|PG 17.12 native `pgvector 0.8.2`|3|0|0|0.954 s (typed `0.18 ms`/1 SQL, 3-chunk `3.77 ms`/7 SQL)|
+|PG 17.12 Chrome|12|0|0|37.743 s|
+|Total dual-backend executions|608|0|0|Private PG lab stopped cleanly|
+
+Standalone `python -m intelligence.rehearsal`: `sqlite unchanged synthetic rows 110 added tables 15`. Ruff clean (`114 files already formatted`). Private permissions tightened (`db.sqlite3` `0600`, `.audit` `0700`). See [QUESTION_INTELLIGENCE_EVALUATION.md](QUESTION_INTELLIGENCE_EVALUATION.md).
