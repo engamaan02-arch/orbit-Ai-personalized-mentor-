@@ -125,3 +125,9 @@ Gemini public free-model eligibility and India support do not establish actual p
 
 - **Closed:** Staff account blocker resolved (`orbit_uploader` & `orbit_reviewer` live); `36` Pending docs + `124` chunks + `124` local embeddings persisted in personal `db.sqlite3`; `500+` Pending MCQ checkpoint passed (`513` / `506` families); Phase 5D.3 PostgreSQL gap closed (`103/103` PG 17.12).
 - **Still open:** **`0` approved questions/docs/edges/resources**; **`0` authorized historical question papers & official answer keys** (`23` metadata sessions verified only); `bio_unsupported_claim` (`96`) on chapters lacking full lesson docs; typo recall weak (`1/3`) without fuzzy or local dense embeddings; `56/265` objectives still uncovered; `176/265` partial (`Q` or `doc` only); NEET UG 2027 official syllabus still unpublished.
+
+## Phase 5E Status Updates (28 December 2026)
+
+- **Verified blocker:** Official `https://neet.nta.nic.in/copyright-policy/` requires prior proper permission from NTA before reproducing site material (snapshot saved locally). Historical question-paper/answer-key ingestion remains **blocked pending permission** (`0` papers, `0` keys acquired).
+- **Honest gap note:** `56` `p5e-gap-*` rows in personal `db.sqlite3` are explicitly placeholder stubs flagged for subject-specialist replacement — do NOT count them as substantive NEET MCQs. `513` authored Pending MCQs + `58` Pending docs remain `0` Approved.
+- **SSL note:** `nta.gov.in/copyrightpolicy` hit local Python issuer cert error; TLS was NOT bypassed.

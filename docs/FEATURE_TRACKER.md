@@ -197,3 +197,14 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Historical NEET/AIPMT metadata (`2010–2026`)|`23` sessions verified|`0` papers acquired, `0` answer keys acquired (rights pending)|
 |100-query retrieval eval|`Benchmarked`|`92.2%` Top-1, `95.6%` Top-5, `10/10` off-topic rejected, typo `1/3`|
 |Dual-backend regression|`Passed`|SQLite `103/103` + PostgreSQL 17.12 `103/103`|
+
+## Phase 5E · Historical NEET Intelligence Engine
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Verified AIPMT/NEET timeline (`2005–2026`)|`33` sessions|`0` papers, `0` keys acquired (NTA prior permission required)|
+|Historical pipeline (keys, dedup, taxonomy, backtest)|`Tested`|Engineering complete; real data `no_data`|
+|Staff dashboard (`/historical/`)|`Tested`|`403` student, `200` staff, zero fabricated charts|
+|Personal DB Pending RAG corpus|`58` docs|`170` chunks, `170` local embeddings (`₹0`, `0` approved)|
+|Substantive objective coverage|`55 / 265`|`154` partial (`doc` or authored Q), `56` stub-only|
+|Dual-backend regression|`Passed`|SQLite `108/108` + PostgreSQL 17.12 `108/108`|

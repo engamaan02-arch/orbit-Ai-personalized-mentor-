@@ -116,3 +116,28 @@ def analyse_exam_patterns(
             "Dropped/revised keys are preserved separately from valid scored items.",
         ],
     }
+
+
+def analyse_exam_metadata(exam_records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize verified factual exam-structure changes (2005-2026) WITHOUT fabricating
+    question-level frequency stats."""
+    exams = [validate_record("historical_exam", r) for r in exam_records]
+    if not exams:
+        return {"status": "no_data", "sessions": 0, "years_covered": []}
+    years = sorted({e["year"] for e in exams})
+    by_year: dict[int, list[str]] = defaultdict(list)
+    q_counts: dict[int, list[int]] = defaultdict(list)
+    for e in exams:
+        by_year[e["year"]].append(e["session"])
+        if e.get("question_count") is not None:
+            q_counts[e["year"]].append(int(e["question_count"]))
+    return {
+        "status": "metadata_only",
+        "sessions": len(exams),
+        "years_covered": years,
+        "year_range": f"{years[0]}–{years[-1]}",
+        "sessions_by_year": {str(y): s for y, s in sorted(by_year.items())},
+        "question_counts_by_year": {str(y): c for y, c in sorted(q_counts.items())},
+        "acquired_question_records": 0,
+        "disclaimer": "Verified structural metadata only — question-level frequency analytics require authorized paper & key acquisition.",
+    }

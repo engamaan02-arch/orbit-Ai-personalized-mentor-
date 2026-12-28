@@ -517,3 +517,11 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
 - **Personal `db.sqlite3` preservation:** `13/13` pre-existing tables exact SHA-256 match vs `pre-5d4-20261228-021130-IST`; `PRAGMA integrity_check = ok`, `0` FK errors; `2,260,992` bytes (`0600`).
 - **Dedup & screening (`537` total = `24` Demo + `513` Pending):** **`537/537` unique fingerprints & shapes (`0` dup groups)**; screening: **`235 Passed`, `278 Warnings`, `0 Errors`**.
 - **100-query retrieval eval (`36` docs / `124` chunks / `124` local embeddings):** **`83/90 (92.2%)` Top-1**, **`86/90 (95.6%)` Top-5**, **`10/10` off-topic rejected**, **`12.13 ms` avg**, **`20.9` avg SQL**.
+
+## Phase 5E Acceptance Checks (28 December 2026)
+
+- **Ruff (`check` + `format --check`):** `5/5` Phase 5E files clean. `manage.py check`: `0` issues.
+- **Fresh SQLite regression:** **`108/108`** (`3.523 s`).
+- **Fresh PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`108/108`** (`4.973 s`).
+- **Re-screen (`513` real authored Pending MCQs vs `58` docs):** **`244 Passed`, `269 Warnings`, `0 Errors`** (`bio_unsupported_claim`: `96 → 84`).
+- **Personal `db.sqlite3` preservation:** `13/13` pre-existing tables exact SHA-256 match vs `pre-5e-20261228-022024-IST`; `PRAGMA integrity_check = ok`, `0` FK errors; `2,506,752` bytes (`0600`).
