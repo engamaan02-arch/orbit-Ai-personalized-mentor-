@@ -480,7 +480,7 @@ def export(request):
             "Finish or end the diagnostic first to release results.", status=409
         )
     data = {
-        name: list(q.values())
+        name: list(q.order_by("pk").values())
         for name, q in dict(
             profile=Profile.objects.filter(user=u),
             diagnostics=u.diagnostics.all(),
@@ -515,7 +515,9 @@ def export(request):
         )
     )
     data["grade_changes"] = list(
-        u.attempt_set.filter(changes__isnull=False).values(
+        u.attempt_set.filter(changes__isnull=False)
+        .order_by("pk", "changes__pk")
+        .values(
             "pk",
             "changes__before",
             "changes__after",

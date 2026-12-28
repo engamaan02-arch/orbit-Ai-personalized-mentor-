@@ -9,6 +9,7 @@ from itertools import combinations
 from typing import Any
 
 from .academic_schema import validate_record
+from .historical_pipeline import resolve_effective_answer_keys
 
 
 def analyse_exam_patterns(
@@ -20,7 +21,13 @@ def analyse_exam_patterns(
 ) -> dict[str, Any]:
     """Compute deterministic historical frequency & structure analytics over authorized records."""
     exams = {r["exam_id"]: validate_record("historical_exam", r) for r in exam_records}
-    keys = [validate_record("answer_key", r) for r in key_records]
+    if len(exams) != len(exam_records):
+        raise ValueError("Duplicate exam identifier")
+    keys = list(
+        resolve_effective_answer_keys(
+            [validate_record("answer_key", r) for r in key_records]
+        ).values()
+    )
 
     origins = {e["data_origin"] for e in exams.values()} | {
         k["data_origin"] for k in keys
@@ -38,6 +45,8 @@ def analyse_exam_patterns(
         }
 
     is_synthetic = "synthetic" in origins
+    if is_synthetic and origins != {"synthetic"}:
+        raise ValueError("Separate synthetic and academic datasets")
     chapter_freq: Counter[str] = Counter()
     concept_freq: Counter[str] = Counter()
     type_dist: Counter[str] = Counter()
@@ -50,10 +59,30 @@ def analyse_exam_patterns(
     exam_concepts: dict[str, list[str]] = defaultdict(list)
 
     matched = 0
+    occurrences = set()
     for k in keys:
         exam = exams.get(k["exam_id"])
-        if not exam:
+        if (
+            not exam
+            or "cancel" in str(exam.get("lifecycle_status", "")).lower()
+            or k["status"] in ("pending", "provisional")
+        ):
             continue
+        if not is_synthetic and (
+            exam["data_origin"] != "authorized_pyq"
+            or k["data_origin"] != "authorized_pyq"
+            or exam["rights_status"] != "authorized"
+        ):
+            continue
+        if not is_synthetic:
+            # An authoritative canonical identifier must link known booklet/language
+            # variants before occurrence counts can be computed.
+            if not k.get("historical_question_id"):
+                continue
+            occurrence = (exam["year"], exam["session"], k["historical_question_id"])
+            if occurrence in occurrences:
+                continue
+            occurrences.add(occurrence)
         if subject_filter and k.get("subject") != subject_filter:
             continue
         matched += 1
@@ -97,6 +126,7 @@ def analyse_exam_patterns(
         ),
         "total_exams": len(exams),
         "total_questions": matched,
+        "scored_questions": matched - status_dist["dropped"],
         "years_covered": sorted(year_counts.keys()),
         "exam_structure_by_year": dict(sorted(exam_structure.items())),
         "subject_by_year": {str(y): dict(c) for y, c in sorted(year_counts.items())},
@@ -122,6 +152,8 @@ def analyse_exam_metadata(exam_records: list[dict[str, Any]]) -> dict[str, Any]:
     """Summarize verified factual exam-structure changes (2005-2026) WITHOUT fabricating
     question-level frequency stats."""
     exams = [validate_record("historical_exam", r) for r in exam_records]
+    if len({e["exam_id"] for e in exams}) != len(exams):
+        raise ValueError("Duplicate exam identifier")
     if not exams:
         return {"status": "no_data", "sessions": 0, "years_covered": []}
     years = sorted({e["year"] for e in exams})

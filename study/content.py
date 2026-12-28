@@ -28,7 +28,12 @@ SOURCE_READY = Q(
     reference__can_import=True,
     reference__can_redistribute=True,
 ) & ~Q(reference__category="Demo")
-APPROVED = Q(state="Approved", demo=False, reviewed_at__isnull=False) & SOURCE_READY
+APPROVED = (
+    Q(state="Approved", demo=False, reviewed_at__isnull=False)
+    & SOURCE_READY
+    & ~Q(code__startswith="p5e-gap-")
+    & (~Q(reference_id="orbit-10k-drafts") | Q(purpose="Guided"))
+)
 RESERVED = Q(reserved=True) | Q(purpose__in=["Mock", "Simulation"])
 
 
@@ -95,6 +100,12 @@ def matches(q):
 
 def gate(q, *, correction=False):
     validate(q)
+    if q.code.startswith("p5e-gap-"):
+        raise ValidationError(
+            "Coverage placeholders cannot be published. Author a substantive replacement."
+        )
+    if q.reference_id == "orbit-10k-drafts" and q.purpose != "Guided":
+        raise ValidationError("Original 10K family variants are guided practice only.")
     if (
         q.demo
         or q.authoring == "Demo"

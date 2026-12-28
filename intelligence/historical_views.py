@@ -45,7 +45,7 @@ def historical_dashboard(request):
             s
             for s in filtered
             if status_filter.lower()
-            in (s.get("discovery_status", "") + " " + s.get("session", "")).lower()
+            in (s.get("lifecycle_status", "") + " " + s.get("session", "")).lower()
         ]
 
     years = sorted(
@@ -64,7 +64,11 @@ def historical_dashboard(request):
         )
 
     # Original practice inventory shown separately (NEVER mixed with PYQs!)
-    orig_pending = Question.objects.filter(state="Pending").count()
+    orig_pending = (
+        Question.objects.filter(state="Pending")
+        .exclude(code__startswith="p5e-gap-")
+        .count()
+    )
     orig_approved = Question.objects.filter(state="Approved").count()
     syllabus_objectives = SyllabusNode.objects.filter(
         version_id="nmc-2026-map2", kind="Concept"

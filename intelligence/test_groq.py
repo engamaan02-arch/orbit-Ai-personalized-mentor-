@@ -88,7 +88,11 @@ class Protocol(DiagnosticFixture, TestCase):
             patch("intelligence.groq.read_key", return_value="canary"),
             patch("intelligence.groq.http.client.HTTPSConnection") as conn,
             patch.dict(
-                "os.environ", {"ORBIT_GROQ_SMOKE": "confirmed-free-zdr-synthetic-5a3"}
+                "os.environ",
+                {
+                    "ORBIT_GROQ_SMOKE": "confirmed-free-zdr-synthetic-5a3",
+                    "ORBIT_AI_STOP": "0",
+                },
             ),
             self.settings(ORBIT_AI_VECTOR="pgvector", ORBIT_ENV="test"),
         ):

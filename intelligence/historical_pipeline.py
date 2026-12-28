@@ -45,25 +45,45 @@ KEY_RANK = {
 
 def resolve_effective_answer_keys(
     key_versions: list[dict[str, Any]],
-) -> dict[tuple[str, int], dict[str, Any]]:
+) -> dict[tuple, dict[str, Any]]:
     """Select the highest authoritative official key per (exam_id, question_number)
     while preserving full immutable version history."""
-    grouped: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
+    grouped: dict[tuple, list[dict[str, Any]]] = defaultdict(list)
     for rec in key_versions:
+        if rec.get("status") not in KEY_RANK:
+            raise ValueError("Unknown key status")
+        if rec.get("data_origin") == "authorized_pyq" and not (
+            rec.get("paper_code") and rec.get("language") and rec.get("source_url")
+        ):
+            raise ValueError("Acquired key requires paper, language and source")
         k = (str(rec["exam_id"]), int(rec["question_number"]))
+        if rec.get("paper_code") or rec.get("language"):
+            if not rec.get("paper_code") or not rec.get("language"):
+                raise ValueError("Paper and language are both required for scoped keys")
+            k = (k[0], rec["paper_code"], rec["language"], k[1])
         grouped[k].append(rec)
 
-    resolved: dict[tuple[str, int], dict[str, Any]] = {}
+    resolved: dict[tuple, dict[str, Any]] = {}
     for k, versions in grouped.items():
         ordered = sorted(
             versions,
             key=lambda r: (
-                KEY_RANK.get(r.get("status", "pending"), 0),
+                KEY_RANK[r["status"]] >= KEY_RANK["official"],
                 int(r.get("revision_number", 0)),
                 str(r.get("effective_date") or ""),
+                KEY_RANK[r["status"]],
             ),
         )
         winner = dict(ordered[-1])
+        if len(ordered) > 1:
+            previous = ordered[-2]
+            if all(
+                previous.get(f) == winner.get(f)
+                for f in ("status", "revision_number", "effective_date")
+            ) and set(previous.get("accepted_answers", [])) != set(
+                winner.get("accepted_answers", [])
+            ):
+                raise ValueError("Conflicting key versions")
         winner["history_count"] = len(ordered)
         winner["was_revised"] = any(
             v.get("status") in ("revised", "multiple_accepted", "dropped")
@@ -80,11 +100,14 @@ def score_response_with_key(
     *,
     correct_marks: int = 4,
     wrong_marks: int = -1,
+    dropped_marks: int | None = None,
 ) -> dict[str, Any]:
     """Deterministic NTA-style scoring preserving dropped / multiple-accepted rules."""
     status = effective_key.get("status")
+    if status in ("pending", "provisional") or status not in KEY_RANK:
+        return {"outcome": "unverified", "marks": None, "counted": False}
     if status == "dropped":
-        return {"outcome": "dropped", "marks": correct_marks, "counted": False}
+        return {"outcome": "dropped", "marks": dropped_marks, "counted": False}
     if not selected_option:
         return {"outcome": "unattempted", "marks": 0, "counted": True}
     accepted = [str(x).upper() for x in effective_key.get("accepted_answers", [])]
@@ -104,8 +127,7 @@ def deduplicate_historical_questions(
         stem = normalize(q.get("stem") or "")
         opts = sorted(normalize(str(o)) for o in (q.get("options") or []))
         fp = (
-            q.get("fingerprint")
-            or digest(f"{q.get('exam_id')}|{q.get('concept_id')}|{stem}|{opts}")
+            q.get("fingerprint") or digest(f"{q.get('concept_id')}|{stem}|{opts}")
             if stem
             else q.get("historical_question_id")
         )
@@ -128,6 +150,7 @@ def deduplicate_historical_questions(
             {int(o["year"]) for o in occurrences if "year" in o}
         )
         primary["dedup_fingerprint"] = fp
+        primary["occurrences"] = occurrences
         unique.append(primary)
         if len(occurrences) > 1:
             cross_paper_dups += len(occurrences) - 1
@@ -142,6 +165,32 @@ def deduplicate_historical_questions(
         "deduplicated_variants": cross_paper_dups,
         "repeated_across_years": repeated_across_years,
         "items": unique,
+    }
+
+
+def score_optional_section(
+    responses, *, attempt_limit, correct_marks, wrong_marks, dropped_marks
+):
+    """A caller supplies verified session rules. Excess attempts require review."""
+    if type(attempt_limit) is not int or attempt_limit < 0:
+        raise ValueError("Invalid section limit")
+    if sum(bool(selected) for selected, _ in responses) > attempt_limit:
+        return {"status": "section_rule_required", "marks": None}
+    outcomes = [
+        score_response_with_key(
+            selected,
+            key,
+            correct_marks=correct_marks,
+            wrong_marks=wrong_marks,
+            dropped_marks=dropped_marks,
+        )
+        for selected, key in responses
+    ]
+    marks = [o["marks"] for o in outcomes]
+    return {
+        "status": "ok" if all(m is not None for m in marks) else "unverified",
+        "marks": sum(marks) if all(m is not None for m in marks) else None,
+        "outcomes": outcomes,
     }
 
 
@@ -186,13 +235,22 @@ def backtest_concept_priority(
 
     Returns status='insufficient_real_data' if no real/non-synthetic records match.
     """
+    if not test_years or any(year <= train_until_year for year in test_years):
+        raise ValueError("Holdout years must follow the training cutoff")
+    if type(top_k) is not int or top_k <= 0:
+        raise ValueError("top_k must be positive")
     origins = {r.get("data_origin", "unknown") for r in records}
+    if origins and origins not in ({"synthetic"}, {"authorized_pyq"}):
+        raise ValueError("Use a single explicit question-level origin")
     train = [
         r for r in records if int(r["year"]) <= train_until_year and r.get("concept_id")
     ]
     test = [
         r for r in records if int(r["year"]) in set(test_years) and r.get("concept_id")
     ]
+    seen = {r.get("fingerprint") or r.get("family_id") for r in train} - {None}
+    before = len(test)
+    test = [r for r in test if (r.get("fingerprint") or r.get("family_id")) not in seen]
     if not train or not test:
         return {
             "status": "insufficient_data",
@@ -206,12 +264,13 @@ def backtest_concept_priority(
     train_freq = Counter(r["concept_id"] for r in train)
     test_freq = Counter(r["concept_id"] for r in test)
     total_test = sum(test_freq.values())
-    all_concepts = sorted(set(train_freq) | set(test_freq))
-
-    ranked = [cid for cid, _ in train_freq.most_common(top_k)]
+    all_concepts = sorted(train_freq)
+    ranked = sorted(train_freq, key=lambda cid: (-train_freq[cid], cid))[:top_k]
     hist_recall = sum(test_freq[c] for c in ranked) / max(1, total_test)
     # Uniform baseline: expected share captured by picking top_k out of len(all_concepts)
-    uniform_recall = min(1.0, top_k / max(1, len(all_concepts)))
+    # Uniform selection is drawn only from the training vocabulary.
+    known_fraction = sum(test_freq[c] for c in train_freq) / max(1, total_test)
+    uniform_recall = known_fraction * min(1.0, top_k / max(1, len(all_concepts)))
     is_syn = "synthetic" in origins
     return {
         "status": "ok",
@@ -227,6 +286,7 @@ def backtest_concept_priority(
         "top_k": top_k,
         "train_questions": len(train),
         "test_questions": len(test),
+        "excluded_overlapping_variants": before - len(test),
         "historical_priority_recall": round(hist_recall, 4),
         "uniform_baseline_recall": round(uniform_recall, 4),
         "delta_vs_uniform": round(hist_recall - uniform_recall, 4),

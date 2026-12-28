@@ -208,3 +208,7 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Personal DB Pending RAG corpus|`58` docs|`170` chunks, `170` local embeddings (`₹0`, `0` approved)|
 |Substantive objective coverage|`55 / 265`|`154` partial (`doc` or authored Q), `56` stub-only|
 |Dual-backend regression|`Passed`|SQLite `108/108` + PostgreSQL 17.12 `108/108`|
+
+## Phase 5E.1 implementation checkpoint
+
+10K private mapping and screening processed all 580 IDs and 10,000 questions. 2,725 generated Guided candidates accepted for disposable rehearsal only, 7,275 quarantined. 25 placeholder replacement drafts created, 31 still need specialist drafting. Correctness fixes and final regression underway. Academic approval and Phase 5F remain gated.

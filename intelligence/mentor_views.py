@@ -11,6 +11,7 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_POST
 
 from study import diagnostics as dx
+from study import mastery
 from study.models import Concept
 
 from . import mentor, mentor_memory
@@ -36,9 +37,8 @@ def _safe_concepts(workspace):
         return list(
             Concept.objects.filter(version="demo-v1").order_by("subject", "name")
         )
-    return list(
-        Concept.objects.exclude(version="demo-v1").order_by("subject", "name")[:200]
-    )
+    _, mapping = mastery.catalog("Reviewed")
+    return list(Concept.objects.filter(pk__in=mapping).order_by("subject", "name"))
 
 
 @sensitive_post_parameters("query", "note", "summary")

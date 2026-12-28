@@ -2,6 +2,7 @@
 
 import os
 import secrets
+from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
@@ -46,6 +47,32 @@ class QiBrowserChecks(StaticLiveServerTestCase):
             page.locator("#id_username").fill(staff.username)
             page.locator("#id_password").fill(password)
             page.get_by_text("Sign in", exact=True).click()
+            with patch(
+                "intelligence.qi_views.staged_inventory_summary",
+                return_value={
+                    "total": 10000,
+                    "structural": 10000,
+                    "eligible": 2725,
+                    "quarantined": 7275,
+                    "correction": 0,
+                    "rejected": 0,
+                    "families": 115,
+                    "mapping_high": 471,
+                    "numerical_verified": 2500,
+                },
+            ):
+                page.goto(self.live_server_url + "/qi/")
+                expect(
+                    page.get_by_role("heading", name="Orbit 10K staging")
+                ).to_be_visible()
+                self.assertLessEqual(
+                    page.evaluate("document.documentElement.scrollWidth"), 390
+                )
+                page.set_viewport_size({"width": 1440, "height": 900})
+                expect(
+                    page.get_by_role("heading", name="Orbit 10K staging")
+                ).to_be_visible()
+                page.set_viewport_size({"width": 390, "height": 844})
             page.goto(self.live_server_url + "/qi/")
             expect(page.get_by_text("Question Intelligence")).to_be_visible()
             page.locator("select[name=concept]").select_option(concept.pk)

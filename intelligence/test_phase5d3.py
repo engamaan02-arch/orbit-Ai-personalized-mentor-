@@ -131,6 +131,59 @@ class Phase5D3Tests(TestCase):
         documents.review(self.reviewer, doc, "approved", "verified independently")
         self.assertEqual(len(documents.scope_docs("Reviewed", pk=doc.pk)), 1)
 
+        # A historical staging snapshot must be reissued through canonical
+        # ingestion before independent review; never replace the old snapshot.
+        import tempfile
+        from io import StringIO
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "lessons.json"
+            path.write_text(
+                json.dumps(
+                    academic_schema.build_pack(
+                        "lesson",
+                        "reissue-fixture",
+                        [
+                            dict(
+                                code="ohm-reissue",
+                                concept_id="ohm",
+                                subject="Physics",
+                                title="Synthetic lesson",
+                                language="English",
+                                body_markdown="# Relation\n\nFor constant resistance, voltage equals current times resistance.",
+                                source_code=src.pk,
+                                review_state="pending_review",
+                            )
+                        ],
+                    )
+                )
+            )
+            call_command(
+                "ingest_pending_lessons",
+                path,
+                uploader=self.uploader.username,
+                stdout=StringIO(),
+            )
+            old = Document.objects.get(code="ohm-reissue")
+            with self.assertRaises(Failure):
+                documents.review(self.reviewer, old, "approved", "fixture")
+            call_command(
+                "ingest_pending_lessons",
+                path,
+                uploader=self.uploader.username,
+                prepare_review=True,
+                stdout=StringIO(),
+            )
+            old.refresh_from_db()
+            new = Document.objects.get(code="ohm-reissue", current=True)
+            self.assertFalse(old.current)
+            self.assertEqual(new.version, 2)
+            self.assertEqual(new.state, "pending")
+            documents.review(
+                self.reviewer, new, "approved", "fixture independent review"
+            )
+            self.assertEqual(len(documents.scope_docs("Reviewed", pk=new.pk)), 1)
+
         # Source pointing to demo-v1 must STILL be rejected for Reviewed Original docs
         bad_src = AcademicSource.objects.create(
             code="bad-demo-ref",

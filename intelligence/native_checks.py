@@ -232,7 +232,10 @@ class Native(TransactionTestCase):
             transaction.set_rollback(True)
 
     @override_settings(
-        ORBIT_AI_MODE="offline", ORBIT_AI_VECTOR="pgvector", ORBIT_AI_EMBEDDING="1"
+        ORBIT_AI_MODE="offline",
+        ORBIT_AI_STOP=False,
+        ORBIT_AI_VECTOR="pgvector",
+        ORBIT_AI_EMBEDDING="1",
     )
     def test_smoke_contract(self):
         from tempfile import TemporaryFile
@@ -282,7 +285,10 @@ class Native(TransactionTestCase):
         self.assertEqual(client.call_count, 5)
 
     @override_settings(
-        ORBIT_AI_MODE="offline", ORBIT_AI_VECTOR="pgvector", ORBIT_AI_EMBEDDING="1"
+        ORBIT_AI_MODE="offline",
+        ORBIT_AI_STOP=False,
+        ORBIT_AI_VECTOR="pgvector",
+        ORBIT_AI_EMBEDDING="1",
     )
     def test_z_gemini_grounded(self):
         from tempfile import TemporaryFile

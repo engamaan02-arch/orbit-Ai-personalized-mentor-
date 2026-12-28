@@ -144,7 +144,13 @@ RECORD_SCHEMAS: dict[str, dict[str, tuple[str, ...]]] = {
             "rights_status",
             "data_origin",
         ),
-        "optional": ("source_url", "question_count", "official_date", "notes"),
+        "optional": (
+            "source_url",
+            "question_count",
+            "official_date",
+            "notes",
+            "lifecycle_status",
+        ),
     },
     "answer_key": {
         "required": (
@@ -163,6 +169,9 @@ RECORD_SCHEMAS: dict[str, dict[str, tuple[str, ...]]] = {
             "difficulty_estimate",
             "source_url",
             "effective_date",
+            "paper_code",
+            "language",
+            "historical_question_id",
             "notes",
         ),
     },
@@ -282,6 +291,7 @@ def validate_record(record_type: str, record: dict[str, Any]) -> dict[str, Any]:
             "dropped",
             "multiple_accepted",
             "pending",
+            "provisional",
         ):
             raise SchemaValidationError(
                 f"answer_key: invalid status {record['status']!r}"

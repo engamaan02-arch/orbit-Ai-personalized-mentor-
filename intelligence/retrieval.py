@@ -221,4 +221,4 @@ def search_formulas(user, workspace, query, *, limit=5, **filters):
         user, workspace, query, limit=min(8, limit * 2), method="hybrid", **filters
     )
     formula_hits = [c for c in hits if FORMULA_MARKER.search(c.text)]
-    return (formula_hits or hits)[:limit]
+    return formula_hits[:limit]

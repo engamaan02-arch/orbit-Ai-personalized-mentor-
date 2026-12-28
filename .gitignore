@@ -45,4 +45,5 @@ study.json
 exports/
 private-artifacts/
 /Orbit*.zip
+/docs/Orbit_NEET_10K.zip
 /deliverables/*.zip

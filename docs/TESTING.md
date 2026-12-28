@@ -525,3 +525,15 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
 - **Fresh PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`108/108`** (`4.973 s`).
 - **Re-screen (`513` real authored Pending MCQs vs `58` docs):** **`244 Passed`, `269 Warnings`, `0 Errors`** (`bio_unsupported_claim`: `96 → 84`).
 - **Personal `db.sqlite3` preservation:** `13/13` pre-existing tables exact SHA-256 match vs `pre-5e-20261228-022024-IST`; `PRAGMA integrity_check = ok`, `0` FK errors; `2,506,752` bytes (`0600`).
+
+## Phase 5E.1 Acceptance Checks (28 December 2026 — Codex + Antigravity Final Verification)
+
+- **System checks & drift:** `sqlite-check` clean, `sqlite-drift` (`No changes detected`), `pg-check` clean, `pg-drift` (`No changes detected`).
+- **Ruff (`check` + `format --check`):** **`26/26` modified/added Python files clean** (`0` errors).
+- **SQLite suites (disposable):** Full Django **`301/301`** (`41.492 s`), Chrome **`12/12`** (`60.615 s`), Mentor focused **`27/27`** (`2.524 s`), staging Chrome **`1/1`** (`4.251 s`), guard focused **`9/9`** (`0.096 s`).
+- **PostgreSQL 17.12 suites (disposable `127.0.0.1:55432`, stopped cleanly):** Full Django **`301/301`** (`69.126 s`), Chrome **`12/12`** (`63.464 s`), PG extras **`19/19`** (`18.145 s`), native `pgvector 0.8.2` **`3/3`** (`1.369 s`), Mentor focused **`27/27`** (`2.805 s`), staging Chrome **`1/1`** (`5.890 s`). *(Do NOT add overlapping focused runs to full suite totals — full unique dual-backend matrix: `301+12` SQLite + `301+12+19+3` PG = `648` executions.)*
+- **Orbit 10K isolated import rehearsals (`2,725` eligible Pending Guided across `11` batches, `63` families):**
+  - SQLite restored copy: initial **`0.851 s` / `213` SQL** (`2.51 MB → 6.78 MB`), idempotent replay **`0.040 s` / `26` SQL**, peak RSS `106,627,072` bytes, `9` protected tables unchanged, personal DB byte-identical.
+  - PG 17.12 disposable: initial **`0.888 s` / `136` SQL** (`12.43 MB → 16.93 MB`), idempotent replay **`0.043 s` / `15` SQL**, peak RSS `139,100,160` bytes.
+- **56 gap replacement drafts (disposable SQLite copy):** `56` mini-lessons + `56` Guided MCQs ingested idempotently (`0` errors, copy `6,950,912` bytes, indexed count query median `0.0085 ms`).
+- **Personal `db.sqlite3` preservation:** Untouched (`2,506,752` bytes, mode `0600`, SHA-256 `1273d597e05509aa3cc77110e3e47e8044c37f79006ca51dba699fa2d20f9283`, `32` migrations, `54` tables, `24` Demo / `569` Pending / `58` pending docs / `170` chunks & embeddings / `0` Approved). Local PG 17.12 lab stopped cleanly.

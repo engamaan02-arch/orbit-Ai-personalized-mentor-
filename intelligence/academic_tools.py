@@ -9,10 +9,12 @@ from typing import Any
 
 from django.db.models import Count
 
-from study import graph, mastery, planner, revision
+from study import diagnostics, graph, mastery, planner, revision
+from study.content import APPROVED
 from study.models import (
     Concept,
     Dependency,
+    Mistake,
     Question,
     StudyPlan,
     SyllabusNode,
@@ -39,6 +41,7 @@ def search_academic_content(
 ) -> dict[str, Any]:
     """Authorized RAG chunk search (respects Reviewed/Demo gates)."""
     validate_owner(user, workspace, "search")
+    _guard_assessment(user)
     if not enabled():
         return {"status": "disabled", "workspace": workspace, "results": []}
     hits = retrieve(user, workspace, query, limit=limit, method="hybrid", **filters)
@@ -99,6 +102,7 @@ def search_formulas(
 ) -> dict[str, Any]:
     """Formula-focused retrieval over authorized workspace documents."""
     validate_owner(user, workspace, "search")
+    _guard_assessment(user)
     if not enabled():
         return {"status": "disabled", "workspace": workspace, "results": []}
     hits = _search_formulas(user, workspace, query, limit=limit, **filters)
@@ -122,10 +126,16 @@ def search_pyqs(
 ) -> dict[str, Any]:
     """Return ONLY authorized PYQ sources/questions (currently 0 — rights pending)."""
     qs = Question.objects.filter(
+        APPROVED,
         reference__category="Official paper",
         reference__verified=True,
         state="Approved",
     )
+    ver, mapping = mastery.catalog("Reviewed")
+    if not ver or not diagnostics.policy()["ready"]:
+        qs = qs.none()
+    else:
+        qs = qs.filter(syllabus=ver.pk, concept_id__in=mapping)
     if concept_id:
         qs = qs.filter(concept_id=concept_id)
     if subject:
@@ -154,13 +164,19 @@ def get_prerequisites(
     concept_id: str, *, workspace: str = "Reviewed"
 ) -> dict[str, Any]:
     """Return prerequisite edges (strictly distinguishing Reviewed vs Candidate)."""
-    ver = SyllabusVersion.objects.order_by("-year", "-created").first()
+    live_version, live_mapping = mastery.catalog("Reviewed")
+    ver = live_version or SyllabusVersion.objects.order_by("-year", "-created").first()
     if not ver:
         return {"status": "no_syllabus", "reviewed": [], "candidates": []}
     reviewed_deps = list(
         Dependency.objects.filter(
-            version=ver, target_id=concept_id, review="Reviewed"
+            version=ver,
+            target_id=concept_id,
+            review="Reviewed",
+            source_id__in=live_mapping,
         ).values("source_id", "kind", "priority", "rationale")
+        if live_version and concept_id in live_mapping
+        else []
     )
     candidate_deps = []
     if workspace != "Reviewed":
@@ -169,12 +185,12 @@ def get_prerequisites(
             .exclude(review="Reviewed")
             .values("source_id", "kind", "priority", "review", "rationale")
         )
-    # Graph reachability note via existing study.graph when reviewed
-    try:
-        g = graph.Graph(ver.pk, reviewed=True) if reviewed_deps else None
-        ancestors = sorted(g.ancestors(concept_id)) if g else []
-    except Exception:
-        ancestors = []
+    nodes = set(live_mapping)
+    ancestors = (
+        sorted(graph.Graph.reviewed(ver, nodes).prerequisites(concept_id))
+        if concept_id in nodes
+        else []
+    )
     return {
         "status": "ok",
         "syllabus_version": ver.pk,
@@ -190,6 +206,7 @@ def get_student_mastery(
 ) -> dict[str, Any]:
     """PRIVATE owner-scoped read-only delegation to study.mastery.states()."""
     validate_owner(user, workspace, "explain")
+    _guard_assessment(user)
     data = mastery.states(user, workspace, code=concept_id)
     return {
         "status": "ok",
@@ -202,12 +219,16 @@ def get_student_mastery(
 def get_student_mistakes(user, workspace: str, *, limit: int = 10) -> dict[str, Any]:
     """PRIVATE owner-scoped recent open mistakes (never reveals answer keys)."""
     validate_owner(user, workspace, "mistake")
+    _guard_assessment(user)
     rows = list(
-        user.mistake_set.filter(
-            question__state="Demo" if workspace == "Demo" else "Approved"
+        Mistake.objects.filter(
+            origin__user=user,
+            origin__workspace=workspace,
+            origin__submitted__isnull=False,
+            origin__invalid=False,
         )
-        .select_related("question", "question__concept")
-        .order_by("-created")[: max(1, min(20, limit))]
+        .select_related("origin__question__concept")
+        .order_by("-origin__submitted")[: max(1, min(20, limit))]
     )
     return {
         "status": "ok",
@@ -216,9 +237,9 @@ def get_student_mistakes(user, workspace: str, *, limit: int = 10) -> dict[str, 
         "mistakes": [
             {
                 "id": m.pk,
-                "concept": m.question.concept_id,
-                "subject": m.question.concept.subject,
-                "resolved": bool(m.resolved),
+                "concept": m.origin.question.concept_id,
+                "subject": m.origin.question.concept.subject,
+                "status": m.status,
                 "cause": getattr(m, "cause", ""),
             }
             for m in rows
@@ -250,12 +271,29 @@ def select_questions(
 def get_revision_schedule(user, workspace: str) -> dict[str, Any]:
     """PRIVATE owner-scoped delegation to existing study.revision."""
     validate_owner(user, workspace, "revision")
-    queue = revision.queue(user, workspace) if hasattr(revision, "queue") else []
+    _guard_assessment(user)
+    plan = revision.plan(user, workspace)
+    queue = [
+        {
+            k: item.get(k)
+            for k in (
+                "code",
+                "bucket",
+                "action",
+                "level",
+                "required",
+                "estimated_seconds",
+                "blocks",
+            )
+        }
+        for group in ("actionable", "upcoming", "blocked")
+        for item in plan[group]
+    ]
     return {
         "status": "ok",
         "privacy": "PRIVATE",
         "workspace": workspace,
-        "due_count": len(queue),
+        "due_count": len(plan["due"]),
         "items": queue[:10],
     }
 
@@ -264,7 +302,12 @@ def analyse_mock_test(user, workspace: str) -> dict[str, Any]:
     """PRIVATE owner-scoped summary of submitted mock/attempt history (no keys)."""
     validate_owner(user, workspace, "explain")
     _guard_assessment(user)
-    qs = user.attempt_set.filter(submitted__isnull=False)
+    qs = user.attempt_set.filter(
+        workspace=workspace,
+        submitted__isnull=False,
+        invalid=False,
+        question__purpose__in=("Mock", "Simulation", "Sectional"),
+    )
     by_purpose = dict(
         qs.values("question__purpose")
         .annotate(n=Count("id"))
@@ -282,6 +325,7 @@ def analyse_mock_test(user, workspace: str) -> dict[str, Any]:
 def propose_study_plan(user, workspace: str) -> dict[str, Any]:
     """Proposal-only read of current StudyPlan (never mutates plans directly)."""
     validate_owner(user, workspace, "planning")
+    _guard_assessment(user)
     latest = (
         StudyPlan.objects.filter(user=user, workspace=workspace)
         .order_by("-day", "-generation")

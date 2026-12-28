@@ -38,7 +38,7 @@ PREMISE_PATTERNS = (
             r"current\s+(?:decreases?|falls?|drops?)\s+(?:when|if)\s+voltage\s+(?:doubles?|increases?)",
             re.I,
         ),
-        "voltage",
+        "at constant resistance, current increases proportionally with voltage",
         "At constant resistance (Ohm's law, I = V / R), current increases proportionally when voltage increases — it does not decrease.",
     ),
     (
@@ -46,7 +46,7 @@ PREMISE_PATTERNS = (
             r"resistance\s+increases?\s+(?:when|if)\s+current\s+(?:doubles?|increases?)\s+.*ohmic",
             re.I,
         ),
-        "resistance",
+        "resistance stays constant",
         "For an ohmic conductor at constant temperature, resistance stays constant; changing voltage changes current.",
     ),
     (
@@ -54,7 +54,7 @@ PREMISE_PATTERNS = (
             r"(?:velocity|speed)\s+decreases?\s+.*constant\s+positive\s+acceleration",
             re.I,
         ),
-        "velocity",
+        "acceleration in the direction of motion",
         "With positive acceleration in the direction of motion, velocity increases rather than decreases.",
     ),
 )

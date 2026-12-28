@@ -55,7 +55,7 @@ def words(text):
 
 def terms(text):
     # Controlled scientific synonym & bilingual vocabulary for zero-cost retrieval.
-    # Preserves deterministic offline/feature-hash/1/256 identity (not a learned model).
+    # Extended aliases change the vector identity. Preserve v1/v2 for historical rows.
     aliases = {
         "voltage": "voltage",
         "volts": "voltage",
@@ -146,8 +146,8 @@ class Offline:
 
 TEXT = Model("offline", "extract", "1", ("text", "structured"))
 BACKUP = Model("offline-backup", "quote", "1", ("structured", "text"))
-VECTOR = Model("offline", "feature-hash", "1", ("embed",), 256)
-VECTOR2 = Model("offline", "feature-hash", "2", ("embed",), 128)
+VECTOR = Model("offline", "feature-hash", "1-alias2", ("embed",), 256)
+VECTOR2 = Model("offline", "feature-hash", "2-alias2", ("embed",), 128)
 GROQ = Model("Groq", "openai/gpt-oss-20b", "smoke-1", ("text", "structured"))
 GEMINI = Model("Gemini", "gemini-3.1-flash-lite", "fixture-1", ("text", "structured"))
 EXTERNAL = (GROQ, GEMINI)
@@ -225,7 +225,7 @@ def acceptance_routes(capability, preferred=None):
 
 def embedding_model():
     for model in (VECTOR, VECTOR2):
-        if model.version == settings.ORBIT_AI_EMBEDDING:
+        if model.version.split("-")[0] == settings.ORBIT_AI_EMBEDDING:
             return model
     raise Failure("unapproved")
 

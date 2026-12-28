@@ -1,7 +1,9 @@
 """Staff-only Question Intelligence workspace (/qi/)."""
 
+import json
 import uuid
 
+from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.db import DatabaseError
@@ -20,6 +22,31 @@ from .qi_strategies import MAX_BATCH_SIZE, STRATEGIES
 def _check_staff_view(user):
     if not user.is_active or not user.is_staff:
         raise PermissionDenied
+
+
+def staged_inventory_summary(user):
+    """Only local authorized staff may view aggregate private staging results."""
+    if settings.ORBIT_ENV != "local" or not user.has_perm("study.view_question"):
+        return None
+    path = settings.BASE_DIR / ".audit/phase5e1/reports/summary.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        fields = {
+            "total": data["records"],
+            "structural": data["structural_valid"],
+            "eligible": data["importable"],
+            "quarantined": data["status"].get("Quarantined", 0),
+            "correction": data["status"].get("Requires correction", 0),
+            "rejected": data["status"].get("Rejected", 0),
+            "families": data["source_families"],
+            "mapping_high": data["mapping"].get("High-confidence candidate", 0),
+            "numerical_verified": data["numerical"].get("independently_verified", 0),
+        }
+        return (
+            fields if all(type(v) is int and v >= 0 for v in fields.values()) else None
+        )
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
 
 
 @never_cache
@@ -119,6 +146,7 @@ def qi_dashboard(request):
             "candidates": candidates,
             "requests_list": requests_list,
             "coverage": coverage,
+            "staged_inventory": staged_inventory_summary(request.user),
             "request_token": uuid.uuid4().hex,
         },
     )

@@ -24,6 +24,23 @@
   <div><b>{{ coverage.imported }}</b><small>Imported pending</small></div>
 </section>
 
+{% if staged_inventory %}
+<section aria-label="Private staged question inventory">
+  <h2>Orbit 10K staging</h2>
+  <p class="qi-muted">Offline screening only. No persistent import or academic approval.</p>
+  <dl>
+    <dt>Draft candidates</dt><dd>{{ staged_inventory.total }}</dd>
+    <dt>Structurally valid</dt><dd>{{ staged_inventory.structural }}</dd>
+    <dt>Eligible with warnings</dt><dd>{{ staged_inventory.eligible }}</dd>
+    <dt>Quarantined</dt><dd>{{ staged_inventory.quarantined }}</dd>
+    <dt>Requires correction / rejected</dt><dd>{{ staged_inventory.correction }} / {{ staged_inventory.rejected }}</dd>
+    <dt>Source families</dt><dd>{{ staged_inventory.families }}</dd>
+    <dt>High-confidence mapping candidates</dt><dd>{{ staged_inventory.mapping_high }}</dd>
+    <dt>Independently checked numerical answers</dt><dd>{{ staged_inventory.numerical_verified }}</dd>
+  </dl>
+</section>
+{% endif %}
+
 <section>
   <h2>Generate candidate drafts</h2>
   <p class="qi-muted">Generated items stay unapproved candidates. Automated screening never approves academic content or bypasses human review.</p>

@@ -336,6 +336,7 @@ class GeminiProtocol(DiagnosticFixture, TestCase):
             with (
                 patch("intelligence.gemini.LIVE_AUTHORIZED", True),
                 patch("intelligence.gemini.read_key", return_value=canary),
+                patch.dict("os.environ", {"ORBIT_AI_STOP": "0"}),
             ):
                 response = conn.return_value.getresponse.return_value
                 response.status = 429
@@ -388,6 +389,7 @@ class GeminiProtocol(DiagnosticFixture, TestCase):
         with (
             patch("intelligence.gemini.LIVE_AUTHORIZED", True),
             patch("intelligence.gemini.http.client.HTTPSConnection") as conn,
+            patch.dict("os.environ", {"ORBIT_AI_STOP": "0"}),
         ):
             with self.assertRaisesRegex(Failure, "denied"):
                 _post(raw.replace(inline["data"].encode(), b"AAAA"), 1)

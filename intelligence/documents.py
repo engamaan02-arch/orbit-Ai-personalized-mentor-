@@ -190,11 +190,25 @@ def scope_docs(workspace, **filters):
         if d.expires and d.expires <= timezone.now():
             continue
         try:
-            if d.provenance == provenance(d.source, d.concept, d.resource, catalog):
+            if provenance_matches(
+                d.provenance, provenance(d.source, d.concept, d.resource, catalog)
+            ):
                 output.append(d)
         except Failure:
             continue
     return output
+
+
+def provenance_matches(stored, expected):
+    """Accept only full canonical snapshots, including the older exact format."""
+    if stored == expected:
+        return True
+    old = {
+        k: v
+        for k, v in expected.items()
+        if k not in ("syllabus_version", "concept_origin_version", "reused_from_demo")
+    }
+    return not expected["reused_from_demo"] and stored == old
 
 
 def ingest(
@@ -304,8 +318,9 @@ def review(actor, document, state, reason):
         or len(reason) > 400
     ):
         raise Failure("review")
-    if state == "approved" and doc.provenance != provenance(
-        doc.source, doc.concept, doc.resource, mastery.catalog("Reviewed")
+    if state == "approved" and not provenance_matches(
+        doc.provenance,
+        provenance(doc.source, doc.concept, doc.resource, mastery.catalog("Reviewed")),
     ):
         raise Failure("changed")
     doc.state = state

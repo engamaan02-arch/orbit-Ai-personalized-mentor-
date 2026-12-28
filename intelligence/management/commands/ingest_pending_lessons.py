@@ -10,10 +10,12 @@ import pathlib
 
 from django.contrib.auth.models import User
 from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
 
 from intelligence.academic_schema import verify_pack
-from intelligence.documents import digest, split
+from intelligence.documents import digest, ingest, provenance, split
 from intelligence.models import Chunk, Document
+from study.mastery import catalog
 from study.models import AcademicSource, Concept
 
 BLOCKED_PREFIXES = ("openstax", "ncert", "nta-", "nmc-", "orbit-demo")
@@ -30,8 +32,14 @@ class Command(BaseCommand):
             help="Existing staff username with add_document perm.",
         )
         parser.add_argument("--dry-run", action="store_true")
+        parser.add_argument(
+            "--prepare-review",
+            action="store_true",
+            help="Reissue a staged lesson through canonical ingest after genuine source and syllabus review.",
+        )
 
-    def handle(self, pack_file, uploader, dry_run, **kwargs):
+    @transaction.atomic
+    def handle(self, pack_file, uploader, dry_run, prepare_review=False, **kwargs):
         user = User.objects.filter(
             username=uploader, is_active=True, is_staff=True
         ).first()
@@ -57,6 +65,7 @@ class Command(BaseCommand):
                 not src
                 or src.category not in ("Original", "AI candidate")
                 or not src.can_store
+                or not src.can_import
             ):
                 raise CommandError(
                     f"Source '{scode}' missing or not permitted for local storage."
@@ -64,9 +73,29 @@ class Command(BaseCommand):
             concept = Concept.objects.filter(pk=rec["concept_id"]).first()
             if not concept:
                 raise CommandError(f"Concept '{rec['concept_id']}' not found.")
+            if (
+                rec["subject"] != concept.subject
+                or rec["review_state"] != "pending_review"
+            ):
+                raise CommandError("Pending lesson subject or review state mismatch")
 
             data = rec["body_markdown"].encode("utf-8")
             sha = digest(data)
+            if prepare_review:
+                provenance(src, concept, None, catalog("Reviewed"))
+                if not dry_run:
+                    ingest(
+                        user,
+                        src,
+                        concept,
+                        code=rec["code"],
+                        title=rec["title"],
+                        filename="lesson.md",
+                        data=data,
+                        topic=rec.get("topic") or concept.chapter,
+                    )
+                ingested += 1
+                continue
             existing = Document.objects.filter(
                 source=src, code=rec["code"], digest=sha, current=True
             ).first()
