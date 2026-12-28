@@ -555,3 +555,12 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
 - **Controlled personal `db.sqlite3` import & preservation:** `backups/pre-5e3-20261228-232100-IST/db.sqlite3` (`54/54` parity) → 2-pass rehearsal (`0.321 s` / `0.080 s`) → live import (`0.296 s`) + repeat pass (`0.079 s`, `0/0/0/0` added); `48/54` tables exact SHA-256 unchanged, `6/54` append-only `0` PK mismatches; `integrity=ok`, `0` FK errors, mode `0600`, `11,186,176` B.
 - **Staff retrieval benchmark (`1,416` chunks, `offline/feature-hash/1-alias2/256`):** Top-1 `14/20 (70.0%)`, Top-5 `19/20 (95.0%)`, off-topic `<0.30` `1/2`, avg `24.27 ms` (flags need for hybrid rerank / local dense embeddings at scale).
 - **SVG XML validation:** `10/10` original programmatic SVGs passed strict `ElementTree.fromstring()` parsing.
+
+## Phase 5E.4 Acceptance Checks (29 December 2026)
+
+- **Ruff (`check` + `format --check`):** `6/6` touched/added Python files clean. `manage.py check` & `makemigrations --check --dry-run` clean.
+- **Disposable SQLite regression:** **`124/124`** passed (`7.386 s`, incl. `intelligence.test_phase5e4`).
+- **Disposable PostgreSQL 17.12 regression:** **`125/125`** passed (see final run below, incl. `intelligence.orbit10k_checks`; PG stopped cleanly).
+- **105-query Hybrid RAG benchmark (`268` docs / `1,416` chunks, INR 0):** Weighted `hybrid` **`97.8%` Top-1** (`97.8%` held-out), `98.9%` Top-5, `0.983` MRR, `0` permission leaks, `5/5` injection blocked, `9/10` off-topic rejected (post-gate spot check), `1.73 MB` peak Python.
+- **Local server route/RBAC acceptance (fresh daemon `task-1142`):** `/historical/` `302` unauth / `403` student / `200` staff; `/qi/` `403` student / `200` staff (`3,025` eligible visible); `/map/`, `/learning/`, `/coaching/`, `/mentor/`, `/ai/` `200` student.
+- **Personal `db.sqlite3` preservation:** Untouched (`11,186,176` B, `0600`, exact SHA-256 `805a0b8ef4a1ea4059f27a18e929623f1069378e1734eb591425a6ebeec20a1f`).

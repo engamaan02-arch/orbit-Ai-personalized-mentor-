@@ -186,7 +186,7 @@ def scope_docs(workspace, **filters):
             ),
         )
     output = []
-    for d in rows.order_by("-pk")[:100]:
+    for d in rows.order_by("-pk")[:1000]:
         if d.expires and d.expires <= timezone.now():
             continue
         try:

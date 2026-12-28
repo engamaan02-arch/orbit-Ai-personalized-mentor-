@@ -24,7 +24,7 @@ from study.models import (
 from .exam_analytics import analyse_exam_patterns as _analyse_patterns
 from .gateway import validate_owner
 from .providers import Failure, enabled
-from .retrieval import retrieve
+from .retrieval import retrieve_detailed
 from .retrieval import search_formulas as _search_formulas
 
 
@@ -44,20 +44,29 @@ def search_academic_content(
     _guard_assessment(user)
     if not enabled():
         return {"status": "disabled", "workspace": workspace, "results": []}
-    hits = retrieve(user, workspace, query, limit=limit, method="hybrid", **filters)
+    hits = retrieve_detailed(
+        user, workspace, query, limit=limit, method="hybrid", **filters
+    )
     return {
         "status": "ok" if hits else "insufficient",
         "workspace": workspace,
         "results": [
             {
-                "document": h.document.code,
-                "title": h.document.title,
-                "concept": h.document.concept_id,
-                "headings": h.headings,
-                "excerpt": h.text,
-                "digest": h.digest,
+                "document": item["document_code"],
+                "version": item["document_version"],
+                "source": item["source_code"],
+                "review_status": item["review_status"],
+                "title": item["chunk"].document.title,
+                "concept": item["concept_id"],
+                "headings": item["chunk"].headings,
+                "excerpt": item["chunk"].text,
+                "digest": item["chunk"].digest,
+                "score": item["score"],
+                "rank": item["rank"],
+                "intent": item["intent"],
+                "model_identity": item["model_identity"],
             }
-            for h in hits
+            for item in hits
         ],
     }
 

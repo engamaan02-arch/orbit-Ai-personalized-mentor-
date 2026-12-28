@@ -237,3 +237,16 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Personal DB Pending totals|`3,746` Qs / `759` families|`24` Demo, `3,722` Pending, `0` Approved; `1,416` chunks, `1,586` embeddings (`₹0`)|
 |Retrieval scale eval (`1,416` chunks)|`70.0%` Top-1 / `95.0%` Top-5|Pure feature-hash flags need for hybrid/dense upgrade at scale|
 |Dual-backend regression|`Passed`|SQLite `117/117` + PG 17.12 `118/118`; Ruff `3/3`; PG stopped|
+
+## Phase 5E.4 · Hybrid RAG, Query Understanding & Review Readiness
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Silent truncation bug fixes|`Fixed`|`retrieval.py[:512 → 4096]`, `documents.py::scope_docs[:100 → 1000]`|
+|Offline query understanding (`query_understanding.py`)|`Tested`|EN/Hindi/Hinglish aliases, protected symbols, intent routing, distance-1 typo expansion|
+|Hybrid BM25+vector+formula RAG (`1,416` chunks)|`Accepted offline`|**`97.8%` Top-1**, `98.9%` Top-5, `0.983` MRR, `9/10` off-topic rej, `0` leaks, `1.73 MB` peak|
+|`multilingual-e5-small` evaluation|`Deferred`|MIT (~118M); unnecessary while zero-dep hybrid hits `97.8%` Top-1|
+|Fresh local server & RBAC|`Verified`|`/historical/` fixed (`403` student / `200` staff); `/qi/` shows `3,025` eligible|
+|P0 reviewer packets (`ohm`/`mole`/`cell`)|`Prepared`|`.audit/phase5e4/reviewer_packets/` (`0600`, **`0` approved**)|
+|Phase 5F integration contract|`Documented`|[PHASE_5F_INTEGRATION_CONTRACT.md](PHASE_5F_INTEGRATION_CONTRACT.md) (unstarted)|
+|Dual-backend regression|`Passed`|SQLite `124/124` + PG 17.12 `125/125`; personal DB & Supabase untouched; `₹0`|
