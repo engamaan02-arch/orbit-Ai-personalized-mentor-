@@ -225,3 +225,15 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Staff `/qi/` summary|`Updated`|Reads `phase5e2/reports/summary.json` first (fallback `phase5e1`)|
 |Dual-backend focused regression|`Passed`|SQLite `117/117` + PostgreSQL 17.12 `118/118`; Ruff `3/3`; PG stopped|
 |Supabase / External AI / Approvals|`Unchanged / Closed`|Supabase untouched, `ORBIT_AI_MODE=off` (`₹0`), `0` Approved, no commits, no Phase 5F|
+
+## Phase 5E.3 · Comprehensive Academic Expansion & Review Readiness
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Complete Pending syllabus draft docs|`265 / 265`|`+154` EN+Hinglish docs ingested (`268` total Pending, `0` partial/stub-only, **`0` Approved**)|
+|Orbit 10K `orbit10k-map-3` recovery|`3,025` eligible|`+50` P (`1,503` P + `1,522` C + `0` B); `6,975` quarantined; `7` KG gap candidates|
+|Biology claim-level audit (`25` families)|`250` claims audited|`0` verified citations, `0` recovered, `5,000` quarantined (zero circular AI evidence)|
+|Formulas / Misconceptions / Edges / SVGs|`141` / `119` / `32` / `10`|Strict v1.0 sealed JSON packs + accessible XML-valid SVGs (`0700`/`0600`, `pending_review`)|
+|Personal DB Pending totals|`3,746` Qs / `759` families|`24` Demo, `3,722` Pending, `0` Approved; `1,416` chunks, `1,586` embeddings (`₹0`)|
+|Retrieval scale eval (`1,416` chunks)|`70.0%` Top-1 / `95.0%` Top-5|Pure feature-hash flags need for hybrid/dense upgrade at scale|
+|Dual-backend regression|`Passed`|SQLite `117/117` + PG 17.12 `118/118`; Ruff `3/3`; PG stopped|

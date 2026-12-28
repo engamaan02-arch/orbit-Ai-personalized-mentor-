@@ -28,7 +28,9 @@ def staged_inventory_summary(user):
     """Only local authorized staff may view aggregate private staging results."""
     if settings.ORBIT_ENV != "local" or not user.has_perm("study.view_question"):
         return None
-    path = settings.BASE_DIR / ".audit/phase5e2/reports/summary.json"
+    path = settings.BASE_DIR / ".audit/phase5e3/reports/cumulative_summary.json"
+    if not path.is_file():
+        path = settings.BASE_DIR / ".audit/phase5e2/reports/summary.json"
     if not path.is_file():
         path = settings.BASE_DIR / ".audit/phase5e1/reports/summary.json"
     try:

@@ -23,7 +23,7 @@ from .numerical_10k import verify as verify_numerical
 from .orbit10k_aliases import ALIASES
 from .qi_screening import screen_candidate
 
-VERSION = "orbit10k-map-2"
+VERSION = "orbit10k-map-3"
 SOURCE = "orbit-10k-drafts"
 BATCH_SIZE = 250
 # Explicit candidate mappings for narrowly matching numerical objectives.
@@ -45,6 +45,7 @@ NUMERIC_MAP = {
     26: "p14-5",
     27: "p16-3",
     28: "p16-7",
+    29: "p17-2",
     31: "c1-2",
     33: "c1-4",
     36: "c4-4",

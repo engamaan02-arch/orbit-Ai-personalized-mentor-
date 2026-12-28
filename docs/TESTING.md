@@ -546,3 +546,12 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
 - **Disposable PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`118/118`** passed (`5.618 s`) — same suite plus `intelligence.orbit10k_checks`. *(Do not add to historical `648` full dual-backend total — focused overlapping suites.)*
 - **Personal `db.sqlite3` controlled import & preservation:** `backups/pre-5e2-20261228-230649-IST/db.sqlite3` (`54/54` row-by-row parity pre-import); disposable copy 2-pass idempotent rehearsal; live import + repeat pass (`0` duplicates); `47/54` tables exact SHA-256 unchanged, `7/54` append-only tables `0` PK mismatches; `PRAGMA integrity_check = ok`, `0` FK errors, mode `0600`, final size `8,216,576` B, SHA-256 `8574a93dbb18ed1c313581282e63abf7ed5d522e2c387b873d8d292cbd421e5e`.
 - **Loopback HTTP smoke (`127.0.0.1:8000`, `ORBIT_AI_MODE=off`):** `/`, `/qi/`, `/mentor/` returned `302` login redirects. Local PG 17.12 verified stopped (`no server running`).
+
+## Phase 5E.3 Acceptance Checks (28 December 2026)
+
+- **Ruff (`check` + `format --check`):** `3/3` touched Python files clean. `manage.py check` (`0` issues), `makemigrations --check --dry-run` (`No changes detected`).
+- **Disposable SQLite regression:** **`117/117`** passed (`4.023 s`).
+- **Disposable PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`118/118`** passed (`7.087 s`, incl. `intelligence.orbit10k_checks`).
+- **Controlled personal `db.sqlite3` import & preservation:** `backups/pre-5e3-20261228-232100-IST/db.sqlite3` (`54/54` parity) → 2-pass rehearsal (`0.321 s` / `0.080 s`) → live import (`0.296 s`) + repeat pass (`0.079 s`, `0/0/0/0` added); `48/54` tables exact SHA-256 unchanged, `6/54` append-only `0` PK mismatches; `integrity=ok`, `0` FK errors, mode `0600`, `11,186,176` B.
+- **Staff retrieval benchmark (`1,416` chunks, `offline/feature-hash/1-alias2/256`):** Top-1 `14/20 (70.0%)`, Top-5 `19/20 (95.0%)`, off-topic `<0.30` `1/2`, avg `24.27 ms` (flags need for hybrid rerank / local dense embeddings at scale).
+- **SVG XML validation:** `10/10` original programmatic SVGs passed strict `ElementTree.fromstring()` parsing.
