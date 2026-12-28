@@ -25,7 +25,7 @@ from study.models import (
     StudyPlan,
 )
 
-from . import academic_tools, mentor_memory
+from . import academic_tools, mentor_memory, question_predictor
 from .gateway import validate_owner
 from .providers import DataClass, Failure, enabled
 
@@ -310,6 +310,13 @@ def _t_recommend_practice(user, workspace: str, **kwargs) -> dict[str, Any]:
     )
 
 
+def _t_predict_next_question_type(user, workspace: str, **kwargs) -> dict[str, Any]:
+    cid = str(kwargs.get("concept_id", "")).strip()[:40] or None
+    return question_predictor.recommend_next_question_type(
+        user, workspace, concept_id=cid
+    )
+
+
 def _t_propose_study_plan(user, workspace: str, **kwargs) -> dict[str, Any]:
     return academic_tools.propose_study_plan(user, workspace)
 
@@ -497,6 +504,16 @@ TOOL_REGISTRY: dict[str, ToolSpec] = {
             frozenset({"concept_id"}),
             3,
             _t_recommend_practice,
+        ),
+        ToolSpec(
+            "predict_next_question_type",
+            "recommendation",
+            DataClass.PRIVATE,
+            "Response-driven next question-type recommendation (zero fake PYQ weightage)",
+            False,
+            frozenset({"concept_id"}),
+            1,
+            _t_predict_next_question_type,
         ),
         ToolSpec(
             "propose_study_plan",

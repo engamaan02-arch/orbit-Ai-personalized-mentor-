@@ -1,16 +1,52 @@
 {% extends "base.html" %}{% block body %}
-<a href="/coaching/">← Coaching</a><h1>{{ title }}</h1>
+<p style="margin-bottom:10px;"><a href="/coaching/">← Back to Coaching</a></p>
+<div class="page-head">
+  <div>
+    <small>Coaching schedule</small>
+    <h1>{{ title }}</h1>
+  </div>
+</div>
+
 {% if token %}
-<section><h2>Review schedule changes</h2>
-{% for row in changes %}<p><strong>{{ row.status }} · {{ row.after.title }}</strong> · {{ row.after.external }} · {{ row.after.kind }} · {{ row.after.subject }}</p>
-{% if row.before %}<p>Previous · {{ row.before.title }} · {{ row.before.start }} to {{ row.before.end }} · {{ row.before.minutes }} min</p>{% endif %}
-<p>{{ row.after.start }} to {{ row.after.end }} · {{ row.after.minutes }} min · {{ row.after.chapter }} {% if row.after.cancelled %} · Cancelled{% endif %}</p>
-{% if row.conflicts %}<p role="alert">Overlaps · {{ row.conflicts|join:", " }}</p>{% endif %}{% endfor %}
-<details><summary>Original submission</summary><p>{{ raw }}</p></details>
-<form method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="raw" value="{{ raw }}"><button>Confirm schedule</button></form></section>
+<section>
+  <h2 style="margin-top:0;">Review schedule changes</h2>
+  {% for row in changes %}
+    <div class="row">
+      <div>
+        <strong>{{ row.status }} · {{ row.after.title }}</strong>
+        <p class="meta-line">{{ row.after.external }} · {{ row.after.kind }} · {{ row.after.subject }}</p>
+        {% if row.before %}<p class="meta-line">Previous: {{ row.before.title }} · {{ row.before.start }} to {{ row.before.end }} · {{ row.before.minutes }} min</p>{% endif %}
+        <p class="meta-line">{{ row.after.start }} to {{ row.after.end }} · {{ row.after.minutes }} min · {{ row.after.chapter }}{% if row.after.cancelled %} · Cancelled{% endif %}</p>
+        {% if row.conflicts %}<p class="alert alert-warn" role="alert" style="margin-top:6px;">Overlaps · {{ row.conflicts|join:", " }}</p>{% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  <hr>
+  <details><summary>Original submission</summary><p class="meta-line">{{ raw }}</p></details>
+  <form method="post" style="margin-top:12px;">
+    {% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="raw" value="{{ raw }}">
+    <button type="submit">Confirm schedule</button>
+  </form>
+</section>
 {% else %}
-{% if not save and not item %}<section><h2>Import schedule</h2><p>Paste permitted schedule metadata only. No passwords, access tokens or question text.</p>
-<form method="post">{% csrf_token %}<label>JSON schedule<textarea name="raw" rows="5" maxlength="100000" required></textarea></label><button>Preview import</button></form><p>Example in examples/coaching.json</p></section>{% endif %}
-<section><h2>{% if save %}Enrollment{% else %}Manual activity · India time{% endif %}</h2>
-<form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">{{ form.as_p }}<button>{% if save %}Save course{% else %}Preview activity{% endif %}</button></form></section>{% endif %}
+  {% if not save and not item %}
+  <section>
+    <h2 style="margin-top:0;">Import schedule (JSON)</h2>
+    <p class="meta-line" style="margin-bottom:10px;">Paste permitted schedule metadata only — no passwords, access tokens, or question text. Example: <code>examples/coaching.json</code>.</p>
+    <form method="post">
+      {% csrf_token %}
+      <label>JSON schedule<textarea name="raw" rows="5" maxlength="100000" required></textarea></label>
+      <div class="action-row"><button type="submit">Preview import →</button></div>
+    </form>
+  </section>
+  {% endif %}
+  <section>
+    <h2 style="margin-top:0;">{% if save %}Enrollment{% else %}Manual activity · India time{% endif %}</h2>
+    <form method="post">
+      {% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">
+      {{ form.as_p }}
+      <div class="action-row"><button type="submit">{% if save %}Save course{% else %}Preview activity →{% endif %}</button></div>
+    </form>
+  </section>
+{% endif %}
 {% endblock %}

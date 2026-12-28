@@ -24,3 +24,8 @@
 
 - No Orbit 10K or Phase 5E.1/5E.2 original draft is labeled as a PYQ.
 - `exam_analytics.py` enforces `data_origin='synthetic'` separation and never generates fake historical frequency charts.
+
+## Importer Extension (29 December 2026)
+
+- `intelligence/pyq_bulk_importer.py` + `manage.py import_authorized_pyqs` now accept **2005–2026** (pre-2016 AIPMT up to `240` questions/paper; NEET UG `2013–2026` up to `200` questions/paper), preserving `exam_family`, `official_key`/`revised_key`, `dropped`, `multi_answer_keys`, SHA-256 deduplication, and strict fail-closed `rights_verified=True` + verified `AcademicSource` gating.
+- [NTA_PERMISSION_REQUEST_DRAFT.md](NTA_PERMISSION_REQUEST_DRAFT.md) remains **DRAFT — NOT SENT**. Actual papers acquired: **`0`**.

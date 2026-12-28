@@ -1,28 +1,97 @@
 {% extends "base.html" %}{% block body %}
-<small>{{ mode }} · {{ data.policy }} · {% if mode == "Demo" %}Unverified examples{% else %}Reviewed mappings required{% endif %}</small>
-<h1 id="profile">{% if detail %}{{ detail.name }}{% else %}Learning profile{% endif %}</h1>
-<p><a href="/">Today</a> · <a href="/map/">Knowledge map</a>{% if detail %} · <a href="/learning/">All revisions</a>{% endif %}</p>
-<p>Performance reflects independent answers. Priority estimates review urgency. A due date alone cannot show that you forgot something.</p>
-{% if not detail %}<div class="stats"><a href="{% if data.actionable %}#ready{% else %}#profile{% endif %}"><b>{{ data.actionable|length }}</b> Available now</a><a href="{% if data.upcoming %}#later{% else %}#profile{% endif %}"><b>{{ data.upcoming|length }}</b> Upcoming</a><a href="{% if data.blocked %}#blocked{% else %}#profile{% endif %}"><b>{{ data.blocked|length }}</b> Blocked</a></div>
-<p>{{ data.due|length }} reviews due including blocked work · {{ data.reopened|length }} reopened weaknesses</p>{% endif %}
-{% if data.active %}<p><a href="/quiz/{{ data.active }}/">Resume current check →</a></p>{% endif %}
-{% if not data.states %}<p>No eligible concepts in this workspace.</p>{% endif %}
+<div class="page-head">
+  <div>
+    <small>{{ mode }} workspace · {{ data.policy }} · {% if mode == "Demo" %}Unverified examples{% else %}Reviewed mappings required{% endif %}</small>
+    <h1 id="profile">{% if detail %}{{ detail.name }}{% else %}Retention Schedule{% endif %}</h1>
+    <p>Performance reflects independent answers. Priority estimates review urgency — a due date alone never assumes you forgot a topic.</p>
+  </div>
+  {% if detail %}
+  <a class="button btn-secondary btn-sm" href="/learning/">← All concepts</a>
+  {% endif %}
+</div>
+
+{% if not detail %}
+<nav class="tabs" aria-label="Revision views">
+  <a href="/review/">Mistake Notebook</a>
+  <a href="/learning/" class="is-active" aria-current="page">Retention Schedule</a>
+</nav>
+
+<div class="stats">
+  <a href="{% if data.actionable %}#ready{% else %}#profile{% endif %}"><b>{{ data.actionable|length }}</b> Ready now</a>
+  <a href="{% if data.upcoming %}#later{% else %}#profile{% endif %}"><b>{{ data.upcoming|length }}</b> Upcoming</a>
+  <a href="{% if data.blocked %}#blocked{% else %}#profile{% endif %}"><b>{{ data.blocked|length }}</b> Blocked</a>
+  <a href="#ready"><b>{{ data.reopened|length }}</b> Reopened</a>
+</div>
+{% endif %}
+
+{% if data.active %}
+  <p class="notice"><a href="/quiz/{{ data.active }}/">Resume your current check →</a></p>
+{% endif %}
+
+{% if not data.states %}
+  <section class="empty-state"><h3>No eligible concepts yet</h3><p>Switch workspaces or explore the Learn map to get started.</p></section>
+{% endif %}
+
 {% if data.actionable %}<h2 id="ready">Ready to start</h2>{% for s in data.actionable %}{% include "learning_card.html" %}{% endfor %}{% endif %}
 {% if data.upcoming %}<h2 id="later">Upcoming reviews</h2>{% for s in data.upcoming %}{% include "learning_card.html" %}{% endfor %}{% endif %}
-{% if data.blocked %}<h2 id="blocked">Blocked</h2>{% for s in blocked %}{% include "learning_card.html" %}{% endfor %}
-{% if blocked.has_previous %}<a href="?page={{ blocked.previous_page_number }}#blocked">Previous</a>{% endif %}
-{% if blocked.has_next %}<a href="?page={{ blocked.next_page_number }}#blocked">More blocked concepts →</a>{% endif %}{% endif %}
+{% if data.blocked %}
+  <h2 id="blocked">Blocked</h2>
+  {% for s in blocked %}{% include "learning_card.html" %}{% endfor %}
+  <div class="pager">
+    {% if blocked.has_previous %}<a href="?page={{ blocked.previous_page_number }}#blocked">← Previous</a>{% else %}<span></span>{% endif %}
+    {% if blocked.has_next %}<a href="?page={{ blocked.next_page_number }}#blocked">More blocked concepts →</a>{% endif %}
+  </div>
+{% endif %}
+
 {% if detail %}
-<h2>Revision history</h2>
-{% for r in detail.reviews %}<p>{{ r.at }} · <a href="/quiz/{{ r.attempt }}/">Check #{{ r.attempt }}</a> · {{ r.correct|yesno:"Passed,Missed" }} · Next interval {{ r.days }} days</p>{% empty %}<p>No eligible delayed checks.</p>{% endfor %}
-<h2>Current evidence</h2>
-<p>Last independent success · {{ detail.last_success|default:"None" }}<br>Last independent miss · {{ detail.last_failure|default:"None" }}<br>Correction confirmed · {{ detail.last_correction|default:"None" }}<br>Last retest · {{ detail.last_retest|default:"None" }}</p>
-<p>{{ detail.independent }} independent families · {{ detail.correct }} correct · {{ detail.corrective }}</p>
-{% for e in detail.events reversed %}<section><a href="/quiz/{{ e.attempt }}/">{{ e.origin }} · {{ e.at }}</a>
-<p>{{ e.correct|yesno:"Correct,Incorrect,Skipped" }} · {% if e.independent %}Independent{% else %}Excluded from independent evidence{% endif %} · {{ e.confidence|default:"Confidence unreported" }}</p>
-<small>Family {{ e.family }} · Question #{{ e.question }} v{{ e.version }} · {{ e.mapping }} · {{ e.difficulty }} · {{ e.skill }}</small></section>{% empty %}<p>No eligible evidence yet.</p>{% endfor %}
-<h2>Recorded changes</h2><p>Historical decisions can be superseded by corrections, eligibility or policy changes. Current evidence appears above.</p>
-{% for h in history %}<details><summary>{{ h.recorded }} · {{ h.before.state }} → {{ h.after.state }}</summary>
-<p>{{ h.policy }} · {{ h.event }} · Check #{{ h.attempt_id }} · {{ h.after.retention }}</p>
-<p>{{ h.after.reasons|join:" " }} Supporting checks {{ h.after.supporting|join:", "|default:"none" }}</p></details>{% empty %}No recorded transitions yet.{% endfor %}
-{% endif %}{% endblock %}
+  <h2>Revision history</h2>
+  <section>
+    {% for r in detail.reviews %}
+      <div class="row">
+        <div><a href="/quiz/{{ r.attempt }}/">Check #{{ r.attempt }}</a><p class="meta-line">{{ r.at }} · Next interval {{ r.days }} days</p></div>
+        <span class="pill {% if r.correct %}pill-accent{% else %}pill-warn{% endif %}">{{ r.correct|yesno:"Passed,Missed" }}</span>
+      </div>
+    {% empty %}
+      <p class="meta-line">No eligible delayed checks yet.</p>
+    {% endfor %}
+  </section>
+
+  <h2>Current evidence</h2>
+  <section>
+    <div class="grid-2" style="margin-bottom:12px;">
+      <div><small>Last independent success</small><p>{{ detail.last_success|default:"None" }}</p></div>
+      <div><small>Last independent miss</small><p>{{ detail.last_failure|default:"None" }}</p></div>
+      <div><small>Correction confirmed</small><p>{{ detail.last_correction|default:"None" }}</p></div>
+      <div><small>Last retest</small><p>{{ detail.last_retest|default:"None" }}</p></div>
+    </div>
+    <p class="meta-line">{{ detail.independent }} independent families · {{ detail.correct }} correct · {{ detail.corrective }}</p>
+  </section>
+
+  {% for e in detail.events reversed %}
+    <section>
+      <div class="dash-bar" style="margin-bottom:4px;">
+        <a href="/quiz/{{ e.attempt }}/">{{ e.origin }} · {{ e.at }}</a>
+        <span class="pill">{{ e.correct|yesno:"Correct,Incorrect,Skipped" }}</span>
+      </div>
+      <p class="meta-line">{% if e.independent %}Independent{% else %}Excluded from independent evidence{% endif %} · {{ e.confidence|default:"Confidence unreported" }}</p>
+      <p class="meta-line">Family {{ e.family }} · Q#{{ e.question }} v{{ e.version }} · {{ e.mapping }} · {{ e.difficulty }} · {{ e.skill }}</p>
+    </section>
+  {% empty %}
+    <section><p class="meta-line">No eligible evidence yet.</p></section>
+  {% endfor %}
+
+  <h2>Recorded state changes</h2>
+  <p class="meta-line" style="margin-bottom:10px;">Historical transitions can be superseded by corrections, eligibility, or policy updates.</p>
+  {% for h in history %}
+    <section style="padding:14px 18px;margin-bottom:10px;">
+      <details>
+        <summary>{{ h.recorded }} · {{ h.before.state }} → {{ h.after.state }}</summary>
+        <p class="meta-line" style="margin-top:6px;">{{ h.policy }} · {{ h.event }} · Check #{{ h.attempt_id }} · {{ h.after.retention }}</p>
+        <p class="meta-line">{{ h.after.reasons|join:" " }} Supporting: {{ h.after.supporting|join:", "|default:"none" }}</p>
+      </details>
+    </section>
+  {% empty %}
+    <section><p class="meta-line">No recorded transitions yet.</p></section>
+  {% endfor %}
+{% endif %}
+{% endblock %}

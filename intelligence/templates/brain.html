@@ -1,18 +1,20 @@
 {% extends "base.html" %}{% block body %}
-<div class="dash-bar">
+<div class="page-head">
   <div>
-    <small>{{ workspace }} workspace · {% if ai_active %}Offline fixture{% else %}Offline mode · INR 0{% endif %}</small>
-    <h1 style="margin-bottom:6px;">Ask Orbit <small>Personalized AI Teacher</small></h1>
+    <small>{{ workspace }} workspace · Personalized AI Teacher · {% if ai_active %}Offline fixture{% else %}Offline mode · INR 0{% endif %}</small>
+    <h1>AI Tutor</h1>
+    <p>Ask concept doubts, numerical setups, mistake explanations, or quick study plans grounded in your Orbit learning state.</p>
   </div>
-  <div class="chip-row">
-    <a class="chip-btn" href="/mentor/">Mentor Sessions</a>
-    <a class="chip-btn" href="/map/">Knowledge Map</a>
-    <a class="chip-btn" href="/planner/">Planner</a>
-  </div>
+  <span class="pill {% if ai_active %}pill-accent{% endif %}">{% if ai_active %}Local engine active{% else %}Offline · ₹0 external spend{% endif %}</span>
 </div>
 
+<nav class="tabs" aria-label="AI Tutor views">
+  <a href="/brain/" class="is-active" aria-current="page">Ask Orbit</a>
+  <a href="/mentor/">Sessions &amp; Memory</a>
+</nav>
+
 {% if not ai_active %}
-<p class="notice" role="note">Offline deterministic mode is active (<code>ORBIT_AI_MODE=off</code>). Explanations, mistake reviews, and study plan proposals use authorized local Orbit engines only. No external AI API calls are made.</p>
+<p class="notice" role="note">Offline deterministic mode is active. Explanations, mistake reviews, and study plan proposals use authorized local Orbit engines only — no external AI API requests are made.</p>
 {% endif %}
 
 <section>
@@ -50,16 +52,18 @@
       </label>
     </div>
 
-    <label for="brain-query">Ask a concept, formula, mistake, revision, PYQ, or study-planning question
-      <input id="brain-query" name="query" type="text" maxlength="500" value="{{ query }}" placeholder="e.g., What should I study today? / I have 2 hours today / current aur voltage ka relation">
+    <label for="brain-query">Your question
+      <textarea id="brain-query" name="query" rows="3" maxlength="500" placeholder="Ask about a concept, formula, mistake, revision plan, or PYQ topic — e.g. 'I have 2 hours today' or 'current aur voltage ka relation'">{{ query }}</textarea>
     </label>
 
-    <div class="chip-row">
-      <button type="submit">Ask Orbit</button>
-      <button type="submit" class="chip-btn" name="query" value="What should I study today?">Today's priority</button>
-      <button type="submit" class="chip-btn" name="query" value="I have 2 hours today">Plan 2 hours</button>
-      <button type="submit" class="chip-btn" name="query" value="Explain my recent mistakes">My mistakes</button>
-      <button type="submit" class="chip-btn" name="query" value="Show historical PYQs on electrostatics">Historical PYQs</button>
+    <div class="action-row" style="justify-content:space-between;">
+      <div class="chip-row" style="margin:0;">
+        <button type="submit" class="chip-btn" name="query" value="What should I study today?">Today's priority</button>
+        <button type="submit" class="chip-btn" name="query" value="I have 2 hours today">Plan 2 hours</button>
+        <button type="submit" class="chip-btn" name="query" value="Explain my recent mistakes">My mistakes</button>
+        <button type="submit" class="chip-btn" name="query" value="Show historical PYQs on electrostatics">PYQ status</button>
+      </div>
+      <button type="submit">Ask Orbit →</button>
     </div>
   </form>
 </section>
@@ -67,31 +71,36 @@
 {% if result %}
 <section aria-live="polite">
   <div class="dash-bar">
-    <h2 style="margin:0;">Response <small>({{ result.intent }}{% if result.secondary_intents %} + {{ result.secondary_intents|join:", " }}{% endif %})</small></h2>
-    <span class="pill">{{ result.teaching_mode }} · {{ result.depth_used }} · {{ result.language_used }}</span>
+    <div>
+      <small>Intent · {{ result.intent }}{% if result.secondary_intents %} + {{ result.secondary_intents|join:", " }}{% endif %}</small>
+      <h2 style="margin:2px 0 0;">Orbit Response</h2>
+    </div>
+    <span class="pill pill-accent">{{ result.teaching_mode }} · {{ result.depth_used }} · {{ result.language_used }}</span>
   </div>
-  <p>{{ result.answer }}</p>
+  <p style="font-size:15.5px;line-height:1.65;margin-top:10px;">{{ result.answer }}</p>
 
-  {% if result.reasoning_summary %}<p><strong>Why:</strong> {{ result.reasoning_summary }}</p>{% endif %}
+  {% if result.reasoning_summary %}<p style="margin-top:10px;"><strong>Why:</strong> {{ result.reasoning_summary }}</p>{% endif %}
   {% if result.recommended_action %}<p><strong>Next step:</strong> {{ result.recommended_action }}</p>{% endif %}
-  {% if result.uncertainty %}<p class="meta-line"><strong>Uncertainty:</strong> {{ result.uncertainty }}{% if result.missing_resources %} · Missing: {{ result.missing_resources|join:", " }}{% endif %}</p>{% endif %}
+  {% if result.uncertainty %}<p class="meta-line" style="margin-top:8px;"><strong>Evidence note:</strong> {{ result.uncertainty }}{% if result.missing_resources %} · Missing: {{ result.missing_resources|join:", " }}{% endif %}</p>{% endif %}
   {% if result.restrictions %}<p class="meta-line"><strong>Safeguards:</strong> {{ result.restrictions|join:", " }}</p>{% endif %}
 
   {% if result.citations %}
+  <hr>
   <h3>Academic Citations</h3>
   <ul class="cite-list">
     {% for c in result.citations %}
-    <li><code>{{ c.document }}</code> v{{ c.version }} · {{ c.concept }} · <em>{{ c.review_status }}</em> · score {{ c.score }}<br>{{ c.excerpt }}</li>
+    <li><code>{{ c.document }}</code> v{{ c.version }} · {{ c.concept }} · <em>{{ c.review_status }}</em> · score {{ c.score }}<br><span class="meta-line">{{ c.excerpt }}</span></li>
     {% endfor %}
   </ul>
   {% endif %}
 
   {% if result.plan_proposal %}
+  <hr>
   <h3>Proposed Study Plan (Preview — Confirmation Required)</h3>
   <p class="meta-line">{{ result.plan_proposal.capacity_minutes }} minutes · {{ result.plan_proposal.reason }}</p>
   <ul class="plan-list">
     {% for b in result.plan_proposal.blocks %}
-    <li><strong>{{ b.block }}</strong><span>{{ b.minutes }} min</span></li>
+    <li><strong>{{ b.block }}</strong><span class="pill">{{ b.minutes }} min</span></li>
     {% endfor %}
   </ul>
   <form method="post" action="/brain/confirm/">
@@ -100,13 +109,13 @@
   </form>
   {% endif %}
 
-  <div class="chip-row" style="margin-top:14px;">
-    <a class="chip-btn" href="/mentor/?mode={{ result.mentor_mode_key|default:'learn_basics' }}">Continue in Mentor session →</a>
-    <a class="chip-btn" href="/diagnostics/">Diagnostics</a>
-    <a class="chip-btn" href="/practice/">Practice</a>
+  <div class="action-row" style="margin-top:16px;">
+    <a class="button btn-secondary btn-sm" href="/mentor/?mode={{ result.mentor_mode_key|default:'learn_basics' }}">Continue in Sessions →</a>
+    <a class="button btn-secondary btn-sm" href="/diagnostics/">Mock Tests</a>
+    <a class="button btn-secondary btn-sm" href="/practice/">Practice</a>
   </div>
   {% if result.provider_status %}
-  <p class="meta-line" style="margin-top:10px;">Engine: <code>{{ result.provider_status.provider }}</code> ({{ result.provider_status.reason }}) · Tools: {{ result.metrics.tool_calls }} · {{ result.metrics.elapsed_ms }} ms</p>
+  <p class="meta-line" style="margin-top:12px;">Engine: <code>{{ result.provider_status.provider }}</code> ({{ result.provider_status.reason }}) · {{ result.metrics.tool_calls }} tool calls · {{ result.metrics.elapsed_ms }} ms</p>
   {% endif %}
 </section>
 {% endif %}

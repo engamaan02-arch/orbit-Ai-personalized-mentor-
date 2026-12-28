@@ -1,13 +1,52 @@
 {% extends "base.html" %}{% load academic %}{% block body %}
-{% if item %}<a href="{% url 'diagnostic_session' item.session_id %}">← Diagnostic report</a>{% endif %}<section class="compact"><small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · {{ a.question.purpose }}</small><h1>{% if a.invalid %}Invalidated{% else %}{{ a.correct|yesno:"Correct,Incorrect,Skipped" }}{% endif %}</h1>
-<h3>{{ a.question.stem|academic }}</h3>{% include "diagram.html" with q=a.question %}<p>Your answer · {{ a.selected|academic }} · {{ a.confidence }}</p>
-<ol type="A">{% for option in a.displayed_options %}<li>{{ option|academic }}{% if a.displayed_answer == forloop.counter0 %} · Selected{% endif %}</li>{% endfor %}</ol>
-{% if not a.invalid %}<strong>Correct answer · {{ a.solution|academic }}</strong><p>{{ a.current.explanation|academic }}</p>{% endif %}
-{% for change in a.changes.all %}<p>Grade reviewed · {{ change.operation.created|date:"j M Y" }} · Previous result {{ change.before.correct|yesno:"correct,incorrect,skipped" }} · {{ change.operation.reason }}</p>{% endfor %}
-{% if not a.independent %}<p>This response does not count as an independent check.</p>{% endif %}
-{% if a.mistake and a.mistake.status != "Withdrawn" %}<a href="/mistake/{{ a.mistake.pk }}/">Record what fooled you →</a>{% endif %}
-{% if a.due %}<p>Revision scheduled by this attempt · {{ a.due|date:"j M Y" }}</p>{% endif %}
-{% if row %}<hr><small>Current next step · {{ row.status }}</small>
-{% if row.mode %}<p>{{ row.reason }}</p>{% endif %}{% include "action.html" %}{% else %}<p>Fresh questions required.</p>{% endif %}
-<p><a href="/learning/{{ a.question.concept_id }}/">Learning evidence and revision schedule</a></p>
-<p><a href="/">Back to Today</a></p></section>{% endblock %}
+<div class="card" style="max-width:760px;margin:8px auto;">
+  {% if item %}<p style="margin-bottom:10px;"><a href="{% url 'diagnostic_session' item.session_id %}">← Diagnostic report</a></p>{% endif %}
+  <div class="dash-bar" style="margin-bottom:8px;">
+    <small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · {{ a.question.purpose }}</small>
+    <span class="pill {% if a.correct %}pill-accent{% else %}pill-warn{% endif %}">{% if a.invalid %}Invalidated{% else %}{{ a.correct|yesno:"Correct,Incorrect,Skipped" }}{% endif %}</span>
+  </div>
+  <h1 style="margin-bottom:10px;">{% if a.invalid %}Question invalidated{% else %}{{ a.correct|yesno:"Correct answer,Needs review,Skipped" }}{% endif %}</h1>
+  <h3 style="font-weight:550;line-height:1.45;margin-bottom:12px;">{{ a.question.stem|academic }}</h3>
+  {% include "diagram.html" with q=a.question %}
+
+  <p class="meta-line" style="margin-bottom:12px;">Your answer: <strong style="color:var(--ink);">{{ a.selected|academic }}</strong> · Confidence: {{ a.confidence|default:"Not recorded" }}</p>
+  <ol type="A" style="padding-left:20px;display:grid;gap:6px;margin:0 0 14px;">
+    {% for option in a.displayed_options %}
+      <li{% if a.displayed_answer == forloop.counter0 %} style="font-weight:650;color:var(--ink);"{% endif %}>{{ option|academic }}{% if a.displayed_answer == forloop.counter0 %} <span class="pill" style="margin-left:6px;">Selected</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+
+  {% if not a.invalid %}
+    <div class="card-muted" style="border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:14px;">
+      <small style="color:var(--ok);">Correct answer · {{ a.solution|academic }}</small>
+      <p style="margin-top:6px;">{{ a.current.explanation|academic }}</p>
+    </div>
+  {% endif %}
+
+  {% for change in a.changes.all %}
+    <p class="alert alert-warn">Grade reviewed · {{ change.operation.created|date:"j M Y" }} · Previous: {{ change.before.correct|yesno:"correct,incorrect,skipped" }} · {{ change.operation.reason }}</p>
+  {% endfor %}
+
+  {% if not a.independent %}<p class="meta-line">This response does not count as an independent mastery check.</p>{% endif %}
+  {% if a.mistake and a.mistake.status != "Withdrawn" %}
+    <div class="action-row" style="margin-bottom:10px;">
+      <a class="button btn-secondary btn-sm" href="/mistake/{{ a.mistake.pk }}/">Record what fooled you →</a>
+    </div>
+  {% endif %}
+  {% if a.due %}<p class="meta-line">Revision scheduled · {{ a.due|date:"j M Y" }}</p>{% endif %}
+
+  <hr>
+  {% if row %}
+    <small>Next step · {{ row.status }}</small>
+    {% if row.mode %}<p style="margin:6px 0;">{{ row.reason }}</p>{% endif %}
+    {% include "action.html" %}
+  {% else %}
+    <p class="meta-line">Fresh questions required for the next independent check.</p>
+  {% endif %}
+
+  <div class="action-row" style="margin-top:16px;">
+    <a class="plain btn-sm" href="/learning/{{ a.question.concept_id }}/">View evidence log →</a>
+    <a class="plain btn-sm" href="/">Back to Overview</a>
+  </div>
+</div>
+{% endblock %}

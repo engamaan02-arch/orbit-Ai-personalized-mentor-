@@ -1,35 +1,80 @@
 {% extends "base.html" %}{% block body %}
-<a href="/diagnostics/">← Diagnostics</a>
-<h1>Diagnostic report</h1>
-{% if eligibility_changed %}<p role="status">Evidence eligibility changed. The original snapshot may be outdated.</p>{% endif %}
-{% if s.outdated %}<p role="status">A grade was reviewed. The original snapshot may contain outdated findings.</p>{% endif %}
-{% if archive %}<p>Original snapshot · <a href="?">See current grades</a></p>{% else %}<a href="?snapshot=1">See original snapshot</a>{% endif %}
-<section class="focus"><small>{{ s.workspace }} · {{ s.state }} · {{ s.ended|date:"j M Y" }} · {{ s.config.version }}</small>
-<h2>{% if data.independent %}{{ data.correct }} of {{ data.independent }} independent answers correct{% else %}No independent answers{% endif %}</h2>
-<p>{{ data.attempted }} answered · {{ data.assisted }} assisted · {{ data.outcomes.Skipped }} skipped · {{ data.outcomes.Unknown }} explicitly unknown · {{ data.excluded|length }} excluded</p>
-<p>{{ data.findings|length }} of {{ data.scope }} objectives sampled. {% if s.workspace == "Demo" %}Unverified demo only.{% else %}{{ s.syllabus }} · Reviewed objectives only.{% endif %} This sample cannot establish exam readiness.</p>
-{% if not data.findings %}<p>No usable responses. Check eligible inventory or try a separate workspace.</p>{% endif %}</section>
+<p style="margin-bottom:10px;"><a href="/diagnostics/">← Back to Mock Tests</a></p>
+<div class="page-head">
+  <div>
+    <small>{{ s.workspace }} · {{ s.state }} · {{ s.ended|date:"j M Y" }} · {{ s.config.version }}</small>
+    <h1>Diagnostic Report</h1>
+  </div>
+  <div class="page-head-actions">
+    {% if archive %}
+      <a class="button btn-secondary btn-sm" href="?">See current grades</a>
+    {% else %}
+      <a class="button btn-secondary btn-sm" href="?snapshot=1">Original snapshot</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if eligibility_changed %}<p class="alert alert-warn" role="status">Evidence eligibility changed. The original snapshot may be outdated.</p>{% endif %}
+{% if s.outdated %}<p class="alert alert-warn" role="status">A grade was reviewed. The original snapshot may contain outdated findings.</p>{% endif %}
+
+<section class="hero-card">
+  <h2>{% if data.independent %}{{ data.correct }} of {{ data.independent }} independent answers correct{% else %}No independent answers{% endif %}</h2>
+  <p>{{ data.attempted }} answered · {{ data.assisted }} assisted · {{ data.outcomes.Skipped }} skipped · {{ data.outcomes.Unknown }} unknown · {{ data.excluded|length }} excluded</p>
+  <p class="meta-line" style="margin-top:6px;">{{ data.findings|length }} of {{ data.scope }} objectives sampled. {% if s.workspace == "Demo" %}Unverified demo only.{% else %}{{ s.syllabus }} · Reviewed objectives only.{% endif %} Small samples cannot establish exam readiness.</p>
+</section>
+
 <h2>Subject coverage</h2>
-{% for subject in data.subjects %}<div class="row"><div><h3>{{ subject.name }}</h3>{{ subject.sampled }}/{{ subject.total }} objectives sampled · {{ subject.assessed }} independently assessed</div><span>{% if subject.independent %}{{ subject.correct }}/{{ subject.independent }} independent{% else %}Not assessed independently{% endif %}</span></div>{% endfor %}
-<h2>What the evidence suggests</h2>
-<p>{{ data.strengths|length }} observed strengths · {{ data.weak|length }} with independent errors · {{ data.confirmed|length }} confirmed difficulties</p>
-{% for code,f in data.findings.items %}<section><small>{{ f.subject }} · {{ f.state }}</small><h2>{{ f.name }}</h2>
-<p>{{ f.positive|length }} correct and {{ f.negative|length }} incorrect across {{ f.families }} independent families · {% if f.confirmation %}Independent confirmation attempted{% else %}Confirmation pending{% endif %}</p>
-{% for reason in f.reasons %}<p>{{ reason }}</p>{% endfor %}
-{% for p in f.probes %}<p>Prerequisite check · {{ p.name }} · {{ p.result }}. Review the foundation if needed and recheck {{ p.original }}. A dependency alone cannot establish a cause.</p>{% endfor %}
-{% if not archive and s.state != "Cancelled" %}<p><strong>Next step</strong> · {{ f.action }}</p>{% endif %}
-<details><summary>Why this finding?</summary>
-{% for r in f.responses %}<p><a href="{% url 'quiz' r.id %}">Stage {{ r.stage }} · {{ r.result }} · View current result</a><br>
-{{ r.date|slice:":10" }} · {{ r.family }} · {{ r.confidence|default:"Confidence omitted" }} · {{ r.independent|yesno:"Independent,Excluded from independent accuracy" }} · {{ r.seconds }} s · {{ r.changes }} saved changes<br>
-{{ r.reason }}<br>Selection signals · {{ r.signals|join:", " }}{% if r.reported %}<br>Student-reported cause · {{ r.reported }}{% endif %}</p>{% endfor %}</details></section>{% endfor %}
-{% if actions %}<h2>Current corrective work</h2>
-{% for row in actions %}<section><h3>{{ row.concept.name }}</h3><p>{{ row.reason }}</p>{% include "action.html" %}</section>{% endfor %}
-{% elif switch %}<p>Switch to {{ s.workspace }} on Today for matching corrective work.</p>{% endif %}
-<details><summary>Unassessed in this sample · {{ data.unknown|length }}</summary>
-<ul>{% for code,name in data.unknown.items %}<li>{{ name }}</li>{% endfor %}</ul></details>
-<h2>Limits and stopping reasons</h2>
-{% for stop in data.stops %}<p>{{ stop.name }} · {{ stop.reason }}</p>{% endfor %}
-{% for gap in data.gaps %}<p>{{ gap }}</p>{% endfor %}
-<p>Fresh families are required for further independent checks. Review your own notes if inventory is exhausted.</p>
-<p><a href="/map/">Knowledge map</a> · <a href="/review/">Mistake notebook</a> · <a href="/practice/">Practice</a> · <a href="/">Switch workspace</a></p>
+<section>
+  {% for subject in data.subjects %}
+    <div class="row">
+      <div>
+        <span class="subject-tag" data-subject="{{ subject.name }}">{{ subject.name }}</span>
+        <p class="meta-line" style="margin-top:4px;">{{ subject.sampled }}/{{ subject.total }} objectives sampled · {{ subject.assessed }} independently assessed</p>
+      </div>
+      <span class="pill">{% if subject.independent %}{{ subject.correct }}/{{ subject.independent }} independent{% else %}Not assessed{% endif %}</span>
+    </div>
+  {% endfor %}
+</section>
+
+<h2>Findings</h2>
+<p class="meta-line" style="margin-bottom:12px;">{{ data.strengths|length }} observed strengths · {{ data.weak|length }} with independent errors · {{ data.confirmed|length }} confirmed difficulties</p>
+{% for code,f in data.findings.items %}
+  <section>
+    <div class="dash-bar" style="margin-bottom:6px;">
+      <span class="subject-tag" data-subject="{{ f.subject }}">{{ f.subject }}</span>
+      <span class="pill">{{ f.state }}</span>
+    </div>
+    <h3>{{ f.name }}</h3>
+    <p class="meta-line">{{ f.positive|length }} correct, {{ f.negative|length }} incorrect across {{ f.families }} independent families · {% if f.confirmation %}Confirmation attempted{% else %}Confirmation pending{% endif %}</p>
+    {% for reason in f.reasons %}<p style="margin-top:6px;">{{ reason }}</p>{% endfor %}
+    {% for p in f.probes %}<p class="meta-line">Prerequisite check · {{ p.name }} · {{ p.result }}.</p>{% endfor %}
+    {% if not archive and s.state != "Cancelled" %}<p style="margin-top:8px;"><strong>Next step:</strong> {{ f.action }}</p>{% endif %}
+    <hr>
+    <details>
+      <summary>Why this finding?</summary>
+      {% for r in f.responses %}
+        <p class="meta-line" style="margin:6px 0;"><a href="{% url 'quiz' r.id %}">Stage {{ r.stage }} · {{ r.result }}</a> · {{ r.date|slice:":10" }} · {{ r.family }} · {{ r.confidence|default:"No confidence" }} · {{ r.seconds }} s<br>{{ r.reason }}</p>
+      {% endfor %}
+    </details>
+  </section>
+{% endfor %}
+
+{% if actions %}
+  <h2>Current corrective work</h2>
+  {% for row in actions %}
+    <section><h3>{{ row.concept.name }}</h3><p class="meta-line">{{ row.reason }}</p>{% include "action.html" %}</section>
+  {% endfor %}
+{% elif switch %}
+  <p class="notice">Switch to {{ s.workspace }} on Overview for matching corrective work.</p>
+{% endif %}
+
+<section>
+  <details><summary>Unassessed in this sample ({{ data.unknown|length }})</summary>
+    <ul style="margin:8px 0 0;padding-left:20px;font-size:13.5px;color:var(--muted);">{% for code,name in data.unknown.items %}<li>{{ name }}</li>{% endfor %}</ul>
+  </details>
+  <hr>
+  <h3 style="margin-bottom:6px;">Limits &amp; stopping reasons</h3>
+  {% for stop in data.stops %}<p class="meta-line">{{ stop.name }} · {{ stop.reason }}</p>{% endfor %}
+  {% for gap in data.gaps %}<p class="meta-line">{{ gap }}</p>{% endfor %}
+</section>
 {% endblock %}

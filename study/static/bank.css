@@ -1,23 +1,95 @@
-.orbit-diagram{display:block;max-width:100%;height:auto;margin:1rem auto}
-.orbit-table,.katex-display{overflow:auto;max-width:100%}
-.orbit-table td{border:1px solid #879d94;padding:.5rem}
-main .katex, #content-main .katex{font-size:1em;white-space:normal}
-main .katex span, #content-main .katex span{background:transparent;color:inherit;border-radius:0}
-.switch{display:flex;align-items:center;gap:12px}
-.switch label{display:flex;gap:10px;align-items:center}
-.switch select{margin:0}
-.orbit{max-width:1080px;line-height:1.6;overflow-wrap:anywhere}
-.orbit section,.orbit form,.orbit-card{border:1px solid var(--hairline-color,#c1d8d1);border-radius:12px;padding:18px;margin-bottom:16px}
-.orbit h2{color:var(--body-fg);background:none;padding:0;font-size:18px}
-.orbit a,.orbit summary{font-weight:600}
-.orbit button,.orbit-tools a{cursor:pointer;background:#096657!important;color:white!important;border:0;border-radius:8px;padding:11px 18px;margin:4px 0}
-.orbit input,.orbit select,.orbit textarea{box-sizing:border-box;max-width:100%;padding:.55em}
-.orbit textarea{display:block;width:100%;height:6rem}
-.orbit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
-.orbit-card b{display:block;font-size:24px}
-.orbit-badge{background:#dff4eb;color:#075849;border-radius:20px;padding:4px 9px}
-.orbit .Error{color:#bf4440}
-.orbit .Warning{color:#97620a}
-.orbit table{width:100%}
-.orbit-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-@media(max-width:600px){.switch label{display:block}.switch select{width:100%}.orbit{max-width:calc(100vw - 40px)}}
+/* Scoped styles for staff Question Bank admin pages (.orbit) and KaTeX/diagrams.
+   Intentionally avoids overriding global layout components (.switch, etc.). */
+
+.orbit-diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+  border-radius: 8px;
+}
+.orbit-table,
+.katex-display {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.orbit-table td {
+  border: 1px solid var(--line, #263449);
+  padding: 0.5rem;
+}
+main .katex,
+#content-main .katex {
+  font-size: 1em;
+  white-space: normal;
+}
+main .katex span,
+#content-main .katex span {
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+}
+
+/* Django admin .orbit bank helper screens only */
+.orbit {
+  max-width: 1080px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.orbit section,
+.orbit form,
+.orbit-card {
+  border: 1px solid var(--hairline-color, #cbd5e1);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.orbit h2 {
+  color: var(--body-fg, inherit);
+  background: none;
+  padding: 0;
+  font-size: 18px;
+}
+.orbit a,
+.orbit summary { font-weight: 600; }
+.orbit button,
+.orbit-tools a {
+  cursor: pointer;
+  background: #0f766e !important;
+  color: #ffffff !important;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 4px 0;
+}
+.orbit input,
+.orbit select,
+.orbit textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.55em;
+}
+.orbit textarea { display: block; width: 100%; height: 6rem; }
+.orbit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+}
+.orbit-card b { display: block; font-size: 24px; }
+.orbit-badge {
+  background: #ccfbf1;
+  color: #0f766e;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.orbit .Error { color: #be123c; }
+.orbit .Warning { color: #b45309; }
+.orbit table { width: 100%; }
+.orbit-tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+@media (max-width: 600px) {
+  .orbit { max-width: calc(100vw - 32px); }
+}

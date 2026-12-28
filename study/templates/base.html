@@ -2,94 +2,205 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% firstof page title "Study" %} · Orbit NEET</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232dd4bf'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.5' transform='rotate(-40 16 16)' fill='none' stroke='%230b1120' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%230b1120'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <title>{% firstof page title "Overview" %} · Orbit NEET</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232dd4bf'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.5' transform='rotate(-40 16 16)' fill='none' stroke='%230b101b' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%230b101b'/%3E%3C/svg%3E">
   <script>(function(){try{var t=localStorage.getItem("orbit_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme:light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();</script>
-  <link rel="stylesheet" href="{% static 'study.css' %}">
+  <link rel="stylesheet" href="{% static 'study.css' %}?v=20261229-ui2">
   {% include "math.html" %}
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="orbit-shell">
-  <header class="topbar">
-    <div class="topbar-inner">
-      {% if user.is_authenticated %}
-      <button type="button" id="menu-toggle" class="icon-btn menu-btn" aria-controls="orbit-sidebar" aria-expanded="false" aria-label="Toggle navigation menu">Menu</button>
-      {% endif %}
-      <a class="brand" href="/">
-        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="16" r="14" fill="currentColor"/>
-          <ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(-40 16 16)" fill="none" stroke="var(--bg)" stroke-width="1.8"/>
-          <circle cx="16" cy="16" r="3" fill="var(--bg)"/>
-        </svg>
-        <span>Orbit</span><small>NEET 2027</small>
-      </a>
-      <div class="topbar-actions">
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch color theme">Light</button>
-        {% if user.is_authenticated %}
-        <form action="/logout/" method="post">{% csrf_token %}<button class="icon-btn" type="submit">Log out</button></form>
-        {% endif %}
-      </div>
-    </div>
-  </header>
 
+<div class="orbit-shell{% if user.is_authenticated %} is-auth{% endif %}">
   {% if user.is_authenticated %}
-  <div class="orbit-body-grid">
-    <aside id="orbit-sidebar" class="sidebar" aria-label="Primary navigation">
+  <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+  <aside id="orbit-sidebar" class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-brand">
+      <a class="brand" href="/">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="currentColor"/>
+          <ellipse cx="16" cy="16" rx="11.5" ry="4.8" transform="rotate(-40 16 16)" fill="none" stroke="var(--sidebar)" stroke-width="2"/>
+          <circle cx="16" cy="16" r="3" fill="var(--sidebar)"/>
+        </svg>
+        <span>Orbit</span>
+        <span class="brand-sub">NEET</span>
+      </a>
+      <button type="button" id="drawer-close" class="icon-btn drawer-close" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-scroll">
       <div class="nav-group">
-        <span class="nav-label">Primary</span>
-        <nav class="side-nav" aria-label="Core study">
-          <a href="/">Today</a>
-          <a href="/brain/">Ask Orbit</a>
-          <a href="/practice/">Practice</a>
-          <a href="/review/">Review</a>
-          <a href="/learning/">Revision</a>
+        <span class="nav-label">Study</span>
+        <nav class="side-nav" aria-label="Study navigation">
+          <a href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </a>
+          <a href="/brain/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 10h6M9 13h4"/></svg>
+            <span>AI Tutor</span>
+          </a>
+          <a href="/map/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Learn</span>
+          </a>
+          <a href="/practice/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Practice</span>
+          </a>
         </nav>
       </div>
+
       <div class="nav-group">
-        <span class="nav-label">Workspace</span>
-        <nav class="side-nav" aria-label="Study tools">
-          <a href="/map/">Knowledge Map</a>
-          <a href="/diagnostics/">Diagnostics</a>
-          <a href="/planner/">Planner</a>
-          <a href="/coaching/">Coaching</a>
-          <a href="/progress/">Progress</a>
-          <a href="/mentor/">Mentor Sessions</a>
-          <a href="/settings/">Settings</a>
+        <span class="nav-label">Track</span>
+        <nav class="side-nav" aria-label="Tracking navigation">
+          <a href="/diagnostics/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+            <span>Mock Tests</span>
+          </a>
+          <a href="/planner/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Planner</span>
+          </a>
+          <a href="/review/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+            <span>Revision</span>
+          </a>
+          <a href="/progress/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 4 3 5-6"/></svg>
+            <span>Analytics</span>
+          </a>
         </nav>
       </div>
+
+      <div class="nav-group">
+        <span class="nav-label">Account</span>
+        <nav class="side-nav" aria-label="Account navigation">
+          <a href="/settings/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
       {% if user.is_staff %}
       <div class="nav-group">
         <span class="nav-label">Staff</span>
         <nav class="side-nav" aria-label="Staff tools">
-          <a href="/qi/">Question Intelligence</a>
-          <a href="/historical/">Historical NEET</a>
-          <a href="/ai/">Source Lab</a>
-          <a href="/admin/">Admin</a>
+          <a href="/qi/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+            <span>Question Bank AI</span>
+          </a>
+          <a href="/historical/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            <span>Historical NEET</span>
+          </a>
+          <a href="/ai/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31L4.69 18.6A2 2 0 0 0 6.4 21.5h11.2a2 2 0 0 0 1.71-2.9L14 9.31V2"/><path d="M8.5 2h7"/></svg>
+            <span>Source Lab</span>
+          </a>
+          <a href="/admin/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Admin</span>
+          </a>
         </nav>
       </div>
       {% endif %}
-    </aside>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <span class="avatar" aria-hidden="true">{{ user.profile.name|default:user.username|slice:":1" }}</span>
+        <div class="user-meta">
+          <span class="user-name">{{ user.profile.name|default:user.username }}</span>
+          <span class="user-role">{% if user.is_staff %}Staff · {% endif %}NEET 2027 pilot</span>
+        </div>
+      </div>
+    </div>
+  </aside>
   {% endif %}
+
+  <div class="orbit-column">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          {% if user.is_authenticated %}
+          <button type="button" id="menu-toggle" class="icon-btn menu-btn" aria-controls="orbit-sidebar" aria-expanded="false" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <a class="brand topbar-brand-mobile" href="/">
+            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" fill="currentColor"/>
+              <ellipse cx="16" cy="16" rx="11.5" ry="4.8" transform="rotate(-40 16 16)" fill="none" stroke="var(--sidebar)" stroke-width="2"/>
+              <circle cx="16" cy="16" r="3" fill="var(--sidebar)"/>
+            </svg>
+            <span>Orbit</span>
+          </a>
+          <span id="topbar-title" class="topbar-title">{% firstof page title "Overview" %}</span>
+          {% else %}
+          <a class="brand" href="/">
+            <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" fill="currentColor"/>
+              <ellipse cx="16" cy="16" rx="11.5" ry="4.8" transform="rotate(-40 16 16)" fill="none" stroke="var(--sidebar)" stroke-width="2"/>
+              <circle cx="16" cy="16" r="3" fill="var(--sidebar)"/>
+            </svg>
+            <span>Orbit</span>
+            <span class="brand-sub">NEET 2027</span>
+          </a>
+          {% endif %}
+        </div>
+        <div class="topbar-actions">
+          {% if user.is_authenticated %}
+            {% if workspace %}<span class="ws-badge is-{{ workspace|lower }}" title="Active workspace">{{ workspace }}</span>{% elif mode %}<span class="ws-badge is-{{ mode|lower }}" title="Active workspace">{{ mode }}</span>{% elif request.session.workspace %}<span class="ws-badge is-{{ request.session.workspace|lower }}" title="Active workspace">{{ request.session.workspace }}</span>{% else %}<span class="ws-badge is-demo" title="Active workspace">Demo</span>{% endif %}
+          {% endif %}
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch color theme">
+            <span>Light</span>
+          </button>
+          {% if user.is_authenticated %}
+          <form action="/logout/" method="post">{% csrf_token %}<button class="icon-btn" type="submit">Log out</button></form>
+          {% endif %}
+        </div>
+      </div>
+    </header>
 
     <main id="main-content" class="orbit-main{% if not user.is_authenticated %} is-guest{% endif %}">
       {% for message in messages %}<p class="status-msg" role="status">{{ message }}</p>{% endfor %}
       {% block body %}{% endblock %}
       <footer>Private pilot · Demo content is unverified · Exam rules provisional · AI offline (INR 0)</footer>
     </main>
+  </div>
 
   {% if user.is_authenticated %}
-  </div>
   <nav class="bottom-nav" aria-label="Mobile quick navigation">
-    <a href="/">Today</a>
-    <a href="/brain/">Ask Orbit</a>
-    <a href="/practice/">Practice</a>
-    <a href="/review/">Review</a>
-    <a href="/progress/">Progress</a>
+    <a href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Overview</span>
+    </a>
+    <a href="/brain/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>AI Tutor</span>
+    </a>
+    <a href="/map/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Learn</span>
+    </a>
+    <a href="/practice/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Practice</span>
+    </a>
+    <a href="/review/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      <span>Revision</span>
+    </a>
   </nav>
   {% endif %}
 </div>
-<script src="{% static 'orbit-ui.js' %}" defer></script>
+
+<script src="{% static 'orbit-ui.js' %}?v=20261229-ui2" defer></script>
 </body>
 </html>

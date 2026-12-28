@@ -1,0 +1,58 @@
+subject,chapter,concept_code,concept_name,pending_non_stub_q,distinct_families,approved_q,numeric_q,conceptual_or_other_q,review_status
+Biology,Biology and society,b8-1,Match diseases to broad agent categories,201,18,0,0,201,Pending independent review
+Biology,Biology and society,b8-2,Distinguish immune responses and vaccination,36,21,0,0,36,Pending independent review
+Biology,Biology and society,b8-3,Explain health effects of substance use,9,9,0,0,9,Pending independent review
+Biology,Biology and society,b8-4,Identify ecological and industrial roles of microbes,227,28,0,0,227,Pending independent review
+Biology,Biotechnology in society,b9-1,Define biotechnology terminology,228,29,0,2,226,Pending independent review
+Biology,Biotechnology in society,b9-2,Recognise agricultural and health applications,215,25,0,1,214,Pending independent review
+Biology,Biotechnology in society,b9-3,Distinguish patents biopiracy and biosafety,21,15,0,0,21,Pending independent review
+Biology,Cell structure,cell,Organelle functions,227,27,0,0,227,Pending independent review
+Biology,Cells,b3-1,Compare prokaryotic and eukaryotic organisation,21,20,0,0,21,Pending independent review
+Biology,Cells,b3-3,Explain mitochondrial roles in respiration,16,16,0,0,16,Pending independent review
+Biology,Cells,b3-4,Recognise biological macromolecules,208,19,0,1,207,Pending independent review
+Biology,Cells,b3-5,Determine factors affecting enzyme activity,19,19,0,1,18,Pending independent review
+Biology,Cells,b3-6,Distinguish mitosis from meiosis,223,24,0,5,218,Pending independent review
+Biology,Ecology,b10-1,Classify species interactions,28,20,0,0,28,Pending independent review
+Biology,Ecology,b10-2,Interpret population growth curves,205,15,0,2,203,Pending independent review
+Biology,Ecology,b10-3,Calculate productivity and energy transfer,172,15,0,2,170,Pending independent review
+Biology,Ecology,b10-4,Compare ecological pyramids,14,14,0,1,13,Pending independent review
+Biology,Ecology,b10-5,Explain biodiversity loss,18,18,0,0,18,Pending independent review
+Biology,Ecology,b10-6,Distinguish conservation approaches,43,18,0,0,43,Pending independent review
+Biology,Human systems,b5-1,Interpret respiratory volumes and gas exchange,192,21,0,3,189,Pending independent review
+Biology,Human systems,b5-2,Trace blood groups circulation and cardiac events,221,22,0,2,219,Pending independent review
+Biology,Human systems,b5-3,Explain nephron function and osmoregulation,49,22,0,0,49,Pending independent review
+Biology,Human systems,b5-4,Relate contractile proteins to movement,190,17,0,0,190,Pending independent review
+Biology,Human systems,b5-5,Interpret nerve impulse transmission,39,18,0,0,39,Pending independent review
+Biology,Human systems,b5-6,Match endocrine glands hormones and disorders,221,22,0,0,221,Pending independent review
+Biology,Inheritance and evolution,b7-1,Predict outcomes of Mendelian crosses,81,18,0,8,73,Pending independent review
+Biology,Inheritance and evolution,b7-10,Distinguish selection drift and gene flow,165,11,0,0,165,Pending independent review
+Biology,Inheritance and evolution,b7-2,Recognise non-Mendelian inheritance,126,17,0,4,122,Pending independent review
+Biology,Inheritance and evolution,b7-3,Infer linkage and sex-linked inheritance,26,16,0,4,22,Pending independent review
+Biology,Inheritance and evolution,b7-4,Distinguish chromosomal and single gene disorders,30,15,0,1,29,Pending independent review
+Biology,Inheritance and evolution,b7-5,Relate nucleic acid structure to inheritance,183,21,0,1,182,Pending independent review
+Biology,Inheritance and evolution,b7-6,Interpret genetic code and gene regulation,56,20,0,1,55,Pending independent review
+Biology,Inheritance and evolution,b7-7,Identify genome and fingerprinting concepts,12,12,0,1,11,Pending independent review
+Biology,Inheritance and evolution,b7-8,Compare evidence for evolution,52,12,0,0,52,Pending independent review
+Biology,Inheritance and evolution,b7-9,Apply Hardy Weinberg frequencies,17,14,0,6,11,Pending independent review
+Biology,Living diversity,b1-1,Apply taxonomic ranks and naming rules,129,18,0,0,129,Pending independent review
+Biology,Living diversity,b1-2,Distinguish kingdoms by cell organisation,43,20,0,0,43,Pending independent review
+Biology,Living diversity,b1-3,Classify viruses viroids and lichens,21,18,0,0,21,Pending independent review
+Biology,Living diversity,b1-4,Separate plant groups by life traits,221,22,0,0,221,Pending independent review
+Biology,Living diversity,b1-5,Classify animals using body plans,221,22,0,0,221,Pending independent review
+Biology,Organism structure,b2-1,Identify modified plant organs,192,18,0,0,192,Pending independent review
+Biology,Organism structure,b2-2,Compare tissue arrangements in roots stems and leaves,195,23,0,0,195,Pending independent review
+Biology,Organism structure,b2-3,Classify inflorescences and floral families,15,15,0,0,15,Pending independent review
+Biology,Organism structure,b2-4,Distinguish animal tissues,41,20,0,0,41,Pending independent review
+Biology,Organism structure,b2-5,Relate frog organs to body systems,18,14,0,0,18,Pending independent review
+Biology,Plant metabolism and growth,b4-1,Trace light and carbon fixation stages,211,17,0,1,210,Pending independent review
+Biology,Plant metabolism and growth,b4-2,Compare C3 and C4 pathways,22,18,0,1,21,Pending independent review
+Biology,Plant metabolism and growth,b4-3,Interpret factors affecting photosynthesis,11,11,0,0,11,Pending independent review
+Biology,Plant metabolism and growth,b4-4,Compare aerobic and fermentative energy pathways,176,20,0,3,173,Pending independent review
+Biology,Plant metabolism and growth,b4-5,Calculate a respiratory quotient,30,16,0,6,24,Pending independent review
+Biology,Plant metabolism and growth,b4-6,Interpret growth curves and plant regulator effects,47,20,0,1,46,Pending independent review
+Biology,Reproductive systems,b6-1,Trace pollination and double fertilisation,219,20,0,0,219,Pending independent review
+Biology,Reproductive systems,b6-2,Distinguish apomixis and polyembryony,9,9,0,0,9,Pending independent review
+Biology,Reproductive systems,b6-3,Trace human gamete development,119,16,0,2,117,Pending independent review
+Biology,Reproductive systems,b6-4,Interpret the menstrual cycle,49,16,0,0,49,Pending independent review
+Biology,Reproductive systems,b6-5,Sequence fertilisation implantation and development,51,15,0,0,51,Pending independent review
+Biology,Reproductive systems,b6-6,Distinguish reproductive health concepts,39,15,0,0,39,Pending independent review

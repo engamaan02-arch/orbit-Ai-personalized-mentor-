@@ -1,15 +1,27 @@
-{% if row.issue %}<p>Issue #{{ row.issue.pk }} · {{ row.issue.cause }}</p>{% endif %}
-{% if row.due and row.mode %}<p>Due {{ row.due|date:"j M Y" }}</p>{% endif %}
+{% if row.issue %}<p class="meta-line" style="margin:6px 0;">Issue #{{ row.issue.pk }} · {{ row.issue.cause }}</p>{% endif %}
+{% if row.due and row.mode %}<p class="meta-line" style="margin:4px 0;">Due {{ row.due|date:"j M Y" }}</p>{% endif %}
 {% if row.question %}
-<form method="post" action="/start/{{ row.concept.pk }}/">{% csrf_token %}
-{% if row.issue %}<input type="hidden" name="issue" value="{{ row.issue.pk }}">{% endif %}
-<input type="hidden" name="item" value="{{ row.question.pk }}">
-{% if row.mode == "Retest" %}<label><input type="checkbox" name="completed" value="yes" required> I completed the correction and will answer without help</label>{% endif %}
-<button>Start {{ row.mode|lower }} →</button></form>
-{% elif row.mode %}<strong>Fresh questions required</strong><p>Review your notes or <a href="/practice/">choose another concept</a>.</p>
-{% else %}<p>Next revision · {{ row.due|date:"j M Y" }}</p>{% endif %}
+<form method="post" action="/start/{{ row.concept.pk }}/" style="margin-top:10px;">{% csrf_token %}
+  {% if row.issue %}<input type="hidden" name="issue" value="{{ row.issue.pk }}">{% endif %}
+  <input type="hidden" name="item" value="{{ row.question.pk }}">
+  {% if row.mode == "Retest" %}
+  <label class="inline-check"><input type="checkbox" name="completed" value="yes" required> I completed the correction and will answer independently</label>
+  {% endif %}
+  <div class="action-row" style="margin-top:8px;">
+    <button type="submit">Start {{ row.mode|lower }} →</button>
+    {% if row.guided %}
+    <button type="submit" form="guided-{{ row.concept.pk }}" class="btn-secondary">Optional guided · 2 min</button>
+    {% endif %}
+  </div>
+</form>
 {% if row.guided %}
-<form method="post" action="/start/{{ row.concept.pk }}/">{% csrf_token %}
-<input type="hidden" name="issue" value="{{ row.issue.pk }}"><input type="hidden" name="item" value="{{ row.guided.pk }}">
-<button class="button">Optional guided practice · 2 min</button></form>
+<form id="guided-{{ row.concept.pk }}" method="post" action="/start/{{ row.concept.pk }}/" style="display:none;">{% csrf_token %}
+  <input type="hidden" name="issue" value="{{ row.issue.pk }}">
+  <input type="hidden" name="item" value="{{ row.guided.pk }}">
+</form>
+{% endif %}
+{% elif row.mode %}
+<p class="meta-line"><strong>Fresh questions required.</strong> Review your notes or <a href="/practice/">choose another concept →</a></p>
+{% else %}
+<p class="meta-line">Next revision · {{ row.due|date:"j M Y" }}</p>
 {% endif %}

@@ -588,3 +588,28 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
 - **Journey E (interrupted session continuation):** Explicitly verified (`turns=2`, `idempotent_retry=True`, `attempts_created=0`).
 - **Static & backend checks:** `5/5` `.js` `node --check` clean, `manage.py check` clean, `makemigrations --check --dry-run` clean, SQLite **`134/134`** (`9.677 s`), PostgreSQL 17.12 **`135/135`** (`13.783 s`, stopped cleanly).
 - **Personal `db.sqlite3` preservation:** Byte-identical (`SHA-256 805a0b8ef4a1ea4059f27a18e929623f1069378e1734eb591425a6ebeec20a1f`).
+
+### Biology batch 1
+
+Canonical pack verified. In-memory SQLite imported 150 Guided Pending rows and replay added zero. All primary concepts, keys, family labels and source IDs matched. Demo, Reviewed and Independent inventories returned zero batch rows. Ten SVG byte hashes rechecked after including final LF. Specialist validation outstanding.
+
+## Master Academic Completion Acceptance (29 December 2026)
+
+- **Backups & isolated rehearsals:** `backups/pre-master-expansion-20261229-021902-IST/db.sqlite3` & `backups/pre-bio5000-20261229-024700-IST/db.sqlite3` (both `0600`, `integrity: ok`, `fk: []`). All batches passed `preview()`, `commit()`, replay idempotency, `15/15` protected-table exact match, and `Demo=24`/`Reviewed=0`/`Independent=0` isolation.
+- **Persistent `db.sqlite3` final check:** `11,247` rows (`11,167` non-stub Pending: `2,647` P / `2,650` C / `5,870` B; `2,092` non-stub families; `0` Approved), `24,289,280` B, `0600`, `SHA-256 9325be835cf7e035fde0fe658aa31d0a328ed135932c385d93b4a6e07607f218`, `integrity: ok`, `fk: []`.
+- **Static & dual-backend tests:** Ruff clean, `manage.py check` clean, `makemigrations --check --dry-run` clean, SQLite **`145/145`** (`+` AIPMT 2005–2012 test added) & PostgreSQL 17.12 **`146/146`** (incl. `orbit10k_checks`, PG stopped cleanly).
+
+## Phase 7A Acceptance Checks (29 December 2026)
+
+- **Static & JS:** Ruff clean (`config/settings.py`, `config/urls.py`, `intelligence/academic_transfer.py`, `transfer_academic_pack.py`, `test_phase7a.py`), `node --check` **`8/8`** static JS files clean, `makemigrations --check --dry-run`: `No changes detected`.
+- **PostgreSQL 17.12 full academic transfer rehearsal:** `4.13 s` initial (`+16.41 MB`), `1.84 s` idempotent replay (`0` dup inserts), `11,247` Qs (`0` Approved), `3,332` secondary links, `1,416` active `alias2` embeddings.
+- **Chrome acceptance (`1440×900` & `390×844`):** `/healthz/` **`200`**, `/login/` **`200`**, `0` overflows, `0` broken assets.
+- **Dual-backend regression:** Re-executed cleanly with `intelligence.test_phase7a` (`149` SQLite, `150` PG 17.12 incl. `orbit10k_checks`).
+
+
+## Complete Frontend Reconstruction · 29 December 2026
+
+- **Static & lint checks:** `node --check` `5/5` JS files OK (`math.js`, `orbit-ui.js`, `quiz.js`, `ai_lab.js`, `mentor.js`); `ruff check .` passed; `manage.py check` clean; `makemigrations --check --dry-run` no changes detected.
+- **SQLite full regression:** `281/281 OK` in `21.762 s` (fixed 8 literal template phrase assertions after UI wording updates without changing backend tests).
+- **Disposable Visual QA (`.audit/phase7-ui/ui_qa.py`, `ui_qa.sqlite3` on `:8001`):** `16/16` routes HTTP `200`, `15` authenticated routes + Login captured in `.audit/phase7-ui/{before,after}/`, `0` console errors, `0` failed requests, `0` horizontal overflows across `360×800`, `390×844`, `768×1024`, `1024×768`, `1440×900`, `1920×1080` (Chrome headless; WebKit binary not installed).
+- **Personal DB safety:** `db.sqlite3` SHA-256 verified unchanged: `9325be835cf7e035fde0fe658aa31d0a328ed135932c385d93b4a6e07607f218`. Supabase untouched. `ORBIT_AI_MODE=off`, `ORBIT_AI_STOP=1`, external AI spend `INR 0`.

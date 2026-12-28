@@ -49,11 +49,28 @@ if not SECRET_KEY:
             key.write(secrets.token_urlsafe(48))
     SECRET_KEY = key_path.read_text().strip()
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+X_FRAME_OPTIONS = "DENY"
 if not DEBUG:
-    ALLOWED_HOSTS = os.getenv("ORBIT_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    ALLOWED_HOSTS = [
+        h.strip()
+        for h in os.getenv("ORBIT_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    ]
     if any(not h or "*" in h for h in ALLOWED_HOSTS):
         raise ImproperlyConfigured("Explicit hosts required")
+    _csrf_raw = os.getenv("ORBIT_CSRF_TRUSTED_ORIGINS", "")
+    CSRF_TRUSTED_ORIGINS = [o.strip() for o in _csrf_raw.split(",") if o.strip()]
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = os.getenv("ORBIT_SSL_REDIRECT", "1") != "0"
+    SECURE_HSTS_SECONDS = max(0, int(os.getenv("ORBIT_HSTS_SECONDS", "31536000")))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = os.getenv("ORBIT_HSTS_SUBDOMAINS", "1") != "0"
+    SECURE_HSTS_PRELOAD = os.getenv("ORBIT_HSTS_PRELOAD", "0") == "1"
+    # Optional bounded connection pooling for hosted PostgreSQL
+    DATABASES["default"].setdefault(
+        "CONN_MAX_AGE", max(0, int(os.getenv("ORBIT_DB_CONN_MAX_AGE", "60")))
+    )
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/login/"
@@ -149,6 +166,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

@@ -1,5 +1,7 @@
 from django.contrib import admin
+from django.contrib.auth.decorators import login_not_required
 from django.contrib.auth.views import LoginView, LogoutView
+from django.http import JsonResponse
 from django.urls import path
 
 from intelligence import brain_views as brain
@@ -11,7 +13,15 @@ from study import coaching_views as coach
 from study import diagnostic_views, map_views, planner_views
 from study import views as v
 
+
+@login_not_required
+def healthz(_request):
+    """Lightweight liveness probe with zero PII, DB queries, or secrets."""
+    return JsonResponse({"status": "ok"})
+
+
 urlpatterns = [
+    path("healthz/", healthz, name="healthz"),
     path("ai/", lab, name="ai_lab"),
     path("brain/", brain.brain_home, name="brain"),
     path("brain/confirm/", brain.brain_confirm, name="brain_confirm"),

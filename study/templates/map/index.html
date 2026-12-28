@@ -1,33 +1,117 @@
 {% extends 'base.html' %}{% load static %}{% block body %}
-<link rel="stylesheet" href="{% static 'map.css' %}">
-<small>{{ mode }} workspace · <a href="/">Switch on Today</a></small>
-<h1>Knowledge map</h1>
-{% if diagnostic %}<p><a href="{% url 'diagnostic_session' diagnostic.session %}">Latest diagnostic →</a> · {{ diagnostic.strengths|length }} observed strengths · {{ diagnostic.weak|length }} with errors · {{ diagnostic.confirmed|length }} confirmed difficulties. Newer evidence takes precedence.</p>{% else %}<a href="/diagnostics/">Explore diagnostics →</a>{% endif %}
+<link rel="stylesheet" href="{% static 'map.css' %}?v=20261229-ui2">
+<div class="page-head">
+  <div>
+    <small>{{ mode }} workspace</small>
+    <h1>Learn &amp; Syllabus Map</h1>
+    <p>Explore chapters, topics, and concept mastery across Physics, Chemistry, and Biology.</p>
+  </div>
+  <div class="page-head-actions">
+    {% if diagnostic %}
+      <a class="button btn-secondary btn-sm" href="{% url 'diagnostic_session' diagnostic.session %}">Latest diagnostic →</a>
+    {% else %}
+      <a class="button btn-secondary btn-sm" href="/diagnostics/">Run diagnostic →</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if diagnostic %}
+<p class="notice"><a href="{% url 'diagnostic_session' diagnostic.session %}">Latest diagnostic →</a> · {{ diagnostic.strengths|length }} observed strengths · {{ diagnostic.weak|length }} with errors · {{ diagnostic.confirmed|length }} confirmed difficulties. Newer evidence takes precedence.</p>
+{% endif %}
+
 {% if version %}
-<section class="focus"><small>{{ version.organization }} · {{ version.year }} · {{ version.state }}</small>
-<h2>{{ stats.independent|default:0 }} of {{ stats.total }} concepts assessed independently</h2>
-<p>Policy evidence · {{ stats.unassessed }} without independent evidence · {{ stats.demonstrated }} demonstrated · {{ stats.verified }} retained · {{ stats.reopened }} reopened</p>
-{% for subject,counts in subject_stats.items %}<p>{{ subject }} · {{ counts.demonstrated }}/{{ counts.total }} demonstrated · {{ counts.unassessed }} without independent evidence · {{ counts.verified }} retained</p>{% endfor %}
-<p>Filtered view · {{ stats.activity|default:0 }} with activity · {{ stats.inventory|default:0 }} with fresh {{ mode|lower }} inventory · {{ stats.approved|default:0 }} with fresh Reviewed inventory · {{ stats.retention|default:0 }} with delayed evidence</p>
-<p>{{ stats.correct|default:0 }} correct / {{ stats.responses|default:0 }} independent answers · {{ stats.open|default:0 }} concepts with open mistakes · {{ stats.due|default:0 }} due</p>
-<a href="{{ version.url }}">{{ version.title }}</a> · {% if version.year != 2027 or version.state != "Official" %}Provisional for 2027{% endif %}
+<section class="hero-card">
+  <div class="dash-bar" style="margin-bottom:6px;">
+    <small>{{ version.organization }} · {{ version.year }} · {{ version.state }}</small>
+    {% if version.year != 2027 or version.state != "Official" %}<span class="pill pill-warn">Provisional for 2027</span>{% endif %}
+  </div>
+  <h2>{{ stats.independent|default:0 }} of {{ stats.total }} concepts assessed independently</h2>
+  <p class="meta-line">{{ stats.unassessed }} unassessed · {{ stats.demonstrated }} demonstrated · {{ stats.verified }} retained · {{ stats.reopened }} reopened · {{ stats.open|default:0 }} open mistakes · {{ stats.due|default:0 }} reviews due</p>
+
+  <div class="map-summary-grid">
+    {% for subject,counts in subject_stats.items %}
+      <div class="map-subject-card" data-subject="{{ subject }}">
+        <strong>{{ subject }}</strong>
+        <span>{{ counts.demonstrated }}/{{ counts.total }} demonstrated · {{ counts.verified }} retained</span>
+      </div>
+    {% endfor %}
+  </div>
+  <p class="meta-line" style="margin-top:12px;">Source: <a href="{{ version.url }}" target="_blank" rel="noopener">{{ version.title }}</a></p>
 </section>
-<details class="definition"><summary>How to read this map</summary><p>Full version · {{ mapping.units }} cited units / {{ mapping.expected|default:"unknown" }} expected · {{ mapping.reviewed }} reviewed units · {{ mapping.mapped }} of {{ mapping.topics }} internal topics have objectives. Chapters, topic groups, class tags and objectives are Orbit mappings. Coverage counts distinct concepts, not syllabus completion or mastery. Activity counts submitted checks. Guided answers and guesses do not establish independent accuracy.</p></details>
+
+<details class="definition">
+  <summary>How to read this syllabus map</summary>
+  <p class="meta-line" style="margin-top:6px;">{{ mapping.units }} cited units / {{ mapping.expected|default:"unknown" }} expected · {{ mapping.reviewed }} reviewed units · {{ mapping.mapped }} of {{ mapping.topics }} internal topics have objectives. Coverage counts distinct concepts, not exam readiness. Guided answers and guesses do not count as independent accuracy.</p>
+</details>
+
 <form class="filters" method="get">
-<label>Syllabus<select name="version">{% for v in versions %}<option value="{{ v.pk }}" {% if v == version %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
-<label>Subject<select name="subject"><option value="">All subjects</option>{% for s in subjects %}<option {% if s == filters.subject %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
-<label>Class<select name="grade"><option value="">All</option>{% for g in grades %}<option {% if filters.grade == g %}selected{% endif %}>{{ g }}</option>{% endfor %}</select></label>
-<label>Branch<select name="strand"><option value="">All</option>{% for s in strands %}<option {% if filters.strand == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
-<label>Evidence<select name="status"><option value="">All states</option>{% for s in states %}<option {% if filters.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
-<label>Search<input type="search" name="q" placeholder="Concept or chapter" value="{{ filters.q }}"></label>
-<button>Apply filters</button><a href="?version={{ version.pk }}">Clear</a></form>
+  <label>Syllabus
+    <select name="version">{% for v in versions %}<option value="{{ v.pk }}" {% if v == version %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  </label>
+  <label>Subject
+    <select name="subject"><option value="">All subjects</option>{% for s in subjects %}<option {% if s == filters.subject %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  </label>
+  <label>Class
+    <select name="grade"><option value="">All classes</option>{% for g in grades %}<option {% if filters.grade == g %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
+  </label>
+  <label>Branch
+    <select name="strand"><option value="">All branches</option>{% for s in strands %}<option {% if filters.strand == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  </label>
+  <label>Evidence
+    <select name="status"><option value="">All states</option>{% for s in states %}<option {% if filters.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  </label>
+  <label>Search
+    <input type="search" name="q" placeholder="Concept or chapter" value="{{ filters.q }}">
+  </label>
+  <div class="filter-actions">
+    <button type="submit">Apply</button>
+    <a class="plain btn-sm" href="?version={{ version.pk }}">Clear</a>
+  </div>
+</form>
+
 {% for unit,chapters,c in units %}
-<details class="branch" {% if filters.q %}open{% endif %}><summary>{{ unit.subject }} · {{ unit.name }} <span>{{ c.independent }}/{{ c.total }} assessed</span></summary>
-{% for chapter,topics in chapters.items %}<details {% if filters.q %}open{% endif %}><summary>{{ chapter.name }} · Chapter · {{ chapter.metrics.independent }}/{{ chapter.metrics.total }} assessed · {{ chapter.metrics.unassessed }} without eligible evidence · {{ chapter.metrics.verified }} retained</summary>
-{% for topic,items in topics.items %}<h3>{{ topic.name }} · {{ topic.metrics.independent }}/{{ topic.metrics.total }} assessed</h3>
-{% for n,p in items %}<div class="row"><div><a href="{% url 'objective' version.code n.concept_id %}">{{ n.name }}</a><br>{{ n.review }} · {% if p.independent %}{{ p.correct }}/{{ p.independent }} independent{% else %}No independent evidence{% endif %} · {{ p.inventory }} fresh families · {{ p.open }} open · {{ p.retention }} delayed checks</div><span>{{ p.learning.state }} · {{ p.learning.retention }}{% if p.learning.ready %} · Revision due{% endif %}<br>{{ p.status }}{% if p.finding %} · {{ p.finding.state }}{% endif %}</span></div>{% endfor %}
-{% endfor %}</details>{% endfor %}</details>
-{% empty %}<p>No objectives match. Clear filters or choose another version.</p>{% endfor %}
-<div class="row">{% if units.has_previous %}<a href="?{{ params }}&amp;page={{ units.previous_page_number }}">← Previous</a>{% endif %}Page {{ units.number }} of {{ units.paginator.num_pages }}{% if units.has_next %}<a href="?{{ params }}&amp;page={{ units.next_page_number }}">Next →</a>{% endif %}</div>
-{% else %}<section><h2>No published map yet</h2><p>A staff member can publish a provisional or official syllabus after checking its source. Your existing practice is still available.</p><a href="/practice/">Open practice →</a></section>{% endif %}
+<details class="branch" {% if filters.q %}open{% endif %}>
+  <summary>
+    <span style="display:inline-flex;align-items:center;gap:10px;">
+      <span class="subject-tag" data-subject="{{ unit.subject }}">{{ unit.subject }}</span>
+      <span>{{ unit.name }}</span>
+    </span>
+    <span class="branch-count">{{ c.independent }}/{{ c.total }} assessed</span>
+  </summary>
+  {% for chapter,topics in chapters.items %}
+  <details {% if filters.q %}open{% endif %}>
+    <summary>{{ chapter.name }} · <span class="meta-line">{{ chapter.metrics.independent }}/{{ chapter.metrics.total }} assessed · {{ chapter.metrics.verified }} retained</span></summary>
+    {% for topic,items in topics.items %}
+      <h3>{{ topic.name }} · {{ topic.metrics.independent }}/{{ topic.metrics.total }} assessed</h3>
+      {% for n,p in items %}
+      <div class="row">
+        <div>
+          <a href="{% url 'objective' version.code n.concept_id %}">{{ n.name }}</a>
+          <p class="meta-line">{{ n.review }} · {% if p.independent %}{{ p.correct }}/{{ p.independent }} independent{% else %}No independent evidence{% endif %} · {{ p.inventory }} fresh families · {{ p.open }} open · {{ p.retention }} delayed</p>
+        </div>
+        <span class="pill {% if p.learning.ready %}pill-warn{% endif %}">{{ p.learning.state }} · {{ p.learning.retention }}{% if p.learning.ready %} · Due{% endif %}</span>
+      </div>
+      {% endfor %}
+    {% endfor %}
+  </details>
+  {% endfor %}
+</details>
+{% empty %}
+<section class="empty-state"><h3>No matching objectives</h3><p>Clear your filters or select another syllabus version.</p></section>
+{% endfor %}
+
+<div class="pager">
+  {% if units.has_previous %}<a class="button btn-secondary btn-sm" href="?{{ params }}&amp;page={{ units.previous_page_number }}">← Previous</a>{% else %}<span></span>{% endif %}
+  <span>Page {{ units.number }} of {{ units.paginator.num_pages }}</span>
+  {% if units.has_next %}<a class="button btn-secondary btn-sm" href="?{{ params }}&amp;page={{ units.next_page_number }}">Next →</a>{% else %}<span></span>{% endif %}
+</div>
+{% else %}
+<section class="empty-state">
+  <h2>No published map yet</h2>
+  <p>A staff member can publish a provisional or official syllabus after reviewing its source. Practice remains available.</p>
+  <div class="action-row" style="justify-content:center;">
+    <a class="button" href="/practice/">Open Practice →</a>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

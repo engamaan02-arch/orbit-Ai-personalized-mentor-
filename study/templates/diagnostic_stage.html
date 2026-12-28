@@ -1,13 +1,35 @@
 {% extends "base.html" %}{% block body %}
-<section class="compact"><small>{{ s.workspace }} · Stage {{ s.stage }}/3 · {{ s.state }}</small>
-<h1>{{ s.title }}</h1>
-<progress max="{{ b.limit }}" value="{{ b.used }}"></progress>
-<p>{{ submitted }} responses saved in this diagnostic. This stage has {{ b.remaining }} question slots and {{ b.seconds }} seconds left.</p>
-<p>Continue to check for fresh questions or finish your report. Feedback appears after the diagnostic.</p>
-<form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ s.revision }}">
-{% if s.state == "Paused" %}<p><a href="/practice/">Practice other concepts</a> while paused. Finish any practice check before resuming.</p><button name="command" value="resume">Resume</button>{% else %}
-<button name="command" value="next">Continue</button> <button class="plain" name="command" value="pause">Pause</button>{% endif %}
-<details><summary>End early</summary><p>Submitted responses stay in your history. An unfinished response will be discarded. Seen families remain used.</p>
-<button name="command" value="finish">Finish with a partial report</button>
-<button class="plain" name="command" value="cancel">Cancel diagnostic</button></details></form></section>
+<div class="card compact">
+  <div class="dash-bar" style="margin-bottom:6px;">
+    <small>{{ s.workspace }} · Stage {{ s.stage }} of 3</small>
+    <span class="pill pill-accent">{{ s.state }}</span>
+  </div>
+  <h1>{{ s.title }}</h1>
+  <progress max="{{ b.limit }}" value="{{ b.used }}"></progress>
+  <p class="meta-line">{{ submitted }} responses saved · {{ b.remaining }} question slots left · {{ b.seconds }} s remaining in this stage.</p>
+  <p style="margin-top:8px;">Solutions and feedback unlock once the diagnostic finishes.</p>
+
+  <form method="post" style="margin-top:16px;">
+    {% csrf_token %}
+    <input type="hidden" name="revision" value="{{ s.revision }}">
+    {% if s.state == "Paused" %}
+      <p class="notice"><a href="/practice/">Practice other concepts</a> while paused. Complete any practice check before resuming.</p>
+      <div class="action-row"><button type="submit" name="command" value="resume">Resume diagnostic →</button></div>
+    {% else %}
+      <div class="action-row">
+        <button type="submit" name="command" value="next">Continue →</button>
+        <button type="submit" class="btn-secondary" name="command" value="pause">Pause</button>
+      </div>
+    {% endif %}
+    <hr>
+    <details>
+      <summary>End early</summary>
+      <p class="meta-line" style="margin:6px 0 10px;">Submitted answers remain saved. Any unfinished response is discarded, and seen question families remain marked used.</p>
+      <div class="action-row">
+        <button type="submit" class="btn-secondary btn-sm" name="command" value="finish">Finish partial report</button>
+        <button type="submit" class="btn-danger btn-sm" name="command" value="cancel">Cancel diagnostic</button>
+      </div>
+    </details>
+  </form>
+</div>
 {% endblock %}

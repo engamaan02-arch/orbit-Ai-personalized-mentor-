@@ -168,3 +168,19 @@ Gemini public free-model eligibility and India support do not establish actual p
 
 - **Resolved:** Mobile favicon `404` eliminated via inline SVG Orbit favicon; Dark/Light theme system with anti-FOUC + sidebar/mobile nav + accessible password toggle implemented; **`60/60`** Chrome viewport checks clean (`0` errors/overflows); **Journey E** explicitly verified.
 - **Still open / honest notes:** Physical-device testing remains separate from Chrome viewport simulation; **`0`** approved academic items, **`0`** historical PYQs, NCERT/NTA/OpenStax blockers unchanged, Phase 7 production hosting not started, `ORBIT_AI_MODE=off`, INR 0, Supabase untouched.
+
+## Master Academic Completion Status (29 December 2026)
+
+- **Resolved:** Biology non-stub Pending cleared target (`5,870 / 5,000`, `1,008` distinct families); total non-stub Pending **`11,167`** (`2,092` families); all `250/250` Biology claims researched (`216` supported, `33` qualified, `1` outdated `orb10-b01-c09` quarantined); duplicate misconception ID `m-b5-co2` resolved (`m-b5-o2`, `119/119` unique); all `10/10` SVG manifest hashes reconciled & safety-verified; `pyq_bulk_importer.py` extended to `2005–2026` AIPMT/NEET.
+- **Still open / honest notes:** **`0`** human-approved academic items; Physics non-stub families stand at **`478`** (`22` shy of `500` non-stub target, `506` incl. stubs); **`828`** Orbit 10K items remain quarantined (`288` P + `422` C KG-gap/unmapped + `118` Bio incl. `60` *Gonyaulax* & `58` unmapped); `170` legacy `1/256` embeddings preserved alongside `1,416` current `1-alias2/256`; question-specific `study_question_prerequisites` = `0`; **`0`** acquired historical papers/keys/NCERT PDFs; Supabase untouched; `ORBIT_AI_MODE=off`, **INR 0**.
+
+## Phase 7A Audit Findings (29 December 2026)
+
+- **Resolved:** `config/settings.py` production HTTPS/HSTS/CSRF/`STATIC_ROOT`/`CONN_MAX_AGE` hardening added; `/healthz/` live probe added (`200 {"status": "ok"}`); topological `SyllabusNode` ordering + inactive `orbit_academic_transfer` `uploader` fixed in `academic_transfer.py` after PG 17.12 rehearsal.
+- **Open honest notes:** Original authored pack (`1,995` Q) has mild `B=755` answer-key skew in pre-master packs (Orbit 10K is balanced ~25% each); held-out 14-query unaliased paraphrase RAG eval hit `8/14` Top-1 / `10/14` Top-5 (lexical mismatch without dense embeddings); `194` shared chunk boilerplate digests exist across `1,416` chunks; live Supabase transfer & hosted deployment remain deferred.
+
+
+## Frontend Reconstruction Status (29 December 2026)
+
+- **Resolved:** Safari stale-cache unstyled nav root cause (`?v=20261229-ui2` cache-busting + `<meta http-equiv="Cache-Control" content="no-cache">`), global `bank.css` leakage, unreadable white-on-cream `historical/dashboard.html` warning banner and nested `<main>`, input focus double-border, mobile topbar title truncation, `/learning/` active-nav route mapping, and eager `VariableDoesNotExist` lookup in `base.html`.
+- **Honest remaining limits:** Playwright WebKit is **not installed** in this environment — visual QA ran on headless **Chrome** only (do one `Cmd+Shift+R` refresh in real Safari to confirm native WebKit rendering); no formal third-party WCAG 2.2 AA certification; PostgreSQL regression suite was not re-run for this CSS/template-only pass (SQLite `281/281 OK`; zero Python/model/migration edits); all existing academic approval, PYQ rights, and `ORBIT_AI_MODE=off` gates remain unchanged.

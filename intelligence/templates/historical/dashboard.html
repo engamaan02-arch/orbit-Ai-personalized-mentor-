@@ -1,73 +1,76 @@
 {% extends "base.html" %}
 {% block body %}
-<main style="max-width:1160px;margin:0 auto;padding:1.5rem;">
-  <header style="margin-bottom:1.25rem;">
-    <p style="font-size:.82rem;opacity:.7;margin:0;">STAFF ONLY · EVIDENCE-GROUNDED METADATA</p>
-    <h1 style="margin:.2rem 0 .4rem;">Historical NEET &amp; AIPMT Intelligence</h1>
-    <p style="margin:0;opacity:.85;">Verified examination structure metadata only. Question-level frequency charts remain hidden until authorized papers and official answer keys are acquired.</p>
-  </header>
-
-  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin-bottom:1.25rem;">
-    <div style="border:1px solid #cbd5e1;border-radius:10px;padding:.85rem;"><strong>{{ all_count }}</strong><br><small>Verified Sessions (2005–2026)</small></div>
-    <div style="border:1px solid #cbd5e1;border-radius:10px;padding:.85rem;"><strong>{{ total_papers }}</strong><br><small>Authorized Papers Acquired</small></div>
-    <div style="border:1px solid #cbd5e1;border-radius:10px;padding:.85rem;"><strong>{{ total_keys }}</strong><br><small>Official Answer Keys Acquired</small></div>
-    <div style="border:1px solid #cbd5e1;border-radius:10px;padding:.85rem;"><strong>{{ total_parsed }}</strong><br><small>Historical Questions Parsed</small></div>
-    <div style="border:1px solid #cbd5e1;border-radius:10px;padding:.85rem;"><strong>{{ orig_pending }} / {{ orig_approved }}</strong><br><small>Original Pending / Approved Qs (Separate)</small></div>
-  </section>
-
-  {% if total_parsed == 0 %}
-  <div style="border:1px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:.85rem 1rem;margin-bottom:1.25rem;">
-    <strong>No question-level historical data yet (`no_data`):</strong> Chapter frequency, concept frequency, question-type distribution, and difficulty distributions are intentionally not fabricated. {{ pack_note }}
+<div class="page-head">
+  <div>
+    <small>Staff only · Evidence-grounded metadata</small>
+    <h1>Historical NEET &amp; AIPMT Intelligence</h1>
+    <p>Verified examination structure metadata (2005–2026). Question-level frequency charts remain hidden until authorized papers and official answer keys are acquired.</p>
   </div>
-  {% endif %}
+  <span class="pill pill-warn">Metadata only · 0 PYQs</span>
+</div>
 
-  <form method="get" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;">
-    <label for="hist-year">Year</label>
+<div class="stat-grid">
+  <div class="stat-tile"><b>{{ all_count }}</b>Verified sessions (2005–2026)</div>
+  <div class="stat-tile"><b>{{ total_papers }}</b>Authorized papers</div>
+  <div class="stat-tile"><b>{{ total_keys }}</b>Official answer keys</div>
+  <div class="stat-tile"><b>{{ total_parsed }}</b>Historical Qs parsed</div>
+  <div class="stat-tile"><b>{{ orig_pending }} / {{ orig_approved }}</b>Original Pending / Approved</div>
+</div>
+
+{% if total_parsed == 0 %}
+<div class="alert alert-warn" role="status">
+  <strong>No question-level historical data yet (<code>no_data</code>):</strong> Chapter frequency, concept frequency, question-type distribution, and difficulty distributions are intentionally not fabricated. {{ pack_note }}
+</div>
+{% endif %}
+
+<form class="toolbar" method="get">
+  <label for="hist-year">Year
     <select id="hist-year" name="year">
       <option value="">All years</option>
-      {% for y in years %}
-      <option value="{{ y }}" {% if year_filter == y %}selected{% endif %}>{{ y }}</option>
-      {% endfor %}
+      {% for y in years %}<option value="{{ y }}" {% if year_filter == y %}selected{% endif %}>{{ y }}</option>{% endfor %}
     </select>
-    <label for="hist-status">Filter</label>
-    <input id="hist-status" name="status" value="{{ status_filter }}" placeholder="cancelled, re-exam, mains..." />
-    <button type="submit">Apply</button>
-    <a href="/historical/" style="align-self:center;">Reset</a>
-  </form>
+  </label>
+  <label for="hist-status" style="flex:2 1 240px;">Status filter
+    <input id="hist-status" name="status" value="{{ status_filter }}" placeholder="cancelled, re-exam, mains...">
+  </label>
+  <button type="submit">Apply</button>
+  <a class="plain btn-sm" href="/historical/">Reset</a>
+</form>
 
-  <div style="overflow-x:auto;">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+<div class="table-card">
+  <div class="table-wrap">
+    <table>
       <thead>
-        <tr style="border-bottom:2px solid #cbd5e1;text-align:left;">
-          <th style="padding:.5rem;">ID</th>
-          <th style="padding:.5rem;">Year</th>
-          <th style="padding:.5rem;">Session</th>
-          <th style="padding:.5rem;">Date</th>
-          <th style="padding:.5rem;">Body</th>
-          <th style="padding:.5rem;">Q / Att / Min</th>
-          <th style="padding:.5rem;">Marking</th>
-          <th style="padding:.5rem;">Status</th>
-          <th style="padding:.5rem;">Papers / Keys</th>
+        <tr>
+          <th>ID</th>
+          <th>Year</th>
+          <th>Session</th>
+          <th>Date</th>
+          <th>Body</th>
+          <th>Q / Att / Min</th>
+          <th>Marking</th>
+          <th>Status</th>
+          <th>Papers / Keys</th>
         </tr>
       </thead>
       <tbody>
         {% for s in sessions %}
-        <tr style="border-bottom:1px solid #e2e8f0;">
-          <td style="padding:.5rem;white-space:nowrap;"><code>{{ s.exam_id }}</code></td>
-          <td style="padding:.5rem;">{{ s.year }}</td>
-          <td style="padding:.5rem;">{{ s.session }}</td>
-          <td style="padding:.5rem;white-space:nowrap;">{{ s.official_date }}</td>
-          <td style="padding:.5rem;">{{ s.conducting_body }}</td>
-          <td style="padding:.5rem;white-space:nowrap;">{{ s.total_questions }} / {{ s.required_attempted }} / {{ s.duration_min }}</td>
-          <td style="padding:.5rem;white-space:nowrap;">{{ s.marking_scheme }}</td>
-          <td style="padding:.5rem;">{{ s.discovery_status }}</td>
-          <td style="padding:.5rem;white-space:nowrap;">{{ s.papers_acquired }} / {{ s.answer_keys_acquired }}</td>
+        <tr>
+          <td class="nowrap"><code>{{ s.exam_id }}</code></td>
+          <td>{{ s.year }}</td>
+          <td>{{ s.session }}</td>
+          <td class="nowrap">{{ s.official_date }}</td>
+          <td>{{ s.conducting_body }}</td>
+          <td class="nowrap">{{ s.total_questions }} / {{ s.required_attempted }} / {{ s.duration_min }}</td>
+          <td class="nowrap">{{ s.marking_scheme }}</td>
+          <td>{{ s.discovery_status }}</td>
+          <td class="nowrap">{{ s.papers_acquired }} / {{ s.answer_keys_acquired }}</td>
         </tr>
         {% empty %}
-        <tr><td colspan="9" style="padding:1rem;opacity:.7;">No sessions match this filter.</td></tr>
+        <tr><td colspan="9" class="meta-line" style="text-align:center;padding:24px;">No sessions match this filter.</td></tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
-</main>
+</div>
 {% endblock %}

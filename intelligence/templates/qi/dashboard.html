@@ -1,34 +1,35 @@
 {% extends "base.html" %}{% load static %}
 {% block body %}
-<link rel="stylesheet" href="{% static 'qi.css' %}">
-<div class="qi-head">
+<link rel="stylesheet" href="{% static 'qi.css' %}?v=20261229-ui2">
+<div class="page-head">
   <div>
     <small>Staff only · {{ workspace }} workspace</small>
     <h1>Question Intelligence</h1>
+    <p>Candidate screening, duplicate checks, and human review workflow. Automated screening never approves academic content.</p>
   </div>
-  <span class="qi-badge">{% if active %}Offline generator · candidates only{% else %}AI disabled{% endif %}</span>
+  <span class="pill {% if active %}pill-accent{% endif %}">{% if active %}Offline generator{% else %}AI disabled{% endif %}</span>
 </div>
 
 {% if db_error %}
-  <section role="status">
+  <section role="status" class="alert alert-warn">
     <p>Question Intelligence tables are not migrated on this database yet. Rehearse <code>intelligence.0003_question_intelligence</code> on a disposable database first.</p>
   </section>
 {% else %}
 
-<section class="qi-stats" aria-label="Candidate coverage summary">
+<div class="qi-stats" aria-label="Candidate coverage summary">
   <div><b>{{ coverage.total }}</b><small>Candidates</small></div>
   <div><b>{{ coverage.passed }}</b><small>Screened ok</small></div>
   <div><b>{{ coverage.warnings }}</b><small>Warnings</small></div>
   <div><b>{{ coverage.failed }}</b><small>Failed</small></div>
   <div><b>{{ coverage.eligible }}</b><small>Eligible</small></div>
   <div><b>{{ coverage.imported }}</b><small>Imported pending</small></div>
-</section>
+</div>
 
 {% if staged_inventory %}
 <section aria-label="Private staged question inventory">
-  <h2>Orbit 10K staging</h2>
-  <p class="qi-muted">Offline screening only. No persistent import or academic approval.</p>
-  <dl>
+  <h2 style="margin-top:0;">Orbit 10K staging summary</h2>
+  <p class="qi-muted">Offline screening only — no automatic academic approval.</p>
+  <dl class="qi-dl">
     <dt>Draft candidates</dt><dd>{{ staged_inventory.total }}</dd>
     <dt>Structurally valid</dt><dd>{{ staged_inventory.structural }}</dd>
     <dt>Eligible with warnings</dt><dd>{{ staged_inventory.eligible }}</dd>
@@ -42,8 +43,7 @@
 {% endif %}
 
 <section>
-  <h2>Generate candidate drafts</h2>
-  <p class="qi-muted">Generated items stay unapproved candidates. Automated screening never approves academic content or bypasses human review.</p>
+  <h2 style="margin-top:0;">Generate candidate drafts</h2>
   {% if active %}
     <form method="post">
       {% csrf_token %}
@@ -80,20 +80,21 @@
       <button type="submit">Generate drafts</button>
     </form>
   {% else %}
-    <p role="status">Generation is disabled (<code>ORBIT_AI_MODE=off</code>). Existing candidate review remains available offline.</p>
+    <p class="notice" role="status">Generation is disabled (<code>ORBIT_AI_MODE=off</code>). Existing candidate review remains available offline.</p>
   {% endif %}
 </section>
 
 <section>
-  <h2>Candidate queue ({{ candidates|length }})</h2>
+  <h2 style="margin-top:0;">Candidate queue ({{ candidates|length }})</h2>
   {% for c in candidates %}
     <div class="row">
       <div>
-        <h3><a href="{% url 'qi_detail' c.pk %}">{{ c.code }} r{{ c.revision }} · {{ c.concept.name }}</a></h3>
-        <p>{{ c.stem|truncatechars:140 }}</p>
-        <small>{{ c.subject }} · {{ c.strategy }} · {{ c.purpose }} · family: {{ c.family }} · est. {{ c.difficulty }} (uncalibrated)</small>
+        <span class="subject-tag" data-subject="{{ c.subject }}">{{ c.subject }}</span>
+        <h3 style="margin-top:4px;"><a href="{% url 'qi_detail' c.pk %}">{{ c.code }} r{{ c.revision }} · {{ c.concept.name }}</a></h3>
+        <p class="meta-line">{{ c.stem|truncatechars:140 }}</p>
+        <p class="meta-line">{{ c.strategy }} · {{ c.purpose }} · family {{ c.family }} · est. {{ c.difficulty }}</p>
       </div>
-      <span>{{ c.screening_status }} / {{ c.review_status }}</span>
+      <span class="pill">{{ c.screening_status }} / {{ c.review_status }}</span>
     </div>
   {% empty %}
     <p class="qi-muted">No candidate drafts yet in {{ workspace }}.</p>

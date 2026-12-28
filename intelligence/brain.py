@@ -88,12 +88,14 @@ def _select_tools(
         calls.append(("get_mastery", {}))
     elif p == "generate_practice":
         calls.append(("recommend_practice", cid_arg))
+        calls.append(("predict_next_question_type", cid_arg))
     elif p in ("study_priorities_today", "analyze_progress", "explain_mastery"):
         calls.append(("get_mastery", {}))
         calls.append(("get_mistakes", {"limit": 5}))
         calls.append(("get_revision_queue", {}))
         calls.append(("get_coaching", {}))
         calls.append(("get_capacity", {}))
+        calls.append(("predict_next_question_type", cid_arg))
 
     # Honour secondary intents within strict MAX_TOOLS_PER_TURN budget
     if "explain_formula" in intent.secondary and all(
@@ -365,6 +367,7 @@ def ask_brain(
     tool_outputs: list[dict[str, Any]] = []
     citations: list[dict[str, Any]] = []
     missing_resources: list[str] = list(decision.get("missing_information", []))
+    next_question_type: dict[str, Any] | None = None
     uses_private = False
     for name, args in tool_plan:
         try:
@@ -380,6 +383,8 @@ def ask_brain(
         tool_outputs.append(out)
         if out.get("data_class") == DataClass.PRIVATE.value:
             uses_private = True
+        if name == "predict_next_question_type" and isinstance(out.get("data"), dict):
+            next_question_type = out["data"]
         if name == "search_knowledge":
             for r in out.get("data", {}).get("results", []):
                 citations.append(
@@ -541,6 +546,7 @@ def ask_brain(
             "E_independent_retest",
         )
         else None,
+        "next_question_type": next_question_type,
         "suggested_revision": profile["revision_due_count"] > 0,
         "plan_proposal": plan_proposal,
         "uncertainty": decision["uncertainty"],

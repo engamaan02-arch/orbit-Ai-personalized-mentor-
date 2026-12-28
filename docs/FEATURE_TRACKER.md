@@ -284,3 +284,20 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Journey E (interrupted session continuation)|`Verified`|`turns=2`, `idempotent_retry=True`, `attempts_created=0`|
 |Phase 7 deployment contract|`Documented`|[PHASE_7_DEPLOYMENT_CONTRACT.md](PHASE_7_DEPLOYMENT_CONTRACT.md) (not deployed)|
 |Dual-backend & JS checks|`Passed`|SQLite `134/134` + PG 17.12 `135/135` + `5/5` JS; personal DB & Supabase untouched; `₹0`|
+
+### Biology batch 1
+
+150 original pending candidates across 19 objectives in private staging. Evidence and screening checkpoint in `.audit/bio1/manifest.json`. Zero approvals.
+
+
+## Complete Frontend Reconstruction (29 December 2026)
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Centralized design system & cache-busting (`study.css`, `?v=20261229-ui2`)|`Accepted`|Dark (`#0B101B`) + Light + PCB subject tokens, zero external fonts/frameworks|
+|Unified app shell (`base.html`, `orbit-ui.js`)|`Accepted`|`256px` SVG sidebar, workspace pill, mobile drawer + backdrop + bottom nav, zero `innerHTML`|
+|AI Tutor / Planner / Revision tab consolidation|`Accepted`|`/brain/` ↔ `/mentor/`, `/planner/` ↔ `/coaching/`, `/review/` ↔ `/learning/`|
+|Scoped `bank.css`, `map.css`, `mentor.css`, `qi.css`|`Accepted`|No global `.switch` or light-only style leakage|
+|Historical `no_data` contrast & nested `<main>` fix|`Accepted`|Dual-theme `.alert-warn` readable in dark & light|
+|Multi-viewport Chromium QA (`ui_qa.py`)|`Accepted`|`15` routes × dark/light × `6` viewports, `0` errors/overflows; WebKit/real Safari manual refresh pending|
+|SQLite Django regression|`Passed`|**`281/281 OK`** (`21.762 s`); zero migrations; `db.sqlite3` SHA-256 preserved|

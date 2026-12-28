@@ -1,35 +1,36 @@
 {% extends "base.html" %}{% load static %}
 {% block body %}
-<link rel="stylesheet" href="{% static 'qi.css' %}">
-<p><a href="{% url 'qi_dashboard' %}">← Back to Question Intelligence</a></p>
-<div class="qi-head">
+<link rel="stylesheet" href="{% static 'qi.css' %}?v=20261229-ui2">
+<p style="margin-bottom:10px;"><a href="{% url 'qi_dashboard' %}">← Back to Question Intelligence</a></p>
+<div class="page-head">
   <div>
-    <small>{{ cand.workspace }} · {{ cand.subject }} · {{ cand.concept.name }} · Family: {{ cand.family }}</small>
+    <small>{{ cand.workspace }} · {{ cand.subject }} · {{ cand.concept.name }} · Family {{ cand.family }}</small>
     <h1>{{ cand.code }} (rev {{ cand.revision }})</h1>
   </div>
-  <span class="qi-badge">{{ cand.screening_status }} · {{ cand.review_status }}</span>
+  <span class="pill">{{ cand.screening_status }} · {{ cand.review_status }}</span>
 </div>
 
 <section>
-  <h2>Question statement</h2>
-  <p>{{ cand.stem }}</p>
-  <ol type="A">
+  <h2 style="margin-top:0;">Question statement</h2>
+  <p style="font-size:15.5px;">{{ cand.stem }}</p>
+  <ol type="A" style="padding-left:20px;display:grid;gap:6px;margin:12px 0;">
     {% for idx, opt in options %}
-      <li class="{% if idx == cand.key %}qi-key{% endif %}">{{ opt }}{% if idx == cand.key %} <strong>(Proposed key)</strong>{% endif %}</li>
+      <li class="{% if idx == cand.key %}qi-key{% endif %}">{{ opt }}{% if idx == cand.key %} <span class="pill pill-accent" style="margin-left:6px;">Proposed key</span>{% endif %}</li>
     {% endfor %}
   </ol>
+  <hr>
   <h3>Explanation</h3>
   <p>{{ cand.explanation }}</p>
   {% if cand.steps %}
-    <h3>Steps</h3>
-    <ol>{% for s in cand.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+    <h3 style="margin-top:12px;">Steps</h3>
+    <ol style="padding-left:20px;">{% for s in cand.steps %}<li>{{ s }}</li>{% endfor %}</ol>
   {% endif %}
-  <p class="qi-muted">Estimated difficulty: <strong>{{ cand.difficulty }}</strong> (uncalibrated heuristic) — {{ cand.difficulty_rationale }}</p>
+  <p class="qi-muted" style="margin-top:12px;">Estimated difficulty: <strong>{{ cand.difficulty }}</strong> (uncalibrated) — {{ cand.difficulty_rationale }}</p>
   <p class="qi-muted">Purpose: {{ cand.purpose }} · Strategy: {{ cand.strategy }} · Provenance: {{ cand.provenance.model }} (offline={{ cand.provenance.offline }})</p>
 </section>
 
 <section>
-  <h2>Screening findings ({{ cand.screening_findings|length }})</h2>
+  <h2 style="margin-top:0;">Screening findings ({{ cand.screening_findings|length }})</h2>
   {% for f in cand.screening_findings %}
     <div class="qi-finding qi-{{ f.severity|lower }}">
       <strong>{{ f.severity }} · {{ f.code }}</strong> — {{ f.message }}
@@ -40,9 +41,9 @@
 </section>
 
 <section>
-  <h2>Source evidence</h2>
+  <h2 style="margin-top:0;">Source evidence</h2>
   {% for ref in cand.source_citations %}
-    <p>{{ ref.title }} · v{{ ref.version }} · {{ ref.source }} · {{ ref.edition }}{% if ref.page %} · p.{{ ref.page }}{% endif %} · passage {{ ref.position }}</p>
+    <p class="meta-line">{{ ref.title }} · v{{ ref.version }} · {{ ref.source }} · {{ ref.edition }}{% if ref.page %} · p.{{ ref.page }}{% endif %} · passage {{ ref.position }}</p>
   {% empty %}
     <p class="qi-muted">No citations attached.</p>
   {% endfor %}
@@ -50,7 +51,7 @@
 
 {% if can_review and cand.review_status != "Imported pending" %}
 <section>
-  <h2>Independent review decision</h2>
+  <h2 style="margin-top:0;">Independent review decision</h2>
   <form method="post" action="{% url 'qi_review' cand.pk %}">
     {% csrf_token %}
     <label>Decision
@@ -69,16 +70,18 @@
     <hr>
     <form method="post" action="{% url 'qi_handoff' cand.pk %}">
       {% csrf_token %}
-      <button type="submit">Hand off to canonical bank (Pending only)</button>
+      <button type="submit" class="btn-secondary">Hand off to canonical bank (Pending only)</button>
     </form>
   {% endif %}
 </section>
 {% endif %}
 
 <section>
-  <h2>Revision &amp; audit history</h2>
+  <h2 style="margin-top:0;">Revision &amp; audit history</h2>
   {% for e in events %}
-    <p><small>{{ e.created }} · {{ e.actor.username }}</small><br><strong>{{ e.action }}</strong> — {{ e.notes }}</p>
+    <div class="row">
+      <div><strong>{{ e.action }}</strong> — {{ e.notes }}<p class="meta-line">{{ e.created }} · {{ e.actor.username }}</p></div>
+    </div>
   {% empty %}
     <p class="qi-muted">No events recorded.</p>
   {% endfor %}

@@ -1,30 +1,110 @@
 {% extends 'base.html' %}{% load static %}{% block body %}
-<link rel="stylesheet" href="{% static 'map.css' %}">
-<a href="/map/?version={{ version.pk }}">← Knowledge map</a>
-<p><small>{{ version }} · {{ mode }} · {{ node.review }} objective</small></p>
-<h1>{{ node.name }}</h1>
-<p>{{ profile.learning.state }} · {{ profile.learning.retention }}{% if profile.learning.ready %} · Revision due{% endif %} · <a href="/learning/{{ node.concept_id }}/">Review learning evidence</a></p>
-{% for path in paths %}<p>{% for n in path %}{{ n.name }}{% if not forloop.last %} › {% endif %}{% endfor %}</p>{% endfor %}
-<p>{{ node.description }} · Class {{ node.grade|default:"unassigned" }} {{ node.strand }}</p>
-<div class="grid"><section class="focus"><small>Next action · {{ profile.status }}</small><h2>{{ profile.evidence }}</h2>
-<p>{{ investigation.reason }}</p>
-{% if candidate %}<a href="{% url 'objective' version.pk candidate.code %}">{{ candidate.name }}</a>
-{% if probe %}{% include "action.html" with row=probe %}{% endif %}
-{% elif row %}{% include "action.html" %}{% endif %}
-{% if not profile.inventory %}<p>{% if mode == 'Demo' %}No fresh demo questions.{% else %}No approved questions available in this workspace.{% endif %}</p>{% endif %}
+<link rel="stylesheet" href="{% static 'map.css' %}?v=20261229-ui2">
+<p style="margin-bottom:10px;"><a href="/map/?version={{ version.pk }}">← Back to Learn</a></p>
+
+<div class="page-head">
+  <div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+      <span class="subject-tag" data-subject="{{ node.subject }}">{{ node.subject }}</span>
+      <small>{{ version.organization }} {{ version.year }} · {{ mode }} · {{ node.review }}</small>
+    </div>
+    <h1>{{ node.name }}</h1>
+    <p>{{ node.description }} · Class {{ node.grade|default:"unassigned" }} {{ node.strand }}</p>
+  </div>
+  <div class="page-head-actions">
+    <span class="pill {% if profile.learning.ready %}pill-warn{% endif %}">{{ profile.learning.state }} · {{ profile.learning.retention }}</span>
+    <a class="button btn-secondary btn-sm" href="/learning/{{ node.concept_id }}/">Evidence log</a>
+  </div>
+</div>
+
+{% if paths %}
+  <p class="meta-line" style="margin-bottom:14px;">
+    {% for path in paths %}{% for n in path %}{{ n.name }}{% if not forloop.last %} › {% endif %}{% endfor %}{% if not forloop.last %} · {% endif %}{% endfor %}
+  </p>
+{% endif %}
+
+<div class="grid">
+  <section class="hero-card">
+    <small>Next action · {{ profile.status }}</small>
+    <h2>{{ profile.evidence }}</h2>
+    <p>{{ investigation.reason }}</p>
+    {% if candidate %}
+      <p style="margin-top:8px;">Check foundation: <a href="{% url 'objective' version.pk candidate.code %}">{{ candidate.name }}</a></p>
+      {% if probe %}{% include "action.html" with row=probe %}{% endif %}
+    {% elif row %}
+      {% include "action.html" %}
+    {% endif %}
+    {% if not profile.inventory %}
+      <p class="meta-line" style="margin-top:10px;">{% if mode == 'Demo' %}No fresh demo questions left for this concept.{% else %}No approved questions available in this workspace yet.{% endif %}</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <small>Independent evidence · {{ mode }}</small>
+    <h2 style="font-size:22px;margin:6px 0 8px;">{% if profile.independent %}{{ profile.correct }}/{{ profile.independent }} correct{% else %}No independent checks{% endif %}</h2>
+    <p class="meta-line">{{ profile.families }} independent families · {{ profile.inventory }} fresh families · {{ profile.approved }} fresh Reviewed</p>
+    <hr>
+    <div class="grid-2" style="gap:8px;font-size:13.5px;">
+      <div><small>Guided</small><p>{% if profile.guided %}{{ profile.assisted_correct }}/{{ profile.guided }}{% else %}—{% endif %}</p></div>
+      <div><small>Retests</small><p>{{ profile.retest }}</p></div>
+      <div><small>Delayed</small><p>{{ profile.retained }}/{{ profile.retention }}</p></div>
+      <div><small>Next check</small><p>{{ profile.next_check|default:"Unscheduled" }}</p></div>
+    </div>
+  </section>
+</div>
+
+{% if profile.finding %}
+<section>
+  <small>Latest diagnostic · {{ profile.finding.state }}</small>
+  <p style="margin-top:6px;">{{ profile.finding.action }} {{ profile.finding.confirmation|yesno:"Independent confirmation attempted.,Confirmation pending." }}</p>
+  {% for probe in profile.finding.probes %}<p class="meta-line">Foundation check · {{ probe.name }} · {{ probe.result }}</p>{% endfor %}
+  <a href="{% url 'diagnostic_session' diagnostic.session %}">Review supporting evidence →</a>
 </section>
-<section><small>Evidence · {{ mode }}</small><h2>{% if profile.independent %}{{ profile.correct }}/{{ profile.independent }} independent{% else %}No independent checks{% endif %}</h2>
-{{ profile.families }} independent families · {{ profile.inventory }} fresh families · {{ profile.approved }} fresh Reviewed
-<p>Guided · {% if profile.guided %}{{ profile.assisted_correct }}/{{ profile.guided }}{% else %}No responses{% endif %}<br>Retest · {{ profile.retest }}<br>Delayed · {{ profile.retained }} passed of {{ profile.retention }}<br>Next check · {{ profile.next_check|default:"Unscheduled" }}</p>
-</section></div>
-{% if profile.finding %}<section><small>Latest diagnostic · {{ profile.finding.state }}</small><p>{{ profile.finding.action }} {{ profile.finding.confirmation|yesno:"Independent confirmation attempted,Confirmation pending" }}.</p>
-{% for probe in profile.finding.probes %}<p>Foundation check · {{ probe.name }} · {{ probe.result }}</p>{% endfor %}
-<a href="{% url 'diagnostic_session' diagnostic.session %}">Review supporting evidence →</a></section>{% endif %}
-<section><h3>Concept connections</h3><p>Arrows point from a foundation to its application. Only reviewed required links guide investigations.</p>
-{% for e in links %}<div class="row"><div><small>{{ e.kind }} · {{ e.review }}</small><p>{% if e.direction == "Outgoing" %}This concept → {% endif %}<a href="{% url 'objective' version.pk e.other %}">{{ e.name }}</a>{% if e.direction == "Incoming" %} → This concept{% endif %}</p>{{ e.rationale }}</div></div>{% empty %}<p>No dependencies recorded.</p>{% endfor %}</section>
-<section><h3>Recent assessments</h3>
-{% for id,purpose,date,correct in profile.recent %}<p><a href="/quiz/{{ id }}/">{{ purpose }} · {{ date|date:"j M Y" }}</a> · {{ correct|yesno:"Correct,Incorrect,Skipped" }}</p>{% empty %}<p>Not assessed yet</p>{% endfor %}
-<h3>Open mistakes</h3>{% for id,status in profile.interventions %}<p><a href="/mistake/{{ id }}/">Issue #{{ id }} · {{ status }}</a></p>{% empty %}<p>No open issues</p>{% endfor %}
-<h3>Resources</h3><p>{% for url in resources %}<a href="{{ url }}">Learning resource {{ forloop.counter }}</a> {% empty %}No reviewed resource available.{% endfor %}</p>
-<a href="{{ source }}">{{ version.organization }} · {{ version.year }}</a> {{ node.citation }}</section>
+{% endif %}
+
+<section>
+  <h2 style="margin-top:0;">Concept connections</h2>
+  <p class="meta-line" style="margin-bottom:10px;">Arrows point from foundation to application. Only reviewed required links guide investigations.</p>
+  {% for e in links %}
+    <div class="row">
+      <div>
+        <small>{{ e.kind }} · {{ e.review }}</small>
+        <p>{% if e.direction == "Outgoing" %}This concept → {% endif %}<a href="{% url 'objective' version.pk e.other %}">{{ e.name }}</a>{% if e.direction == "Incoming" %} → This concept{% endif %}</p>
+        <p class="meta-line">{{ e.rationale }}</p>
+      </div>
+    </div>
+  {% empty %}
+    <p class="meta-line">No concept dependencies recorded yet.</p>
+  {% endfor %}
+</section>
+
+<div class="grid-2">
+  <section>
+    <h3 style="margin-bottom:8px;">Recent assessments</h3>
+    {% for id,purpose,date,correct in profile.recent %}
+      <div class="row">
+        <a href="/quiz/{{ id }}/">{{ purpose }} · {{ date|date:"j M Y" }}</a>
+        <span class="pill">{{ correct|yesno:"Correct,Incorrect,Skipped" }}</span>
+      </div>
+    {% empty %}
+      <p class="meta-line">Not assessed yet.</p>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h3 style="margin-bottom:8px;">Open mistakes &amp; resources</h3>
+    {% for id,status in profile.interventions %}
+      <p><a href="/mistake/{{ id }}/">Issue #{{ id }} · {{ status }}</a></p>
+    {% empty %}
+      <p class="meta-line">No open issues.</p>
+    {% endfor %}
+    <hr>
+    {% for url in resources %}
+      <p><a href="{{ url }}">Learning resource {{ forloop.counter }} →</a></p>
+    {% empty %}
+      <p class="meta-line">No reviewed resource attached yet.</p>
+    {% endfor %}
+    <p class="meta-line" style="margin-top:8px;"><a href="{{ source }}">{{ version.organization }} · {{ version.year }}</a> {{ node.citation }}</p>
+  </section>
+</div>
 {% endblock %}

@@ -1,37 +1,38 @@
 {% extends "base.html" %}{% load static %}
 {% block body %}
-<link rel="stylesheet" href="{% static 'mentor.css' %}">
-<div class="mentor-head">
+<link rel="stylesheet" href="{% static 'mentor.css' %}?v=20261229-ui2">
+<div class="page-head">
   <div>
     <small>{{ workspace }} workspace · Private pilot</small>
-    <h1>AI Mentor</h1>
+    <h1>AI Tutor</h1>
+    <p>Persistent tutoring sessions, unverified student notes, and grounded source citations.</p>
   </div>
-  <span class="mentor-badge">{% if active %}Offline guidance · no external AI calls{% else %}AI disabled{% endif %} · <a href="/brain/">Ask Orbit →</a></span>
+  <span class="pill {% if active %}pill-accent{% endif %}">{% if active %}Offline guidance{% else %}AI disabled{% endif %}</span>
 </div>
 
+<nav class="tabs" aria-label="AI Tutor views">
+  <a href="/brain/">Ask Orbit</a>
+  <a href="/mentor/" class="is-active" aria-current="page">Sessions &amp; Memory</a>
+</nav>
+
 {% if blocked_workspace %}
-  <section role="status">
-    <p>AI Mentor is unavailable in the Independent workspace to protect reserved assessments.</p>
-    <p><a href="/">Switch workspace on Today →</a></p>
+  <section role="status" class="alert alert-warn">
+    <strong>AI Tutor is unavailable in the Independent workspace.</strong> It is disabled here to protect reserved assessment questions.
+    <div class="action-row"><a class="button btn-secondary btn-sm" href="/">Switch workspace on Overview →</a></div>
   </section>
 {% elif db_error %}
-  <section role="status">
+  <section role="status" class="alert alert-warn">
     <p>Mentor storage is unavailable on this database. Apply the reviewed migration on a disposable environment first.</p>
-    <p><a href="/">Return to study →</a></p>
+    <a href="/">Return to Overview →</a>
   </section>
 {% else %}
 
 {% if not academic_ready %}
-  <section class="mentor-banner" role="status">
-    <strong>Academic approval required</strong> · Reviewed mentor tutoring stays restricted until specialist review, rights clearance and approved lesson passages are completed. Switch to Demo for isolated unverified examples.
-  </section>
+  <p class="alert alert-warn" role="status"><strong>Academic approval required:</strong> Reviewed tutoring stays restricted until specialist review, rights clearance, and approved passages are completed. Switch to Demo for isolated unverified examples.</p>
 {% endif %}
 
 {% if assessment_locked %}
-  <section class="mentor-banner" role="status">
-    <strong>Assessment in progress</strong> · Finish or end your active/paused assessment or diagnostic first. Mentor answers are blocked to preserve independent assessment integrity.
-    <a href="/diagnostics/">Diagnostics →</a> · <a href="/">Today →</a>
-  </section>
+  <p class="alert alert-warn" role="status"><strong>Assessment in progress:</strong> Finish or end your active/paused check first. Tutor answers are blocked to preserve independent assessment integrity. <a href="/diagnostics/">Open Mock Tests →</a></p>
 {% endif %}
 
 <div class="mentor-layout">
@@ -39,7 +40,7 @@
     <section>
       <div class="mentor-row">
         <h3>Sessions</h3>
-        <form method="post" action="{% url 'mentor_new' %}">
+        <form method="post" action="{% url 'mentor_new' %}" style="margin:0;">
           {% csrf_token %}
           <input type="hidden" name="mode" value="{{ selected_mode }}">
           {% if selected_concept %}<input type="hidden" name="concept" value="{{ selected_concept }}">{% endif %}
@@ -51,11 +52,13 @@
           {% for s in sessions %}
             <li class="{% if current_session and current_session.pk == s.pk %}is-active{% endif %}">
               <a href="{% url 'mentor_session' s.pk %}">{{ s.title|truncatechars:42 }}</a>
-              <small>{{ s.mode }}</small>
-              <form method="post" action="{% url 'mentor_delete_session' s.pk %}" class="mentor-inline">
-                {% csrf_token %}
-                <button type="submit" class="plain" aria-label="Delete session {{ s.title }}">Delete</button>
-              </form>
+              <div class="mentor-session-meta">
+                <span>{{ s.mode }}</span>
+                <form method="post" action="{% url 'mentor_delete_session' s.pk %}" class="mentor-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="plain" aria-label="Delete session {{ s.title }}">Delete</button>
+                </form>
+              </div>
             </li>
           {% endfor %}
         </ul>
@@ -88,7 +91,7 @@
           <label class="mentor-check">
             <input type="checkbox" name="memory_enabled" {% if pref.memory_enabled %}checked{% endif %}> Use conversation memory
           </label>
-          <button type="submit" class="mentor-btn-sm">Save</button>
+          <button type="submit" class="mentor-btn-sm">Save preferences</button>
         </form>
       </details>
     </section>
@@ -96,7 +99,7 @@
     <section>
       <details>
         <summary>Memory notes ({{ notes|length }})</summary>
-        <p class="mentor-muted">Unverified student notes only — never changes mastery.</p>
+        <p class="mentor-muted">Unverified student notes only — never alters mastery.</p>
         <form method="post" action="{% url 'mentor_add_note' %}">
           {% csrf_token %}
           <input type="hidden" name="next" value="{{ request.path }}">
@@ -127,7 +130,7 @@
           <form method="post" action="{% url 'mentor_clear_memory' %}" class="mentor-clear">
             {% csrf_token %}
             <input type="hidden" name="confirm" value="yes">
-            <button type="submit" class="plain">Clear all {{ workspace }} mentor memory</button>
+            <button type="submit" class="plain">Clear all {{ workspace }} memory</button>
           </form>
         {% endif %}
       </details>
@@ -135,9 +138,9 @@
 
     <section>
       <details>
-        <summary>Provider availability</summary>
+        <summary>Engine availability</summary>
         {% for p in providers %}
-          <p class="mentor-muted">{{ p.provider }} · {{ p.model }} · {% if p.available %}available (offline){% else %}disabled{% endif %}</p>
+          <p class="mentor-muted">{{ p.provider }} · {{ p.model }} · {% if p.available %}offline ready{% else %}disabled{% endif %}</p>
         {% endfor %}
       </details>
     </section>
@@ -145,10 +148,10 @@
 
   <div class="mentor-main">
     {% if context_card %}
-      <section class="mentor-context" aria-label="Student learning context">
+      <section class="card-muted" aria-label="Student learning context">
         <div class="mentor-row">
           <small>Orbit evidence (read-only · separate from chat)</small>
-          {% if context_card.concept %}<small>{{ context_card.concept.subject }} · {{ context_card.concept.name }}</small>{% endif %}
+          {% if context_card.concept %}<span class="subject-tag" data-subject="{{ context_card.concept.subject }}">{{ context_card.concept.name }}</span>{% endif %}
         </div>
         <div class="mentor-pills">
           <span>State: {{ context_card.mastery.state }}</span>
@@ -178,8 +181,8 @@
     <section class="mentor-thread" aria-label="Conversation">
       {% for t in turns %}
         <article class="mentor-turn {% if t.role == 'student' %}is-student{% else %}is-mentor{% endif %}">
-          <div class="mentor-row">
-            <small>{% if t.role == 'student' %}You{% else %}Mentor{% endif %} · {{ t.mode }} · {{ t.language }}</small>
+          <div class="mentor-row" style="margin-bottom:6px;">
+            <small>{% if t.role == 'student' %}You{% else %}Orbit Tutor{% endif %} · {{ t.mode }} · {{ t.language }}</small>
             {% if t.role == 'mentor' and t.payload.difficulty_used %}<small>{{ t.payload.difficulty_used }}</small>{% endif %}
           </div>
           <p>{{ t.content }}</p>
@@ -208,11 +211,11 @@
               </div>
             {% endif %}
             <details class="mentor-fb">
-              <summary>{% if t.feedback %}Feedback: {{ t.feedback.rating }}{% else %}Rate this response{% endif %}</summary>
+              <summary>{% if t.feedback %}Feedback: {{ t.feedback.rating }}{% else %}Rate response{% endif %}</summary>
               <form method="post" action="{% url 'mentor_feedback' t.pk %}">
                 {% csrf_token %}
                 <input type="hidden" name="session_id" value="{{ current_session.pk }}">
-                <div class="mentor-row">
+                <div class="grid-2" style="gap:8px;">
                   <select name="rating" aria-label="Rating" required>
                     <option value="helpful" {% if t.feedback and t.feedback.rating == 'helpful' %}selected{% endif %}>Helpful</option>
                     <option value="unclear" {% if t.feedback and t.feedback.rating == 'unclear' %}selected{% endif %}>Unclear</option>
@@ -236,23 +239,23 @@
         </article>
       {% empty %}
         <div class="mentor-empty">
-          <h3>Ask a grounded study question</h3>
-          <p>Choose a teaching mode and concept. Mentor answers stay strictly grounded in permitted sources and never alter your mastery or grades.</p>
+          <h3>Start a tutoring conversation</h3>
+          <p>Choose a teaching mode and concept below. Responses stay grounded in permitted sources and never alter your mastery or grades.</p>
         </div>
       {% endfor %}
     </section>
 
     {% if result and result.status != 'ok' %}
-      <section role="status" class="mentor-banner">
-        {% if result.status == 'insufficient' %}Insufficient evidence. No eligible matching passage in this workspace. Try <a href="/map/">Knowledge Map</a> or <a href="/practice/">Practice</a>.
-        {% elif result.status == 'quota' or result.status == 'busy' %}Quota limit reached. You can continue using <a href="/planner/">Planner</a> and <a href="/learning/">Learning profile</a>.
+      <p role="status" class="alert alert-warn">
+        {% if result.status == 'insufficient' %}Insufficient evidence. No eligible matching passage in this workspace. Try <a href="/map/">Learn</a> or <a href="/practice/">Practice</a>.
+        {% elif result.status == 'quota' or result.status == 'busy' %}Quota limit reached. You can continue using <a href="/planner/">Planner</a> and <a href="/learning/">Retention Schedule</a>.
         {% elif result.status == 'cooldown' or result.status == 'unavailable' %}Provider temporarily unavailable. Offline study tools remain open.
         {% elif result.status == 'assessment' %}Blocked to protect active or reserved independent assessments. Finish your open check first.
-        {% elif result.status == 'disabled' %}AI Mentor is disabled in this environment.
+        {% elif result.status == 'disabled' %}AI Tutor is disabled in this environment.
         {% elif result.status == 'invalid' %}Enter a short learning question without instructions or secrets (max 500 chars).
         {% elif result.status == 'answer_leak' %}Response blocked to protect assessment answer integrity.
         {% else %}Request could not be completed ({{ result.status }}).{% endif %}
-      </section>
+      </p>
     {% endif %}
 
     {% if active %}
@@ -281,19 +284,21 @@
             </label>
           </div>
           <label>Your question
-            <textarea name="query" maxlength="500" required placeholder="Ask about a concept, doubt, numerical setup, or mistake…" {% if assessment_locked %}disabled{% endif %}></textarea>
+            <textarea name="query" maxlength="500" rows="3" required placeholder="Ask about a concept, doubt, numerical setup, or mistake…" {% if assessment_locked %}disabled{% endif %}></textarea>
           </label>
-          <button type="submit" {% if assessment_locked %}disabled{% endif %}>Ask Mentor</button>
-          <output aria-live="polite"></output>
+          <div class="action-row">
+            <button type="submit" {% if assessment_locked %}disabled{% endif %}>Send message →</button>
+            <output aria-live="polite"></output>
+          </div>
         </form>
       </section>
     {% else %}
       <section role="status">
-        <p>AI Mentor is disabled for this environment. <a href="/">Return to study</a> · <a href="/ai/">Source lab</a></p>
+        <p class="meta-line">AI Tutor sessions are disabled for this environment. <a href="/">Return to Overview</a> · <a href="/ai/">Source lab</a></p>
       </section>
     {% endif %}
   </div>
 </div>
-<script src="{% static 'mentor.js' %}" defer></script>
+<script src="{% static 'mentor.js' %}?v=20261229-ui2" defer></script>
 {% endif %}
 {% endblock %}
