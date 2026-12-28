@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Onboarding · Step 1 of 6</small>
+    <h1>Academic Profile</h1>
+    <p>Optional background helps personalize your starting plan. You can update everything later in Settings.</p>
+  </div>
+</div>
+{% include "journey/steps_bar.html" %}
+
+<section style="max-width:740px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="grid-2">
+      <label>Your name
+        <input name="name" maxlength="60" required value="{{ profile.name }}">
+      </label>
+      <label>Target exam year
+        <input name="exam_year" type="number" min="2026" max="2032" value="{{ profile.exam_year|default:2027 }}">
+      </label>
+      <label>Class / stage
+        <select name="class_status">
+          <option value="">Choose…</option>
+          <option value="Class 11" {% if ob.class_status == "Class 11" %}selected{% endif %}>Class 11</option>
+          <option value="Class 12" {% if ob.class_status == "Class 12" %}selected{% endif %}>Class 12</option>
+          <option value="Dropper" {% if ob.class_status == "Dropper" %}selected{% endif %}>Dropper / Repeater</option>
+          <option value="Other" {% if ob.class_status == "Other" %}selected{% endif %}>Other</option>
+        </select>
+      </label>
+      <label>Preferred learning language
+        <select name="language">
+          <option value="Hinglish" {% if profile.language == "Hinglish" %}selected{% endif %}>Hinglish</option>
+          <option value="English" {% if profile.language == "English" %}selected{% endif %}>English</option>
+          <option value="Hindi" {% if profile.language == "Hindi" %}selected{% endif %}>Hindi</option>
+        </select>
+      </label>
+      <label>Target score (optional)
+        <input name="target" type="number" min="0" max="720" value="{{ profile.target|default_if_none:'' }}" placeholder="e.g. 640">
+      </label>
+      <label>Coaching status (optional)
+        <input name="coaching" maxlength="150" value="{{ profile.coaching }}" placeholder="Self-study / online / offline">
+      </label>
+    </div>
+    <label>Previous exam / mock performance (optional)
+      <input name="previous_exam_result" maxlength="120" value="{{ ob.previous_exam_result }}" placeholder="e.g. NEET 2026: 485 or First attempt">
+    </label>
+    <label>Preparation history (optional)
+      <input name="prep_history" maxlength="300" value="{{ ob.prep_history }}" placeholder="Brief summary of chapters already studied">
+    </label>
+    <label>Completed chapters so far (optional)
+      <textarea name="completed_syllabus" rows="3" maxlength="1500" placeholder="List chapters you consider complete or partially done">{{ ob.completed_syllabus }}</textarea>
+    </label>
+    <div class="action-row" style="justify-content:space-between;">
+      <button type="submit" class="plain btn-sm" name="skip_legacy" value="1" formnovalidate>Skip to dashboard</button>
+      <button type="submit">Save &amp; continue →</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

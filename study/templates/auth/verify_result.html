@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<div class="guest-card">
+  {% if ok %}
+    <small style="color:var(--ok);">Verified</small>
+    <h1>Email confirmed</h1>
+    <p class="meta-line" style="margin:8px 0 18px;">Your email address is verified. Sign in to begin your personalized onboarding.</p>
+    <a class="button" href="{% url 'login' %}" style="width:100%;">Continue to Sign in →</a>
+  {% else %}
+    <small style="color:var(--err);">Invalid link</small>
+    <h1>Verification failed</h1>
+    <p class="alert alert-err" style="margin:10px 0 18px;">{{ error }}</p>
+    <a class="button btn-secondary" href="{% url 'login' %}" style="width:100%;">Back to Sign in</a>
+  {% endif %}
+</div>
+{% endblock %}

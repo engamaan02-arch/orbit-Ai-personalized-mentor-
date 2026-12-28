@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Staff only · Private registration control</small>
+    <h1>Registration Invites</h1>
+    <p>Current registration mode: <strong>{{ mode }}</strong>. Invites never grant staff or reviewer permissions.</p>
+  </div>
+</div>
+
+{% if created_code %}
+  <div class="alert alert-warn" role="status">
+    <strong>Single-use invite code generated (shown once — copy now):</strong>
+    <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <code style="font-size:15px;padding:6px 10px;">{{ created_code }}</code>
+      <span class="meta-line">Share via URL: <code>/register/?invite={{ created_code }}</code></span>
+    </div>
+  </div>
+{% endif %}
+
+{% if error %}<p class="alert alert-err" role="alert">{{ error }}</p>{% endif %}
+
+<section>
+  <h2 style="margin-top:0;">Issue a new invite</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="grid-3">
+      <label style="margin:0;">Label (optional)<input name="label" maxlength="100" placeholder="e.g. Family pilot"></label>
+      <label style="margin:0;">Restrict to email (optional)<input name="allowed_email" type="email" placeholder="student@example.com"></label>
+      <label style="margin:0;">Valid days<input name="valid_days" type="number" min="1" max="90" value="14"></label>
+    </div>
+    <div class="action-row"><button type="submit">Generate invite →</button></div>
+  </form>
+</section>
+
+<div class="table-card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Label</th><th>Restricted email</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for inv in invites %}
+        <tr>
+          <td>{{ inv.label|default:"—" }}</td>
+          <td>{{ inv.allowed_email|default:"Any" }}</td>
+          <td class="nowrap">{{ inv.expires_at|date:"j M Y" }}</td>
+          <td>{% if inv.used_at %}Used{% elif inv.revoked %}Revoked{% else %}Active{% endif %}</td>
+          <td>
+            {% if not inv.used_at and not inv.revoked %}
+            <form method="post" style="margin:0;">{% csrf_token %}<input type="hidden" name="action" value="revoke"><input type="hidden" name="invite_id" value="{{ inv.pk }}"><button type="submit" class="btn-danger btn-sm">Revoke</button></form>
+            {% else %}—{% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="meta-line" style="text-align:center;padding:20px;">No invites issued yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

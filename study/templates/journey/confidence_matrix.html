@@ -1,0 +1,105 @@
+{% extends "base.html" %}{% load static %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Onboarding · Step 3 of 6</small>
+    <h1>Chapter Confidence Matrix</h1>
+    <p>Rate every chapter from the active canonical syllabus. <strong>Self-confidence is subjective</strong> — it guides starting difficulty and is never stored as mastery. Unanswered chapters are never saved as 0%.</p>
+  </div>
+  {% if summary.version %}
+    <span class="pill {% if summary.version.state != 'Official' %}pill-warn{% endif %}">{{ summary.version.organization }} {{ summary.version.year }} · {{ summary.version.state }}</span>
+  {% endif %}
+</div>
+{% include "journey/steps_bar.html" %}
+
+{% if summary.total == 0 %}
+  <section class="empty-state">
+    <h3>No canonical syllabus chapters imported yet</h3>
+    <p>Ask staff to import the verified canonical syllabus version first, or continue to explore Orbit.</p>
+    <form method="post" style="margin-top:12px;">
+      {% csrf_token %}
+      <button type="submit">Continue →</button>
+    </form>
+  </section>
+{% else %}
+<div id="confidence-app"
+     data-version="{{ summary.version.code }}"
+     data-save-url="{% url 'save_confidence_api' %}"
+     data-active-subject="{{ active_subject }}">
+  {% csrf_token %}
+
+  <section class="card-muted">
+    <div class="dash-bar" style="margin-bottom:6px;">
+      <strong>Overall rating progress</strong>
+      <span id="overall-progress-text" class="meta-line">{{ summary.completed }} / {{ summary.total }} chapters rated ({{ summary.pct }}%) · {{ summary.remaining }} remaining</span>
+    </div>
+    <progress id="overall-progress-bar" max="{{ summary.total }}" value="{{ summary.completed }}"></progress>
+    <div class="toolbar" style="padding:0;border:0;background:transparent;margin:10px 0 0;">
+      <div class="tabs" role="tablist" aria-label="Subjects" style="border:0;margin:0;flex:1;">
+        {% for subj, data in summary.subjects.items %}
+          <button type="button" role="tab" class="plain" data-subject-tab="{{ subj }}">
+            {{ subj }} <span class="pill" data-subject-count="{{ subj }}">{{ data.completed }}/{{ data.total }}</span>
+          </button>
+        {% endfor %}
+        <button type="button" role="tab" class="plain" data-subject-tab="All">All</button>
+      </div>
+      <input id="chapter-search" type="search" placeholder="Search chapter…" style="flex:0 1 230px;margin:0;">
+    </div>
+  </section>
+
+  {% for row in summary.rows %}
+  <section data-chapter-card
+           data-node-id="{{ row.node.pk }}"
+           data-subject="{{ row.subject }}"
+           data-status="{{ row.status }}"
+           data-search="{{ row.name }} {{ row.subject }} {{ row.unit_name }}"
+           style="padding:16px 18px;margin-bottom:10px;">
+    <div class="dash-bar" style="margin-bottom:8px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+          <span class="subject-tag" data-subject="{{ row.subject }}">{{ row.subject }}</span>
+          {% if row.grade %}<span class="meta-line">Class {{ row.grade }}</span>{% endif %}
+          {% if row.strand %}<span class="meta-line">{{ row.strand }}</span>{% endif %}
+        </div>
+        <h3>{{ row.name }}</h3>
+      </div>
+      <span data-save-state class="meta-line">{% if row.answered %}Saved{% else %}Unanswered{% endif %}</span>
+    </div>
+
+    <div class="grid-2" style="gap:12px;align-items:center;">
+      <div>
+        <div class="dash-bar" style="margin-bottom:4px;">
+          <label style="margin:0;font-size:12.5px;color:var(--muted);">Confidence (0–100%)</label>
+          <strong data-conf-value style="font-variant-numeric:tabular-nums;">{% if row.status == 'rated' %}{{ row.confidence }}%{% elif row.status == 'not_studied' %}Not studied{% elif row.status == 'unsure' %}Unsure{% else %}Not rated{% endif %}</strong>
+        </div>
+        <input data-conf-slider type="range" min="0" max="100" step="5"
+               value="{% if row.status == 'rated' %}{{ row.confidence }}{% else %}50{% endif %}"
+               aria-label="Confidence for {{ row.name }}"
+               style="margin:0;padding:0;min-height:28px;border:0;background:transparent;">
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;">
+        <button type="button" class="chip-btn {% if row.status == 'rated' %}pill-accent{% endif %}" data-status-btn="rated">Use slider</button>
+        <button type="button" class="chip-btn {% if row.status == 'not_studied' %}pill-accent{% endif %}" data-status-btn="not_studied">Not studied</button>
+        <button type="button" class="chip-btn {% if row.status == 'unsure' %}pill-accent{% endif %}" data-status-btn="unsure">Unsure</button>
+        <select data-study-state aria-label="Study state for {{ row.name }}" style="width:auto;min-height:32px;height:32px;margin:0;padding:0 8px;font-size:12.5px;">
+          <option value="not_started" {% if row.study_state == 'not_started' %}selected{% endif %}>Not started</option>
+          <option value="partial" {% if row.study_state == 'partial' %}selected{% endif %}>Partial</option>
+          <option value="completed" {% if row.study_state == 'completed' %}selected{% endif %}>Completed</option>
+        </select>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+
+  <section class="dash-bar" style="margin-top:16px;">
+    <a class="button btn-secondary btn-sm" href="{% url 'onboarding_availability' %}">← Back</a>
+    <form method="post" style="margin:0;">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="confirm">
+      <button id="confirm-confidence-btn" type="submit" {% if not summary.all_done %}disabled{% endif %}>Confirm &amp; continue to diagnostic →</button>
+    </form>
+  </section>
+</div>
+<script src="{% static 'confidence.js' %}?v=20261229-ui2" defer></script>
+{% endif %}
+{% endblock %}

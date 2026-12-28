@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Onboarding · Step 6 of 6 · {{ workspace }} workspace</small>
+    <h1>Confirm Your Personalized Roadmap</h1>
+    <p>Generated directly by Orbit's adaptive study planner using your availability, coaching commitments, and baseline evidence.</p>
+  </div>
+</div>
+{% include "journey/steps_bar.html" %}
+
+<div class="stat-grid">
+  <div class="stat-tile"><b>{{ preview.plan_data.days.0.study|default:0 }}</b>Today's study min</div>
+  <div class="stat-tile"><b>{{ preview.plan_data.days.0.capacity|default:0 }}</b>Available min today</div>
+  <div class="stat-tile"><b>{{ preview.plan_data.days.0.breaks|default:0 }}</b>Break min</div>
+  <div class="stat-tile"><b>{{ preview.plan_data.deferred|length }}</b>Deferred items</div>
+</div>
+
+<section>
+  <h2 style="margin-top:0;">Proposed today's schedule</h2>
+  {% for row in preview.plan_data.days.0.rows %}
+    {% if row.key %}
+      <div class="row">
+        <div>
+          <span class="subject-tag" data-subject="{{ row.subject }}">{{ row.subject }}</span>
+          <h3 style="margin-top:4px;">{{ row.kind }} · {{ row.name }}</h3>
+          <p class="meta-line">{{ row.start }}–{{ row.end }} · {{ row.minutes }} min · {{ row.explanation }}</p>
+        </div>
+        <span class="pill">{{ row.allocation }}</span>
+      </div>
+    {% else %}
+      <div class="row" style="padding:8px 0;"><span class="meta-line">{{ row.start }}–{{ row.end }} · Short break</span></div>
+    {% endif %}
+  {% empty %}
+    <p class="meta-line">No eligible tasks fit right now. You can adjust availability anytime in Planner.</p>
+  {% endfor %}
+  <hr>
+  <div class="action-row" style="justify-content:space-between;">
+    <a class="button btn-secondary btn-sm" href="{% url 'baseline_report' %}">← Back to report</a>
+    <form method="post" style="margin:0;">
+      {% csrf_token %}
+      <button type="submit">Confirm &amp; activate roadmap →</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block body %}
+<div class="card compact">
+  <small>Email verification</small>
+  <h1>Confirm your email address</h1>
+  <p style="margin-top:8px;">We queued a single-use verification link for <strong>{{ email }}</strong>.</p>
+  {% if local_backend %}
+    <p class="notice" style="margin-top:12px;">Local development email backend is active (no external email provider configured, INR 0). In production, configure an authorized mail backend via environment variables.</p>
+  {% endif %}
+  <div class="action-row" style="margin-top:16px;">
+    <form method="post" action="{% url 'verify_email_resend' %}" style="margin:0;">
+      {% csrf_token %}
+      <button type="submit" class="btn-secondary" {% if not can_resend %}disabled{% endif %}>
+        {% if can_resend %}Resend verification link{% else %}Resend available in {{ wait_s }}s{% endif %}
+      </button>
+    </form>
+    <a class="plain btn-sm" href="{% url 'onboarding_home' %}">Refresh status</a>
+  </div>
+</div>
+{% endblock %}

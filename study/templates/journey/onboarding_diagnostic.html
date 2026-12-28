@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Onboarding · Step 4 of 6 · {{ workspace }} workspace</small>
+    <h1>Full-Syllabus Adaptive Diagnostic</h1>
+    <p>Multi-stage adaptive check using your chapter confidence to pick starting difficulty. High-confidence chapters are <strong>never skipped</strong>.</p>
+  </div>
+  <span class="pill">{{ plan.blueprint.version }}</span>
+</div>
+{% include "journey/steps_bar.html" %}
+
+<div class="stat-grid">
+  <div class="stat-tile"><b>{{ plan.total_chapters }}</b>Canonical chapters</div>
+  <div class="stat-tile"><b>{{ plan.covered_chapters }}</b>With eligible families</div>
+  <div class="stat-tile"><b>{{ plan.missing_chapters }}</b>Coverage limitations</div>
+  <div class="stat-tile"><b>{{ plan.blueprint.config.max_questions_per_sitting }}</b>Max Qs per sitting</div>
+</div>
+
+<section class="hero-card">
+  <small>How the 4 stages work</small>
+  <ul style="margin:8px 0 12px;padding-left:20px;color:var(--muted);font-size:14px;">
+    {% for st in plan.blueprint.config.stages %}<li>{{ st }}</li>{% endfor %}
+  </ul>
+  <p class="meta-line">{{ plan.blueprint.config.provisional_disclaimer }}</p>
+  {% if active_diag %}
+    <div class="action-row"><a class="button" href="{% url 'diagnostic_session' active_diag.pk %}">Resume diagnostic →</a></div>
+  {% else %}
+    <form method="post" class="action-row">
+      {% csrf_token %}
+      <input type="hidden" name="workspace" value="{{ workspace }}">
+      <button type="submit">Start diagnostic ({{ workspace }}) →</button>
+      <button type="submit" name="action" value="skip_to_report" class="btn-secondary">Skip to baseline report</button>
+    </form>
+  {% endif %}
+</section>
+
+{% if plan.entries %}
+  <h2>Chapter blueprint coverage</h2>
+  <div class="table-card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subject</th><th>Chapter</th><th>Confidence</th><th>Starting strategy</th><th>Eligible inventory</th></tr></thead>
+        <tbody>
+          {% for e in plan.entries %}
+          <tr>
+            <td><span class="subject-tag" data-subject="{{ e.subject }}">{{ e.subject }}</span></td>
+            <td>{{ e.name }}</td>
+            <td class="nowrap">{% if e.confidence_status == 'rated' %}{{ e.confidence_value }}%{% else %}{{ e.confidence_status }}{% endif %}</td>
+            <td>{{ e.strategy.label }} <span class="meta-line">({{ e.strategy.target_tiers|join:"/" }})</span></td>
+            <td class="meta-line">{{ e.coverage_note }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

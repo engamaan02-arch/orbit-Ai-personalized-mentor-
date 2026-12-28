@@ -156,6 +156,29 @@ ORBIT_MENTOR_RETENTION_DAYS = max(
     7, min(365, int(os.getenv("ORBIT_MENTOR_RETENTION_DAYS", "90")))
 )
 
+# Private family registration defaults (invite_only | open | disabled)
+ORBIT_REGISTRATION_MODE = os.getenv("ORBIT_REGISTRATION_MODE", "invite_only")
+ORBIT_REQUIRE_EMAIL_VERIFICATION = (
+    os.getenv("ORBIT_REQUIRE_EMAIL_VERIFICATION", "1") != "0"
+)
+ORBIT_EMAIL_VERIFY_HOURS = max(1, int(os.getenv("ORBIT_EMAIL_VERIFY_HOURS", "24")))
+ORBIT_PASSWORD_RESET_HOURS = max(1, int(os.getenv("ORBIT_PASSWORD_RESET_HOURS", "1")))
+ORBIT_EMAIL_RESEND_COOLDOWN = max(
+    10, int(os.getenv("ORBIT_EMAIL_RESEND_COOLDOWN", "60"))
+)
+
+# Zero-cost local email backend by default; configure SMTP separately in production.
+EMAIL_BACKEND = os.getenv(
+    "ORBIT_EMAIL_BACKEND",
+    "django.core.mail.backends.locmem.EmailBackend"
+    if ORBIT_ENV in {"test", "local"}
+    else "django.core.mail.backends.console.EmailBackend",
+)
+DEFAULT_FROM_EMAIL = os.getenv(
+    "ORBIT_DEFAULT_FROM_EMAIL", "Orbit NEET <no-reply@orbit.local>"
+)
+
+
 
 USE_I18N = True
 

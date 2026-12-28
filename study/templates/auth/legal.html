@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block body %}
+<div class="card" style="max-width:740px;margin:12px auto;">
+  <small>Orbit NEET 2027 · Private pilot</small>
+  <h1>{{ title }}</h1>
+  {% if kind == "privacy" %}
+    <p>Orbit is a private educational learning pilot. Your profile, confidence ratings, practice responses, mistakes, and study plans are scoped strictly to your account.</p>
+    <ul>
+      <li>Only minimal information needed for study personalization is collected.</li>
+      <li>No student data is sold or transmitted to external AI providers while offline mode is active.</li>
+      <li>Passwords are stored using Django's salted cryptographic password hashing.</li>
+      <li>Verification tokens and invite codes are stored only as SHA-256 hashes.</li>
+      <li>You can export or permanently delete your local study data anytime from Settings.</li>
+    </ul>
+  {% else %}
+    <p>By creating an Orbit account you acknowledge:</p>
+    <ul>
+      <li>Orbit is a private preparation pilot; Demo content is unverified and official NEET 2027 exam rules remain provisional until officially published.</li>
+      <li>Student accounts do not grant staff, uploader, or academic reviewer privileges.</li>
+      <li>Self-reported confidence and coaching logs are distinct from independent mastery evidence.</li>
+      <li>No exam score, rank, or admission outcome is guaranteed.</li>
+    </ul>
+  {% endif %}
+  <hr>
+  <a class="button btn-secondary btn-sm" href="{% url 'welcome' %}">← Back</a>
+</div>
+{% endblock %}

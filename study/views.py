@@ -170,10 +170,17 @@ def home(request, page="Today"):
             .first()
             if page == "Today"
             else None,
+            continue_rec=_safe_continue(user, mode) if page == "Today" else None,
             completed=sum(a.workspace == mode for a in today),
             capacity=capacity,
         ),
     )
+
+
+def _safe_continue(user, mode):
+    from .journey_service import continue_learning
+
+    return continue_learning(user, mode)
 
 
 @require_POST

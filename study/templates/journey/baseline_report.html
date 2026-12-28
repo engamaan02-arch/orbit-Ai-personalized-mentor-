@@ -1,0 +1,91 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Onboarding · Step 5 of 6 · {{ workspace }} workspace</small>
+    <h1>Academic Baseline Report</h1>
+    <p>Evidence-based snapshot comparing subjective confidence with independent assessment performance. Uncertainty and unassessed chapters are shown explicitly.</p>
+  </div>
+  <div class="page-head-actions">
+    <button type="button" class="btn-secondary btn-sm" onclick="window.print()">Print report</button>
+    <form method="post" style="margin:0;">{% csrf_token %}<button type="submit" class="btn-sm">Continue to roadmap →</button></form>
+  </div>
+</div>
+{% include "journey/steps_bar.html" %}
+
+<div class="stat-grid">
+  <div class="stat-tile"><b>{{ report.assessed_chapters }}/{{ report.total_chapters }}</b>Chapters assessed</div>
+  <div class="stat-tile"><b>{{ report.unassessed_chapters }}</b>Unassessed chapters</div>
+  <div class="stat-tile"><b>{{ report.strengths|length }}</b>Observed strengths</div>
+  <div class="stat-tile"><b>{{ report.priorities|length }}</b>Priority chapters</div>
+</div>
+
+{% if report.historical_status == "blocked_no_authorized_papers" %}
+  <p class="alert alert-warn"><strong>Historical PYQ benchmarking blocked:</strong> Zero authorized NEET/AIPMT question papers and official answer keys are imported. Exam score predictions and historical weightage charts are intentionally omitted.</p>
+{% endif %}
+
+<div class="grid-2">
+  <section>
+    <h2 style="margin-top:0;">Subject performance</h2>
+    {% for s in report.subject_rows %}
+      <div class="row">
+        <div>
+          <span class="subject-tag" data-subject="{{ s.subject }}">{{ s.subject }}</span>
+          <p class="meta-line" style="margin-top:4px;">{{ s.assessed }}/{{ s.total }} chapters assessed · {{ s.families }} independent families</p>
+        </div>
+        <span class="pill">{% if s.accuracy_pct != None %}{{ s.correct }}/{{ s.independent }} ({{ s.accuracy_pct }}%){% else %}Not assessed{% endif %}</span>
+      </div>
+    {% endfor %}
+  </section>
+  <section>
+    <h2 style="margin-top:0;">Question breakdown</h2>
+    <div class="row">
+      <div><strong>Conceptual checks</strong><p class="meta-line">{{ report.concept_vs_num.conceptual.ok }}/{{ report.concept_vs_num.conceptual.n }} correct</p></div>
+      <span class="pill">Conceptual</span>
+    </div>
+    <div class="row">
+      <div><strong>Numerical checks</strong><p class="meta-line">{{ report.concept_vs_num.numerical.ok }}/{{ report.concept_vs_num.numerical.n }} correct</p></div>
+      <span class="pill">Numerical</span>
+    </div>
+    {% for tier, d in report.difficulty.items %}
+      <div class="row">
+        <div><strong>Tier {{ tier }}</strong><p class="meta-line">{{ d.correct }}/{{ d.attempts }} independent correct</p></div>
+        <span class="pill">Provisional</span>
+      </div>
+    {% endfor %}
+  </section>
+</div>
+
+<form class="toolbar" method="get">
+  <label for="subj-f">Filter by subject
+    <select id="subj-f" name="subject">
+      <option value="">All subjects</option>
+      <option value="Physics" {% if subject_filter == "Physics" %}selected{% endif %}>Physics</option>
+      <option value="Chemistry" {% if subject_filter == "Chemistry" %}selected{% endif %}>Chemistry</option>
+      <option value="Biology" {% if subject_filter == "Biology" %}selected{% endif %}>Biology</option>
+    </select>
+  </label>
+  <button type="submit">Filter</button>
+</form>
+
+<div class="table-card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Subject</th><th>Chapter</th><th>Confidence</th><th>Independent</th><th>Proficiency band</th><th>Calibration</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><span class="subject-tag" data-subject="{{ r.subject }}">{{ r.subject }}</span></td>
+          <td><strong>{{ r.name }}</strong><br><span class="meta-line">{{ r.proficiency.uncertainty }}</span></td>
+          <td class="nowrap">{% if r.confidence_status == 'rated' %}{{ r.confidence_value }}%{% else %}{{ r.confidence_status }}{% endif %}</td>
+          <td class="nowrap">{% if r.independent %}{{ r.correct }}/{{ r.independent }} ({{ r.families }} fam){% else %}0{% endif %}</td>
+          <td><span class="pill {% if r.proficiency.band == 'Foundation required' or r.proficiency.band == 'Developing' %}pill-warn{% elif r.proficiency.band == 'Demonstrated proficiency' %}pill-accent{% endif %}">{{ r.proficiency.band }}</span></td>
+          <td class="meta-line">{{ r.calibration.label }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="meta-line" style="text-align:center;padding:24px;">No syllabus chapters available yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

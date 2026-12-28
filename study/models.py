@@ -905,3 +905,158 @@ class CoachingLog(m.Model):
 
     class Meta:
         indexes = [m.Index(fields=["enrollment", "-created"])]
+
+
+# ---------- Phase 7B: Auth, Onboarding, Confidence & Full-Syllabus Blueprint ----------
+
+
+class AccountSecurity(m.Model):
+    """Email identity, verification state, and policy consent — separate from Django auth username."""
+
+    user = m.OneToOneField(User, on_delete=m.CASCADE, related_name="security")
+    normalized_email = m.EmailField(unique=True, null=True, blank=True)
+    email_verified = m.BooleanField(default=False)
+    verified_at = m.DateTimeField(null=True, blank=True)
+    last_verification_sent = m.DateTimeField(null=True, blank=True)
+    terms_accepted_at = m.DateTimeField(null=True, blank=True)
+    privacy_accepted_at = m.DateTimeField(null=True, blank=True)
+    created = m.DateTimeField(auto_now_add=True)
+    updated = m.DateTimeField(auto_now=True)
+
+
+class EmailToken(m.Model):
+    """Single-use expiring SHA-256 hashed token for email verification and password reset."""
+
+    user = m.ForeignKey(User, on_delete=m.CASCADE, related_name="email_tokens")
+    purpose = m.CharField(max_length=16, choices=choices("verify|reset"))
+    token_hash = m.CharField(max_length=64, unique=True)
+    expires_at = m.DateTimeField()
+    used_at = m.DateTimeField(null=True, blank=True)
+    created = m.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [m.Index(fields=["user", "purpose", "-created"])]
+
+
+class RegistrationInvite(m.Model):
+    """Admin-issued private registration invite (never grants staff/reviewer roles)."""
+
+    code_hash = m.CharField(max_length=64, unique=True)
+    label = m.CharField(max_length=100, blank=True)
+    allowed_email = m.EmailField(blank=True)
+    created_by = m.ForeignKey(User, on_delete=m.SET_NULL, null=True, related_name="+")
+    used_by = m.ForeignKey(
+        User, on_delete=m.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    used_at = m.DateTimeField(null=True, blank=True)
+    expires_at = m.DateTimeField()
+    revoked = m.BooleanField(default=False)
+    created = m.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [m.Index(fields=["revoked", "expires_at"])]
+
+
+class StudentOnboarding(m.Model):
+    """Persistent 7-step onboarding state; existing users are never forced to restart."""
+
+    user = m.OneToOneField(User, on_delete=m.CASCADE, related_name="onboarding")
+    current_step = m.PositiveSmallIntegerField(
+        default=1, validators=[MinValueValidator(1), MaxValueValidator(7)]
+    )
+    completed_steps = m.JSONField(default=list)
+    class_status = m.CharField(
+        max_length=24,
+        blank=True,
+        choices=choices("Class 11|Class 12|Dropper|Other"),
+    )
+    prep_history = m.CharField(max_length=300, blank=True)
+    previous_exam_result = m.CharField(max_length=120, blank=True)
+    weekly_days = m.PositiveSmallIntegerField(
+        default=6, validators=[MinValueValidator(1), MaxValueValidator(7)]
+    )
+    completed_syllabus = m.TextField(blank=True, max_length=1500)
+    confidence_confirmed_at = m.DateTimeField(null=True, blank=True)
+    baseline_session = m.ForeignKey(
+        DiagnosticSession, on_delete=m.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    roadmap_confirmed_at = m.DateTimeField(null=True, blank=True)
+    dismissed_for_legacy = m.BooleanField(default=False)
+    updated = m.DateTimeField(auto_now=True)
+
+
+class ChapterConfidence(m.Model):
+    """Subjective student-reported chapter confidence — strictly separate from academic mastery."""
+
+    STATUS_CHOICES = (
+        ("unanswered", "Unanswered"),
+        ("not_studied", "Not studied"),
+        ("unsure", "Unsure"),
+        ("rated", "Rated"),
+    )
+    STUDY_CHOICES = (
+        ("not_started", "Not started"),
+        ("partial", "Partially studied"),
+        ("completed", "Completed"),
+    )
+
+    user = m.ForeignKey(User, on_delete=m.CASCADE, related_name="chapter_confidences")
+    syllabus = m.ForeignKey(
+        SyllabusVersion, on_delete=m.CASCADE, related_name="chapter_confidences"
+    )
+    node = m.ForeignKey(
+        SyllabusNode, on_delete=m.CASCADE, related_name="confidence_ratings"
+    )
+    status = m.CharField(max_length=16, choices=STATUS_CHOICES, default="unanswered")
+    # NULL means unanswered / not_studied / unsure — NEVER silently stored as 0%!
+    confidence = m.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(0), MaxValueValidator(100)],
+    )
+    study_state = m.CharField(
+        max_length=16, choices=STUDY_CHOICES, default="not_started"
+    )
+    updated = m.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["user", "syllabus", "node"], name="unique_chapter_confidence"
+            ),
+            m.CheckConstraint(
+                condition=m.Q(confidence__isnull=True)
+                | (m.Q(confidence__gte=0) & m.Q(confidence__lte=100)),
+                name="chapter_confidence_bounds",
+            ),
+        ]
+        indexes = [m.Index(fields=["user", "syllabus", "status"])]
+
+    def clean(self):
+        if self.status == "rated" and self.confidence is None:
+            raise ValidationError(
+                {"confidence": "Explicit 0-100 value required when status is rated."}
+            )
+        if self.status != "rated" and self.confidence is not None:
+            raise ValidationError(
+                {
+                    "confidence": "Non-rated chapters must keep confidence empty (not zero)."
+                }
+            )
+
+
+class DiagnosticBlueprint(m.Model):
+    """Versioned full-syllabus adaptive diagnostic blueprint tied to a canonical syllabus."""
+
+    version = m.SlugField(unique=True)
+    syllabus = m.ForeignKey(
+        SyllabusVersion,
+        on_delete=m.PROTECT,
+        null=True,
+        blank=True,
+        related_name="blueprints",
+    )
+    label = m.CharField(max_length=120, default="Provisional Engineering Blueprint")
+    academic_ready = m.BooleanField(default=False)
+    config = m.JSONField(default=dict)
+    created = m.DateTimeField(auto_now_add=True)

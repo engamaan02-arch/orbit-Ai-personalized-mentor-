@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.decorators import login_not_required
-from django.contrib.auth.views import LoginView, LogoutView
+from django.contrib.auth.views import LogoutView
 from django.http import JsonResponse
 from django.urls import path
 
@@ -9,8 +9,8 @@ from intelligence import historical_views as historical
 from intelligence import mentor_views as mentor
 from intelligence import qi_views as qi
 from intelligence.views import lab
+from study import auth_views, diagnostic_views, journey_views, map_views, planner_views
 from study import coaching_views as coach
-from study import diagnostic_views, map_views, planner_views
 from study import views as v
 
 
@@ -22,6 +22,63 @@ def healthz(_request):
 
 urlpatterns = [
     path("healthz/", healthz, name="healthz"),
+    # Public Entry & Authentication
+    path("welcome/", auth_views.welcome, name="welcome"),
+    path("privacy/", auth_views.privacy, name="privacy"),
+    path("terms/", auth_views.terms, name="terms"),
+    path("register/", auth_views.register_view, name="register"),
+    path("login/", auth_views.login_view, name="login"),
+    path("logout/", LogoutView.as_view(), name="logout"),
+    path("verify-email/", auth_views.verify_email_notice, name="verify_email_notice"),
+    path("verify-resend/", auth_views.verify_email_resend, name="verify_email_resend"),
+    path(
+        "verify-email/<str:token>/",
+        auth_views.verify_email_token,
+        name="verify_email_token",
+    ),
+    path("forgot-password/", auth_views.forgot_password, name="forgot_password"),
+    path(
+        "reset-password/<str:token>/",
+        auth_views.reset_password_token,
+        name="reset_password_token",
+    ),
+    path("change-password/", auth_views.change_password, name="change_password"),
+    path("invites/", auth_views.invites_view, name="invites"),
+    # Resumable Onboarding, Confidence Matrix, Full-Syllabus Diagnostic & Baseline
+    path("onboarding/", journey_views.onboarding_home, name="onboarding_home"),
+    path(
+        "onboarding/profile/",
+        journey_views.onboarding_profile,
+        name="onboarding_profile",
+    ),
+    path(
+        "onboarding/availability/",
+        journey_views.onboarding_availability,
+        name="onboarding_availability",
+    ),
+    path(
+        "onboarding/confidence/",
+        journey_views.onboarding_confidence,
+        name="onboarding_confidence",
+    ),
+    path(
+        "onboarding/confidence/save/",
+        journey_views.save_confidence_api,
+        name="save_confidence_api",
+    ),
+    path(
+        "onboarding/diagnostic/",
+        journey_views.onboarding_diagnostic,
+        name="onboarding_diagnostic",
+    ),
+    path("baseline/", journey_views.baseline_report, name="baseline_report"),
+    path(
+        "onboarding/roadmap/",
+        journey_views.onboarding_roadmap,
+        name="onboarding_roadmap",
+    ),
+    path("continue/", journey_views.continue_learning_view, name="continue_learning"),
+    # Existing Orbit Modules
     path("ai/", lab, name="ai_lab"),
     path("brain/", brain.brain_home, name="brain"),
     path("brain/confirm/", brain.brain_confirm, name="brain_confirm"),
@@ -82,13 +139,6 @@ urlpatterns = [
     path("map/", map_views.knowledge, name="knowledge"),
     path("map/<slug:version>/<slug:code>/", map_views.knowledge, name="objective"),
     path("admin/", admin.site.urls),
-    path(
-        "login/",
-        LoginView.as_view(
-            template_name="form.html", extra_context={"title": "Welcome back"}
-        ),
-    ),
-    path("logout/", LogoutView.as_view()),
     path("", v.home),
     *[
         path(page.lower() + "/", v.home, {"page": page})

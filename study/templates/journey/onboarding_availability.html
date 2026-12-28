@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Onboarding · Step 2 of 6</small>
+    <h1>Study Availability</h1>
+    <p>Share realistic daily time so your roadmap includes breaks and avoids overload.</p>
+  </div>
+</div>
+{% include "journey/steps_bar.html" %}
+
+<section style="max-width:740px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="grid-2">
+      <label>Weekday free minutes
+        <input name="minutes" type="number" min="15" max="1440" required value="{{ profile.minutes|default:120 }}">
+      </label>
+      <label>Weekend free minutes (optional)
+        <input name="weekend_minutes" type="number" min="0" max="1440" value="{{ prefs.weekend_minutes|default_if_none:'' }}" placeholder="Leave blank for weekday value">
+      </label>
+      <label>Study days per week
+        <input name="weekly_days" type="number" min="1" max="7" value="{{ ob.weekly_days|default:6 }}">
+      </label>
+      <label>Preferred block length (min)
+        <input name="session_minutes" type="number" min="15" max="180" value="{{ prefs.session_minutes|default:45 }}">
+      </label>
+      <label>Break between blocks (min)
+        <input name="break_minutes" type="number" min="5" max="60" value="{{ prefs.break_minutes|default:10 }}">
+      </label>
+    </div>
+    <label>Coaching classes &amp; fixed commitments (optional)
+      <textarea name="routine" rows="3" maxlength="1000" placeholder="e.g. Mon–Fri 4–7 PM coaching, Sunday rest morning">{{ profile.routine }}</textarea>
+    </label>
+    <div class="action-row" style="justify-content:space-between;">
+      <a class="button btn-secondary btn-sm" href="{% url 'onboarding_profile' %}">← Back</a>
+      <button type="submit">Save &amp; continue →</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% block body %}
+<div class="guest-card">
+  <div class="guest-brand">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="currentColor"/>
+      <ellipse cx="16" cy="16" rx="11.5" ry="4.8" transform="rotate(-40 16 16)" fill="none" stroke="var(--surface)" stroke-width="2"/>
+      <circle cx="16" cy="16" r="3" fill="var(--surface)"/>
+    </svg>
+    <span>Orbit</span>
+  </div>
+  <small>Private NEET Workspace</small>
+  <h1 style="margin-top:4px;">Welcome back</h1>
+  <p class="meta-line" style="margin-bottom:16px;">Sign in with your email address (or existing username).</p>
+
+  {% if error %}<p class="alert alert-err" role="alert">{{ error }}</p>{% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <label for="id_username">Email or username
+      <input id="id_username" name="username" type="text" autocomplete="username" value="{{ identifier }}" required autofocus>
+    </label>
+    <label for="id_password">Password
+      <input id="id_password" name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <div class="dash-bar" style="margin:8px 0 14px;">
+      <label class="inline-check" style="margin:0;">
+        <input type="checkbox" name="remember_me" value="1"> Remember me
+      </label>
+      <a class="meta-line" href="{% url 'forgot_password' %}">Forgot password?</a>
+    </div>
+    <button type="submit" style="width:100%;">Sign in →</button>
+  </form>
+
+  <hr>
+  <div class="dash-bar" style="margin:0;">
+    {% if registration_mode != "disabled" %}
+      <span class="meta-line">New student? <a href="{% url 'register' %}">Create account</a></span>
+    {% endif %}
+    <a class="meta-line" href="{% url 'welcome' %}">About Orbit</a>
+  </div>
+  <p class="meta-line" style="margin-top:10px;text-align:center;">
+    <a href="{% url 'privacy' %}">Privacy</a> · <a href="{% url 'terms' %}">Terms</a>
+  </p>
+</div>
+{% endblock %}
