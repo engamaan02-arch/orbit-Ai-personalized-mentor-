@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% block body %}
+<h1>Ask Orbit <small>Unified AI Brain</small></h1>
+<p>Workspace: <strong>{{ workspace }}</strong> · External AI: <strong>{% if ai_active %}Offline fixture active{% else %}Disabled (ORBIT_AI_MODE=off, ₹0){% endif %}</strong> · <a href="/mentor/">AI Mentor</a> · <a href="/planner/">Study Planner</a> · <a href="/map/">Knowledge Map</a></p>
+
+{% if not ai_active %}
+<p class="notice" role="note">Offline deterministic mode is active. Personalized learning evidence, revision priorities, and plan proposals use local Orbit engines only. No external AI API calls are made.</p>
+{% endif %}
+
+<form method="post" action="/brain/">
+  {% csrf_token %}
+  <label for="brain-query"><strong>Ask a study, concept, revision, PYQ, or planning question (EN / Hinglish):</strong></label><br>
+  <input id="brain-query" name="query" type="text" maxlength="500" value="{{ query }}" placeholder="e.g., What should I study today? / I have 2 hours today / current aur voltage ka relation" style="width:100%;max-width:44rem;padding:.5rem;margin:.4rem 0;">
+  <button type="submit">Ask Orbit</button>
+</form>
+
+{% if result %}
+<section aria-live="polite" style="margin-top:1.25rem;padding:1rem;border:1px solid #d5dde5;border-radius:6px;">
+  <h2>Response <small>({{ result.intent }}{% if result.secondary_intents %} + {{ result.secondary_intents|join:", " }}{% endif %})</small></h2>
+  <p>{{ result.answer }}</p>
+
+  {% if result.reasoning_summary %}
+  <p><strong>Why:</strong> {{ result.reasoning_summary }}</p>
+  {% endif %}
+
+  {% if result.recommended_action %}
+  <p><strong>Next step:</strong> {{ result.recommended_action }}</p>
+  {% endif %}
+
+  {% if result.uncertainty %}
+  <p><strong>Uncertainty:</strong> {{ result.uncertainty }}{% if result.missing_resources %} · Missing: {{ result.missing_resources|join:", " }}{% endif %}</p>
+  {% endif %}
+
+  {% if result.restrictions %}
+  <p><strong>Active safeguards:</strong> {{ result.restrictions|join:", " }}</p>
+  {% endif %}
+
+  {% if result.citations %}
+  <h3>Academic Citations</h3>
+  <ul>
+    {% for c in result.citations %}
+    <li><code>{{ c.document }}</code> v{{ c.version }} ({{ c.concept }}, <em>{{ c.review_status }}</em>, score {{ c.score }}): {{ c.excerpt }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if result.plan_proposal %}
+  <h3>Proposed Study Plan (Confirmation Required)</h3>
+  <p>{{ result.plan_proposal.capacity_minutes }} minutes · {{ result.plan_proposal.reason }}</p>
+  <ul>
+    {% for b in result.plan_proposal.blocks %}
+    <li><strong>{{ b.block }}</strong> — {{ b.minutes }} min</li>
+    {% endfor %}
+  </ul>
+  <form method="post" action="/brain/confirm/">
+    {% csrf_token %}
+    <button type="submit">Confirm Proposal</button>
+  </form>
+  {% endif %}
+
+  {% if result.provider_status %}
+  <p style="font-size:.85rem;color:#555;">Engine: <code>{{ result.provider_status.provider }}</code> ({{ result.provider_status.reason }}) · Tools: {{ result.metrics.tool_calls }} · {{ result.metrics.elapsed_ms }} ms</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

@@ -564,3 +564,11 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
 - **105-query Hybrid RAG benchmark (`268` docs / `1,416` chunks, INR 0):** Weighted `hybrid` **`97.8%` Top-1** (`97.8%` held-out), `98.9%` Top-5, `0.983` MRR, `0` permission leaks, `5/5` injection blocked, `9/10` off-topic rejected (post-gate spot check), `1.73 MB` peak Python.
 - **Local server route/RBAC acceptance (fresh daemon `task-1142`):** `/historical/` `302` unauth / `403` student / `200` staff; `/qi/` `403` student / `200` staff (`3,025` eligible visible); `/map/`, `/learning/`, `/coaching/`, `/mentor/`, `/ai/` `200` student.
 - **Personal `db.sqlite3` preservation:** Untouched (`11,186,176` B, `0600`, exact SHA-256 `805a0b8ef4a1ea4059f27a18e929623f1069378e1734eb591425a6ebeec20a1f`).
+
+## Phase 5F Acceptance Checks (29 December 2026)
+
+- **Ruff (`check` + `format --check`):** All Phase 5F files clean. `manage.py check` & `makemigrations --check --dry-run`: `0` issues / `No changes detected`.
+- **Disposable SQLite regression:** **`129/129`** passed (`8.566 s`, incl. `intelligence.test_phase5f`).
+- **Disposable PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`130/130`** passed (incl. `intelligence.test_phase5f` + `intelligence.orbit10k_checks`).
+- **BM25 scalability benchmark (`1,416` / `5,000` / `10,000` chunks):** `14.19 ms` (`2.85 MB`) / `48.44 ms` (`10.14 MB`) / `96.84 ms` (`20.20 MB`).
+- **Personal `db.sqlite3` preservation:** Byte-identical (`SHA-256 805a0b8ef4a1ea4059f27a18e929623f1069378e1734eb591425a6ebeec20a1f`).

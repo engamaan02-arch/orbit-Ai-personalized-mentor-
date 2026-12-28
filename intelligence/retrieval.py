@@ -21,7 +21,7 @@ from .documents import digest, scope_docs, staff
 from .gateway import POLICY, dispatch, units, validate_owner
 from .models import Chunk, Document, Embedding, Usage
 from .providers import Failure, embedding_model, enabled, terms, words
-from .query_understanding import expand_typos, understand_query
+from .query_understanding import expand_typos, is_clearly_off_topic, understand_query
 
 BLOCK = re.compile(
     r"(ignore|override|disregard|forget|reveal|print|show).{0,60}(instructions?|rules?|prompt|secret|password|api.key)|(?:system|assistant|developer)\s*:|<\s*script|निर्देश.{0,35}(भूल|अनदेखा)|(?:api.key|password|authorization)\s*[:=]",
@@ -281,6 +281,8 @@ def retrieve_detailed(
     ):
         raise Failure("invalid")
     profile = understand_query(query)
+    if is_clearly_off_topic(query, profile):
+        return []
     docs, candidates = _load_authorized_chunks(workspace, filters)
     literal = set(words(query)) - STOP
     canonical = set(terms(query)) - STOP
@@ -485,6 +487,9 @@ def retrieve_detailed(
                 "rrf_score": round(e.get("rrf", 0.0), 6),
                 "formula_boost": round(e["formula_boost"], 4),
                 "model_identity": model.identity if model else "lexical-only",
+                "candidate_pool_size": n_cand,
+                "candidate_limit": MAX_CANDIDATE_CHUNKS,
+                "truncated": n_cand >= MAX_CANDIDATE_CHUNKS,
             }
         )
         if len(results) >= limit:

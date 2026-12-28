@@ -620,9 +620,9 @@ SUBJECT_HINTS = {
 # Protected symbolic/formula tokens extracted verbatim before word splitting.
 SYMBOL_RE = re.compile(
     r"(?:v\s*=\s*i\s*r|f\s*=\s*m\s*a|p\s*v\s*=\s*n\s*r\s*t|e\s*=\s*m\s*c[²2]|Δ[a-zA-Z]|"
-    r"k_?sp|pk_?a|k_?m|v_?max|e_?a|h[₂2]so[₄4]|kmno[₄4]|k[₂2]cr[₂2]o[₇7]|"
+    r"\b(?:k_?sp|pk_?a|k_?m|v_?max|e_?a|h[₂2]so[₄4]|kmno[₄4]|k[₂2]cr[₂2]o[₇7]|"
     r"co[₂2]|bf[₃3]|nh[₃3]|nf[₃3]|ch[₃3]cl|ch[₃3]f|nahco[₃3]|h[₃3]po[₂2]|so[₂2]|o[₂2]|"
-    r"n[₂2]|na\+|k\+|ca2\+|fe2\+|zn2\+|sc3\+|cr3\+|mn2\+|c[₃3]|c[₄4])",
+    r"n[₂2]|c[₃3]|c[₄4])\b|na\+|k\+|ca2\+|fe2\+|zn2\+|sc3\+|cr3\+|mn2\+)",
     re.I,
 )
 
@@ -644,6 +644,27 @@ class QueryProfile:
     intent: str
     subject_hint: str | None
     is_hinglish: bool
+
+
+# Clearly non-academic domains that can collide on generic English words like "transfer" or "energy".
+OFF_TOPIC_DOMAIN_RE = re.compile(
+    r"\b(cricket|football|soccer|premier league|world cup|ipl|fifa|nba|batting|bowling|"
+    r"biryani|masala dosa|chutney|recipe|cooking|pizza|burger|"
+    r"stock market|mutual fund|cryptocurrency|bitcoin|dividend|"
+    r"box office|movie ticket|netflix|bollywood|hollywood|"
+    r"flight ticket|coupon code|discount code|hotel booking|"
+    r"gaming laptop|gpu benchmark|iphone|smartwatch strap|"
+    r"guitar chord|jazz improvisation)\b",
+    re.I,
+)
+
+
+def is_clearly_off_topic(query: str, profile: QueryProfile | None = None) -> bool:
+    """Return True when query matches non-academic domains without scientific symbols."""
+    prof = profile or understand_query(query)
+    if prof.symbols:
+        return False
+    return bool(OFF_TOPIC_DOMAIN_RE.search(query)) and prof.subject_hint is None
 
 
 def _is_hinglish(raw_words: list[str]) -> bool:
@@ -700,6 +721,10 @@ def understand_query(query: str) -> QueryProfile:
         ("total internal reflection", "tir total internal reflection"),
         ("ohm's law", "ohm law"),
         ("ohms law", "ohm law"),
+        ("current aur voltage", "ohm law current voltage resistance"),
+        ("voltage aur current", "ohm law current voltage resistance"),
+        ("current and voltage", "ohm law current voltage resistance"),
+        ("voltage and current", "ohm law current voltage resistance"),
         ("hardy-weinberg", "hardy weinberg"),
         ("hardy weinberg", "hardy weinberg"),
         ("van't hoff", "vant hoff"),

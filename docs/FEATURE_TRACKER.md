@@ -250,3 +250,15 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |P0 reviewer packets (`ohm`/`mole`/`cell`)|`Prepared`|`.audit/phase5e4/reviewer_packets/` (`0600`, **`0` approved**)|
 |Phase 5F integration contract|`Documented`|[PHASE_5F_INTEGRATION_CONTRACT.md](PHASE_5F_INTEGRATION_CONTRACT.md) (unstarted)|
 |Dual-backend regression|`Passed`|SQLite `124/124` + PG 17.12 `125/125`; personal DB & Supabase untouched; `₹0`|
+
+## Phase 5F · Unified Orbit AI Brain (Offline Orchestration)
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Unified AI Brain (`brain.py`, `/brain/`)|`Accepted offline`|Zero schema migrations, zero external calls (`ORBIT_AI_MODE=off`, `₹0`)|
+|Intent classifier (`brain_intents.py`)|`Tested`|`27` deterministic intents (`22` student + `5` guards), EN/Hindi/Hinglish, multi-intent|
+|Controlled tool registry (`brain_tools.py`)|`Tested`|`19` allowlisted typed tools, `MAX_TOOLS=6`, `16 KB` cap, fail-closed args|
+|Personalized decision engine (`brain_decisions.py`)|`Tested`|`9` paths A–I, read-only profile, state-fingerprinted idempotent proposals|
+|Retrieval fixes & 10K BM25 scaling|`Verified`|`SYMBOL_RE` `\b` fix, `10,000` chunks = `96.84 ms` / `20.20 MB`|
+|Dual-backend regression|`Passed`|SQLite `129/129` + PG 17.12 `130/130`; personal DB & Supabase untouched|
+|Real academic / external AI activation|`Blocked`|`0` approved items, `0` PYQs, reviewer sign-off & legal clearance pending|

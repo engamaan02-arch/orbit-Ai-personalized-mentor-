@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
+from intelligence import brain_views as brain
 from intelligence import historical_views as historical
 from intelligence import mentor_views as mentor
 from intelligence import qi_views as qi
@@ -12,6 +13,8 @@ from study import views as v
 
 urlpatterns = [
     path("ai/", lab, name="ai_lab"),
+    path("brain/", brain.brain_home, name="brain"),
+    path("brain/confirm/", brain.brain_confirm, name="brain_confirm"),
     path("historical/", historical.historical_dashboard, name="historical_dashboard"),
     path("qi/", qi.qi_dashboard, name="qi_dashboard"),
     path("qi/<int:candidate_id>/", qi.qi_detail, name="qi_detail"),
