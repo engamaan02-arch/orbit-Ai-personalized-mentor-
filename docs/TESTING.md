@@ -537,3 +537,12 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
   - PG 17.12 disposable: initial **`0.888 s` / `136` SQL** (`12.43 MB → 16.93 MB`), idempotent replay **`0.043 s` / `15` SQL**, peak RSS `139,100,160` bytes.
 - **56 gap replacement drafts (disposable SQLite copy):** `56` mini-lessons + `56` Guided MCQs ingested idempotently (`0` errors, copy `6,950,912` bytes, indexed count query median `0.0085 ms`).
 - **Personal `db.sqlite3` preservation:** Untouched (`2,506,752` bytes, mode `0600`, SHA-256 `1273d597e05509aa3cc77110e3e47e8044c37f79006ca51dba699fa2d20f9283`, `32` migrations, `54` tables, `24` Demo / `569` Pending / `58` pending docs / `170` chunks & embeddings / `0` Approved). Local PG 17.12 lab stopped cleanly.
+
+## Phase 5E.2 Acceptance Checks (28 December 2026)
+
+- **Ruff (`check` + `format --check`):** `3/3` touched Python files clean (`intelligence/orbit10k.py`, `intelligence/orbit10k_aliases.py`, `intelligence/qi_views.py`).
+- **System checks & drift:** `manage.py check` (`0` issues), `makemigrations --check --dry-run` (`No changes detected`).
+- **Disposable SQLite regression:** **`117/117`** passed (`3.419 s`) — `intelligence.test_phase5e1`, `intelligence.test_phase5e`, `intelligence.test_phase5d3`, `intelligence.tests`, `intelligence.test_mentor`, `intelligence.test_qi`, `study.test_content`, `study.test_graph`, `study.test_database`.
+- **Disposable PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`118/118`** passed (`5.618 s`) — same suite plus `intelligence.orbit10k_checks`. *(Do not add to historical `648` full dual-backend total — focused overlapping suites.)*
+- **Personal `db.sqlite3` controlled import & preservation:** `backups/pre-5e2-20261228-230649-IST/db.sqlite3` (`54/54` row-by-row parity pre-import); disposable copy 2-pass idempotent rehearsal; live import + repeat pass (`0` duplicates); `47/54` tables exact SHA-256 unchanged, `7/54` append-only tables `0` PK mismatches; `PRAGMA integrity_check = ok`, `0` FK errors, mode `0600`, final size `8,216,576` B, SHA-256 `8574a93dbb18ed1c313581282e63abf7ed5d522e2c387b873d8d292cbd421e5e`.
+- **Loopback HTTP smoke (`127.0.0.1:8000`, `ORBIT_AI_MODE=off`):** `/`, `/qi/`, `/mentor/` returned `302` login redirects. Local PG 17.12 verified stopped (`no server running`).

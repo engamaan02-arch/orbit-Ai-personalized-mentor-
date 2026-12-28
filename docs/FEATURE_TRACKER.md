@@ -212,3 +212,16 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 ## Phase 5E.1 implementation checkpoint
 
 10K private mapping and screening processed all 580 IDs and 10,000 questions. 2,725 generated Guided candidates accepted for disposable rehearsal only, 7,275 quarantined. 25 placeholder replacement drafts created, 31 still need specialist drafting. Correctness fixes and final regression underway. Academic approval and Phase 5F remain gated.
+
+## Phase 5E.2 · Controlled Content Import, Recovery & Expansion
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Orbit 10K mapping recovery (`orbit10k-map-2`)|`Completed`|`476` High, `94` Medium, `8` Unmapped, `2` Ambiguous; `2,975` eligible P/C Guided (`+250`), `7,025` quarantined (`5,000` Bio)|
+|Biology claim-level evidence audit|`Honest 0 recovered`|`5,000` Bio items remain quarantined (zero circular AI evidence)|
+|Personal SQLite Pending import|`Persisted & idempotent`|`3,660` Qs (`24` Demo, `3,636` Pending, `0` Approved), `722` Pending families, `114` Pending docs, `338` chunks, `508` embeddings (`170` legacy + `338` `1-alias2/256`)|
+|Syllabus coverage (`nmc-2026-map2`)|`111` doc+Q / `154` partial / `0` stub-only|All `265/265` have non-stub authored Pending Q; `56` historical stubs preserved|
+|Diverse originals, formulas & misconceptions|`Expanded Pending`|`+36` diverse Qs (`36` new families), `120` formulas (`+30`), `92` misconceptions (`+27`)|
+|Staff `/qi/` summary|`Updated`|Reads `phase5e2/reports/summary.json` first (fallback `phase5e1`)|
+|Dual-backend focused regression|`Passed`|SQLite `117/117` + PostgreSQL 17.12 `118/118`; Ruff `3/3`; PG stopped|
+|Supabase / External AI / Approvals|`Unchanged / Closed`|Supabase untouched, `ORBIT_AI_MODE=off` (`₹0`), `0` Approved, no commits, no Phase 5F|

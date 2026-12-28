@@ -23,7 +23,7 @@ from .numerical_10k import verify as verify_numerical
 from .orbit10k_aliases import ALIASES
 from .qi_screening import screen_candidate
 
-VERSION = "orbit10k-map-1"
+VERSION = "orbit10k-map-2"
 SOURCE = "orbit-10k-drafts"
 BATCH_SIZE = 250
 # Explicit candidate mappings for narrowly matching numerical objectives.
@@ -35,6 +35,7 @@ NUMERIC_MAP = {
     12: "p6-1",
     13: "p7-2",
     15: "p8-2",
+    18: "p10-1",
     19: "p11-1",
     20: "p11-6",
     21: "p12-2",
@@ -50,6 +51,7 @@ NUMERIC_MAP = {
     37: "c5-1",
     38: "c5-1",
     39: "c5-1",
+    40: "c5-4",
     41: "c5-1",
     42: "c6-2",
     43: "c6-4",
@@ -57,7 +59,7 @@ NUMERIC_MAP = {
     49: "c8-1",
 }
 # These pairs are related, but the objective is narrower/different.
-NUMERIC_MEDIUM = {19, 24, 36, 41, 42, 49}
+NUMERIC_MEDIUM = {19, 24, 42}
 # Group candidates only where the entire group has a narrow shared objective.
 GROUP_MAP = {
     "orb10-b04": "b2-1",

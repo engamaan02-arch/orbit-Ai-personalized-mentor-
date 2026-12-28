@@ -1,11 +1,26 @@
-# Historical and NCERT reference acquisition boundary
+# Historical NEET / AIPMT Acquisition Status (Phase 5E.2)
 
-Current registry still contains 33 prior session metadata records (2005–2026). Those records are not paper-level acquisitions, and this milestone did not independently reverify each historical date. Archive references were reconciled by year to candidate sessions in `.audit/phase5e1/reports/historical_reference_registry.csv`: 77 NTA archive leads (75 question-paper variants in 2020 and two answer-key references), 17 unverified third-party year leads, two official final-key landing pages and two earlier CBSE 2004 stage discovery leads, 98 rows total. Paper codes/languages remain variants, not distinct exams.
+**Verified metadata file:** `.audit/content-staging/json-packs/historical-exams-verified-metadata.json`  
+**Staff dashboard URL:** `/historical/` (requires staff; students receive `403`)
 
-Official NTA archive listings and the 2025 and 2026 re-examination final-answer-key landing pages were accessible on 28 Dec 2026. Individual PDF content was not fetched. Copyright policy requires prior permission for reproduction. Refer to the existing archived policy and rights request workflow. No permission is presumed. [NTA archive](https://neet.nta.nic.in/archive/) · [NTA copyright policy](https://neet.nta.nic.in/copyright-policy/) · [2025 final-key page](https://neet.nta.nic.in/document/final-answer-keys-for-neetug-2025/) · [2026 re-exam final-key page](https://neet.nta.nic.in/final-answer-keys-for-neet-ug-2026-re-examination/).
+## Current Verified Counts
 
-CBSE official 2008 minutes record introduction of a two-tier AIPMT system in 2004. The 2003 minutes discuss the planned 2004 prelim/final stages. Two associated discovery leads were added with dates and actual examination status unverified rather than inflating the verified 33 sessions. Earlier AIPMT paper dates/keys and permissions remain unresolved. [CBSE 2008 minutes](https://www.cbse.gov.in/CBSENew/rti/disclosures/08-12-2008.pdf#page=41) · [CBSE 2003 minutes](https://www.cbse.gov.in/cbsenew/rti/disclosures/30-12-2003.pdf#page=36).
+| Asset | Count | Status |
+|---|---:|---|
+| Verified exam session metadata records (`2005–2026`) | **`33`** | Verified factual metadata only |
+| Acquired authorized historical question papers | **`0`** | **Blocked — NTA prior permission required** |
+| Acquired official / revised answer keys | **`0`** | **Blocked — NTA prior permission required** |
+| Authentic historical PYQ records in DB | **`0`** | Zero fabricated PYQs |
+| Official NEET UG 2027 syllabus | **Unpublished** | `nmc-2026-map2` remains provisional |
 
-NCERT references: 10 volumes, 79 chapter candidate links with grade, subject, volume and topic retained in `ncert_reference_registry.csv`. NCERT textbook reader and ePathshala were inaccessible through the browsing tool; availability, exact edition, rationalisation and per-chapter syllabus mapping remain unverified. No PDF downloaded, ingested or licensed. Official 2026 syllabus notice located; no claim of official 2027 syllabus. [NCERT reader](https://ncert.nic.in/textbook.php) · [ePathshala](https://epathshala.nic.in/) · [NMC 2026 notice](https://nmc.org.in/whats-new/download/920#page=2).
+## Confirmed Rights Blockers
 
-Actual authorized historical papers: 0. Actual acquired answer keys: 0. NCERT textbooks acquired: 0. Question-level historical data and real backtesting are unavailable. Preserve lifecycle status and session/paper/language identity, source permission, versioned final or revised keys and explicit section/marking policies before parsing. No generated questions may be represented as real exams.
+1. **NTA Copyright Policy (`https://neet.nta.nic.in/copyright-policy/`):** Verified live snapshot saved in Phase 5E requires prior proper permission before reproducing website material.
+2. **NCERT textbooks / ePathshala:** Redistribution, ingestion, and AI processing remain blocked pending formal MoA.
+3. **OpenStax 2e textbooks:** Verified `CC BY-NC-SA 4.0` **with explicit AI/LLM ingestion prohibition** — human reference only.
+4. **TLS hygiene:** `nta.gov.in/copyrightpolicy` issuer cert issue in local Python was NOT bypassed.
+
+## Boundary Enforcement
+
+- No Orbit 10K or Phase 5E.1/5E.2 original draft is labeled as a PYQ.
+- `exam_analytics.py` enforces `data_origin='synthetic'` separation and never generates fake historical frequency charts.

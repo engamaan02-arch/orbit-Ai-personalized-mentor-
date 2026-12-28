@@ -1,266 +1,266 @@
-subject,strand,grade,unit_code,unit_name,topic_code,concept_id,concept_name,db_pending_docs,demo_questions,authored_pending_q,authored_distinct_families,gap_stub_q,approved_questions,coverage_tier
-Biology,,11,b1,1 · Living diversity,b1-t1,b1-1,Apply taxonomic ranks and naming rules,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,11,b1,1 · Living diversity,b1-t1,b1-2,Distinguish kingdoms by cell organisation,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Biology,,11,b1,1 · Living diversity,b1-t1,b1-3,Classify viruses viroids and lichens,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Biology,,11,b1,1 · Living diversity,b1-t2,b1-4,Separate plant groups by life traits,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Biology,,11,b1,1 · Living diversity,b1-t2,b1-5,Classify animals using body plans,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Biology,,11,b2,2 · Organism structure,b2-t1,b2-1,Identify modified plant organs,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,11,b2,2 · Organism structure,b2-t1,b2-2,Compare tissue arrangements in roots stems and leaves,1,0,6,6,0,0,Substantive draft (doc+authored Q)
-Biology,,11,b2,2 · Organism structure,b2-t1,b2-3,Classify inflorescences and floral families,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,11,b2,2 · Organism structure,b2-t2,b2-4,Distinguish animal tissues,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Biology,,11,b2,2 · Organism structure,b2-t2,b2-5,Relate frog organs to body systems,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Biology,,11,b3,3 · Cells,b3-t1,b3-1,Compare prokaryotic and eukaryotic organisation,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Biology,,11,b3,3 · Cells,b3-t1,cell,Match organelles to cellular functions,2,8,14,11,0,0,Substantive draft (doc+authored Q)
-Biology,,11,b3,3 · Cells,b3-t1,b3-3,Explain mitochondrial roles in respiration,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,11,b3,3 · Cells,b3-t2,b3-4,Recognise biological macromolecules,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Biology,,11,b3,3 · Cells,b3-t2,b3-5,Determine factors affecting enzyme activity,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Biology,,11,b3,3 · Cells,b3-t2,b3-6,Distinguish mitosis from meiosis,1,0,6,6,0,0,Substantive draft (doc+authored Q)
-Biology,Botany,11,b4,4 · Plant metabolism and growth,b4-t1,b4-1,Trace light and carbon fixation stages,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,Botany,11,b4,4 · Plant metabolism and growth,b4-t1,b4-2,Compare C3 and C4 pathways,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Biology,Botany,11,b4,4 · Plant metabolism and growth,b4-t1,b4-3,Interpret factors affecting photosynthesis,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Biology,Botany,11,b4,4 · Plant metabolism and growth,b4-t2,b4-4,Compare aerobic and fermentative energy pathways,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Biology,Botany,11,b4,4 · Plant metabolism and growth,b4-t2,b4-5,Calculate a respiratory quotient,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,Botany,11,b4,4 · Plant metabolism and growth,b4-t2,b4-6,Interpret growth curves and plant regulator effects,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Biology,Zoology,11,b5,5 · Human systems,b5-t1,b5-1,Interpret respiratory volumes and gas exchange,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Biology,Zoology,11,b5,5 · Human systems,b5-t1,b5-2,Trace blood groups circulation and cardiac events,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Biology,Zoology,11,b5,5 · Human systems,b5-t2,b5-3,Explain nephron function and osmoregulation,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Biology,Zoology,11,b5,5 · Human systems,b5-t2,b5-4,Relate contractile proteins to movement,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,Zoology,11,b5,5 · Human systems,b5-t3,b5-5,Interpret nerve impulse transmission,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,Zoology,11,b5,5 · Human systems,b5-t3,b5-6,Match endocrine glands hormones and disorders,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Biology,,12,b6,6 · Reproductive systems,b6-t1,b6-1,Trace pollination and double fertilisation,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Biology,,12,b6,6 · Reproductive systems,b6-t1,b6-2,Distinguish apomixis and polyembryony,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,12,b6,6 · Reproductive systems,b6-t1,b6-3,Trace human gamete development,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Biology,,12,b6,6 · Reproductive systems,b6-t2,b6-4,Interpret the menstrual cycle,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,12,b6,6 · Reproductive systems,b6-t2,b6-5,Sequence fertilisation implantation and development,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,12,b6,6 · Reproductive systems,b6-t2,b6-6,Distinguish reproductive health concepts,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-1,Predict outcomes of Mendelian crosses,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-2,Recognise non-Mendelian inheritance,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-3,Infer linkage and sex-linked inheritance,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t1,b7-4,Distinguish chromosomal and single gene disorders,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t2,b7-5,Relate nucleic acid structure to inheritance,0,0,6,6,0,0,Partial draft (doc or authored Q)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t2,b7-6,Interpret genetic code and gene regulation,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t2,b7-7,Identify genome and fingerprinting concepts,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t3,b7-8,Compare evidence for evolution,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t3,b7-9,Apply Hardy Weinberg frequencies,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Biology,,12,b7,7 · Inheritance and evolution,b7-t3,b7-10,Distinguish selection drift and gene flow,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Biology,,12,b8,8 · Biology and society,b8-t1,b8-1,Match diseases to broad agent categories,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Biology,,12,b8,8 · Biology and society,b8-t1,b8-2,Distinguish immune responses and vaccination,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Biology,,12,b8,8 · Biology and society,b8-t1,b8-3,Explain health effects of substance use,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Biology,,12,b8,8 · Biology and society,b8-t2,b8-4,Identify ecological and industrial roles of microbes,0,0,6,6,0,0,Partial draft (doc or authored Q)
-Biology,,12,b9,9 · Biotechnology in society,b9-t1,b9-1,Define biotechnology terminology,1,0,7,7,0,0,Substantive draft (doc+authored Q)
-Biology,,12,b9,9 · Biotechnology in society,b9-t1,b9-2,Recognise agricultural and health applications,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Biology,,12,b9,9 · Biotechnology in society,b9-t1,b9-3,Distinguish patents biopiracy and biosafety,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Biology,,12,b10,10 · Ecology,b10-t1,b10-1,Classify species interactions,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Biology,,12,b10,10 · Ecology,b10-t1,b10-2,Interpret population growth curves,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,12,b10,10 · Ecology,b10-t2,b10-3,Calculate productivity and energy transfer,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,12,b10,10 · Ecology,b10-t2,b10-4,Compare ecological pyramids,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Biology,,12,b10,10 · Ecology,b10-t3,b10-5,Explain biodiversity loss,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Biology,,12,b10,10 · Ecology,b10-t3,b10-6,Distinguish conservation approaches,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Physical,11,c1,1 · Chemical quantities,c1-t1,c1-1,Apply laws of chemical combination,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Chemistry,Physical,11,c1,1 · Chemical quantities,c1-t1,mole,Calculate amount from mass and molar mass,2,8,15,14,0,0,Substantive draft (doc+authored Q)
-Chemistry,Physical,11,c1,1 · Chemical quantities,c1-t2,c1-3,Infer empirical and molecular formulas,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c1,1 · Chemical quantities,c1-t2,c1-4,Compute product yield from stoichiometry,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c2,2 · Atomic structure,c2-t1,c2-1,Interpret hydrogen spectral lines,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c2,2 · Atomic structure,c2-t1,c2-2,Explain limitations of the Bohr model,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c2,2 · Atomic structure,c2-t2,c2-3,Relate particle wavelength to momentum,1,0,1,1,0,0,Substantive draft (doc+authored Q)
-Chemistry,Physical,11,c2,2 · Atomic structure,c2-t2,c2-4,Apply uncertainty to electron localisation,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c2,2 · Atomic structure,c2-t2,c2-5,Identify allowed quantum numbers,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c2,2 · Atomic structure,c2-t2,c2-6,Build ground state electron configurations,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c3,3 · Chemical bonding,c3-t1,c3-1,Compare lattice energies,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c3,3 · Chemical bonding,c3-t1,c3-2,Draw Lewis structures,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c3,3 · Chemical bonding,c3-t2,c3-3,Predict molecular geometry using electron pairs,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Chemistry,Physical,11,c3,3 · Chemical bonding,c3-t2,c3-4,Identify hybridization from geometry,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c3,3 · Chemical bonding,c3-t2,c3-5,Calculate bond order using molecular orbitals,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c3,3 · Chemical bonding,c3-t3,c3-6,Distinguish hydrogen and metallic bonding,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c3,3 · Chemical bonding,c3-t3,c3-7,Infer polarity from dipoles,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c4,4 · Chemical energetics,c4-t1,c4-1,Identify state functions,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c4,4 · Chemical energetics,c4-t1,c4-2,Calculate enthalpy using Hess cycles,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c4,4 · Chemical energetics,c4-t1,c4-3,Compare heat capacities,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c4,4 · Chemical energetics,c4-t2,c4-4,Predict spontaneity using Gibbs energy,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Chemistry,Physical,11,c4,4 · Chemical energetics,c4-t2,c4-5,Relate Gibbs energy to equilibrium,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,12,c5,5 · Solutions,c5-t1,c5-1,Convert concentration units,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,12,c5,5 · Solutions,c5-t1,c5-2,Predict vapour pressure using mole fractions,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Chemistry,Physical,12,c5,5 · Solutions,c5-t1,c5-3,Distinguish ideal and nonideal solutions,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,12,c5,5 · Solutions,c5-t2,c5-4,Infer molar mass from colligative properties,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,12,c5,5 · Solutions,c5-t2,c5-5,Interpret a van’t Hoff factor,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t1,c6-1,Identify dynamic phase equilibrium,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t1,c6-2,Compare reaction quotient with equilibrium constant,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t1,c6-3,Predict an equilibrium shift,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t2,c6-4,Calculate acid or base pH,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t2,c6-5,Explain buffer action and hydrolysis,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11,c6,6 · Chemical equilibria,c6-t2,c6-6,Determine precipitation from solubility product,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t1,c7-1,Assign oxidation numbers,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t1,c7-2,Balance a redox equation,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t2,c7-3,Compare electrolyte conductivities,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t2,c7-4,Calculate cell potential from concentration,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t2,c7-5,Relate cell voltage to Gibbs energy,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Physical,11/12,c7,7 · Redox and electric cells,c7-t2,c7-6,Distinguish battery and fuel cell operation,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Physical,12,c8,8 · Reaction rates,c8-t1,c8-1,Infer order from rate data,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,12,c8,8 · Reaction rates,c8-t1,c8-2,Compare zero and first order half lives,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Chemistry,Physical,12,c8,8 · Reaction rates,c8-t2,c8-3,Relate activation energy to temperature dependence,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Chemistry,Physical,12,c8,8 · Reaction rates,c8-t2,c8-4,Explain the collision factor,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-1,Locate an element from its electronic configuration,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-2,Compare atomic and ionic radii,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-3,Explain ionisation and electron affinity trends,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,11,c9,9 · Periodicity,c9-t1,c9-4,Predict periodic valency trends,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,11/12,c10,10 · Main group chemistry,c10-t1,c10-1,Compare group 13 to 18 valence shells,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Chemistry,Inorganic,11/12,c10,10 · Main group chemistry,c10-t1,c10-2,Explain anomalous first member behaviour,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,11/12,c10,10 · Main group chemistry,c10-t1,c10-3,Predict changes across a main group period,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,12,c11,11 · Transition elements,c11-t1,c11-1,Identify common oxidation states,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,12,c11,11 · Transition elements,c11-t1,c11-2,Predict magnetic behaviour of transition ions,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Chemistry,Inorganic,12,c11,11 · Transition elements,c11-t1,c11-3,Compare permanganate and dichromate chemistry,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,12,c11,11 · Transition elements,c11-t2,c11-4,Explain lanthanoid contraction,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Inorganic,12,c11,11 · Transition elements,c11-t2,c11-5,Contrast lanthanoids and actinoids,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Inorganic,12,c12,12 · Coordination chemistry,c12-t1,c12-1,Identify ligand denticity and coordination number,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Chemistry,Inorganic,12,c12,12 · Coordination chemistry,c12-t1,c12-2,Name a mononuclear complex,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,12,c12,12 · Coordination chemistry,c12-t1,c12-3,Recognise coordination isomers,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Inorganic,12,c12,12 · Coordination chemistry,c12-t2,c12-4,Use crystal field splitting to explain colour,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Inorganic,12,c12,12 · Coordination chemistry,c12-t2,c12-5,Identify chelation applications,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,11/12,c13,13 · Organic analysis,c13-t1,c13-1,Select a separation method by physical property,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Chemistry,Organic,11/12,c13,13 · Organic analysis,c13-t1,c13-2,Interpret elemental analysis,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,11/12,c13,13 · Organic analysis,c13-t1,c13-3,Infer a formula from percentage composition,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,11,c14,14 · Organic foundations,c14-t1,c14-1,Classify a functional group,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,11,c14,14 · Organic foundations,c14-t1,c14-2,Assign an organic systematic name,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,11,c14,14 · Organic foundations,c14-t1,c14-3,Distinguish structural and stereoisomers,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Chemistry,Organic,11,c14,14 · Organic foundations,c14-t2,c14-4,Compare intermediates after bond cleavage,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,11,c14,14 · Organic foundations,c14-t2,c14-5,Explain stability using electronic effects,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,11,c14,14 · Organic foundations,c14-t2,c14-6,Classify an organic reaction,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,11,c15,15 · Hydrocarbon chemistry,c15-t1,c15-1,Compare alkane conformations,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,11,c15,15 · Hydrocarbon chemistry,c15-t1,c15-2,Classify radical halogenation,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,11,c15,15 · Hydrocarbon chemistry,c15-t2,c15-3,Predict alkene addition orientation,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Chemistry,Organic,11,c15,15 · Hydrocarbon chemistry,c15-t2,c15-4,Interpret ozonolysis products,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,11,c15,15 · Hydrocarbon chemistry,c15-t2,c15-5,Compare terminal alkyne acidity,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,11,c15,15 · Hydrocarbon chemistry,c15-t2,c15-6,Predict aromatic substitution orientation,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,12,c16,16 · Organohalogen chemistry,c16-t1,c16-1,Explain carbon halogen bond polarity,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,12,c16,16 · Organohalogen chemistry,c16-t1,c16-2,Compare substitution pathways,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Chemistry,Organic,12,c16,16 · Organohalogen chemistry,c16-t1,c16-3,Identify environmental effects of halogenated compounds,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,12,c17,17 · Oxygen functional groups,c17-t1,c17-1,Distinguish alcohol classes,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Chemistry,Organic,12,c17,17 · Oxygen functional groups,c17-t1,c17-2,Explain phenol acidity,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,12,c17,17 · Oxygen functional groups,c17-t1,c17-3,Identify ether geometry,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,12,c17,17 · Oxygen functional groups,c17-t2,c17-4,Predict carbonyl addition products,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,12,c17,17 · Oxygen functional groups,c17-t2,c17-5,Compare aldehyde and ketone tests,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,12,c17,17 · Oxygen functional groups,c17-t2,c17-6,Recognise aldol and Cannizzaro conditions,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,12,c17,17 · Oxygen functional groups,c17-t2,c17-7,Rank carboxylic acid strength,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,12,c18,18 · Nitrogen functional groups,c18-t1,c18-1,Classify amines,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,12,c18,18 · Nitrogen functional groups,c18-t1,c18-2,Rank amine basicity,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Chemistry,Organic,12,c18,18 · Nitrogen functional groups,c18-t1,c18-3,Identify diazonium transformations,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,12,c19,19 · Biological molecules,c19-t1,c19-1,Classify carbohydrate structures,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Chemistry,Organic,12,c19,19 · Biological molecules,c19-t1,c19-2,Identify a peptide linkage,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,12,c19,19 · Biological molecules,c19-t1,c19-3,Distinguish protein structure levels,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,Organic,12,c19,19 · Biological molecules,c19-t2,c19-4,Match vitamins to functions,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,12,c19,19 · Biological molecules,c19-t2,c19-5,Compare DNA and RNA composition,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,Organic,12,c19,19 · Biological molecules,c19-t2,c19-6,Identify hormone roles,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,,11/12,c20,20 · Practical chemistry,c20-t1,c20-1,Interpret extra element and functional group tests,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Chemistry,,11/12,c20,20 · Practical chemistry,c20-t1,c20-2,Recognise reactions behind prescribed preparations,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,,11/12,c20,20 · Practical chemistry,c20-t2,c20-3,Select a titration indicator,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Chemistry,,11/12,c20,20 · Practical chemistry,c20-t1,c20-4,Identify ions from salt test observations,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Chemistry,,11/12,c20,20 · Practical chemistry,c20-t2,c20-5,Interpret calorimetry colloid and kinetics observations,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11,p1,1 · Measurement,p1-t1,p1-1,Convert SI units,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p1,1 · Measurement,p1-t1,p1-2,Check an equation by dimensions,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p1,1 · Measurement,p1-t1,p1-3,Round a measurement using uncertainty and significant figures,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p2,2 · Kinematics,p2-t1,p2-1,Infer velocity from a position graph,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p2,2 · Kinematics,p2-t1,p2-2,Resolve a displacement into vector components,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11,p2,2 · Kinematics,p2-t2,p2-3,Find projectile range for level ground,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Physics,,11,p2,2 · Kinematics,p2-t2,p2-4,Determine acceleration in uniform circular motion,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p3,3 · Forces,p3-t1,p3-1,Identify Newton law pairs,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p3,3 · Forces,p3-t1,p3-2,Use impulse to find a momentum change,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Physics,,11,p3,3 · Forces,p3-t2,p3-3,Draw forces on a block with friction,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p3,3 · Forces,p3-t2,p3-4,Check force balance on a banked turn,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11,p4,4 · Work and energy,p4-t1,p4-1,Integrate work from a force graph,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Physics,,11,p4,4 · Work and energy,p4-t2,p4-2,Compare kinetic and spring energy,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p4,4 · Work and energy,p4-t1,p4-3,Calculate power from a work interval,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p4,4 · Work and energy,p4-t2,p4-4,Classify a collision by energy conservation,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p5,5 · Rotation,p5-t1,p5-1,Locate a two-body centre of mass,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11,p5,5 · Rotation,p5-t2,p5-2,Compute torque about an axis,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p5,5 · Rotation,p5-t1,p5-3,Use the parallel axis theorem,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Physics,,11,p5,5 · Rotation,p5-t2,p5-4,Apply angular momentum conservation,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p5,5 · Rotation,p5-t2,p5-5,Check rigid body equilibrium,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-1,Scale surface gravity with height or depth,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-2,Apply Kepler period scaling,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-3,Compare escape and orbital speed,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p6,6 · Gravitational fields,p6-t1,p6-4,Relate satellite energy to radius,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11,p7,7 · Matter and heat,p7-t1,p7-1,Read elastic modulus from stress and strain,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p7,7 · Matter and heat,p7-t1,p7-2,Compare pressures in a fluid column,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Physics,,11,p7,7 · Matter and heat,p7-t1,p7-3,Apply Bernoulli continuity constraints,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p7,7 · Matter and heat,p7-t1,p7-4,Predict terminal speed scaling,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p7,7 · Matter and heat,p7-t1,p7-5,Explain capillary rise,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11,p7,7 · Matter and heat,p7-t2,p7-6,Calculate thermal expansion,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11,p7,7 · Matter and heat,p7-t2,p7-7,Balance heat in a phase change,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11,p7,7 · Matter and heat,p7-t2,p7-8,Distinguish heat transfer modes,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11,p8,8 · Thermal processes,p8-t1,p8-1,Identify equilibrium using the zeroth law,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11,p8,8 · Thermal processes,p8-t1,p8-2,Balance heat work and internal energy,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p8,8 · Thermal processes,p8-t2,p8-3,Contrast isothermal and adiabatic paths,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Physics,,11,p8,8 · Thermal processes,p8-t2,p8-4,Classify reversible and irreversible processes,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-1,Relate gas pressure to molecular speeds,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-2,Calculate RMS speed,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-3,Use equipartition to infer heat capacity,0,0,3,3,0,0,Partial draft (doc or authored Q)
-Physics,,11,p9,9 · Kinetic theory,p9-t1,p9-4,Interpret mean free path,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11,p10,10 · Periodic motion and waves,p10-t1,p10-1,Relate SHM displacement and acceleration,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11,p10,10 · Periodic motion and waves,p10-t1,p10-2,Find pendulum period,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Physics,,11,p10,10 · Periodic motion and waves,p10-t1,p10-3,Compare kinetic and potential energy in SHM,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11,p10,10 · Periodic motion and waves,p10-t2,p10-4,Identify wave speed from phase,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Physics,,11,p10,10 · Periodic motion and waves,p10-t2,p10-5,Determine standing modes in pipes and strings,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11,p10,10 · Periodic motion and waves,p10-t2,p10-6,Compute beat frequency,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p11,11 · Electric fields,p11-t1,p11-1,Superpose Coulomb forces,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p11,11 · Electric fields,p11-t1,p11-2,Interpret electric flux using Gauss symmetry,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p11,11 · Electric fields,p11-t1,p11-3,Compute dipole torque,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p11,11 · Electric fields,p11-t2,p11-4,Find potential differences,0,0,4,4,0,0,Partial draft (doc or authored Q)
-Physics,,12,p11,11 · Electric fields,p11-t2,p11-5,Combine capacitors,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p11,11 · Electric fields,p11-t2,p11-6,Calculate stored energy with a dielectric,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p12,12 · DC circuits,p12-t1,p12-1,Relate current to drift velocity,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p12,12 · DC circuits,p12-t1,ohm,Apply Ohm’s law to a resistor,2,8,14,11,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p12,12 · DC circuits,p12-t2,p12-3,Calculate equivalent resistance in parallel,1,0,1,1,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p12,12 · DC circuits,p12-t1,p12-4,Read a nonlinear current voltage curve,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p12,12 · DC circuits,p12-t1,p12-5,Relate resistivity to temperature,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p12,12 · DC circuits,p12-t3,p12-6,Find cell terminal voltage under load,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p12,12 · DC circuits,p12-t3,p12-7,Apply Kirchhoff junction and loop rules,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p12,12 · DC circuits,p12-t3,p12-8,Identify a balanced bridge,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p12,12 · DC circuits,p12-t3,p12-9,Calculate resistive heating,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p13,13 · Magnetism,p13-t1,p13-1,Find the field of a current loop,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p13,13 · Magnetism,p13-t1,p13-2,Use Ampere symmetry for a wire,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p13,13 · Magnetism,p13-t2,p13-3,Predict a charged particle path,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p13,13 · Magnetism,p13-t2,p13-4,Compute force between parallel wires,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p13,13 · Magnetism,p13-t2,p13-5,Convert a galvanometer into a meter,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p13,13 · Magnetism,p13-t3,p13-6,Compare magnetic material responses,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p13,13 · Magnetism,p13-t3,p13-7,Identify the torque on a magnetic dipole,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p14,14 · Induction and AC,p14-t1,p14-1,Use Lenz direction for changing flux,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p14,14 · Induction and AC,p14-t1,p14-2,Distinguish self and mutual induction,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p14,14 · Induction and AC,p14-t2,p14-3,Find RMS alternating voltage,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p14,14 · Induction and AC,p14-t2,p14-4,Identify series resonance and power factor,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p14,14 · Induction and AC,p14-t2,p14-5,Infer transformer voltage ratios,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p15,15 · Electromagnetic radiation,p15-t1,p15-1,Interpret displacement current,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p15,15 · Electromagnetic radiation,p15-t1,p15-2,Relate wave fields to propagation direction,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p15,15 · Electromagnetic radiation,p15-t1,p15-3,Order the electromagnetic spectrum by frequency,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p16,16 · Ray and wave optics,p16-t1,p16-1,Locate a mirror image,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p16,16 · Ray and wave optics,p16-t1,p16-2,Identify total internal reflection,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p16,16 · Ray and wave optics,p16-t1,p16-3,Combine thin lenses,1,0,4,4,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p16,16 · Ray and wave optics,p16-t1,p16-4,Predict prism deviation,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p16,16 · Ray and wave optics,p16-t2,p16-5,Compare microscope and telescope magnification,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p16,16 · Ray and wave optics,p16-t2,p16-6,Use Huygens construction for refraction,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p16,16 · Ray and wave optics,p16-t2,p16-7,Determine interference fringe spacing,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p16,16 · Ray and wave optics,p16-t2,p16-8,Estimate diffraction width,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p16,16 · Ray and wave optics,p16-t2,p16-9,Apply Brewster geometry,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,12,p17,17 · Photons and matter waves,p17-t1,p17-1,Find a photoelectric stopping potential,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p17,17 · Photons and matter waves,p17-t1,p17-2,Interpret threshold frequency,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p17,17 · Photons and matter waves,p17-t2,p17-3,Compute a de Broglie wavelength,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p18,18 · Atomic and nuclear models,p18-t1,p18-1,Interpret alpha scattering,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p18,18 · Atomic and nuclear models,p18-t1,p18-2,Calculate a hydrogen transition energy,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p18,18 · Atomic and nuclear models,p18-t2,p18-3,Relate nuclear mass defect to binding energy,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p18,18 · Atomic and nuclear models,p18-t2,p18-4,Distinguish fission and fusion,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p19,19 · Semiconductor circuits,p19-t1,p19-1,Read diode bias curves,1,0,3,3,0,0,Substantive draft (doc+authored Q)
-Physics,,12,p19,19 · Semiconductor circuits,p19-t1,p19-2,Recognise rectifier output,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,12,p19,19 · Semiconductor circuits,p19-t1,p19-3,Differentiate LEDs solar cells and photodiodes,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p19,19 · Semiconductor circuits,p19-t2,p19-4,Explain Zener regulation,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,12,p19,19 · Semiconductor circuits,p19-t2,p19-5,Evaluate a logic gate output,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t1,p20-1,Read calipers and screw gauge scales,1,0,2,2,0,0,Substantive draft (doc+authored Q)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t2,p20-2,Interpret pendulum damping data,0,0,2,2,0,0,Partial draft (doc or authored Q)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t2,p20-3,Use moments to measure mass,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t2,p20-4,Infer elasticity from wire extension,0,0,1,1,0,0,Partial draft (doc or authored Q)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t2,p20-5,Interpret capillary and terminal speed readings,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t3,p20-6,Estimate sound speed by resonance,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t3,p20-7,Estimate specific heat by mixing,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t4,p20-8,Infer resistance and resistivity from readings,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t4,p20-9,Interpret galvanometer half deflection,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t5,p20-10,Find focal length from parallax,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t5,p20-11,Read prism and slab observations,0,0,0,0,1,0,Stub only (specialist replacement req.)
-Physics,,11/12,p20,20 · Experimental interpretation,p20-t5,p20-12,Identify diode curves and electronic components,0,0,0,0,1,0,Stub only (specialist replacement req.)
+concept_id,subject,chapter,learning_objective,concept_version,pending_docs,approved_docs,demo_q,pending_q_total,pending_authored_non_stub_q,pending_gap_replacement_q,pending_5e2_diverse_q,pending_orbit10k_guided_q,pending_stub_q,pending_distinct_families,approved_q,formula_count,misconception_count,prerequisite_candidates,coverage_tier,academic_review_status
+b1-1,Biology,Living diversity,Apply taxonomic ranks and naming rules,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+b1-2,Biology,Living diversity,Distinguish kingdoms by cell organisation,nmc-2026-map2,1,0,0,3,3,0,0,0,0,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b1-3,Biology,Living diversity,Classify viruses viroids and lichens,nmc-2026-map2,0,0,0,4,4,0,0,0,0,4,0,0,2,0,partial_draft,pending_specialist_review
+b1-4,Biology,Living diversity,Separate plant groups by life traits,nmc-2026-map2,0,0,0,4,4,0,0,0,0,4,0,0,0,0,partial_draft,pending_specialist_review
+b1-5,Biology,Living diversity,Classify animals using body plans,nmc-2026-map2,0,0,0,4,4,0,0,0,0,4,0,0,0,0,partial_draft,pending_specialist_review
+b10-1,Biology,Ecology,Classify species interactions,nmc-2026-map2,1,0,0,3,3,0,0,0,0,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b10-2,Biology,Ecology,Interpret population growth curves,nmc-2026-map2,0,0,0,3,3,0,1,0,0,3,0,1,0,0,partial_draft,pending_specialist_review
+b10-3,Biology,Ecology,Calculate productivity and energy transfer,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,1,0,0,partial_draft,pending_specialist_review
+b10-4,Biology,Ecology,Compare ecological pyramids,nmc-2026-map2,0,0,0,3,3,0,1,0,0,3,0,0,2,0,partial_draft,pending_specialist_review
+b10-5,Biology,Ecology,Explain biodiversity loss,nmc-2026-map2,0,0,0,4,4,0,0,0,0,4,0,0,0,0,partial_draft,pending_specialist_review
+b10-6,Biology,Ecology,Distinguish conservation approaches,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b2-1,Biology,Organism structure,Identify modified plant organs,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+b2-2,Biology,Organism structure,Compare tissue arrangements in roots stems and leaves,nmc-2026-map2,1,0,0,6,6,0,0,0,0,6,0,0,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b2-3,Biology,Organism structure,Classify inflorescences and floral families,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+b2-4,Biology,Organism structure,Distinguish animal tissues,nmc-2026-map2,0,0,0,4,4,0,0,0,0,4,0,0,0,0,partial_draft,pending_specialist_review
+b2-5,Biology,Organism structure,Relate frog organs to body systems,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b3-1,Biology,Cells,Compare prokaryotic and eukaryotic organisation,nmc-2026-map2,1,0,0,4,4,0,0,0,0,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b3-3,Biology,Cells,Explain mitochondrial roles in respiration,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,1,1,partial_draft,pending_specialist_review
+b3-4,Biology,Cells,Recognise biological macromolecules,nmc-2026-map2,1,0,0,4,4,0,0,0,0,4,0,0,0,1,substantive_draft_doc_and_authored_q,pending_specialist_review
+b3-5,Biology,Cells,Determine factors affecting enzyme activity,nmc-2026-map2,0,0,0,3,3,0,0,0,0,3,0,0,1,1,partial_draft,pending_specialist_review
+b3-6,Biology,Cells,Distinguish mitosis from meiosis,nmc-2026-map2,1,0,0,7,7,0,1,0,0,7,0,0,2,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b4-1,Biology,Plant metabolism and growth,Trace light and carbon fixation stages,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,2,0,partial_draft,pending_specialist_review
+b4-2,Biology,Plant metabolism and growth,Compare C3 and C4 pathways,nmc-2026-map2,1,0,0,4,4,0,1,0,0,4,0,0,2,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b4-3,Biology,Plant metabolism and growth,Interpret factors affecting photosynthesis,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+b4-4,Biology,Plant metabolism and growth,Compare aerobic and fermentative energy pathways,nmc-2026-map2,0,0,0,4,4,0,0,0,0,4,0,0,0,0,partial_draft,pending_specialist_review
+b4-5,Biology,Plant metabolism and growth,Calculate a respiratory quotient,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,1,1,0,partial_draft,pending_specialist_review
+b4-6,Biology,Plant metabolism and growth,Interpret growth curves and plant regulator effects,nmc-2026-map2,0,0,0,3,3,0,0,0,0,3,0,1,0,0,partial_draft,pending_specialist_review
+b5-1,Biology,Human systems,Interpret respiratory volumes and gas exchange,nmc-2026-map2,0,0,0,4,4,0,1,0,0,4,0,1,3,0,partial_draft,pending_specialist_review
+b5-2,Biology,Human systems,Trace blood groups circulation and cardiac events,nmc-2026-map2,0,0,0,5,5,0,1,0,0,5,0,1,1,0,partial_draft,pending_specialist_review
+b5-3,Biology,Human systems,Explain nephron function and osmoregulation,nmc-2026-map2,1,0,0,5,5,0,1,0,0,5,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b5-4,Biology,Human systems,Relate contractile proteins to movement,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+b5-5,Biology,Human systems,Interpret nerve impulse transmission,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+b5-6,Biology,Human systems,Match endocrine glands hormones and disorders,nmc-2026-map2,0,0,0,4,4,0,1,0,0,4,0,0,0,0,partial_draft,pending_specialist_review
+b6-1,Biology,Reproductive systems,Trace pollination and double fertilisation,nmc-2026-map2,1,0,0,4,4,0,0,0,0,4,0,0,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b6-2,Biology,Reproductive systems,Distinguish apomixis and polyembryony,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+b6-3,Biology,Reproductive systems,Trace human gamete development,nmc-2026-map2,0,0,0,4,4,0,0,0,0,4,0,0,0,0,partial_draft,pending_specialist_review
+b6-4,Biology,Reproductive systems,Interpret the menstrual cycle,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,1,0,partial_draft,pending_specialist_review
+b6-5,Biology,Reproductive systems,Sequence fertilisation implantation and development,nmc-2026-map2,0,0,0,3,3,0,1,0,0,3,0,0,0,0,partial_draft,pending_specialist_review
+b6-6,Biology,Reproductive systems,Distinguish reproductive health concepts,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+b7-1,Biology,Inheritance and evolution,Predict outcomes of Mendelian crosses,nmc-2026-map2,1,0,0,4,4,0,0,0,0,4,0,0,0,1,substantive_draft_doc_and_authored_q,pending_specialist_review
+b7-10,Biology,Inheritance and evolution,Distinguish selection drift and gene flow,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b7-2,Biology,Inheritance and evolution,Recognise non-Mendelian inheritance,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,1,0,partial_draft,pending_specialist_review
+b7-3,Biology,Inheritance and evolution,Infer linkage and sex-linked inheritance,nmc-2026-map2,0,0,0,3,3,0,1,0,0,3,0,1,2,0,partial_draft,pending_specialist_review
+b7-4,Biology,Inheritance and evolution,Distinguish chromosomal and single gene disorders,nmc-2026-map2,0,0,0,3,3,0,0,0,0,3,0,0,0,0,partial_draft,pending_specialist_review
+b7-5,Biology,Inheritance and evolution,Relate nucleic acid structure to inheritance,nmc-2026-map2,0,0,0,6,6,0,0,0,0,6,0,0,0,0,partial_draft,pending_specialist_review
+b7-6,Biology,Inheritance and evolution,Interpret genetic code and gene regulation,nmc-2026-map2,0,0,0,3,3,0,0,0,0,3,0,0,0,0,partial_draft,pending_specialist_review
+b7-7,Biology,Inheritance and evolution,Identify genome and fingerprinting concepts,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b7-8,Biology,Inheritance and evolution,Compare evidence for evolution,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b7-9,Biology,Inheritance and evolution,Apply Hardy Weinberg frequencies,nmc-2026-map2,1,0,0,3,2,1,1,0,1,3,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b8-1,Biology,Biology and society,Match diseases to broad agent categories,nmc-2026-map2,1,0,0,3,3,0,0,0,0,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b8-2,Biology,Biology and society,Distinguish immune responses and vaccination,nmc-2026-map2,0,0,0,3,3,0,0,0,0,3,0,0,0,0,partial_draft,pending_specialist_review
+b8-3,Biology,Biology and society,Explain health effects of substance use,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+b8-4,Biology,Biology and society,Identify ecological and industrial roles of microbes,nmc-2026-map2,0,0,0,6,6,0,0,0,0,6,0,0,0,0,partial_draft,pending_specialist_review
+b9-1,Biology,Biotechnology in society,Define biotechnology terminology,nmc-2026-map2,1,0,0,8,8,0,1,0,0,8,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+b9-2,Biology,Biotechnology in society,Recognise agricultural and health applications,nmc-2026-map2,0,0,0,4,4,0,0,0,0,4,0,0,0,0,partial_draft,pending_specialist_review
+b9-3,Biology,Biotechnology in society,Distinguish patents biopiracy and biosafety,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+cell,Biology,Cell structure,Organelle functions,demo-v1,2,0,8,14,14,0,0,0,0,11,0,0,3,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c1-1,Chemistry,Chemical quantities,Apply laws of chemical combination,nmc-2026-map2,1,0,0,3,3,0,0,0,0,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c1-3,Chemistry,Chemical quantities,Infer empirical and molecular formulas,nmc-2026-map2,0,0,0,24,3,0,0,21,0,4,0,1,1,0,partial_draft,pending_specialist_review
+c1-4,Chemistry,Chemical quantities,Compute product yield from stoichiometry,nmc-2026-map2,0,0,0,57,2,0,0,55,0,4,0,1,0,1,partial_draft,pending_specialist_review
+c10-1,Chemistry,Main group chemistry,Compare group 13 to 18 valence shells,nmc-2026-map2,1,0,0,77,2,0,0,75,0,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c10-2,Chemistry,Main group chemistry,Explain anomalous first member behaviour,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c10-3,Chemistry,Main group chemistry,Predict changes across a main group period,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c11-1,Chemistry,Transition elements,Identify common oxidation states,nmc-2026-map2,0,0,0,77,2,0,0,75,0,3,0,0,0,0,partial_draft,pending_specialist_review
+c11-2,Chemistry,Transition elements,Predict magnetic behaviour of transition ions,nmc-2026-map2,1,0,0,3,3,0,1,0,0,3,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c11-3,Chemistry,Transition elements,Compare permanganate and dichromate chemistry,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c11-4,Chemistry,Transition elements,Explain lanthanoid contraction,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c11-5,Chemistry,Transition elements,Contrast lanthanoids and actinoids,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c12-1,Chemistry,Coordination chemistry,Identify ligand denticity and coordination number,nmc-2026-map2,1,0,0,58,3,0,0,55,0,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c12-2,Chemistry,Coordination chemistry,Name a mononuclear complex,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c12-3,Chemistry,Coordination chemistry,Recognise coordination isomers,nmc-2026-map2,0,0,0,12,3,0,1,9,0,4,0,0,0,0,partial_draft,pending_specialist_review
+c12-4,Chemistry,Coordination chemistry,Use crystal field splitting to explain colour,nmc-2026-map2,1,0,0,3,2,1,1,0,1,3,0,0,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c12-5,Chemistry,Coordination chemistry,Identify chelation applications,nmc-2026-map2,1,0,0,13,1,1,0,11,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c13-1,Chemistry,Organic analysis,Select a separation method by physical property,nmc-2026-map2,1,0,0,76,3,0,1,73,0,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c13-2,Chemistry,Organic analysis,Interpret elemental analysis,nmc-2026-map2,0,0,0,4,2,0,0,2,0,3,0,0,0,0,partial_draft,pending_specialist_review
+c13-3,Chemistry,Organic analysis,Infer a formula from percentage composition,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c14-1,Chemistry,Organic foundations,Classify a functional group,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c14-2,Chemistry,Organic foundations,Assign an organic systematic name,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c14-3,Chemistry,Organic foundations,Distinguish structural and stereoisomers,nmc-2026-map2,1,0,0,4,4,0,0,0,0,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c14-4,Chemistry,Organic foundations,Compare intermediates after bond cleavage,nmc-2026-map2,1,0,0,73,2,1,1,70,1,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c14-5,Chemistry,Organic foundations,Explain stability using electronic effects,nmc-2026-map2,1,0,0,7,1,1,0,5,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c14-6,Chemistry,Organic foundations,Classify an organic reaction,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c15-1,Chemistry,Hydrocarbon chemistry,Compare alkane conformations,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c15-2,Chemistry,Hydrocarbon chemistry,Classify radical halogenation,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c15-3,Chemistry,Hydrocarbon chemistry,Predict alkene addition orientation,nmc-2026-map2,1,0,0,4,4,0,0,0,0,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c15-4,Chemistry,Hydrocarbon chemistry,Interpret ozonolysis products,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c15-5,Chemistry,Hydrocarbon chemistry,Compare terminal alkyne acidity,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c15-6,Chemistry,Hydrocarbon chemistry,Predict aromatic substitution orientation,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c16-1,Chemistry,Organohalogen chemistry,Explain carbon halogen bond polarity,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c16-2,Chemistry,Organohalogen chemistry,Compare substitution pathways,nmc-2026-map2,1,0,0,4,4,0,0,0,0,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c16-3,Chemistry,Organohalogen chemistry,Identify environmental effects of halogenated compounds,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c17-1,Chemistry,Oxygen functional groups,Distinguish alcohol classes,nmc-2026-map2,1,0,0,6,2,0,0,4,0,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c17-2,Chemistry,Oxygen functional groups,Explain phenol acidity,nmc-2026-map2,0,0,0,4,2,0,0,2,0,3,0,0,0,0,partial_draft,pending_specialist_review
+c17-3,Chemistry,Oxygen functional groups,Identify ether geometry,nmc-2026-map2,0,0,0,5,2,0,0,3,0,3,0,0,0,0,partial_draft,pending_specialist_review
+c17-4,Chemistry,Oxygen functional groups,Predict carbonyl addition products,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c17-5,Chemistry,Oxygen functional groups,Compare aldehyde and ketone tests,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c17-6,Chemistry,Oxygen functional groups,Recognise aldol and Cannizzaro conditions,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c17-7,Chemistry,Oxygen functional groups,Rank carboxylic acid strength,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c18-1,Chemistry,Nitrogen functional groups,Classify amines,nmc-2026-map2,0,0,0,21,2,0,0,19,0,3,0,0,0,0,partial_draft,pending_specialist_review
+c18-2,Chemistry,Nitrogen functional groups,Rank amine basicity,nmc-2026-map2,1,0,0,2,2,0,0,0,0,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c18-3,Chemistry,Nitrogen functional groups,Identify diazonium transformations,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c19-1,Chemistry,Biological molecules,Classify carbohydrate structures,nmc-2026-map2,1,0,0,14,3,0,0,11,0,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c19-2,Chemistry,Biological molecules,Identify a peptide linkage,nmc-2026-map2,0,0,0,4,1,0,0,3,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c19-3,Chemistry,Biological molecules,Distinguish protein structure levels,nmc-2026-map2,0,0,0,4,2,0,0,2,0,3,0,0,0,0,partial_draft,pending_specialist_review
+c19-4,Chemistry,Biological molecules,Match vitamins to functions,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c19-5,Chemistry,Biological molecules,Compare DNA and RNA composition,nmc-2026-map2,1,0,0,13,1,1,0,11,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c19-6,Chemistry,Biological molecules,Identify hormone roles,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c2-1,Chemistry,Atomic structure,Interpret hydrogen spectral lines,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,1,1,0,partial_draft,pending_specialist_review
+c2-2,Chemistry,Atomic structure,Explain limitations of the Bohr model,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c2-3,Chemistry,Atomic structure,Relate particle wavelength to momentum,nmc-2026-map2,1,0,0,1,1,0,0,0,0,1,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c2-4,Chemistry,Atomic structure,Apply uncertainty to electron localisation,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,0,0,partial_draft,pending_specialist_review
+c2-5,Chemistry,Atomic structure,Identify allowed quantum numbers,nmc-2026-map2,0,0,0,68,3,0,0,65,0,4,0,0,1,0,partial_draft,pending_specialist_review
+c2-6,Chemistry,Atomic structure,Build ground state electron configurations,nmc-2026-map2,0,0,0,12,2,0,0,10,0,3,0,0,0,1,partial_draft,pending_specialist_review
+c20-1,Chemistry,Practical chemistry,Interpret extra element and functional group tests,nmc-2026-map2,1,0,0,77,2,0,0,75,0,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c20-2,Chemistry,Practical chemistry,Recognise reactions behind prescribed preparations,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c20-3,Chemistry,Practical chemistry,Select a titration indicator,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c20-4,Chemistry,Practical chemistry,Identify ions from salt test observations,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c20-5,Chemistry,Practical chemistry,Interpret calorimetry colloid and kinetics observations,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c3-1,Chemistry,Chemical bonding,Compare lattice energies,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c3-2,Chemistry,Chemical bonding,Draw Lewis structures,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c3-3,Chemistry,Chemical bonding,Predict molecular geometry using electron pairs,nmc-2026-map2,1,0,0,77,2,0,0,75,0,3,0,0,1,1,substantive_draft_doc_and_authored_q,pending_specialist_review
+c3-4,Chemistry,Chemical bonding,Identify hybridization from geometry,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,1,partial_draft,pending_specialist_review
+c3-5,Chemistry,Chemical bonding,Calculate bond order using molecular orbitals,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,1,0,0,partial_draft,pending_specialist_review
+c3-6,Chemistry,Chemical bonding,Distinguish hydrogen and metallic bonding,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c3-7,Chemistry,Chemical bonding,Infer polarity from dipoles,nmc-2026-map2,0,0,0,3,3,0,1,0,0,3,0,0,2,0,partial_draft,pending_specialist_review
+c4-1,Chemistry,Chemical energetics,Identify state functions,nmc-2026-map2,0,0,0,24,4,0,1,20,0,5,0,0,1,0,partial_draft,pending_specialist_review
+c4-2,Chemistry,Chemical energetics,Calculate enthalpy using Hess cycles,nmc-2026-map2,0,0,0,11,2,0,0,9,0,3,0,0,1,0,partial_draft,pending_specialist_review
+c4-3,Chemistry,Chemical energetics,Compare heat capacities,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,0,0,partial_draft,pending_specialist_review
+c4-4,Chemistry,Chemical energetics,Predict spontaneity using Gibbs energy,nmc-2026-map2,1,0,0,65,2,0,0,63,0,4,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c4-5,Chemistry,Chemical energetics,Relate Gibbs energy to equilibrium,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,0,0,partial_draft,pending_specialist_review
+c5-1,Chemistry,Solutions,Convert concentration units,nmc-2026-map2,0,0,0,220,2,0,0,218,0,7,0,1,1,0,partial_draft,pending_specialist_review
+c5-2,Chemistry,Solutions,Predict vapour pressure using mole fractions,nmc-2026-map2,1,0,0,8,3,0,0,5,0,4,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c5-3,Chemistry,Solutions,Distinguish ideal and nonideal solutions,nmc-2026-map2,0,0,0,4,2,0,1,2,0,3,0,0,2,0,partial_draft,pending_specialist_review
+c5-4,Chemistry,Solutions,Infer molar mass from colligative properties,nmc-2026-map2,0,0,0,57,4,0,0,53,0,6,0,3,0,0,partial_draft,pending_specialist_review
+c5-5,Chemistry,Solutions,Interpret a van’t Hoff factor,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c6-1,Chemistry,Chemical equilibria,Identify dynamic phase equilibrium,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c6-2,Chemistry,Chemical equilibria,Compare reaction quotient with equilibrium constant,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,1,2,0,partial_draft,pending_specialist_review
+c6-3,Chemistry,Chemical equilibria,Predict an equilibrium shift,nmc-2026-map2,1,0,0,3,3,0,1,0,0,3,0,0,2,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c6-4,Chemistry,Chemical equilibria,Calculate acid or base pH,nmc-2026-map2,0,0,0,54,2,0,0,52,0,4,0,1,1,0,partial_draft,pending_specialist_review
+c6-5,Chemistry,Chemical equilibria,Explain buffer action and hydrolysis,nmc-2026-map2,0,0,0,5,1,0,0,4,0,2,0,1,0,0,partial_draft,pending_specialist_review
+c6-6,Chemistry,Chemical equilibria,Determine precipitation from solubility product,nmc-2026-map2,0,0,0,4,1,0,0,3,0,2,0,1,0,0,partial_draft,pending_specialist_review
+c7-1,Chemistry,Redox and electric cells,Assign oxidation numbers,nmc-2026-map2,1,0,0,4,4,0,0,0,0,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c7-2,Chemistry,Redox and electric cells,Balance a redox equation,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+c7-3,Chemistry,Redox and electric cells,Compare electrolyte conductivities,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,1,0,0,partial_draft,pending_specialist_review
+c7-4,Chemistry,Redox and electric cells,Calculate cell potential from concentration,nmc-2026-map2,0,0,0,55,3,0,0,52,0,5,0,2,1,0,partial_draft,pending_specialist_review
+c7-5,Chemistry,Redox and electric cells,Relate cell voltage to Gibbs energy,nmc-2026-map2,1,0,0,3,2,1,1,0,1,3,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c7-6,Chemistry,Redox and electric cells,Distinguish battery and fuel cell operation,nmc-2026-map2,1,0,0,10,1,1,0,8,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c8-1,Chemistry,Reaction rates,Infer order from rate data,nmc-2026-map2,0,0,0,65,4,0,1,61,0,6,0,0,2,0,partial_draft,pending_specialist_review
+c8-2,Chemistry,Reaction rates,Compare zero and first order half lives,nmc-2026-map2,1,0,0,65,3,0,0,62,0,5,0,2,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c8-3,Chemistry,Reaction rates,Relate activation energy to temperature dependence,nmc-2026-map2,0,0,0,8,3,0,0,5,0,4,0,1,0,0,partial_draft,pending_specialist_review
+c8-4,Chemistry,Reaction rates,Explain the collision factor,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,0,0,partial_draft,pending_specialist_review
+c9-1,Chemistry,Periodicity,Locate an element from its electronic configuration,nmc-2026-map2,0,0,0,60,1,0,0,59,0,2,0,0,0,0,partial_draft,pending_specialist_review
+c9-2,Chemistry,Periodicity,Compare atomic and ionic radii,nmc-2026-map2,1,0,0,6,4,0,0,2,0,5,0,0,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+c9-3,Chemistry,Periodicity,Explain ionisation and electron affinity trends,nmc-2026-map2,0,0,0,19,5,0,1,14,0,6,0,0,1,0,partial_draft,pending_specialist_review
+c9-4,Chemistry,Periodicity,Predict periodic valency trends,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+mole,Chemistry,Some basic concepts,Molar mass,demo-v1,2,0,8,114,15,0,0,99,0,16,0,3,3,1,substantive_draft_doc_and_authored_q,pending_specialist_review
+ohm,Physics,Current electricity,Ohm’s law,demo-v1,2,0,8,72,14,0,0,58,0,13,0,4,3,1,substantive_draft_doc_and_authored_q,pending_specialist_review
+p1-1,Physics,Measurement,Convert SI units,nmc-2026-map2,0,0,0,53,3,0,1,50,0,4,0,0,0,0,partial_draft,pending_specialist_review
+p1-2,Physics,Measurement,Check an equation by dimensions,nmc-2026-map2,1,0,0,4,4,0,0,0,0,4,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p1-3,Physics,Measurement,Round a measurement using uncertainty and significant figures,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,1,1,0,partial_draft,pending_specialist_review
+p10-1,Physics,Periodic motion and waves,Relate SHM displacement and acceleration,nmc-2026-map2,0,0,0,59,1,0,0,58,0,3,0,1,0,0,partial_draft,pending_specialist_review
+p10-2,Physics,Periodic motion and waves,Find pendulum period,nmc-2026-map2,1,0,0,2,2,0,0,0,0,2,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p10-3,Physics,Periodic motion and waves,Compare kinetic and potential energy in SHM,nmc-2026-map2,0,0,0,2,2,0,1,0,0,2,0,0,1,0,partial_draft,pending_specialist_review
+p10-4,Physics,Periodic motion and waves,Identify wave speed from phase,nmc-2026-map2,0,0,0,61,4,0,0,57,0,6,0,1,0,0,partial_draft,pending_specialist_review
+p10-5,Physics,Periodic motion and waves,Determine standing modes in pipes and strings,nmc-2026-map2,1,0,0,7,1,1,0,5,1,3,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p10-6,Physics,Periodic motion and waves,Compute beat frequency,nmc-2026-map2,1,0,0,4,1,1,0,2,1,3,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p11-1,Physics,Electric fields,Superpose Coulomb forces,nmc-2026-map2,0,0,0,3,1,0,0,2,0,2,0,1,0,0,partial_draft,pending_specialist_review
+p11-2,Physics,Electric fields,Interpret electric flux using Gauss symmetry,nmc-2026-map2,1,0,0,5,2,0,0,3,0,3,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p11-3,Physics,Electric fields,Compute dipole torque,nmc-2026-map2,0,0,0,8,2,0,0,6,0,3,0,1,0,0,partial_draft,pending_specialist_review
+p11-4,Physics,Electric fields,Find potential differences,nmc-2026-map2,0,0,0,18,4,0,0,14,0,5,0,1,0,0,partial_draft,pending_specialist_review
+p11-5,Physics,Electric fields,Combine capacitors,nmc-2026-map2,1,0,0,8,1,1,0,6,1,3,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p11-6,Physics,Electric fields,Calculate stored energy with a dielectric,nmc-2026-map2,1,0,0,53,2,1,1,50,1,4,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p12-1,Physics,DC circuits,Relate current to drift velocity,nmc-2026-map2,0,0,0,11,1,0,0,10,0,2,0,1,1,0,partial_draft,pending_specialist_review
+p12-3,Physics,DC circuits,Calculate equivalent resistance in parallel,nmc-2026-map2,1,0,0,51,1,0,0,50,0,2,0,1,0,1,substantive_draft_doc_and_authored_q,pending_specialist_review
+p12-4,Physics,DC circuits,Read a nonlinear current voltage curve,nmc-2026-map2,1,0,0,3,2,1,1,0,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p12-5,Physics,DC circuits,Relate resistivity to temperature,nmc-2026-map2,0,0,0,5,1,0,0,4,0,2,0,0,0,0,partial_draft,pending_specialist_review
+p12-6,Physics,DC circuits,Find cell terminal voltage under load,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,1,0,partial_draft,pending_specialist_review
+p12-7,Physics,DC circuits,Apply Kirchhoff junction and loop rules,nmc-2026-map2,0,0,0,10,2,0,0,8,0,3,0,0,0,0,partial_draft,pending_specialist_review
+p12-8,Physics,DC circuits,Identify a balanced bridge,nmc-2026-map2,0,0,0,3,1,0,0,2,0,2,0,1,0,0,partial_draft,pending_specialist_review
+p12-9,Physics,DC circuits,Calculate resistive heating,nmc-2026-map2,0,0,0,52,2,0,0,50,0,3,0,1,0,0,partial_draft,pending_specialist_review
+p13-1,Physics,Magnetism,Find the field of a current loop,nmc-2026-map2,0,0,0,5,2,0,0,3,0,3,0,0,0,0,partial_draft,pending_specialist_review
+p13-2,Physics,Magnetism,Use Ampere symmetry for a wire,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,0,0,partial_draft,pending_specialist_review
+p13-3,Physics,Magnetism,Predict a charged particle path,nmc-2026-map2,1,0,0,3,3,0,0,0,0,3,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p13-4,Physics,Magnetism,Compute force between parallel wires,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,0,0,partial_draft,pending_specialist_review
+p13-5,Physics,Magnetism,Convert a galvanometer into a meter,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p13-6,Physics,Magnetism,Compare magnetic material responses,nmc-2026-map2,1,0,0,12,1,1,0,10,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p13-7,Physics,Magnetism,Identify the torque on a magnetic dipole,nmc-2026-map2,1,0,0,3,2,1,1,0,1,3,0,0,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p14-1,Physics,Induction and AC,Use Lenz direction for changing flux,nmc-2026-map2,0,0,0,30,2,0,1,28,0,3,0,0,2,0,partial_draft,pending_specialist_review
+p14-2,Physics,Induction and AC,Distinguish self and mutual induction,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+p14-3,Physics,Induction and AC,Find RMS alternating voltage,nmc-2026-map2,1,0,0,2,2,0,0,0,0,2,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p14-4,Physics,Induction and AC,Identify series resonance and power factor,nmc-2026-map2,0,0,0,18,2,0,0,16,0,3,0,1,0,0,partial_draft,pending_specialist_review
+p14-5,Physics,Induction and AC,Infer transformer voltage ratios,nmc-2026-map2,1,0,0,58,1,1,0,56,1,4,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p15-1,Physics,Electromagnetic radiation,Interpret displacement current,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+p15-2,Physics,Electromagnetic radiation,Relate wave fields to propagation direction,nmc-2026-map2,1,0,0,2,2,0,0,0,0,2,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p15-3,Physics,Electromagnetic radiation,Order the electromagnetic spectrum by frequency,nmc-2026-map2,0,0,0,53,3,0,1,50,0,4,0,0,0,0,partial_draft,pending_specialist_review
+p16-1,Physics,Ray and wave optics,Locate a mirror image,nmc-2026-map2,0,0,0,21,1,0,0,20,0,2,0,1,0,0,partial_draft,pending_specialist_review
+p16-2,Physics,Ray and wave optics,Identify total internal reflection,nmc-2026-map2,0,0,0,4,2,0,0,2,0,3,0,1,1,0,partial_draft,pending_specialist_review
+p16-3,Physics,Ray and wave optics,Combine thin lenses,nmc-2026-map2,1,0,0,54,4,0,0,50,0,5,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p16-4,Physics,Ray and wave optics,Predict prism deviation,nmc-2026-map2,0,0,0,6,1,0,0,5,0,2,0,1,0,0,partial_draft,pending_specialist_review
+p16-5,Physics,Ray and wave optics,Compare microscope and telescope magnification,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p16-6,Physics,Ray and wave optics,Use Huygens construction for refraction,nmc-2026-map2,1,0,0,14,1,1,0,12,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p16-7,Physics,Ray and wave optics,Determine interference fringe spacing,nmc-2026-map2,1,0,0,57,2,1,1,54,1,5,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p16-8,Physics,Ray and wave optics,Estimate diffraction width,nmc-2026-map2,1,0,0,6,1,1,0,4,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p16-9,Physics,Ray and wave optics,Apply Brewster geometry,nmc-2026-map2,1,0,0,5,1,1,0,3,1,3,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p17-1,Physics,Photons and matter waves,Find a photoelectric stopping potential,nmc-2026-map2,1,0,0,5,3,0,0,2,0,4,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p17-2,Physics,Photons and matter waves,Interpret threshold frequency,nmc-2026-map2,0,0,0,11,2,0,1,9,0,3,0,0,1,0,partial_draft,pending_specialist_review
+p17-3,Physics,Photons and matter waves,Compute a de Broglie wavelength,nmc-2026-map2,0,0,0,4,2,0,0,2,0,3,0,1,0,0,partial_draft,pending_specialist_review
+p18-1,Physics,Atomic and nuclear models,Interpret alpha scattering,nmc-2026-map2,0,0,0,11,2,0,1,9,0,3,0,0,0,0,partial_draft,pending_specialist_review
+p18-2,Physics,Atomic and nuclear models,Calculate a hydrogen transition energy,nmc-2026-map2,0,0,0,11,1,0,0,10,0,2,0,1,1,0,partial_draft,pending_specialist_review
+p18-3,Physics,Atomic and nuclear models,Relate nuclear mass defect to binding energy,nmc-2026-map2,1,0,0,2,2,0,0,0,0,2,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p18-4,Physics,Atomic and nuclear models,Distinguish fission and fusion,nmc-2026-map2,0,0,0,7,2,0,0,5,0,3,0,0,0,0,partial_draft,pending_specialist_review
+p19-1,Physics,Semiconductor circuits,Read diode bias curves,nmc-2026-map2,1,0,0,31,3,0,0,28,0,4,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p19-2,Physics,Semiconductor circuits,Recognise rectifier output,nmc-2026-map2,0,0,0,9,2,0,0,7,0,3,0,0,0,0,partial_draft,pending_specialist_review
+p19-3,Physics,Semiconductor circuits,Differentiate LEDs solar cells and photodiodes,nmc-2026-map2,0,0,0,10,1,0,0,9,0,2,0,0,0,0,partial_draft,pending_specialist_review
+p19-4,Physics,Semiconductor circuits,Explain Zener regulation,nmc-2026-map2,0,0,0,8,2,0,1,6,0,3,0,0,2,0,partial_draft,pending_specialist_review
+p19-5,Physics,Semiconductor circuits,Evaluate a logic gate output,nmc-2026-map2,1,0,0,3,2,1,1,0,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p2-1,Physics,Kinematics,Infer velocity from a position graph,nmc-2026-map2,1,0,0,8,2,0,0,6,0,3,0,0,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p2-2,Physics,Kinematics,Resolve a displacement into vector components,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+p2-3,Physics,Kinematics,Find projectile range for level ground,nmc-2026-map2,0,0,0,6,4,0,0,2,0,5,0,3,1,1,partial_draft,pending_specialist_review
+p2-4,Physics,Kinematics,Determine acceleration in uniform circular motion,nmc-2026-map2,0,0,0,55,2,0,0,53,0,4,0,4,1,0,partial_draft,pending_specialist_review
+p20-1,Physics,Experimental interpretation,Read calipers and screw gauge scales,nmc-2026-map2,1,0,0,19,2,0,0,17,0,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p20-10,Physics,Experimental interpretation,Find focal length from parallax,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p20-11,Physics,Experimental interpretation,Read prism and slab observations,nmc-2026-map2,1,0,0,4,1,1,0,2,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p20-12,Physics,Experimental interpretation,Identify diode curves and electronic components,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p20-2,Physics,Experimental interpretation,Interpret pendulum damping data,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,0,0,0,partial_draft,pending_specialist_review
+p20-3,Physics,Experimental interpretation,Use moments to measure mass,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+p20-4,Physics,Experimental interpretation,Infer elasticity from wire extension,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,partial_draft,pending_specialist_review
+p20-5,Physics,Experimental interpretation,Interpret capillary and terminal speed readings,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p20-6,Physics,Experimental interpretation,Estimate sound speed by resonance,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p20-7,Physics,Experimental interpretation,Estimate specific heat by mixing,nmc-2026-map2,1,0,0,6,1,1,0,4,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p20-8,Physics,Experimental interpretation,Infer resistance and resistivity from readings,nmc-2026-map2,1,0,0,6,1,1,0,4,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p20-9,Physics,Experimental interpretation,Interpret galvanometer half deflection,nmc-2026-map2,1,0,0,5,1,1,0,3,1,3,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p3-1,Physics,Forces,Identify Newton law pairs,nmc-2026-map2,1,0,0,7,3,0,0,4,0,4,0,0,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p3-2,Physics,Forces,Use impulse to find a momentum change,nmc-2026-map2,0,0,0,14,3,0,0,11,0,4,0,2,0,0,partial_draft,pending_specialist_review
+p3-3,Physics,Forces,Draw forces on a block with friction,nmc-2026-map2,0,0,0,57,2,0,0,55,0,4,0,2,1,0,partial_draft,pending_specialist_review
+p3-4,Physics,Forces,Check force balance on a banked turn,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,0,1,partial_draft,pending_specialist_review
+p4-1,Physics,Work and energy,Integrate work from a force graph,nmc-2026-map2,0,0,0,13,3,0,0,10,0,4,0,1,1,0,partial_draft,pending_specialist_review
+p4-2,Physics,Work and energy,Compare kinetic and spring energy,nmc-2026-map2,1,0,0,62,3,0,0,59,0,5,0,3,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p4-3,Physics,Work and energy,Calculate power from a work interval,nmc-2026-map2,0,0,0,59,2,0,0,57,0,4,0,1,0,0,partial_draft,pending_specialist_review
+p4-4,Physics,Work and energy,Classify a collision by energy conservation,nmc-2026-map2,0,0,0,7,2,0,0,5,0,3,0,0,1,1,partial_draft,pending_specialist_review
+p5-1,Physics,Rotation,Locate a two-body centre of mass,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,1,0,partial_draft,pending_specialist_review
+p5-2,Physics,Rotation,Compute torque about an axis,nmc-2026-map2,1,0,0,55,3,0,0,52,0,5,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p5-3,Physics,Rotation,Use the parallel axis theorem,nmc-2026-map2,0,0,0,4,4,0,0,0,0,4,0,1,1,0,partial_draft,pending_specialist_review
+p5-4,Physics,Rotation,Apply angular momentum conservation,nmc-2026-map2,0,0,0,4,2,0,0,2,0,3,0,1,0,0,partial_draft,pending_specialist_review
+p5-5,Physics,Rotation,Check rigid body equilibrium,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p6-1,Physics,Gravitational fields,Scale surface gravity with height or depth,nmc-2026-map2,0,0,0,53,3,0,0,50,0,4,0,1,1,0,partial_draft,pending_specialist_review
+p6-2,Physics,Gravitational fields,Apply Kepler period scaling,nmc-2026-map2,0,0,0,12,2,0,0,10,0,3,0,1,0,0,partial_draft,pending_specialist_review
+p6-3,Physics,Gravitational fields,Compare escape and orbital speed,nmc-2026-map2,1,0,0,5,3,0,0,2,0,4,0,2,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p6-4,Physics,Gravitational fields,Relate satellite energy to radius,nmc-2026-map2,0,0,0,1,1,0,0,0,0,1,0,1,0,0,partial_draft,pending_specialist_review
+p7-1,Physics,Matter and heat,Read elastic modulus from stress and strain,nmc-2026-map2,0,0,0,25,2,0,0,23,0,3,0,1,0,0,partial_draft,pending_specialist_review
+p7-2,Physics,Matter and heat,Compare pressures in a fluid column,nmc-2026-map2,0,0,0,53,3,0,0,50,0,4,0,1,0,0,partial_draft,pending_specialist_review
+p7-3,Physics,Matter and heat,Apply Bernoulli continuity constraints,nmc-2026-map2,1,0,0,2,2,0,0,0,0,2,0,2,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p7-4,Physics,Matter and heat,Predict terminal speed scaling,nmc-2026-map2,0,0,0,6,2,0,0,4,0,3,0,1,0,0,partial_draft,pending_specialist_review
+p7-5,Physics,Matter and heat,Explain capillary rise,nmc-2026-map2,1,0,0,4,1,1,0,2,1,3,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p7-6,Physics,Matter and heat,Calculate thermal expansion,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p7-7,Physics,Matter and heat,Balance heat in a phase change,nmc-2026-map2,1,0,0,4,1,1,0,2,1,3,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p7-8,Physics,Matter and heat,Distinguish heat transfer modes,nmc-2026-map2,1,0,0,2,1,1,0,0,1,2,0,0,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p8-1,Physics,Thermal processes,Identify equilibrium using the zeroth law,nmc-2026-map2,0,0,0,3,1,0,0,2,0,2,0,0,0,0,partial_draft,pending_specialist_review
+p8-2,Physics,Thermal processes,Balance heat work and internal energy,nmc-2026-map2,1,0,0,55,3,0,0,52,0,5,0,1,0,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p8-3,Physics,Thermal processes,Contrast isothermal and adiabatic paths,nmc-2026-map2,0,0,0,12,3,0,0,9,0,4,0,1,1,0,partial_draft,pending_specialist_review
+p8-4,Physics,Thermal processes,Classify reversible and irreversible processes,nmc-2026-map2,0,0,0,2,2,0,0,0,0,2,0,1,1,0,partial_draft,pending_specialist_review
+p9-1,Physics,Kinetic theory,Relate gas pressure to molecular speeds,nmc-2026-map2,0,0,0,54,2,0,0,52,0,4,0,1,0,0,partial_draft,pending_specialist_review
+p9-2,Physics,Kinetic theory,Calculate RMS speed,nmc-2026-map2,1,0,0,8,2,0,0,6,0,3,0,1,1,0,substantive_draft_doc_and_authored_q,pending_specialist_review
+p9-3,Physics,Kinetic theory,Use equipartition to infer heat capacity,nmc-2026-map2,0,0,0,7,3,0,0,4,0,4,0,1,0,0,partial_draft,pending_specialist_review
+p9-4,Physics,Kinetic theory,Interpret mean free path,nmc-2026-map2,0,0,0,5,1,0,0,4,0,2,0,1,0,0,partial_draft,pending_specialist_review
