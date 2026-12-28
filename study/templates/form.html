@@ -1,10 +1,44 @@
 {% extends "base.html" %}{% block body %}
-<section class="compact"><small>Private workspace</small><h1>{{ title }}</h1>
-{% if title == 'Welcome back' %}<p>Sign in with your local student account.</p>{% elif title == 'Mistake' %}<p>{{ form.instance.origin.question.stem }}</p><p>What fooled you? Leave the cause unclassified if unsure.</p>{% endif %}
-{% if form.language %}<p>Optional background and confidence help choose questions. Only independent answers count as evidence. {% if form.instance.pk %}<a href="/mock/">Record a previous mock</a>.{% endif %} Language is a preference. Current lessons and questions are in English.</p>{% endif %}
-<form method="post">{% csrf_token %}{% if title == "External mock" %}<p>Completed additive tests only. Leave unknown subject scores blank.</p>{% endif %}
-{% if form.errors %}<p role="alert">Please correct the highlighted fields below.</p>{% endif %}{{ form.as_p }}
-{% if form.instance.recurrence_of_id %}<label><input type="checkbox" name="separate"> Track separately from issue #{{ form.instance.recurrence_of_id }}</label><p>A different confirmed cause starts a separate correction.</p>{% endif %}
-<button>{% if title == 'Welcome back' %}Sign in{% else %}Save changes{% endif %}</button></form>
-{% if title == 'Settings' %}<hr><h2>Privacy</h2><p>Your profile, responses and notes stay in the local database. Anyone with database access can read them.</p><a href="/export/">Download my study data</a><details><summary>Delete my account</summary><p>This permanently removes your account and all local study history. Backup copies are unaffected.</p><form method="post" action="/erase/">{% csrf_token %}<label>Password<input type="password" name="password" required></label><label>Type DELETE to confirm<input name="confirm" required></label><button>Delete permanently</button></form></details>{% endif %}</section>
+<section class="compact">
+  <small>Private NEET Workspace</small>
+  <h1>{{ title }}</h1>
+  {% if title == 'Welcome back' %}
+    <p class="meta-line">Sign in with your local Orbit student account. Your progress stays private on this device.</p>
+  {% elif title == 'Mistake' %}
+    <p>{{ form.instance.origin.question.stem }}</p>
+    <p class="meta-line">What tripped you up? Leave the cause unclassified if unsure.</p>
+  {% endif %}
+  {% if form.language %}
+    <p class="meta-line">Optional background and confidence help prioritize practice. Only independent answers count as evidence. {% if form.instance.pk %}<a href="/mock/">Record a previous mock</a>.{% endif %}</p>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {% if title == "External mock" %}
+      <p class="meta-line">Completed additive tests only. Leave unknown subject scores blank.</p>
+    {% endif %}
+    {% if form.errors %}<p role="alert">Please correct the highlighted fields below.</p>{% endif %}
+    {{ form.as_p }}
+    {% if form.instance.recurrence_of_id %}
+      <label><input type="checkbox" name="separate"> Track separately from issue #{{ form.instance.recurrence_of_id }}</label>
+      <p class="meta-line">A different confirmed cause starts a separate correction.</p>
+    {% endif %}
+    <button>{% if title == 'Welcome back' %}Sign in{% else %}Save changes{% endif %}</button>
+  </form>
+  {% if title == 'Settings' %}
+    <hr>
+    <h2>Privacy &amp; Data</h2>
+    <p class="meta-line">Your profile, responses, and notes remain in the local database. No private student data is sent to external AI providers.</p>
+    <p><a class="button btn-secondary" href="/export/">Download my study data</a></p>
+    <details>
+      <summary>Delete my account</summary>
+      <p class="meta-line">This permanently removes your account and local study history. Backup copies are unaffected.</p>
+      <form method="post" action="/erase/">
+        {% csrf_token %}
+        <label>Password<input type="password" name="password" required></label>
+        <label>Type DELETE to confirm<input name="confirm" required></label>
+        <button>Delete permanently</button>
+      </form>
+    </details>
+  {% endif %}
+</section>
 {% endblock %}

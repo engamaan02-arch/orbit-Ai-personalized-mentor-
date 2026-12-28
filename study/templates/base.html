@@ -1,14 +1,95 @@
 {% load static %}<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% firstof page title "Study" %} · Orbit NEET</title>
-<link rel="stylesheet" href="{% static 'study.css' %}">{% include "math.html" %}</head>
-<body><header><div class="bar">
-<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="currentColor"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(-40 16 16)" fill="none" stroke="white" stroke-width="1.6"/><circle cx="16" cy="16" r="3" fill="white"/></svg>Orbit <small>NEET 2027</small></a>
-{% if user.is_authenticated %}
-<nav><a href="/">Today</a><a href="/practice/">Practice</a><a href="/review/">Review</a><a href="/progress/">Progress</a></nav>
-<a href="/settings/">Settings</a><form action="/logout/" method="post">{% csrf_token %}<button class="plain">Log out</button></form>
-{% endif %}</div></header>
-<main>{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
-{% block body %}{% endblock %}
-<footer>Private pilot · Demo content is unverified · Exam rules unknown · AI offline</footer></main>
-<script>for(const a of document.querySelectorAll("nav a"))if(a.pathname===location.pathname)a.setAttribute("aria-current","page")</script></body></html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% firstof page title "Study" %} · Orbit NEET</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232dd4bf'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.5' transform='rotate(-40 16 16)' fill='none' stroke='%230b1120' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%230b1120'/%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem("orbit_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme:light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="{% static 'study.css' %}">
+  {% include "math.html" %}
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="orbit-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      {% if user.is_authenticated %}
+      <button type="button" id="menu-toggle" class="icon-btn menu-btn" aria-controls="orbit-sidebar" aria-expanded="false" aria-label="Toggle navigation menu">Menu</button>
+      {% endif %}
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="currentColor"/>
+          <ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(-40 16 16)" fill="none" stroke="var(--bg)" stroke-width="1.8"/>
+          <circle cx="16" cy="16" r="3" fill="var(--bg)"/>
+        </svg>
+        <span>Orbit</span><small>NEET 2027</small>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch color theme">Light</button>
+        {% if user.is_authenticated %}
+        <form action="/logout/" method="post">{% csrf_token %}<button class="icon-btn" type="submit">Log out</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if user.is_authenticated %}
+  <div class="orbit-body-grid">
+    <aside id="orbit-sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="nav-group">
+        <span class="nav-label">Primary</span>
+        <nav class="side-nav" aria-label="Core study">
+          <a href="/">Today</a>
+          <a href="/brain/">Ask Orbit</a>
+          <a href="/practice/">Practice</a>
+          <a href="/review/">Review</a>
+          <a href="/learning/">Revision</a>
+        </nav>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">Workspace</span>
+        <nav class="side-nav" aria-label="Study tools">
+          <a href="/map/">Knowledge Map</a>
+          <a href="/diagnostics/">Diagnostics</a>
+          <a href="/planner/">Planner</a>
+          <a href="/coaching/">Coaching</a>
+          <a href="/progress/">Progress</a>
+          <a href="/mentor/">Mentor Sessions</a>
+          <a href="/settings/">Settings</a>
+        </nav>
+      </div>
+      {% if user.is_staff %}
+      <div class="nav-group">
+        <span class="nav-label">Staff</span>
+        <nav class="side-nav" aria-label="Staff tools">
+          <a href="/qi/">Question Intelligence</a>
+          <a href="/historical/">Historical NEET</a>
+          <a href="/ai/">Source Lab</a>
+          <a href="/admin/">Admin</a>
+        </nav>
+      </div>
+      {% endif %}
+    </aside>
+  {% endif %}
+
+    <main id="main-content" class="orbit-main{% if not user.is_authenticated %} is-guest{% endif %}">
+      {% for message in messages %}<p class="status-msg" role="status">{{ message }}</p>{% endfor %}
+      {% block body %}{% endblock %}
+      <footer>Private pilot · Demo content is unverified · Exam rules provisional · AI offline (INR 0)</footer>
+    </main>
+
+  {% if user.is_authenticated %}
+  </div>
+  <nav class="bottom-nav" aria-label="Mobile quick navigation">
+    <a href="/">Today</a>
+    <a href="/brain/">Ask Orbit</a>
+    <a href="/practice/">Practice</a>
+    <a href="/review/">Review</a>
+    <a href="/progress/">Progress</a>
+  </nav>
+  {% endif %}
+</div>
+<script src="{% static 'orbit-ui.js' %}" defer></script>
+</body>
+</html>

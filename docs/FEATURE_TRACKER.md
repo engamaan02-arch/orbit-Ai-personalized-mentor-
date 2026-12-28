@@ -273,3 +273,14 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Responsive `/brain/` UI + `/mentor/` link|`Tested`|Zero duplicate chat apps; no Phase 6 full redesign|
 |10 student journeys (`A–J`) + SVG + UI suite|`Passed`|SQLite `134/134` + PG 17.12 `135/135`; `0` migrations; personal DB & Supabase untouched|
 |Academic / external AI / Phase 6|`Gated`|`0` approved items, `0` PYQs, `ORBIT_AI_MODE=off`, **INR 0**|
+
+## Phase 6 · Premium UI/UX Redesign & Deployment Prep
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Midnight + Light design system (`study.css`, `orbit-ui.js`)|`Accepted`|Zero external frameworks/fonts, anti-FOUC, WCAG AA focus/reduced-motion|
+|Global shell (`base.html`, sidebar, mobile drawer/bar)|`Accepted`|Inline SVG favicon (no `404`), staff nav isolated|
+|Dashboard, Login, Ask Orbit, Mentor, Map, Planner, Review|`Verified`|`60/60` Chrome checks (`5` viewports × `12` pages), `0` console errors, `10` screenshots inspected|
+|Journey E (interrupted session continuation)|`Verified`|`turns=2`, `idempotent_retry=True`, `attempts_created=0`|
+|Phase 7 deployment contract|`Documented`|[PHASE_7_DEPLOYMENT_CONTRACT.md](PHASE_7_DEPLOYMENT_CONTRACT.md) (not deployed)|
+|Dual-backend & JS checks|`Passed`|SQLite `134/134` + PG 17.12 `135/135` + `5/5` JS; personal DB & Supabase untouched; `₹0`|

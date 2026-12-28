@@ -580,3 +580,11 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
 - **Disposable PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`135/135`** passed (`13.282 s`, incl. `intelligence.orbit10k_checks`).
 - **Playwright Chrome acceptance (`390×844` mobile & `1440×900` desktop on disposable copy):** `brain_overflow=False`, `mentor_overflow=False`, real `Confirm & Apply Plan` DB mutation verified (`DailyAvailability=120`, `StudyPlan` created), `/qi/` student `403`, `0` unexpected desktop console errors (`1` mobile `404` likely favicon).
 - **Personal `db.sqlite3` preservation:** Byte-identical (`SHA-256 805a0b8ef4a1ea4059f27a18e929623f1069378e1734eb591425a6ebeec20a1f`).
+
+## Phase 6 Acceptance Checks (29 December 2026)
+
+- **Chrome Playwright responsive matrix (`5` viewports × `12` pages = `60` checks):** `360×800`, `390×844`, `768×1024`, `1024×768`, `1440×900` — **`0` issues, `0` overflows, `0` console errors, `0` broken assets**, `theme_toggle_verified=True`.
+- **Visual inspection:** `10` screenshots inspected (`login`, `dashboard dark/light/390`, `brain dark/light_390`, `mentor`, `map`, `planner`, `review`).
+- **Journey E (interrupted session continuation):** Explicitly verified (`turns=2`, `idempotent_retry=True`, `attempts_created=0`).
+- **Static & backend checks:** `5/5` `.js` `node --check` clean, `manage.py check` clean, `makemigrations --check --dry-run` clean, SQLite **`134/134`** (`9.677 s`), PostgreSQL 17.12 **`135/135`** (`13.783 s`, stopped cleanly).
+- **Personal `db.sqlite3` preservation:** Byte-identical (`SHA-256 805a0b8ef4a1ea4059f27a18e929623f1069378e1734eb591425a6ebeec20a1f`).

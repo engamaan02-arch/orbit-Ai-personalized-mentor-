@@ -163,3 +163,8 @@ Gemini public free-model eligibility and India support do not establish actual p
 
 - **Resolved:** Proposal confirmation now **actually applies** canonical `DailyAvailability` + new `StudyPlan` generation atomically (preserving completed `PlannedWork`, rejecting stale proposals, idempotent). Strict pure-Python `svg_safety.py` validator verifies `10/10` staged SVGs and blocks XSS/XXE/external URLs. `16` teaching modes + `4` depth levels integrated in `/brain/` UI.
 - **Still open / blocked:** **`0`** approved academic items (all `141` formulas, `119` misconceptions, `10` SVGs, `268` docs, `3,722` Pending Qs await independent specialist review); **`0`** acquired historical PYQs/keys (NTA permission required); `6,975/10,000` Orbit 10K quarantined (`5,000` Bio); external AI off (`ORBIT_AI_MODE=off`, INR 0); Supabase untouched; physical-device testing pending (Chrome desktop/mobile viewports only).
+
+## Phase 6 Status Updates (29 December 2026)
+
+- **Resolved:** Mobile favicon `404` eliminated via inline SVG Orbit favicon; Dark/Light theme system with anti-FOUC + sidebar/mobile nav + accessible password toggle implemented; **`60/60`** Chrome viewport checks clean (`0` errors/overflows); **Journey E** explicitly verified.
+- **Still open / honest notes:** Physical-device testing remains separate from Chrome viewport simulation; **`0`** approved academic items, **`0`** historical PYQs, NCERT/NTA/OpenStax blockers unchanged, Phase 7 production hosting not started, `ORBIT_AI_MODE=off`, INR 0, Supabase untouched.
