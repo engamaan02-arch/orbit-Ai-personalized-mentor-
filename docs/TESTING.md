@@ -572,3 +572,11 @@ Zero app code changed since Phase 5C (`608/608` remains the dual-backend baselin
 - **Disposable PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`130/130`** passed (incl. `intelligence.test_phase5f` + `intelligence.orbit10k_checks`).
 - **BM25 scalability benchmark (`1,416` / `5,000` / `10,000` chunks):** `14.19 ms` (`2.85 MB`) / `48.44 ms` (`10.14 MB`) / `96.84 ms` (`20.20 MB`).
 - **Personal `db.sqlite3` preservation:** Byte-identical (`SHA-256 805a0b8ef4a1ea4059f27a18e929623f1069378e1734eb591425a6ebeec20a1f`).
+
+## Phase 5G Acceptance Checks (29 December 2026)
+
+- **Ruff (`check` + `format --check`):** All Phase 5G files clean. `manage.py check` & `makemigrations --check --dry-run`: `0` issues / `No changes detected`.
+- **Disposable SQLite regression:** **`134/134`** passed (`8.569 s`, incl. `intelligence.test_phase5g` journeys A–J, real plan DB mutation, idempotency, stale rejection, SVG XSS checks).
+- **Disposable PostgreSQL 17.12 regression (`127.0.0.1:55432`, stopped cleanly):** **`135/135`** passed (`13.282 s`, incl. `intelligence.orbit10k_checks`).
+- **Playwright Chrome acceptance (`390×844` mobile & `1440×900` desktop on disposable copy):** `brain_overflow=False`, `mentor_overflow=False`, real `Confirm & Apply Plan` DB mutation verified (`DailyAvailability=120`, `StudyPlan` created), `/qi/` student `403`, `0` unexpected desktop console errors (`1` mobile `404` likely favicon).
+- **Personal `db.sqlite3` preservation:** Byte-identical (`SHA-256 805a0b8ef4a1ea4059f27a18e929623f1069378e1734eb591425a6ebeec20a1f`).

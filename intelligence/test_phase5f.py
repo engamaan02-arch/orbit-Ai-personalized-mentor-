@@ -131,7 +131,7 @@ class BrainIntentAndToolSecurityTests(TestCase):
         c1 = confirm_plan_proposal(
             self.u1, "Demo", r2["plan_proposal"], accepted_ids=accepted
         )
-        self.assertEqual(c1["status"], "confirmed")
+        self.assertEqual(c1["status"], "applied")
         self.assertFalse(c1["mutated_mastery"])
         c2 = confirm_plan_proposal(
             self.u1, "Demo", r2["plan_proposal"], accepted_ids=accepted
@@ -263,6 +263,6 @@ class BrainIntentAndToolSecurityTests(TestCase):
         self.assertContains(r, "Proposed Study Plan")
         cf = c.post("/brain/confirm/", {"format": "json"})
         self.assertEqual(cf.status_code, 200)
-        self.assertEqual(cf.json()["status"], "confirmed")
+        self.assertEqual(cf.json()["status"], "applied")
         cf2 = c.post("/brain/confirm/", {"format": "json"})
         self.assertEqual(cf2.json()["status"], "already_confirmed")

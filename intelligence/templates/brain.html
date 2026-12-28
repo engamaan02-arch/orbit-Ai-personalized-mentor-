@@ -1,38 +1,66 @@
 {% extends "base.html" %}{% block body %}
-<h1>Ask Orbit <small>Unified AI Brain</small></h1>
-<p>Workspace: <strong>{{ workspace }}</strong> · External AI: <strong>{% if ai_active %}Offline fixture active{% else %}Disabled (ORBIT_AI_MODE=off, ₹0){% endif %}</strong> · <a href="/mentor/">AI Mentor</a> · <a href="/planner/">Study Planner</a> · <a href="/map/">Knowledge Map</a></p>
+<h1>Ask Orbit <small>Personalized AI Teacher</small></h1>
+<p>Workspace: <strong>{{ workspace }}</strong> · AI: <strong>{% if ai_active %}Offline fixture{% else %}Off (INR 0){% endif %}</strong> · <a href="/mentor/">Mentor Sessions</a> · <a href="/map/">Knowledge Map</a> · <a href="/planner/">Planner</a> · <a href="/learning/">Revision</a></p>
 
 {% if not ai_active %}
-<p class="notice" role="note">Offline deterministic mode is active. Personalized learning evidence, revision priorities, and plan proposals use local Orbit engines only. No external AI API calls are made.</p>
+<p class="notice" role="note">Offline deterministic mode is active (<code>ORBIT_AI_MODE=off</code>). Explanations, mistake reviews, and study plan proposals use authorized local Orbit engines only. No external AI API calls are made.</p>
 {% endif %}
 
-<form method="post" action="/brain/">
+<form method="post" action="/brain/" style="display:grid;gap:.65rem;max-width:46rem;">
   {% csrf_token %}
-  <label for="brain-query"><strong>Ask a study, concept, revision, PYQ, or planning question (EN / Hinglish):</strong></label><br>
-  <input id="brain-query" name="query" type="text" maxlength="500" value="{{ query }}" placeholder="e.g., What should I study today? / I have 2 hours today / current aur voltage ka relation" style="width:100%;max-width:44rem;padding:.5rem;margin:.4rem 0;">
-  <button type="submit">Ask Orbit</button>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem;">
+    <label>Mode
+      <select name="mode" style="width:100%;padding:.4rem;">
+        {% for key, spec in teacher_modes.items %}
+        <option value="{{ key }}"{% if selected_mode == key %} selected{% endif %}>{{ spec.label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Depth
+      <select name="depth" style="width:100%;padding:.4rem;">
+        {% for key, label in depth_levels %}
+        <option value="{{ key }}"{% if selected_depth == key %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Language
+      <select name="language" style="width:100%;padding:.4rem;">
+        {% for lang in languages %}
+        <option value="{{ lang }}"{% if selected_lang == lang %} selected{% endif %}>{{ lang }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Concept (optional)
+      <select name="concept" style="width:100%;padding:.4rem;">
+        <option value="">Any concept</option>
+        {% for c in concepts %}
+        <option value="{{ c.code }}"{% if selected_concept == c.code %} selected{% endif %}>{{ c.subject }}: {{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <label for="brain-query"><strong>Ask a study, formula, mistake, revision, PYQ, or planning question:</strong>
+    <input id="brain-query" name="query" type="text" maxlength="500" value="{{ query }}" placeholder="e.g., What should I study today? / I have 2 hours today / current aur voltage ka relation" style="width:100%;box-sizing:border-box;padding:.55rem;margin-top:.3rem;">
+  </label>
+  <div style="display:flex;flex-wrap:wrap;gap:.45rem;">
+    <button type="submit">Ask Orbit</button>
+    <button type="submit" name="query" value="What should I study today?">Today's priority</button>
+    <button type="submit" name="query" value="I have 2 hours today">Plan 2 hours</button>
+    <button type="submit" name="query" value="Explain my recent mistakes">My mistakes</button>
+    <button type="submit" name="query" value="Show historical PYQs on electrostatics">Historical PYQs</button>
+  </div>
 </form>
 
 {% if result %}
-<section aria-live="polite" style="margin-top:1.25rem;padding:1rem;border:1px solid #d5dde5;border-radius:6px;">
+<section aria-live="polite" style="margin-top:1.25rem;padding:1rem;border:1px solid #d5dde5;border-radius:6px;overflow-wrap:anywhere;">
   <h2>Response <small>({{ result.intent }}{% if result.secondary_intents %} + {{ result.secondary_intents|join:", " }}{% endif %})</small></h2>
+  <p style="font-size:.88rem;color:#444;">Mode: <code>{{ result.teaching_mode }}</code> · Depth: <code>{{ result.depth_used }}</code> · Language: <code>{{ result.language_used }}</code></p>
   <p>{{ result.answer }}</p>
 
-  {% if result.reasoning_summary %}
-  <p><strong>Why:</strong> {{ result.reasoning_summary }}</p>
-  {% endif %}
-
-  {% if result.recommended_action %}
-  <p><strong>Next step:</strong> {{ result.recommended_action }}</p>
-  {% endif %}
-
-  {% if result.uncertainty %}
-  <p><strong>Uncertainty:</strong> {{ result.uncertainty }}{% if result.missing_resources %} · Missing: {{ result.missing_resources|join:", " }}{% endif %}</p>
-  {% endif %}
-
-  {% if result.restrictions %}
-  <p><strong>Active safeguards:</strong> {{ result.restrictions|join:", " }}</p>
-  {% endif %}
+  {% if result.reasoning_summary %}<p><strong>Why:</strong> {{ result.reasoning_summary }}</p>{% endif %}
+  {% if result.recommended_action %}<p><strong>Next step:</strong> {{ result.recommended_action }}</p>{% endif %}
+  {% if result.uncertainty %}<p><strong>Uncertainty:</strong> {{ result.uncertainty }}{% if result.missing_resources %} · Missing: {{ result.missing_resources|join:", " }}{% endif %}</p>{% endif %}
+  {% if result.restrictions %}<p><strong>Safeguards:</strong> {{ result.restrictions|join:", " }}</p>{% endif %}
 
   {% if result.citations %}
   <h3>Academic Citations</h3>
@@ -44,7 +72,7 @@
   {% endif %}
 
   {% if result.plan_proposal %}
-  <h3>Proposed Study Plan (Confirmation Required)</h3>
+  <h3>Proposed Study Plan (Preview — Confirmation Required)</h3>
   <p>{{ result.plan_proposal.capacity_minutes }} minutes · {{ result.plan_proposal.reason }}</p>
   <ul>
     {% for b in result.plan_proposal.blocks %}
@@ -53,12 +81,17 @@
   </ul>
   <form method="post" action="/brain/confirm/">
     {% csrf_token %}
-    <button type="submit">Confirm Proposal</button>
+    <button type="submit">Confirm &amp; Apply Plan</button>
   </form>
   {% endif %}
 
+  <p style="font-size:.85rem;margin-top:.75rem;">
+    <a href="/mentor/?mode={{ result.mentor_mode_key|default:'learn_basics' }}">Continue in Mentor session →</a> ·
+    <a href="/diagnostics/">Diagnostics</a> ·
+    <a href="/practice/">Practice</a>
+  </p>
   {% if result.provider_status %}
-  <p style="font-size:.85rem;color:#555;">Engine: <code>{{ result.provider_status.provider }}</code> ({{ result.provider_status.reason }}) · Tools: {{ result.metrics.tool_calls }} · {{ result.metrics.elapsed_ms }} ms</p>
+  <p style="font-size:.82rem;color:#555;">Engine: <code>{{ result.provider_status.provider }}</code> ({{ result.provider_status.reason }}) · Tools: {{ result.metrics.tool_calls }} · {{ result.metrics.elapsed_ms }} ms</p>
   {% endif %}
 </section>
 {% endif %}

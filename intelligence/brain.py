@@ -20,6 +20,7 @@ from .brain_decisions import (
 from .brain_intents import IntentResult, classify_intent
 from .brain_tools import MAX_TOOLS_PER_TURN, execute_tool
 from .gateway import validate_owner
+from .mentor_modes import MODES as MENTOR_MODES
 from .providers import (
     EXTERNAL,
     DataClass,
@@ -136,12 +137,58 @@ def route_provider(data_class: DataClass, *, ai_active: bool) -> dict[str, Any]:
     }
 
 
+TEACHER_MODES: dict[str, dict[str, str]] = {
+    "learn_basics": {"label": "Learn from basics", "mentor_mode": "learn_basics"},
+    "detailed_concept": {"label": "Detailed conceptual", "mentor_mode": "learn_basics"},
+    "quick_revision": {"label": "Quick revision", "mentor_mode": "quick_revision"},
+    "ncert_aligned": {"label": "NCERT-aligned concept", "mentor_mode": "learn_basics"},
+    "formula": {"label": "Formula understanding", "mentor_mode": "numerical"},
+    "numerical": {"label": "Step-by-step numerical", "mentor_mode": "numerical"},
+    "compare": {"label": "Concept comparison", "mentor_mode": "doubt"},
+    "diagram": {"label": "Diagram explanation", "mentor_mode": "diagram"},
+    "misconception": {"label": "Misconception correction", "mentor_mode": "mistake"},
+    "guided_practice": {"label": "Guided practice", "mentor_mode": "hint"},
+    "independent_practice": {
+        "label": "Independent practice",
+        "mentor_mode": "socratic",
+    },
+    "doubt": {"label": "Doubt resolution", "mentor_mode": "doubt"},
+    "chapter_revision": {"label": "Chapter revision", "mentor_mode": "quick_revision"},
+    "prerequisite": {"label": "Prerequisite learning", "mentor_mode": "learn_basics"},
+    "mistake": {"label": "Completed mistake", "mentor_mode": "why_wrong"},
+    "mock_prep": {"label": "Mock preparation", "mentor_mode": "quick_revision"},
+}
+
+DEPTH_LEVELS: tuple[tuple[str, str], ...] = (
+    ("beginner", "Beginner"),
+    ("standard_neet", "Standard NEET"),
+    ("detailed_conceptual", "Detailed conceptual"),
+    ("quick_revision", "Quick revision"),
+)
+
+TEACHER_LANGUAGES: tuple[str, ...] = ("English", "Hinglish", "Hindi")
+
+
+def recommend_depth(profile: dict[str, Any]) -> str:
+    """Suggest explanation depth from authoritative evidence without faking mastery."""
+    if not profile.get("evidence_sufficient"):
+        return "beginner"
+    if profile.get("high_confidence_wrong_count", 0) > 0:
+        return "detailed_conceptual"
+    if profile.get("revision_due_count", 0) > 0:
+        return "quick_revision"
+    return "standard_neet"
+
+
 def ask_brain(
     user,
     workspace: str,
     query: str,
     *,
     concept_code: str | None = None,
+    mode: str | None = None,
+    depth: str | None = None,
+    language: str | None = None,
     accepted_proposals: set[str] | None = None,
 ) -> dict[str, Any]:
     """Execute one bounded, validated, offline-first Unified Orbit AI Brain turn."""
@@ -422,6 +469,19 @@ def ask_brain(
         missing_resources = list(dict.fromkeys(missing_resources))
 
     elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
+    valid_depths = {k for k, _ in DEPTH_LEVELS}
+    chosen_mode = mode if mode in TEACHER_MODES else None
+    mentor_mode_key = (
+        TEACHER_MODES[chosen_mode]["mentor_mode"] if chosen_mode else "learn_basics"
+    )
+    suggested_depth = recommend_depth(profile)
+    chosen_depth = depth if depth in valid_depths else suggested_depth
+    chosen_lang = (
+        language
+        if language in TEACHER_LANGUAGES
+        else ("Hinglish" if intent.is_hinglish else "English")
+    )
+
     return {
         "status": "ok"
         if ai_active
@@ -441,6 +501,13 @@ def ask_brain(
         else "offline_fallback",
         "intent": intent.primary,
         "secondary_intents": list(intent.secondary),
+        "teaching_mode": chosen_mode or intent.primary,
+        "mentor_mode_key": mentor_mode_key
+        if mentor_mode_key in MENTOR_MODES
+        else "learn_basics",
+        "depth_used": chosen_depth,
+        "depth_suggested": suggested_depth,
+        "language_used": chosen_lang,
         "answer": answer,
         "citations": citations,
         "learning_evidence": {
@@ -498,4 +565,12 @@ def ask_brain(
     }
 
 
-__all__ = ["ask_brain", "confirm_plan_proposal", "route_provider"]
+__all__ = [
+    "DEPTH_LEVELS",
+    "TEACHER_LANGUAGES",
+    "TEACHER_MODES",
+    "ask_brain",
+    "confirm_plan_proposal",
+    "recommend_depth",
+    "route_provider",
+]

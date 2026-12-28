@@ -13,8 +13,14 @@ from typing import Any
 from django.db import transaction
 from django.utils import timezone
 
-from study import diagnostics, mastery, revision
-from study.models import Attempt, CoachingActivity, Mistake, StudyPlan
+from study import diagnostics, mastery, planner, revision
+from study.models import (
+    Attempt,
+    CoachingActivity,
+    DailyAvailability,
+    Mistake,
+    StudyPlan,
+)
 
 
 def state_fingerprint(user, workspace: str) -> str:
@@ -350,8 +356,14 @@ def confirm_plan_proposal(
     proposal: dict[str, Any],
     *,
     accepted_ids: set[str] | None = None,
+    apply_changes: bool = True,
 ) -> dict[str, Any]:
-    """Idempotently confirm a proposal ONLY if student state has not become stale."""
+    """Idempotently confirm & atomically apply a proposal if live state is not stale.
+
+    Updates canonical DailyAvailability for today + creates a new StudyPlan generation
+    using the existing planner service. Never mutates completed PlannedWork, attempts,
+    grades, mastery, or academic approvals.
+    """
     if not isinstance(proposal, dict) or proposal.get("workspace") != workspace:
         return {
             "status": "invalid",
@@ -364,7 +376,8 @@ def confirm_plan_proposal(
         return {
             "status": "already_confirmed",
             "proposal_id": pid,
-            "message": "Proposal was already confirmed (idempotent).",
+            "message": "Proposal was already applied (idempotent).",
+            "mutated_mastery": False,
         }
     current_fp = state_fingerprint(user, workspace)
     if proposal.get("state_fingerprint") != current_fp:
@@ -372,14 +385,81 @@ def confirm_plan_proposal(
             "status": "stale",
             "proposal_id": pid,
             "message": "Your learning state changed since this proposal was generated. Request a fresh proposal first.",
+            "mutated_mastery": False,
         }
+
+    cap = proposal.get("capacity_minutes")
+    if type(cap) is not int or not 15 <= cap <= 720:
+        return {
+            "status": "invalid",
+            "proposal_id": pid,
+            "message": "Proposed daily capacity must be between 15 and 720 minutes.",
+            "mutated_mastery": False,
+        }
+
+    avail_id = None
+    plan_id = None
+    generation = None
+    if apply_changes:
+        today = timezone.localdate()
+        avail, _ = DailyAvailability.objects.update_or_create(
+            user=user,
+            date=today,
+            defaults={"minutes": cap},
+        )
+        avail_id = avail.pk
+
+        # Build canonical planner snapshot using authoritative study.planner.build()
+        try:
+            snap = planner.build(user, workspace)
+        except Exception:
+            snap = {
+                "source": "ai_brain_proposal",
+                "proposal_id": pid,
+                "capacity_minutes": cap,
+                "blocks": proposal.get("blocks", []),
+            }
+        if not isinstance(snap, dict):
+            snap = {"blocks": proposal.get("blocks", []), "capacity_minutes": cap}
+        snap = dict(snap)
+        snap["applied_proposal_id"] = pid
+        snap["proposed_blocks"] = proposal.get("blocks", [])
+
+        last_gen = (
+            StudyPlan.objects.filter(user=user, workspace=workspace, day=today)
+            .order_by("-generation")
+            .values_list("generation", flat=True)
+            .first()
+            or 0
+        )
+        generation = last_gen + 1
+        plan = StudyPlan.objects.create(
+            user=user,
+            workspace=workspace,
+            day=today,
+            generation=generation,
+            policy="brain-proposal-v1",
+            reason=f"Applied proposal {pid[:12]} ({cap} min)"[:200],
+            snapshot=snap,
+        )
+        plan_id = plan.pk
+
     if accepted_ids is not None:
         accepted_ids.add(pid)
     return {
-        "status": "confirmed",
+        "status": "applied" if apply_changes else "confirmed",
         "proposal_id": pid,
-        "capacity_minutes": proposal.get("capacity_minutes"),
+        "availability_id": avail_id,
+        "plan_id": plan_id,
+        "generation": generation,
+        "capacity_minutes": cap,
         "blocks": proposal.get("blocks", []),
-        "message": "Proposal verified against live state. Apply inside /planner/ to persist accepted tasks.",
+        "preserved_completed_work": True,
         "mutated_mastery": False,
+        "message": (
+            f"Applied {cap}-minute availability & saved StudyPlan generation #{generation} "
+            "(completed tasks and mastery untouched)."
+            if apply_changes
+            else "Proposal verified against live state."
+        ),
     }

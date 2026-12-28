@@ -262,3 +262,14 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Retrieval fixes & 10K BM25 scaling|`Verified`|`SYMBOL_RE` `\b` fix, `10,000` chunks = `96.84 ms` / `20.20 MB`|
 |Dual-backend regression|`Passed`|SQLite `129/129` + PG 17.12 `130/130`; personal DB & Supabase untouched|
 |Real academic / external AI activation|`Blocked`|`0` approved items, `0` PYQs, reviewer sign-off & legal clearance pending|
+
+## Phase 5G · Personalized AI Teacher & Real Plan Application
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Real atomic plan application (`confirm_plan_proposal`)|`Tested`|Writes `DailyAvailability` + new `StudyPlan` gen, preserves completed `PlannedWork`, stale & idempotent|
+|`16` teacher modes, `4` depths, EN/Hinglish/Hindi|`Tested`|Reuses `mentor_modes.MODES`; adaptive `recommend_depth()`|
+|SVG safety validator (`svg_safety.py`)|`Tested`|`10/10` staged SVGs pass; `6/6` XSS/XXE/external URL payloads blocked|
+|Responsive `/brain/` UI + `/mentor/` link|`Tested`|Zero duplicate chat apps; no Phase 6 full redesign|
+|10 student journeys (`A–J`) + SVG + UI suite|`Passed`|SQLite `134/134` + PG 17.12 `135/135`; `0` migrations; personal DB & Supabase untouched|
+|Academic / external AI / Phase 6|`Gated`|`0` approved items, `0` PYQs, `ORBIT_AI_MODE=off`, **INR 0**|
