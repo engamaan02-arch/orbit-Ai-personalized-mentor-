@@ -5,6 +5,7 @@ import re
 from django.core.exceptions import ImproperlyConfigured
 
 from .pg_ca import ensure_ca_cert
+from .test_guard import assert_isolated_test_database
 
 HOSTED = {"development", "production"}
 
@@ -25,11 +26,14 @@ def database(env, base, *, testing=False):
     if engine == "sqlite" and stage in {"local", "test"}:
         if any(key.startswith("ORBIT_PG_") for key in env):
             raise ImproperlyConfigured("Remove PostgreSQL configuration for SQLite")
-        return {
+        cfg = {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": ":memory:" if testing or stage == "test" else base / "db.sqlite3",
             "OPTIONS": {"transaction_mode": "IMMEDIATE"},
         }
+        if testing or stage == "test":
+            assert_isolated_test_database(cfg, base, env=env)
+        return cfg
     if engine != "postgres" or stage == "local":
         raise ImproperlyConfigured("Select an explicit PostgreSQL environment")
     if any(

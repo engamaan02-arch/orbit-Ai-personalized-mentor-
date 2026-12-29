@@ -1116,6 +1116,33 @@ def finalize_mock_session(
     except Exception:
         hist_fmt_ref = {"available": False}
 
+    # Build a concrete proposed daily plan update (student retains final schedule control!)
+    plan_blocks = []
+    for rec in recommendations[:5]:
+        mins = 20 if rec["priority"] == "high" else 12
+        plan_blocks.append(
+            {
+                "concept_id": rec["concept_id"],
+                "subject": rec["subject"],
+                "minutes": mins,
+                "priority": rec["priority"],
+                "reason": f"Missed in mock ({rec['cause_status']}); lesson → fresh retest → delayed retention.",
+                "start_url": f"/brain/?concept={rec['concept_id']}",
+            }
+        )
+    proposed_plan_update = {
+        "total_minutes": sum(b["minutes"] for b in plan_blocks),
+        "requires_student_confirmation": True,
+        "blocks": plan_blocks,
+        "next_url": plan_blocks[0]["start_url"] if plan_blocks else "/practice/",
+        "summary": (
+            f"Proposed {sum(b['minutes'] for b in plan_blocks)} min corrective block covering "
+            f"{len(plan_blocks)} priority concept(s) based on this mock. Open /planner/ to confirm or adjust."
+            if plan_blocks
+            else "No misses recorded in this mock — continue planned syllabus & delayed retention checks."
+        ),
+    }
+
     snapshot = {
         "public_id": str(session.public_id),
         "title": session.title,
@@ -1150,6 +1177,7 @@ def finalize_mock_session(
         "coverage_gaps": coverage_gaps,
         "concept_findings": concept_findings[:40],
         "recommendations": recommendations[:12],
+        "proposed_plan_update": proposed_plan_update,
         "review_items": review_items,
         "historical_format_reference": hist_fmt_ref,
         "disclaimer": (

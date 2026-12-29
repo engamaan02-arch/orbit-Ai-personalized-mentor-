@@ -154,6 +154,9 @@ class DecoupledHistoricalAndFeedbackTests(TestCase):
         self.assertEqual(Attempt.objects.filter(user=self.user, workspace="Demo").count(), 1)
         self.assertEqual(Mistake.objects.filter(origin__user=self.user, origin__workspace="Demo").count(), 1)
         self.assertTrue(snap["historical_format_reference"]["decoupled_from_pyq_playability"])
+        self.assertTrue(snap["proposed_plan_update"]["requires_student_confirmation"])
+        self.assertEqual(snap["proposed_plan_update"]["next_url"], "/brain/?concept=ohm")
+        self.assertGreater(snap["proposed_plan_update"]["total_minutes"], 0)
 
         # After mock: engine.queue IMMEDIATELY switches ohm to corrective Retest using fresh unseen family!
         q_after = {r["concept"].code: r for r in engine.queue(self.user, "Demo")}

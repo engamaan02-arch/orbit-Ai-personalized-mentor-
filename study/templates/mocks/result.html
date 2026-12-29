@@ -87,8 +87,13 @@
 
 {% if report.recommendations %}
 <section class="card" style="margin-bottom:16px;">
-  <h2 style="margin-top:0;">Post-Mock Learning Actions (Connected to Orbit Engines)</h2>
-  <p class="meta-line">Suspected causes remain distinguished from confirmed multi-session gaps. Your Mistake Notebook, Retests, and Planner now reflect this mock evidence.</p>
+  <div class="dash-bar" style="margin-bottom:8px;">
+    <div>
+      <h2 style="margin:0;">Post-Mock Learning Actions (Connected to Orbit Engines)</h2>
+      <p class="meta-line" style="margin:4px 0 0;">{% if report.proposed_plan_update %}{{ report.proposed_plan_update.summary }}{% else %}Suspected causes remain distinguished from confirmed multi-session gaps.{% endif %}</p>
+    </div>
+    {% if report.proposed_plan_update %}<a class="button btn-sm" href="{{ report.proposed_plan_update.next_url }}">Start Recommended Activity →</a>{% endif %}
+  </div>
   <div style="display:grid;gap:8px;">
     {% for rec in report.recommendations %}
     <div class="row" style="align-items:flex-start;">
