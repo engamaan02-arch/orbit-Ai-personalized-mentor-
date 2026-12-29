@@ -174,3 +174,61 @@ class Phase51GPYQAcceptanceTests(TestCase):
         self.assertGreaterEqual(res["blocked_reasons"].get("rights_unverified_analytics_only", 0), 1)
         self.assertEqual(check_pyq_eligibility(q_unv).status, "analytics_only")
         self.assertFalse(self.user.is_staff or self.user.is_superuser)
+
+    def test_11_strict_100pct_gate_dropped_and_multiple_correct_and_real_views(self):
+        from django.test import Client
+
+        from study.models import AccountSecurity
+
+        # Strict 100% gate: 19/20 (95%) MUST be rejected from authentic complete exam mode!
+        qs_19 = [self._mk_q(f"s-{i}", f"fs-{i}", self.c_ohm, self.src_verified, qno=i + 1) for i in range(19)]
+        partial = evaluate_full_paper_eligibility(session_id="neet-2024", expected_slots=20, records=qs_19)
+        self.assertFalse(partial["can_run_full_exam"])
+        self.assertIn("Partial historical practice", partial["mode_label"])
+
+        # Missing diagram rejected
+        q_diag = self._mk_q("d-miss", "fd-1", self.c_ohm, self.src_verified, qno=20)
+        n = json.loads(q_diag.notes)
+        n["diagram_dependent"] = True
+        q_diag.notes = json.dumps(n)
+        q_diag.save(update_fields=["notes"])
+        miss_d = evaluate_full_paper_eligibility(session_id="neet-2024", expected_slots=20, records=qs_19 + [q_diag])
+        self.assertFalse(miss_d["can_run_full_exam"])
+        self.assertEqual(miss_d["missing_diagrams"], 1)
+
+        # Dropped (+4 bonus) & multiple-correct official key scoring
+        q_drop = self._mk_q("drp-1", "fdrp", self.c_ohm, self.src_verified, key=0)
+        nd = json.loads(q_drop.notes)
+        nd["dropped"] = True
+        q_drop.notes = json.dumps(nd)
+        q_drop.save(update_fields=["notes"])
+
+        q_multi = self._mk_q("mul-1", "fmul", self.c_bio, self.src_verified, key=0)
+        nm = json.loads(q_multi.notes)
+        nm["accepted_keys"] = [0, 2]
+        q_multi.notes = json.dumps(nm)
+        q_multi.save(update_fields=["notes"])
+
+        sc = score_historical_attempt([q_drop, q_multi], {q_drop.pk: None, q_multi.pk: 2})
+        self.assertEqual(sc["total_score"], 8)  # 4 bonus (dropped) + 4 (accepted multi-key)
+        self.assertEqual(sc["dropped"], 1)
+
+        # Real /pyq/ view authorization: unauthorized 403, authorized Preview 200 showing verified provenance!
+        c = Client()
+        c.force_login(self.user)
+        self.assertEqual(c.get("/pyq/").status_code, 403)
+        AccountSecurity.objects.create(user=self.user, preview_enabled=True, email_verified=False)
+        r = c.get("/pyq/", {"concept": "ohm"})
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "official_final")
+        self.assertContains(r, "10-Step Learning Progression")
+
+        # Decision sensitivity: weight changes measurably with historical observation count (within cap <= 0.15)
+        from unittest.mock import patch
+
+        with patch("intelligence.pyq_engine.hl.get_concept_historical_profile", return_value={"observed_appearance_count": 0}):
+            w0 = bounded_planner_historical_weight("ohm")["historical_weight"]
+        with patch("intelligence.pyq_engine.hl.get_concept_historical_profile", return_value={"observed_appearance_count": 10}):
+            w10 = bounded_planner_historical_weight("ohm")["historical_weight"]
+        self.assertGreater(w10, w0)
+        self.assertLessEqual(w10, MAX_HISTORICAL_PLANNER_WEIGHT)

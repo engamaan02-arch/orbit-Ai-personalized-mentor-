@@ -109,8 +109,12 @@
   </form>
   {% endif %}
 
+  {% if result.pyq_intelligence %}
+  <p class="meta-line" style="margin-top:8px;"><strong>PYQ progression:</strong> <code>{{ result.pyq_intelligence.progression.stage }}</code> — {{ result.pyq_intelligence.progression.reason }} (weight {{ result.pyq_intelligence.historical_weight.historical_weight }} / cap {{ result.pyq_intelligence.historical_weight.cap }}). <a href="/pyq/?concept={{ result.pyq_intelligence.progression.concept_id }}">Check PYQ eligibility →</a></p>
+  {% endif %}
   <div class="action-row" style="margin-top:16px;">
     <a class="button btn-secondary btn-sm" href="/mentor/?mode={{ result.mentor_mode_key|default:'learn_basics' }}">Continue in Sessions →</a>
+    <a class="button btn-secondary btn-sm" href="/pyq/">PYQ Explorer</a>
     <a class="button btn-secondary btn-sm" href="/diagnostics/">Mock Tests</a>
     <a class="button btn-secondary btn-sm" href="/practice/">Practice</a>
   </div>

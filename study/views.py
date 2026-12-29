@@ -187,8 +187,20 @@ def home(request, page="Today"):
             capacity=capacity,
             exam_days_left=_days_until_exam(user),
             target_score=user.profile.target,
+            pyq_status=_safe_pyq_status(user, mode) if page == "Practice" else None,
         ),
     )
+
+
+def _safe_pyq_status(user, mode):
+    from .preview import can_use_preview
+
+    if not user.is_active or (not user.is_staff and not can_use_preview(user)):
+        return None
+    from intelligence.pyq_engine import select_pyq_practice
+
+    res = select_pyq_practice(user, mode, limit=1)
+    return {"playable_count": res["count"], "complete_verified_papers": 0}
 
 
 def _days_until_exam(user):

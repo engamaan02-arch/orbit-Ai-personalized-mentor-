@@ -135,6 +135,18 @@
       <p class="meta-line" style="margin:4px 0 0;">Sequence: {{ hist_rec.recommended_sequence|join:" → " }} · Unseen families excluded: {{ hist_rec.excluded_seen_families }}</p>
     </div>
   {% endif %}
+  {% if pyq_progression %}
+    <div class="card-muted" style="padding:12px 14px;border-radius:var(--radius-sm);margin-top:10px;">
+      <div class="dash-bar" style="margin:0;">
+        <div>
+          <small>10-step PYQ progression · {{ pyq_progression.stage }}</small>
+          <p style="margin:4px 0;">{{ pyq_progression.reason }}</p>
+          {% if pyq_weight %}<p class="meta-line" style="margin:0;">Bounded historical weight: {{ pyq_weight.historical_weight }} (cap ≤ {{ pyq_weight.cap }}, observed={{ pyq_weight.observed_appearance_count }}).</p>{% endif %}
+        </div>
+        <a class="button btn-secondary btn-sm" href="/pyq/?concept={{ node.concept_id }}">PYQ status →</a>
+      </div>
+    </div>
+  {% endif %}
 </section>
 {% endif %}
 

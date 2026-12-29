@@ -239,9 +239,9 @@ def evaluate_full_paper_eligibility(
     expected_slots: int,
     records: list[Question],
     cancelled: bool = False,
-    min_completeness_ratio: float = 0.95,
+    min_completeness_ratio: float = 1.0,
 ) -> dict[str, Any]:
-    """Refuse to masquerade incomplete OCR extracts or unverified papers as complete exams."""
+    """Require 100% complete questions, options, diagrams & official keys for authentic exam mode."""
     blockers: list[str] = []
     if cancelled:
         blockers.append("cancelled_session_not_valid_exam")
@@ -252,12 +252,20 @@ def evaluate_full_paper_eligibility(
     playable_count = 0
     official_keyed = 0
     rights_ok = 0
+    missing_options = 0
+    missing_diagrams = 0
     for q in records:
         elig = check_pyq_eligibility(q)
         grp = f"{elig.session_id}:{elig.booklet_group}"
         if grp in unique_groups:
             continue
         unique_groups.add(grp)
+        notes = _parse_notes(getattr(q, "notes", ""))
+        opts = q.options if isinstance(q.options, list) else []
+        if len(opts) != 4 or any(not str(o).strip() for o in opts):
+            missing_options += 1
+        if notes.get("diagram_dependent") and not (q.diagram or "").strip():
+            missing_diagrams += 1
         if elig.rights_verified:
             rights_ok += 1
         if elig.key_authority in PLAYABLE_KEY_AUTHORITIES:
@@ -267,8 +275,12 @@ def evaluate_full_paper_eligibility(
 
     unique_count = len(unique_groups)
     completeness = unique_count / max(1, expected_slots)
-    if completeness < min_completeness_ratio:
+    if completeness < min_completeness_ratio or unique_count < expected_slots:
         blockers.append(f"incomplete_extraction_{unique_count}_of_{expected_slots}")
+    if missing_options:
+        blockers.append(f"missing_options_{missing_options}")
+    if missing_diagrams:
+        blockers.append(f"missing_diagrams_{missing_diagrams}")
     if official_keyed < unique_count or unique_count == 0:
         blockers.append(f"unverified_keys_{official_keyed}_of_{unique_count}")
     if rights_ok < unique_count or unique_count == 0:
@@ -278,12 +290,18 @@ def evaluate_full_paper_eligibility(
     return {
         "session_id": session_id,
         "can_run_full_exam": can_run_full_exam,
-        "mode_label": "Complete verified historical exam" if can_run_full_exam else "Incomplete / analytics-only (cannot run as verified full exam)",
+        "mode_label": (
+            "Complete verified historical exam"
+            if can_run_full_exam
+            else "Partial historical practice (not a complete authentic exam)"
+        ),
         "unique_questions": unique_count,
         "expected_slots": expected_slots,
         "completeness_pct": round(completeness * 100, 1),
         "official_keyed": official_keyed,
         "rights_verified_count": rights_ok,
+        "missing_options": missing_options,
+        "missing_diagrams": missing_diagrams,
         "playable_count": playable_count,
         "blockers": blockers,
     }
@@ -297,21 +315,36 @@ def score_historical_attempt(
     marking_wrong: int = -1,
     marking_blank: int = 0,
 ) -> dict[str, Any]:
-    """Score a historical full-paper simulation cleanly using session-specific marking rules."""
+    """Score a historical simulation cleanly, honoring dropped & multiple-correct official keys."""
     total_score = 0
-    correct_n = wrong_n = blank_n = 0
-    by_subject: dict[str, dict[str, int]] = defaultdict(lambda: {"score": 0, "correct": 0, "wrong": 0, "blank": 0})
+    correct_n = wrong_n = blank_n = dropped_n = 0
+    by_subject: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"score": 0, "correct": 0, "wrong": 0, "blank": 0, "dropped": 0}
+    )
     weak_concepts: Counter[str] = Counter()
 
     for q in questions:
         subj = q.concept.subject
+        notes = _parse_notes(getattr(q, "notes", ""))
+        if notes.get("dropped"):
+            dropped_n += 1
+            by_subject[subj]["dropped"] += 1
+            total_score += marking_correct
+            by_subject[subj]["score"] += marking_correct
+            continue
+        accepted_keys = notes.get("accepted_keys")
+        valid_keys = (
+            {int(k) for k in accepted_keys if isinstance(k, int) and 0 <= k <= 3}
+            if isinstance(accepted_keys, list) and accepted_keys
+            else {q.key}
+        )
         ans = responses.get(q.pk)
         if ans is None:
             blank_n += 1
             by_subject[subj]["blank"] += 1
             total_score += marking_blank
             by_subject[subj]["score"] += marking_blank
-        elif ans == q.key:
+        elif ans in valid_keys:
             correct_n += 1
             by_subject[subj]["correct"] += 1
             total_score += marking_correct
@@ -330,6 +363,7 @@ def score_historical_attempt(
         "correct": correct_n,
         "wrong": wrong_n,
         "blank": blank_n,
+        "dropped": dropped_n,
         "accuracy_pct": round(100.0 * correct_n / attempted, 1) if attempted else 0.0,
         "by_subject": dict(by_subject),
         "weak_concepts": [cid for cid, _ in weak_concepts.most_common()],

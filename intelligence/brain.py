@@ -721,6 +721,18 @@ def ask_brain(
         if language in TEACHER_LANGUAGES
         else ("Hinglish" if intent.is_hinglish else "English")
     )
+    _target_cid = concept_code or decision.get("concept_id")
+    pyq_meta = None
+    if _target_cid:
+        from .pyq_engine import (
+            bounded_planner_historical_weight,
+            next_progression_stage,
+        )
+
+        pyq_meta = {
+            "progression": next_progression_stage(user, _target_cid, workspace),
+            "historical_weight": bounded_planner_historical_weight(_target_cid),
+        }
 
     return {
         "status": "ok"
@@ -782,6 +794,7 @@ def ask_brain(
         )
         else None,
         "next_question_type": next_question_type,
+        "pyq_intelligence": pyq_meta,
         "suggested_revision": profile["revision_due_count"] > 0,
         "plan_proposal": plan_proposal,
         "uncertainty": decision["uncertainty"],

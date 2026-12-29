@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load academic %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>{{ workspace }} · Historical PYQ Practice &amp; Eligibility</small>
+    <h1>Historical PYQ Explorer</h1>
+  </div>
+  <span class="pill {% if playable_count %}pill-accent{% else %}pill-warn{% endif %}">{{ playable_count }} playable · {{ complete_verified_papers }} complete verified papers</span>
+</div>
+
+<section>
+  <form method="get" style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
+    <label style="margin:0;">Subject
+      <select name="subject">
+        <option value="">All</option>
+        <option value="Physics" {% if filters.subject == "Physics" %}selected{% endif %}>Physics</option>
+        <option value="Chemistry" {% if filters.subject == "Chemistry" %}selected{% endif %}>Chemistry</option>
+        <option value="Biology" {% if filters.subject == "Biology" %}selected{% endif %}>Biology</option>
+      </select>
+    </label>
+    <label style="margin:0;">Concept ID
+      <input name="concept" value="{{ filters.concept }}" placeholder="e.g. ohm, p2-3, c1-1" style="width:160px;">
+    </label>
+    <label style="margin:0;">Year
+      <input name="year" value="{{ filters.year }}" placeholder="e.g. 2024" style="width:100px;">
+    </label>
+    <label style="margin:0;">Mode
+      <select name="mode">
+        <option value="unattempted" {% if filters.mode == "unattempted" %}selected{% endif %}>Unattempted</option>
+        <option value="incorrect" {% if filters.mode == "incorrect" %}selected{% endif %}>Previously incorrect</option>
+        <option value="mixed" {% if filters.mode == "mixed" %}selected{% endif %}>Mixed</option>
+      </select>
+    </label>
+    <button type="submit" class="btn-sm">Filter</button>
+  </form>
+</section>
+
+{% if progression %}
+<section>
+  <small>10-Step Learning Progression · {{ progression.concept_id }}</small>
+  <p style="margin:4px 0 0;"><strong>{{ progression.stage }}</strong> — {{ progression.reason }}</p>
+  {% if weight %}<p class="meta-line">Bounded historical planner weight: {{ weight.historical_weight }} (cap ≤ {{ weight.cap }}, observed={{ weight.observed_appearance_count }}).</p>{% endif %}
+</section>
+{% endif %}
+
+<section>
+  {% if result.items %}
+    {% for item in result.items %}
+      <div class="row" style="align-items:flex-start;">
+        <div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="subject-tag" data-subject="{{ item.subject }}">{{ item.subject }}</span>
+            <span class="meta-line">{{ item.provenance_badge }} · Q{{ item.original_q_no }}</span>
+          </div>
+          <div>{{ item.stem|academic }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state" style="padding:20px 0;">
+      <h3>0 playable historical questions currently available</h3>
+      <p class="meta-line">Owner-supplied historical PDFs (18 files, 17 sessions, 2,959 extracted records, 1,736 compilation/coaching keys, 0 official NTA/CBSE final answer keys) remain strictly <strong>analytics-only</strong> until usage rights and official final keys are verified. Use original Orbit <a href="/practice/">Practice</a> or view aggregate trends in <a href="/historical/">Historical Intelligence →</a></p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -7,9 +7,17 @@ from django.urls import path
 from intelligence import brain_views as brain
 from intelligence import historical_views as historical
 from intelligence import mentor_views as mentor
+from intelligence import pyq_views as pyq
 from intelligence import qi_views as qi
 from intelligence.views import lab
-from study import auth_views, diagnostic_views, journey_views, map_views, planner_views, preview_views
+from study import (
+    auth_views,
+    diagnostic_views,
+    journey_views,
+    map_views,
+    planner_views,
+    preview_views,
+)
 from study import coaching_views as coach
 from study import views as v
 
@@ -116,6 +124,7 @@ urlpatterns = [
     path("brain/", brain.brain_home, name="brain"),
     path("brain/confirm/", brain.brain_confirm, name="brain_confirm"),
     path("historical/", historical.historical_dashboard, name="historical_dashboard"),
+    path("pyq/", pyq.pyq_home, name="pyq_home"),
     path("qi/", qi.qi_dashboard, name="qi_dashboard"),
     path("qi/<int:candidate_id>/", qi.qi_detail, name="qi_detail"),
     path("qi/<int:candidate_id>/review/", qi.qi_review, name="qi_review"),

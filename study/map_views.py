@@ -64,9 +64,18 @@ def knowledge(request, version=None, code=None):
                 get_concept_historical_profile,
                 recommend_learning_action,
             )
+            from intelligence.pyq_engine import (
+                bounded_planner_historical_weight,
+                next_progression_stage,
+            )
 
             hist_profile = get_concept_historical_profile(code, authorized=True)
             hist_rec = recommend_learning_action(request.user, code, mode)
+            pyq_progression = next_progression_stage(request.user, code, mode)
+            pyq_weight = bounded_planner_historical_weight(code)
+        else:
+            pyq_progression = None
+            pyq_weight = None
         return render(
             request,
             "map/detail.html",
@@ -85,6 +94,8 @@ def knowledge(request, version=None, code=None):
                 preview_bundle=preview_bundle,
                 hist_profile=hist_profile,
                 hist_rec=hist_rec,
+                pyq_progression=pyq_progression,
+                pyq_weight=pyq_weight,
             ),
         )
     f = request.GET

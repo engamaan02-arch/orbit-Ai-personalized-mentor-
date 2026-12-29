@@ -7,7 +7,10 @@
     <p>Factual analysis of owner-supplied historical PDFs (2020–2026 incl. Re-NEET 2026). Raw copyrighted PDFs remain private and are never served through public routes.</p>
   </div>
   {% if summary %}
-    <span class="pill pill-warn">rights_verified=False · {{ summary.sample_size.official_nta_final_keys_parsed }} official keys</span>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span class="pill pill-warn">rights_verified=False · {{ summary.sample_size.official_nta_final_keys_parsed }} official keys</span>
+      <a class="button btn-secondary btn-sm" href="/pyq/">PYQ Practice &amp; Eligibility →</a>
+    </div>
   {% else %}
     <span class="pill pill-warn">Metadata only · 0 PYQs</span>
   {% endif %}

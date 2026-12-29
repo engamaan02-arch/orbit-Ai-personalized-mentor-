@@ -154,7 +154,10 @@
 
 <div class="section-bar">
   <h2>{% if page == "Review" %}Revision queue{% elif page == "Practice" %}Concept checks{% else %}Focus concepts{% endif %}</h2>
-  <a href="/map/">Open full map →</a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    {% if page == "Practice" and pyq_status != None %}<a href="/pyq/">PYQ Explorer ({{ pyq_status.playable_count }} playable) →</a>{% endif %}
+    <a href="/map/">Open full map →</a>
+  </div>
 </div>
 <section>
   {% for row in rows %}
