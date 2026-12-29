@@ -164,6 +164,119 @@ def estimate_remaining_workload_hours(user, version: SyllabusVersion | None, wor
     }
 
 
+def compute_authoritative_capacity(
+    user,
+    *,
+    start_date: date | None = None,
+    weekday_hours: float | None = None,
+    weekend_hours: float | None = None,
+    rest_day_names: list[str] | None = None,
+    buffer_fraction: float = PROVISIONAL_BUFFER_FRACTION,
+) -> dict[str, Any]:
+    """Single authoritative calendar-accurate capacity engine across ALL Orbit screens.
+
+    Uses actual calendar dates (weekdays vs weekends), configured rest days,
+    DailyAvailability date overrides, Profile.minutes, PlanningPreferences.weekend_minutes,
+    and sustainable buffer — guaranteeing identical usable hours across Capacity,
+    Master Roadmap, Planner, Dashboard, and Analytics.
+    """
+    from datetime import timedelta
+
+    from .models import DailyAvailability, PlanningPreferences, Profile
+    from .planning_rules import DAYS
+
+    tl = compute_timeline_and_target(user)
+    exam_date = tl["exam_date"]
+    start = start_date or timezone.localdate()
+    days_total = max(1, (exam_date - start).days)
+
+    profile = Profile.objects.filter(user=user).first()
+    prefs = PlanningPreferences.objects.filter(user=user).first()
+    ob = StudentOnboarding.objects.filter(user=user).first()
+
+    wkday_h = (
+        float(weekday_hours)
+        if weekday_hours is not None
+        else (
+            float(ob.selected_capacity_hours)
+            if ob and ob.selected_capacity_hours is not None
+            else (round((profile.minutes or 240) / 60.0, 2) if profile else 4.0)
+        )
+    )
+    wknd_h = (
+        float(weekend_hours)
+        if weekend_hours is not None
+        else (
+            round(prefs.weekend_minutes / 60.0, 2)
+            if prefs and prefs.weekend_minutes is not None
+            else wkday_h
+        )
+    )
+
+    if rest_day_names is not None:
+        raw_rest = rest_day_names
+    elif prefs and prefs.rest_days:
+        raw_rest = [x.strip() for x in prefs.rest_days.split(",") if x.strip()]
+    elif ob and ob.rest_days:
+        raw_rest = [x.strip() for x in ob.rest_days.split(",") if x.strip()]
+    else:
+        raw_rest = []
+
+    day_map = {
+        "mon": "Mon", "monday": "Mon",
+        "tue": "Tue", "tuesday": "Tue",
+        "wed": "Wed", "wednesday": "Wed",
+        "thu": "Thu", "thursday": "Thu",
+        "fri": "Fri", "friday": "Fri",
+        "sat": "Sat", "saturday": "Sat",
+        "sun": "Sun", "sunday": "Sun",
+    }
+    rest_set = {day_map[x.lower()] for x in raw_rest if x.lower() in day_map}
+    overrides = {
+        d: mins
+        for d, mins in DailyAvailability.objects.filter(
+            user=user, date__gte=start, date__lt=exam_date
+        ).values_list("date", "minutes")
+    }
+
+    gross_minutes = 0
+    active_days = 0
+    rest_days_count = 0
+    for offset in range(days_total):
+        cur = start + timedelta(days=offset)
+        day_name = DAYS[cur.weekday()]
+        if cur in overrides:
+            mins = max(0, int(overrides[cur]))
+        elif day_name in rest_set:
+            mins = 0
+        elif cur.weekday() >= 5:
+            mins = max(0, int(round(wknd_h * 60)))
+        else:
+            mins = max(0, int(round(wkday_h * 60)))
+        if mins == 0:
+            rest_days_count += 1
+        else:
+            active_days += 1
+        gross_minutes += mins
+
+    gross_hours = round(gross_minutes / 60.0, 1)
+    usable_hours = round(gross_hours * (1.0 - buffer_fraction), 1)
+    return {
+        "start_date": start,
+        "exam_date": exam_date,
+        "days_remaining": days_total,
+        "active_days": active_days,
+        "rest_days_count": rest_days_count,
+        "rest_day_names": sorted(rest_set),
+        "weekday_hours": round(wkday_h, 2),
+        "weekend_hours": round(wknd_h, 2),
+        "gross_hours": gross_hours,
+        "usable_hours": usable_hours,
+        "buffer_pct": int(round(buffer_fraction * 100)),
+        "overrides_applied": len(overrides),
+    }
+
+
 def compute_capacity_scenarios(
     user,
     version: SyllabusVersion | None,
@@ -174,28 +287,25 @@ def compute_capacity_scenarios(
     rest_days_per_week: int = 0,
     rest_day_names: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Generate sustainable 3-8 hr/day (+ custom) capacity scenarios without double-counting coaching."""
+    """Generate sustainable 3-8 hr/day (+ custom) capacity scenarios using the authoritative engine."""
     tl = compute_timeline_and_target(user)
-    days = max(1, tl["days_remaining"])
     workload = estimate_remaining_workload_hours(user, version, workspace)
     need_h = workload["total_workload_hours"]
-    if rest_day_names is not None:
-        wknd_set = {"sat", "sun", "saturday", "sunday"}
-        wkday_rest = sum(1 for d in rest_day_names if d.strip().lower() not in wknd_set)
-        wknd_rest = sum(1 for d in rest_day_names if d.strip().lower() in wknd_set)
-        active_wkdays = max(0, 5 - min(5, wkday_rest))
-        active_wknds = max(0, 2 - min(2, wknd_rest))
+
+    if rest_day_names is None and rest_days_per_week > 0:
+        effective_rest = ["Sun", "Wed", "Sat"][: min(3, rest_days_per_week)]
     else:
-        clamped_rest = min(3, max(0, rest_days_per_week))
-        wknd_rest = min(1, clamped_rest)
-        wkday_rest = clamped_rest - wknd_rest
-        active_wkdays = max(0, 5 - wkday_rest)
-        active_wknds = max(0, 2 - wknd_rest)
+        effective_rest = rest_day_names
 
     def _build_one(label: str, wkday_h: float, wknd_h: float) -> dict[str, Any]:
-        avg_daily = (wkday_h * active_wkdays + wknd_h * active_wknds) / 7.0
-        gross_h = round(avg_daily * days, 1)
-        usable_h = round(gross_h * (1.0 - PROVISIONAL_BUFFER_FRACTION), 1)
+        cap = compute_authoritative_capacity(
+            user,
+            weekday_hours=wkday_h,
+            weekend_hours=wknd_h,
+            rest_day_names=effective_rest,
+        )
+        gross_h = cap["gross_hours"]
+        usable_h = cap["usable_hours"]
         coverage_pct = min(100, round(100 * usable_h / max(1.0, need_h)))
         learn_h = round(usable_h * 0.42, 1)
         practice_h = round(usable_h * 0.28, 1)
@@ -327,14 +437,12 @@ def persist_baseline_snapshot(
 
 
 def build_master_roadmap_summary(user, version: SyllabusVersion | None, workspace: str) -> dict[str, Any]:
-    """Generate ranked chapter milestones + feasibility warnings blending ALL student + historical signals."""
+    """Generate ranked chapter milestones + feasibility warnings using the authoritative capacity engine."""
     tl = compute_timeline_and_target(user)
-    ob = journey_service.get_or_create_onboarding(user)
-    cap_h = ob.selected_capacity_hours or (
-        round((user.profile.minutes or 120) / 60.0, 1) if hasattr(user, "profile") else 3.0
-    )
+    cap = compute_authoritative_capacity(user)
+    cap_h = cap["weekday_hours"]
     workload = estimate_remaining_workload_hours(user, version, workspace)
-    usable_h = round(cap_h * max(1, tl["days_remaining"]) * (1.0 - PROVISIONAL_BUFFER_FRACTION), 1)
+    usable_h = cap["usable_hours"]
     feasible = usable_h >= workload["total_workload_hours"] * 0.90
 
     report = journey_service.build_baseline_report(user, version, workspace)

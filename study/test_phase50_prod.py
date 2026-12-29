@@ -378,10 +378,16 @@ class BrainPreviewAndPlannerAuditTests(TestCase):
             custom_weekend_hours=6.0,
             rest_day_names=["Sun"],
         )
+        from study.journey_v2 import compute_authoritative_capacity
+
         custom = next(s for s in sc["scenarios"] if s["label"] == "Custom schedule")
+        auth = compute_authoritative_capacity(
+            u, weekday_hours=4.0, weekend_hours=6.0, rest_day_names=["Sun"]
+        )
         self.assertEqual(custom["weekday_hours"], 4.0)
         self.assertEqual(custom["weekend_hours"], 6.0)
-        self.assertEqual(custom["gross_hours"], round((26.0 / 7.0) * sc["days_remaining"], 1))
+        self.assertEqual(custom["gross_hours"], auth["gross_hours"])
+        self.assertEqual(custom["usable_hours"], auth["usable_hours"])
 
         # Study block grouping merges 5 x 2-min same-subject tasks cleanly
         rows = [

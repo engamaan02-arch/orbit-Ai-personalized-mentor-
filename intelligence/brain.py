@@ -182,6 +182,206 @@ def recommend_depth(profile: dict[str, Any]) -> str:
     return "standard_neet"
 
 
+def _build_grounded_teaching_answer(
+    user,
+    workspace: str,
+    concept_id: str | None,
+    query: str,
+    language: str,
+    intent: IntentResult,
+    citations: list[dict[str, Any]],
+) -> tuple[str, list[dict[str, Any]], str | None]:
+    """Assemble an honest, source-grounded teaching response from local DB + portable packs.
+
+    Never invents facts, worked examples, or specialist approvals. Never leaks active
+    assessment solutions. Works 100% offline at INR 0.
+    """
+    from study.models import Concept, Mistake, Question
+    from study.preview import concept_learning_bundle
+
+    if not concept_id:
+        return "", citations, None
+
+    concept = Concept.objects.filter(pk=concept_id).first()
+    if not concept:
+        return "", citations, None
+
+    bundle = concept_learning_bundle(concept_id) if workspace in ("Preview", "Demo") else {}
+    docs = bundle.get("documents", [])
+    formulas = bundle.get("formulas", [])
+    misconceptions = bundle.get("misconceptions", [])
+
+    # Pull actual lesson text (chunks) directly for the selected concept
+    lesson_parts: list[str] = []
+    source_label = ""
+    if docs:
+        d0 = docs[0]
+        source_label = f"{d0.get('code')} ({d0.get('state', 'pending')})"
+        for ch in d0.get("chunks", [])[:3]:
+            txt = (ch.get("text") or "").strip()
+            # Drop boilerplate metadata prefix if present
+            if "|" in txt and any(
+                marker in txt[:160]
+                for marker in ("Status: pending_review", "**Subject:**", "Category: Original")
+            ):
+                segs = [s.strip() for s in txt.split("|")]
+                segs = [
+                    s
+                    for s in segs
+                    if not s.startswith(
+                        ("Status:", "Category:", "Syllabus Unit:", "**Subject:**", "**Concept ID:**", "**Syllabus:**")
+                    )
+                ]
+                txt = " ".join(segs).strip()
+            if txt:
+                lesson_parts.append(txt)
+        if not citations:
+            citations = list(citations) + [
+                {
+                    "document": d0.get("code"),
+                    "version": 1,
+                    "source": d0.get("source_id") or "orbit-draft",
+                    "concept": concept_id,
+                    "review_status": d0.get("state", "pending"),
+                    "score": 1.0,
+                    "excerpt": " ".join(lesson_parts)[:240],
+                }
+            ]
+
+    # Pull student's real recorded mistake(s) on this concept (strictly owner-scoped)
+    own_mistakes = list(
+        Mistake.objects.filter(
+            origin__user=user,
+            origin__workspace=workspace,
+            origin__question__concept_id=concept_id,
+            origin__submitted__isnull=False,
+        )
+        .select_related("origin")
+        .order_by("-origin__submitted")[:2]
+    )
+
+    # Pull ONE eligible unseen practice prompt (NO answer/solution leaked!)
+    seen_families = set(
+        user.attempt_set.filter(
+            workspace=workspace, question__concept_id=concept_id
+        ).values_list("family", flat=True)
+    )
+    pq_qs = (
+        Question.objects.filter(
+            concept_id=concept_id,
+            state="Pending" if workspace == "Preview" else ("Demo" if workspace == "Demo" else "Approved"),
+            demo=(workspace == "Demo"),
+        )
+        .exclude(code__startswith="p5e-gap-")
+        .exclude(family__in=seen_families)
+        .order_by("purpose", "difficulty", "id")
+    )
+    practice_q = pq_qs.first()
+    if practice_q is None:
+        practice_q = (
+            Question.objects.filter(
+                concept_id=concept_id,
+                state="Pending" if workspace == "Preview" else ("Demo" if workspace == "Demo" else "Approved"),
+                demo=(workspace == "Demo"),
+            )
+            .exclude(code__startswith="p5e-gap-")
+            .first()
+        )
+
+    is_hi = language == "Hindi"
+    is_hg = language == "Hinglish"
+
+    lines: list[str] = []
+    if is_hg:
+        lines.append(f"**{concept.name}** (`{concept.pk}` · {concept.subject})")
+    elif is_hi:
+        lines.append(f"**{concept.name}** (`{concept.pk}` · {concept.subject}) — मूल अवधारणा")
+    else:
+        lines.append(f"**{concept.name}** (`{concept.pk}` · {concept.subject})")
+
+    if own_mistakes:
+        m = own_mistakes[0]
+        cause = m.cause if m.cause and m.cause != "Unclassified" else "unclassified"
+        conf = m.origin.confidence or "not recorded"
+        if is_hg:
+            lines.append(
+                f"Aapki pichhli galti: cause=`{cause}`, confidence=`{conf}`. Chaliye pehle core concept seedha clear karte hain."
+            )
+        elif is_hi:
+            lines.append(
+                f"आपकी पिछली त्रुटि: कारण=`{cause}`, आत्मविश्वास=`{conf}`।"
+            )
+        else:
+            lines.append(f"Your recorded mistake: cause=`{cause}`, confidence=`{conf}`.")
+
+    if lesson_parts:
+        joined = " ".join(lesson_parts)
+        # Keep concise readable excerpt preserving exact formulas/examples
+        snippet = joined[:900].rstrip()
+        hdr = "Concept (Draft note)" if not is_hi else "अवधारणा (ड्राफ्ट नोट)"
+        lines.append(f"{hdr}: {snippet}")
+    else:
+        if is_hg:
+            lines.append(
+                "Honest note: Is concept ke liye offline draft lesson abhi available nahi hai. Main galat explanation invent nahi karunga."
+            )
+        else:
+            lines.append(
+                "Honest note: No grounded draft lesson document is currently available for this concept."
+            )
+
+    if formulas:
+        f_txt = "; ".join(
+            f"{f.get('expression') or f.get('formula') or f.get('name', '')}"
+            for f in formulas[:3]
+            if f.get("expression") or f.get("formula") or f.get("name")
+        )
+        if f_txt:
+            lbl = "Key formula(s)" if not is_hi else "मुख्य सूत्र"
+            lines.append(f"{lbl}: {f_txt}")
+
+    if misconceptions:
+        mc_txt = misconceptions[0].get("statement") or misconceptions[0].get("title") or ""
+        if mc_txt:
+            lbl = "Common trap / misconception" if not is_hi else "सामान्य भ्रम"
+            lines.append(f"{lbl}: {mc_txt}")
+
+    # Honest worked-example check (never invent fake examples!)
+    combined_lower = " ".join(lesson_parts).lower()
+    if not any(k in combined_lower for k in ("example", "e.g.", "→", "calculate", "suppose")):
+        if is_hg:
+            lines.append(
+                "Worked example note: Current offline draft note me separate worked numerical example abhi absent hai (main unverified example invent nahi kar raha)."
+            )
+        elif is_hi:
+            lines.append("हल उदाहरण सूचना: वर्तमान ड्राफ्ट नोट में अलग हल उदाहरण अभी उपलब्ध नहीं है।")
+        else:
+            lines.append("Worked example note: No standalone worked example is present in the current draft document.")
+
+    if practice_q:
+        tag = (
+            "unseen independent candidate"
+            if practice_q.family not in seen_families
+            else "already-seen review item (does not count as fresh mastery)"
+        )
+        hdr = "Practice sawaal" if is_hg else ("अभ्यास प्रश्न" if is_hi else "Practice question")
+        lines.append(f"{hdr} [{practice_q.code} · {practice_q.purpose} · {tag}]: {practice_q.stem}")
+        lines.append(
+            "Next action: Apna answer sochkar `/preview/questions/{}/` ya Practice se attempt karein (answer yahan hidden rakha gaya hai).".format(
+                practice_q.pk
+            )
+            if is_hg and workspace == "Preview"
+            else f"Next action: Attempt this question in Orbit ({practice_q.code}); solution stays hidden until you submit."
+        )
+    else:
+        lines.append("Practice note: Is concept par eligible practice question abhi unavailable hai.")
+
+    lines.append(
+        f"Source: {source_label or 'none'} · Mode: offline deterministic (₹0 external AI, draft content unapproved)."
+    )
+    return "\n\n".join(lines), citations, (practice_q.concept_id if practice_q else concept_id)
+
+
 def ask_brain(
     user,
     workspace: str,
@@ -231,7 +431,7 @@ def ask_brain(
             },
         }
 
-    intent = classify_intent(clean_q)
+    intent = classify_intent(clean_q, concept_code=concept_code)
     ai_active = enabled()
     assessment_locked = _active_assessment_locked(user)
 
@@ -436,15 +636,9 @@ def ask_brain(
         if "authorized_historical_pyqs" not in missing_resources:
             missing_resources.append("authorized_historical_pyqs")
         answer = (
-            "Zero authorized historical NEET/AIPMT question papers or official answer keys are currently "
-            "ingested (33 session metadata records verified only; NTA prior permission required). "
-            "I will not invent PYQs, chapter weightages, or NEET 2027 predictions."
-        )
-    elif citations:
-        top = citations[0]
-        answer = (
-            f"Grounded in {top['document']} (v{top['version']}, {top['review_status']}): "
-            f"{top['excerpt']}"
+            "Verified status: 2,959 extracted questions across 17 owner-supplied exam sessions (2012–2026) "
+            "are analyzed privately as descriptive metadata only; 0 official NTA/CBSE final answer keys "
+            "are verified and no unauthorized copied PYQs are served. I will not predict exact NEET 2027 questions or scores."
         )
     elif plan_proposal:
         summary = ", ".join(
@@ -453,6 +647,47 @@ def ask_brain(
         answer = (
             f"Proposed {plan_proposal['capacity_minutes']}-minute plan (confirmation required before applying): "
             f"{summary}."
+        )
+    elif (
+        (concept_code or decision.get("concept_id"))
+        and intent.primary
+        in (
+            "explain_concept",
+            "resolve_doubt",
+            "explain_formula",
+            "solve_numerical",
+            "teach_chapter",
+            "compare_concepts",
+            "explain_diagram",
+            "identify_misconception",
+            "explain_mistake",
+            "generate_practice",
+        )
+    ):
+        target_cid = concept_code or decision.get("concept_id")
+        lang_hint = (
+            language
+            if language in TEACHER_LANGUAGES
+            else ("Hinglish" if intent.is_hinglish else "English")
+        )
+        grounded_ans, citations, _ = _build_grounded_teaching_answer(
+            user, workspace, target_cid, clean_q, lang_hint, intent, citations
+        )
+        if grounded_ans:
+            answer = grounded_ans
+        elif citations:
+            top = citations[0]
+            answer = (
+                f"Grounded in {top['document']} (v{top['version']}, {top['review_status']}): "
+                f"{top['excerpt']}"
+            )
+        else:
+            answer = decision["recommended_action"]
+    elif citations:
+        top = citations[0]
+        answer = (
+            f"Grounded in {top['document']} (v{top['version']}, {top['review_status']}): "
+            f"{top['excerpt']}"
         )
     elif not ai_active and intent.primary in (
         "explain_concept",

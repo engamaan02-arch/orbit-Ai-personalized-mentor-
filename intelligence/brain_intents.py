@@ -109,7 +109,7 @@ _RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "explain_mistake",
         re.compile(
-            r"\b(my (recent )?mistakes?|why did i get|previous mistake|wrong answer|meri galti|recent errors?|repeatedly fail\w*)\b",
+            r"\b(my (recent )?mistakes?|why did i get|previous mistake|wrong answer|meri galti|recent errors?|repeatedly fail\w*|mistake\w*\s+kaise|kaise\s+fix|fix\s+kar\w*|diagnostic\s+mein.+mistake|wali\s+mistake|meri\s+diagnostic|गलती|त्रुटि|सुधार)\b",
             re.I,
         ),
     ),
@@ -151,7 +151,7 @@ _RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "generate_practice",
         re.compile(
-            r"\b(practice questions?|give me practice|quiz me|test me|retest|suitable practice|more questions)\b",
+            r"\b(practice questions?|give me practice|quiz me|test me|retest|suitable practice|more questions|practice\s+sawaal|sawaal\s+do|ek\s+practice|mcq|अभ्यास\s*प्रश्न)\b",
             re.I,
         ),
     ),
@@ -214,7 +214,7 @@ _RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "explain_concept",
         re.compile(
-            r"\b(explain|define|definition|what is|function of|ka function|kya hai|concept|easy explanation)\b",
+            r"\b(explain|define|definition|what is|function of|ka function|kya hai|concept|easy explanation|simple example|udaharan|samjha\w*|kaise hota|law of|principles? of|उदाहरण|समझाओ|क्या है)\b",
             re.I,
         ),
     ),
@@ -254,7 +254,7 @@ def _extract_time_minutes(text: str) -> int | None:
     return None
 
 
-def classify_intent(query: str) -> IntentResult:
+def classify_intent(query: str, *, concept_code: str | None = None) -> IntentResult:
     """Classify a student request into primary + secondary intents deterministically."""
     raw = (query or "").strip()
     qp = understand_query(raw)
@@ -271,7 +271,7 @@ def classify_intent(query: str) -> IntentResult:
         if is_clearly_off_topic(raw, qp):
             primary = "off_topic"
             secondary: tuple[str, ...] = ()
-        elif qp.subject_hint or qp.symbols:
+        elif concept_code or qp.subject_hint or qp.symbols:
             primary = "explain_concept"
             secondary = ()
         else:
@@ -280,6 +280,10 @@ def classify_intent(query: str) -> IntentResult:
     else:
         primary = matched[0]
         secondary = tuple(dict.fromkeys(matched[1:4]))
+
+    # Never drop an explicitly selected canonical concept into generic clarification.
+    if primary == "clarify" and concept_code:
+        primary = "explain_concept"
 
     needs_clarification = primary == "clarify"
     clarification_prompt = (

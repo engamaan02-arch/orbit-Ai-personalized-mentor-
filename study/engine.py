@@ -134,6 +134,25 @@ def queue(user, workspace="Demo"):
             ):
                 mode = "Practice" if (concept.pk, "Practice") in fresh else "Sectional"
                 reason = "Use a fresh practice question."
+            selected_q = fresh.get((concept.pk, mode))
+            if (
+                workspace == "Preview"
+                and mode in ("Retest", "Retention")
+                and selected_q is None
+            ):
+                # Fall back strictly to an unseen independent non-Guided family (never a seen/assisted item!)
+                # Keeps row["mode"] faithful as Retest/Retention while avoiding false dead ends.
+                alt = next(
+                    (
+                        cand
+                        for cand in ("Practice", "Retest", "Diagnostic", "Retention")
+                        if cand != mode and (concept.pk, cand) in fresh
+                    ),
+                    None,
+                )
+                if alt:
+                    selected_q = fresh[(concept.pk, alt)]
+                    reason = f"Exact {mode.lower()} bucket exhausted; using a fresh unseen {alt.lower()} family."
             if (
                 workspace in ("Reviewed", "Demo", "Preview")
                 and not issue
@@ -141,6 +160,7 @@ def queue(user, workspace="Demo"):
                 and (concept.pk, "Practice") in fresh
             ):
                 mode = "Practice"
+                selected_q = fresh.get((concept.pk, mode))
                 reason = "Optional independent practice before the scheduled check."
             guided = fresh.get((concept.pk, "Guided")) if mode == "Retest" else None
             rows.append(
@@ -152,7 +172,7 @@ def queue(user, workspace="Demo"):
                     mode=mode,
                     reason=reason,
                     priority=priority,
-                    question=fresh.get((concept.pk, mode)),
+                    question=selected_q,
                     due=due,
                     last=last,
                     count=len(independent),

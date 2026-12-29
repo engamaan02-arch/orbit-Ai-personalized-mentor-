@@ -199,7 +199,7 @@ class BrainIntentAndToolSecurityTests(TestCase):
         # 15 & 16. Historical PYQs & unsupported predictions -> honest refusal
         r15 = ask_brain(self.u1, "Demo", "Show historical PYQs on electrostatics")
         self.assertIn("authorized_historical_pyqs", r15["missing_resources"])
-        self.assertIn("Zero authorized historical", r15["answer"])
+        self.assertIn("0 official NTA/CBSE final answer keys", r15["answer"])
         r16 = ask_brain(
             self.u1, "Demo", "Predict exact questions that will come in NEET 2027"
         )
