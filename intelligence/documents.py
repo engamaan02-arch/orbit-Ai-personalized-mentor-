@@ -163,15 +163,21 @@ def provenance(source, concept, resource, catalog):
 
 def scope_docs(workspace, **filters):
     if (
-        workspace not in ("Reviewed", "Demo")
+        workspace not in ("Reviewed", "Demo", "Preview")
         or workspace == "Reviewed"
         and not diagnostics.policy()["ready"]
     ):
         return []
     catalog = mastery.catalog(workspace)
+    doc_ws = "Reviewed" if workspace == "Preview" else workspace
+    doc_state = (
+        "approved"
+        if workspace == "Reviewed"
+        else ("pending" if workspace == "Preview" else "demo")
+    )
     rows = Document.objects.select_related("concept", "source", "resource").filter(
-        workspace=workspace,
-        state="approved" if workspace == "Reviewed" else "demo",
+        workspace=doc_ws,
+        state=doc_state,
         current=True,
         **filters,
     )

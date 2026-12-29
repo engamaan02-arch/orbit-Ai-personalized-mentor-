@@ -16,6 +16,14 @@ class DatabaseSelection(SimpleTestCase):
         "ORBIT_DB": "postgres",
         "ORBIT_PG_PASSWORD": "synthetic",
     }
+    _ca_file = next(
+        (
+            str(p)
+            for p in (Path("/etc/ssl/cert.pem"), Path("/etc/ssl/certs/ca-certificates.crt"))
+            if p.is_file()
+        ),
+        str(Path(__file__).resolve()),
+    )
     hosted = dict(
         lab,
         ORBIT_ENV="development",
@@ -24,7 +32,7 @@ class DatabaseSelection(SimpleTestCase):
         ORBIT_PG_PORT="5432",
         ORBIT_PG_MODE="session",
         ORBIT_PG_USER="runtime.example",
-        ORBIT_PG_CA=str(Path(__file__).resolve()),
+        ORBIT_PG_CA=_ca_file,
     )
 
     def test_sqlite(self):

@@ -309,3 +309,97 @@ class ReadOnlyBlueprintTests(TestCase):
         ):
             fetched = ensure_blueprint(None)
         self.assertEqual(fetched.pk, existing.pk)
+
+
+class BrainPreviewAndPlannerAuditTests(TestCase):
+    def test_brain_preview_allowed_only_for_authorized_user(self):
+        from django.contrib.auth.models import User
+        from django.test import Client
+
+        from intelligence.gateway import Failure, validate_owner
+        from study.models import AccountSecurity, Profile
+
+        ok_u = User.objects.create_user(username="bp_ok", password="Strong!Password1")
+        no_u = User.objects.create_user(username="bp_no", password="Strong!Password1")
+        Profile.objects.create(user=ok_u, name="Ok", language="Hinglish", minutes=60)
+        AccountSecurity.objects.create(user=ok_u, preview_enabled=True, email_verified=False)
+        AccountSecurity.objects.create(user=no_u, preview_enabled=False, email_verified=False)
+
+        # Unauthorized denied; authorized allowed ONLY for local non-staff purposes
+        with self.assertRaises(Failure):
+            validate_owner(no_u, "Preview", "search")
+        validate_owner(ok_u, "Preview", "search")
+        with self.assertRaises(Failure):
+            validate_owner(ok_u, "Preview", "index")
+
+        c = Client()
+        c.force_login(ok_u)
+        s = c.session
+        s["workspace"] = "Preview"
+        s.save()
+        r = c.post("/brain/", {"query": "Explain Ohm law", "concept": "ohm"})
+        self.assertEqual(r.status_code, 200)
+
+    def test_evening_period_and_rest_days_and_study_blocks_and_historical_count(self):
+        from django.contrib.auth.models import User
+        from django.test import Client
+
+        from study.journey_v2 import compute_capacity_scenarios
+        from study.models import AccountSecurity, PlanningPreferences, Profile
+        from study.planner import study_blocks
+
+        u = User.objects.create_user(username="sched_u", password="Strong!Password1")
+        Profile.objects.create(user=u, name="Sched", language="Hinglish", minutes=240)
+        AccountSecurity.objects.create(user=u, email_verified=True)
+        c = Client()
+        c.force_login(u)
+        r = c.post(
+            "/onboarding/capacity/",
+            {
+                "weekday_hours": "4",
+                "weekend_hours": "6",
+                "preferred_study_period": "Evening",
+                "rest_days": "Sunday",
+                "session_minutes": "45",
+                "break_minutes": "10",
+            },
+        )
+        self.assertEqual(r.status_code, 302)
+        prefs = PlanningPreferences.objects.get(user=u)
+        self.assertEqual(prefs.windows, "* 17:00-22:30")
+        self.assertEqual(prefs.rest_days, "Sun")
+
+        # Exact bucket math: 5 weekdays * 4h + 1 active weekend day * 6h = 26h/week
+        sc = compute_capacity_scenarios(
+            u,
+            None,
+            "Demo",
+            custom_weekday_hours=4.0,
+            custom_weekend_hours=6.0,
+            rest_day_names=["Sun"],
+        )
+        custom = next(s for s in sc["scenarios"] if s["label"] == "Custom schedule")
+        self.assertEqual(custom["weekday_hours"], 4.0)
+        self.assertEqual(custom["weekend_hours"], 6.0)
+        self.assertEqual(custom["gross_hours"], round((26.0 / 7.0) * sc["days_remaining"], 1))
+
+        # Study block grouping merges 5 x 2-min same-subject tasks cleanly
+        rows = [
+            {"subject": "Physics", "group": "Practice", "start": f"17:0{i*2}", "end": f"17:0{i*2+2}", "minutes": 2}
+            for i in range(5)
+        ]
+        blocks = study_blocks(rows)
+        self.assertEqual(len(blocks), 1)
+        self.assertEqual(blocks[0]["count"], 5)
+        self.assertEqual(blocks[0]["minutes"], 10)
+
+        # Stale 2845 disclaimer updated to 2959 matching sample_size
+        hist = json.loads(
+            resolve_data_file(
+                "historical_summary.json",
+                ".audit/historical-papers/analysis/historical_summary.json",
+            ).read_text(encoding="utf-8")
+        )
+        self.assertIn("N=2959", hist["disclaimer"])
+        self.assertNotIn("2845", hist["disclaimer"])
+        self.assertEqual(hist["sample_size"]["primary_extracted_questions"], 2959)

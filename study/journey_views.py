@@ -473,8 +473,40 @@ def onboarding_capacity(request):
             prefs.break_minutes = max(5, min(60, int(raw_brk)))
         prefs.save()
         ob.selected_capacity_hours = wk_h
-        ob.preferred_study_period = (request.POST.get("preferred_study_period") or "").strip()[:24]
-        ob.rest_days = (request.POST.get("rest_days") or "").strip()[:60]
+        period = (request.POST.get("preferred_study_period") or "").strip()[:24]
+        ob.preferred_study_period = period
+        raw_rest = (request.POST.get("rest_days") or "").strip()[:60]
+        day_aliases = {
+            "mon": "Mon", "monday": "Mon",
+            "tue": "Tue", "tuesday": "Tue",
+            "wed": "Wed", "wednesday": "Wed",
+            "thu": "Thu", "thursday": "Thu",
+            "fri": "Fri", "friday": "Fri",
+            "sat": "Sat", "saturday": "Sat",
+            "sun": "Sun", "sunday": "Sun",
+        }
+        norm_rest = list(
+            dict.fromkeys(
+                day_aliases[x.strip().lower()]
+                for x in raw_rest.split(",")
+                if x.strip().lower() in day_aliases
+            )
+        )
+        ob.rest_days = ",".join(norm_rest)
+        prefs.rest_days = ob.rest_days
+        # Sync preferred study period into real planner windows (avoid midnight default!)
+        period_windows = {
+            "morning": "* 06:00-12:00",
+            "afternoon": "* 12:00-18:00",
+            "evening": "* 17:00-22:30",
+            "night": "* 20:00-23:45",
+            "flexible": "* 06:00-23:00",
+        }
+        if period.lower() in period_windows:
+            prefs.windows = period_windows[period.lower()]
+        elif prefs.windows.strip() == "* 00:00-24:00":
+            prefs.windows = "* 06:00-23:00"
+        prefs.save(update_fields=["weekend_minutes", "session_minutes", "break_minutes", "rest_days", "windows"])
         ob.capacity_confirmed_at = timezone.now()
         ob.save(
             update_fields=[
@@ -489,14 +521,15 @@ def onboarding_capacity(request):
         messages.success(request, f"Sustainable capacity set to {wk_h:g} hr/day weekday ({we_h:g} hr/day weekend).")
         return redirect("onboarding_roadmap")
 
-    rest_days_n = len([x for x in (ob.rest_days or "").split(",") if x.strip()])
+    rest_tokens = [x.strip() for x in (ob.rest_days or "").split(",") if x.strip()]
     scenarios = journey_v2.compute_capacity_scenarios(
         request.user,
         version,
         mode,
         custom_weekday_hours=ob.selected_capacity_hours,
         custom_weekend_hours=(prefs.weekend_minutes / 60.0) if prefs.weekend_minutes else None,
-        rest_days_per_week=rest_days_n,
+        rest_days_per_week=len(rest_tokens),
+        rest_day_names=rest_tokens,
     )
     return render(
         request,

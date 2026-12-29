@@ -172,16 +172,28 @@ def compute_capacity_scenarios(
     custom_weekday_hours: float | None = None,
     custom_weekend_hours: float | None = None,
     rest_days_per_week: int = 0,
+    rest_day_names: list[str] | None = None,
 ) -> dict[str, Any]:
     """Generate sustainable 3-8 hr/day (+ custom) capacity scenarios without double-counting coaching."""
     tl = compute_timeline_and_target(user)
     days = max(1, tl["days_remaining"])
     workload = estimate_remaining_workload_hours(user, version, workspace)
     need_h = workload["total_workload_hours"]
-    study_day_ratio = max(1, 7 - min(3, max(0, rest_days_per_week))) / 7.0
+    if rest_day_names is not None:
+        wknd_set = {"sat", "sun", "saturday", "sunday"}
+        wkday_rest = sum(1 for d in rest_day_names if d.strip().lower() not in wknd_set)
+        wknd_rest = sum(1 for d in rest_day_names if d.strip().lower() in wknd_set)
+        active_wkdays = max(0, 5 - min(5, wkday_rest))
+        active_wknds = max(0, 2 - min(2, wknd_rest))
+    else:
+        clamped_rest = min(3, max(0, rest_days_per_week))
+        wknd_rest = min(1, clamped_rest)
+        wkday_rest = clamped_rest - wknd_rest
+        active_wkdays = max(0, 5 - wkday_rest)
+        active_wknds = max(0, 2 - wknd_rest)
 
     def _build_one(label: str, wkday_h: float, wknd_h: float) -> dict[str, Any]:
-        avg_daily = (wkday_h * 5 + wknd_h * 2) / 7.0 * study_day_ratio
+        avg_daily = (wkday_h * active_wkdays + wknd_h * active_wknds) / 7.0
         gross_h = round(avg_daily * days, 1)
         usable_h = round(gross_h * (1.0 - PROVISIONAL_BUFFER_FRACTION), 1)
         coverage_pct = min(100, round(100 * usable_h / max(1.0, need_h)))

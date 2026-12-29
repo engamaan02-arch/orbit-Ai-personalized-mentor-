@@ -34,7 +34,7 @@
     "examgoal_oos_flagged": 9
   },
   "rights_notice": "All 18 PDFs are owner-supplied local private files. rights_verified=False for all. Raw PDFs & full extracted text stay strictly private/Git-ignored under .audit/historical-papers/.",
-  "disclaimer": "Descriptive expanded sample statistics only (N=2845 extracted questions across 17 distinct sessions, 14 years 2012-2026 excl. 2014). ExamGOAL/coaching keys are unverified vs official final keys. Does NOT predict NEET 2027.",
+  "disclaimer": "Descriptive expanded sample statistics only (N=2959 extracted questions across 17 distinct sessions, 14 years 2012-2026 excl. 2014). ExamGOAL/coaching keys are unverified vs official final keys. Does NOT predict NEET 2027.",
   "papers": [
     {
       "slug": "aipmt-2012-mains",

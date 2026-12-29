@@ -29,6 +29,43 @@ def clock_label(n):
     return f"{n // 60:02}:{n % 60:02}"
 
 
+def study_blocks(rows, *, max_task_minutes=10):
+    """Group contiguous short same-subject/group tasks into readable focus blocks.
+
+    Preserves all underlying PlannedWork rows & exact timing invariants untouched.
+    """
+    blocks = []
+    for row in rows or ():
+        if row.get("break"):
+            continue
+        mins = int(row.get("minutes") or 0)
+        subj = row.get("subject") or "General"
+        grp = row.get("group") or "Study"
+        if (
+            blocks
+            and mins <= max_task_minutes
+            and blocks[-1]["short_block"]
+            and blocks[-1]["subject"] == subj
+            and blocks[-1]["group"] == grp
+        ):
+            blocks[-1]["end"] = row["end"]
+            blocks[-1]["minutes"] += mins
+            blocks[-1]["count"] += 1
+        else:
+            blocks.append(
+                {
+                    "subject": subj,
+                    "group": grp,
+                    "start": row["start"],
+                    "end": row["end"],
+                    "minutes": mins,
+                    "count": 1,
+                    "short_block": mins <= max_task_minutes,
+                }
+            )
+    return blocks
+
+
 def availability(
     day, pref, minutes, override, rules, windows, commitments, start=0, spent=0, fixed=0
 ):

@@ -78,12 +78,17 @@ def units(value):
 
 
 def validate_owner(owner, workspace, purpose):
-    if (
-        not owner.is_active
-        or not owner.pk
-        or workspace not in ("Reviewed", "Demo")
-        or purpose not in PURPOSES
-    ):
+    if not owner.is_active or not owner.pk or purpose not in PURPOSES:
+        raise Failure("denied")
+    if workspace == "Preview":
+        from study.preview import can_use_preview
+
+        if (
+            not can_use_preview(owner)
+            or purpose not in {"search", "explain", "mistake", "revision", "planning"}
+        ):
+            raise Failure("denied")
+    elif workspace not in ("Reviewed", "Demo"):
         raise Failure("denied")
     if purpose in {"candidate", "index"} and not owner.is_staff:
         raise Failure("denied")
