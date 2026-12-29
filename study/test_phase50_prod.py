@@ -232,3 +232,47 @@ class PrivatePilotProvisioningTests(TestCase):
             self.assertEqual(r2.status_code, 302)
             self.assertEqual(r2.url, "/onboarding/")
             self.assertEqual(c2.get("/preview/").status_code, 403)
+
+
+class PostgresCAResolverTests(SimpleTestCase):
+    def test_single_line_escaped_pem_materialized_and_validated(self):
+        import stat
+        import tempfile
+        from pathlib import Path
+
+        from config.pg_ca import ensure_ca_cert
+
+        # Reuse existing real public CA file from system/repo for genuine X.509 validation.
+        candidates = [
+            Path("/etc/ssl/cert.pem"),
+            Path("/etc/ssl/certs/ca-certificates.crt"),
+        ]
+        real_ca = next((c for c in candidates if c.is_file()), None)
+        self.assertIsNotNone(real_ca, "Expected a system CA bundle for test")
+        pem = real_ca.read_text(encoding="utf-8")
+        first_cert = pem.split("-----END CERTIFICATE-----")[0] + "-----END CERTIFICATE-----"
+        escaped = first_cert.replace("\r\n", "\n").replace("\n", "\\n")
+
+        with tempfile.TemporaryDirectory() as td:
+            target = Path(td) / "orbit-ca.crt"
+            resolved = ensure_ca_cert({"ORBIT_PG_CA_PEM": f'"{escaped}"'}, target_path=target)
+            self.assertEqual(resolved, target)
+            self.assertTrue(target.is_file())
+            self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o600)
+            self.assertIn("\n", target.read_text(encoding="utf-8"))
+            self.assertNotIn("\\n", target.read_text(encoding="utf-8"))
+
+            # Explicit path short-circuits safely
+            again = ensure_ca_cert({"ORBIT_PG_CA": str(target)}, target_path=target)
+            self.assertEqual(again, target)
+
+            # Corrupt PEM rejected loudly
+            with self.assertRaises(ImproperlyConfigured):
+                ensure_ca_cert(
+                    {"ORBIT_PG_CA_PEM": "-----BEGIN CERTIFICATE-----\\nbad\\n-----END CERTIFICATE-----"},
+                    target_path=Path(td) / "bad.crt",
+                )
+
+            # Missing both rejected loudly
+            with self.assertRaises(ImproperlyConfigured):
+                ensure_ca_cert({}, target_path=Path(td) / "none.crt")

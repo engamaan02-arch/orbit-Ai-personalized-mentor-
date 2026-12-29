@@ -1,14 +1,11 @@
 #!/usr/bin/env sh
 # Production WSGI startup script for Render Free (512 MB RAM safe defaults).
-# Writes public PostgreSQL root CA PEM from env var to an owner-only file when set.
+# Materializes & validates ORBIT_PG_CA via the shared config.pg_ca helper.
 set -eu
 
-if [ -n "${ORBIT_PG_CA_PEM:-}" ] && [ -z "${ORBIT_PG_CA:-}" ]; then
-    CA_PATH="/tmp/orbit-pg-ca.crt"
-    umask 077
-    python -c 'import os, pathlib; pathlib.Path("/tmp/orbit-pg-ca.crt").write_text(os.environ["ORBIT_PG_CA_PEM"].replace("\\n", "\n").strip() + "\n", encoding="utf-8")'
-    chmod 600 "$CA_PATH"
-    export ORBIT_PG_CA="$CA_PATH"
+if [ -n "${ORBIT_PG_CA_PEM:-}" ] || [ -n "${ORBIT_PG_CA:-}" ]; then
+    ORBIT_PG_CA="$(python -m config.pg_ca)"
+    export ORBIT_PG_CA
 fi
 
 # Note: Free instances have 512 MB RAM — keep 1 worker x 4 threads by default.

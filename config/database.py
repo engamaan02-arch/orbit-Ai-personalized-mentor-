@@ -1,9 +1,10 @@
 """Select a single explicit Django target before any database access."""
 
 import re
-from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
+
+from .pg_ca import ensure_ca_cert
 
 HOSTED = {"development", "production"}
 
@@ -44,7 +45,7 @@ def database(env, base, *, testing=False):
     else:
         host, name, user = (require(k) for k in ("PG_HOST", "PG_NAME", "PG_USER"))
         port = require("PG_PORT")
-        cert = Path(require("PG_CA"))
+        cert = ensure_ca_cert(env)
         if (
             not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", host)
             or not port.isdecimal()
