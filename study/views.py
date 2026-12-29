@@ -80,9 +80,13 @@ def edit(request, kind, pk=None):
 
 @require_POST
 def workspace(request):
+    from .preview import can_use_preview
+
     mode = request.POST.get("workspace")
     if mode not in MODES:
         return HttpResponse(status=400)
+    if mode == "Preview" and not can_use_preview(request.user):
+        return HttpResponse("Private Preview access is disabled for this account.", status=403)
     if (
         request.user.attempt_set.filter(submitted=None, parked=False).exists()
         or request.user.diagnostics.filter(ended=None, state="Running").exists()
@@ -92,6 +96,9 @@ def workspace(request):
         )
     else:
         request.session["workspace"] = mode
+    next_url = request.POST.get("next", "")
+    if next_url.startswith("/") and not next_url.startswith("//"):
+        return redirect(next_url)
     return redirect("/")
 
 
@@ -101,7 +108,13 @@ def home(request, page="Today"):
         return redirect("/settings/")
     if user.diagnostics.filter(ended=None, state="Running").exists():
         return redirect("diagnostics")
+    from .preview import available_modes, can_use_preview
+
     mode = request.session.get("workspace", "Demo")
+    if mode == "Preview" and not can_use_preview(user):
+        mode = "Demo"
+        request.session["workspace"] = "Demo"
+    modes = available_modes(user)
     active = (
         user.attempt_set.filter(submitted=None, parked=False)
         .select_related("question")
@@ -151,7 +164,7 @@ def home(request, page="Today"):
         dict(
             page=page,
             workspace=mode,
-            modes=MODES,
+            modes=modes,
             available=any(r["question"] or r["guided"] for r in rows),
             rows=rows,
             task=task,
@@ -217,7 +230,12 @@ def start(request, code):
     active = u.attempt_set.filter(submitted=None, parked=False).first()
     if active:
         return redirect("quiz", active.pk)
+    from .preview import can_use_preview
+
     mode = request.session.get("workspace", "Demo")
+    if mode == "Preview" and not can_use_preview(u):
+        mode = "Demo"
+        request.session["workspace"] = "Demo"
     target = request.POST.get("issue", "")
     row = next(
         (
@@ -278,7 +296,12 @@ def learning(request, code=None):
     u = request.user
     if u.diagnostics.filter(ended=None, state="Running").exists():
         return redirect("diagnostics")
+    from .preview import can_use_preview
+
     mode = request.session.get("workspace", "Demo")
+    if mode == "Preview" and not can_use_preview(u):
+        mode = "Demo"
+        request.session["workspace"] = "Demo"
     data = plan(u, mode, code=code)
     if code and code not in data["states"]:
         return HttpResponse(status=404)
@@ -319,7 +342,12 @@ def revise(request, code):
     u = request.user
     if not hasattr(u, "profile"):
         return redirect("/settings/")
+    from .preview import can_use_preview
+
     mode = request.session.get("workspace", "Demo")
+    if mode == "Preview" and not can_use_preview(u):
+        mode = "Demo"
+        request.session["workspace"] = "Demo"
     data = plan(u, mode, code=code)
     task = data["states"].get(code)
     if (
@@ -371,11 +399,14 @@ def quiz(request, pk):
         request.session["workspace"] = a.workspace
     if not a.submitted and a.learning_context.get("revision"):
         from .mastery import catalog, eligible
+        from .preview import can_use_preview
 
         version, mapping = catalog(a.workspace)
-        if (a.workspace != "Demo" and not dx.policy()["ready"]) or not eligible(
-            a.workspace, version, mapping
-        ).filter(pk=a.question_id).exists():
+        if (
+            (a.workspace == "Preview" and not can_use_preview(request.user))
+            or (a.workspace not in ("Demo", "Preview") and not dx.policy()["ready"])
+            or not eligible(a.workspace, version, mapping).filter(pk=a.question_id).exists()
+        ):
             from django.utils.timezone import now
 
             a.invalid = True

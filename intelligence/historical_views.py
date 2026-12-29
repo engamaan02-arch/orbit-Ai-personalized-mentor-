@@ -1,8 +1,13 @@
-"""Staff-only Historical NEET Intelligence dashboard (/historical/).
+"""Authorized Historical NEET Intelligence Explorer (/historical/).
 
-Clearly distinguishes verified metadata-only sessions from complete-paper records.
-Never fabricates charts or statistics for unacquired papers/keys.
+Accessible ONLY to active staff OR explicitly authorized Private Preview accounts.
+Reads aggregate factual statistics from owner-supplied PDF extraction checkpoints
+(.audit/historical-papers/analysis/historical_summary.json).
+Never serves raw PDFs or full extracted copyrighted text publicly.
+Never labels coaching keys as official NTA final keys.
 """
+
+from __future__ import annotations
 
 import csv
 import json
@@ -14,8 +19,16 @@ from django.shortcuts import render
 from django.views.decorators.http import require_GET
 
 from study.models import Question, SyllabusNode
+from study.preview import can_use_preview
 
 MATRIX_PATH = settings.BASE_DIR / "docs" / "NEET_HISTORICAL_ACQUISITION_MATRIX.csv"
+SUMMARY_PATH = (
+    settings.BASE_DIR
+    / ".audit"
+    / "historical-papers"
+    / "analysis"
+    / "historical_summary.json"
+)
 META_PACK_PATH = (
     settings.BASE_DIR
     / ".audit"
@@ -25,47 +38,55 @@ META_PACK_PATH = (
 )
 
 
+def _load_summary() -> dict | None:
+    if not SUMMARY_PATH.is_file():
+        return None
+    try:
+        return json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 @require_GET
 def historical_dashboard(request):
-    if not request.user.is_active or not request.user.is_staff:
+    if not request.user.is_active or (
+        not request.user.is_staff and not can_use_preview(request.user)
+    ):
         raise PermissionDenied
 
-    sessions = []
+    summary = _load_summary()
+    sessions_matrix = []
     if MATRIX_PATH.exists():
         with MATRIX_PATH.open(encoding="utf-8") as f:
-            sessions = list(csv.DictReader(f))
+            sessions_matrix = list(csv.DictReader(f))
 
     year_filter = request.GET.get("year", "").strip()
     status_filter = request.GET.get("status", "").strip()
-    filtered = sessions
+    filtered_matrix = sessions_matrix
     if year_filter.isdigit():
-        filtered = [s for s in filtered if s.get("year") == year_filter]
+        filtered_matrix = [s for s in filtered_matrix if s.get("year") == year_filter]
     if status_filter:
-        filtered = [
+        filtered_matrix = [
             s
-            for s in filtered
+            for s in filtered_matrix
             if status_filter.lower()
             in (s.get("lifecycle_status", "") + " " + s.get("session", "")).lower()
         ]
 
-    years = sorted(
-        {s["year"] for s in sessions if s.get("year", "").isdigit()}, reverse=True
-    )
-    total_papers = sum(int(s.get("papers_acquired") or 0) for s in sessions)
-    total_keys = sum(int(s.get("answer_keys_acquired") or 0) for s in sessions)
-    total_parsed = sum(int(s.get("parsed_question_count") or 0) for s in sessions)
-    meta_loaded = pathlib.Path(META_PACK_PATH).exists()
-    pack_note = ""
-    if meta_loaded:
-        pack_note = (
-            json.loads(META_PACK_PATH.read_text(encoding="utf-8"))
-            .get("meta", {})
-            .get("note", "")
-        )
+    supplied_sessions = summary.get("sessions", []) if summary else []
+    if year_filter.isdigit():
+        supplied_sessions = [
+            s for s in supplied_sessions if str(s.get("year")) == year_filter
+        ]
 
-    # Original practice inventory shown separately (NEVER mixed with PYQs!)
+    years = sorted(
+        {s["year"] for s in sessions_matrix if s.get("year", "").isdigit()}
+        | {str(s["year"]) for s in (summary.get("sessions", []) if summary else [])},
+        reverse=True,
+    )
+
     orig_pending = (
-        Question.objects.filter(state="Pending")
+        Question.objects.filter(state="Pending", demo=False)
         .exclude(code__startswith="p5e-gap-")
         .count()
     )
@@ -74,18 +95,40 @@ def historical_dashboard(request):
         version_id="nmc-2026-map2", kind="Concept"
     ).count()
 
+    pack_note = ""
+    if pathlib.Path(META_PACK_PATH).exists():
+        pack_note = (
+            json.loads(META_PACK_PATH.read_text(encoding="utf-8"))
+            .get("meta", {})
+            .get("note", "")
+        )
+
+    format_rows = []
+    if summary:
+        f_dist = summary.get("format_distribution", {})
+        f_pct = summary.get("format_pct", {})
+        for k, cnt in f_dist.items():
+            format_rows.append(
+                {
+                    "label": k.replace("_", " ").title(),
+                    "count": cnt,
+                    "pct": f_pct.get(k, 0),
+                }
+            )
+
     return render(
         request,
         "historical/dashboard.html",
         {
-            "sessions": filtered,
-            "all_count": len(sessions),
+            "page": "Historical NEET",
+            "summary": summary,
+            "supplied_sessions": supplied_sessions,
+            "format_rows": format_rows,
+            "sessions": filtered_matrix,
+            "all_count": len(sessions_matrix),
             "years": years,
             "year_filter": year_filter,
             "status_filter": status_filter,
-            "total_papers": total_papers,
-            "total_keys": total_keys,
-            "total_parsed": total_parsed,
             "orig_pending": orig_pending,
             "orig_approved": orig_approved,
             "syllabus_objectives": syllabus_objectives,

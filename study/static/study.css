@@ -496,6 +496,7 @@ body.nav-locked { overflow: hidden; }
 }
 .ws-badge.is-reviewed::before { background: var(--biology); }
 .ws-badge.is-independent::before { background: var(--warn); }
+.ws-badge.is-preview::before { background: var(--accent); }
 
 .icon-btn {
   display: inline-flex;

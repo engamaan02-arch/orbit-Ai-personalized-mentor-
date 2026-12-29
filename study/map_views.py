@@ -16,12 +16,22 @@ from .syllabus import LIMIT, load, parse
 def knowledge(request, version=None, code=None):
     if request.user.diagnostics.filter(ended=None, state="Running").exists():
         return redirect("diagnostics")
+    mode = request.session.get("workspace", "Demo")
+    from .preview import can_use_preview, concept_learning_bundle
+
+    if mode == "Preview" and not can_use_preview(request.user):
+        mode = "Demo"
+        request.session["workspace"] = "Demo"
+    allowed_states = (
+        ["Draft", "Provisional", "Official"]
+        if mode == "Preview"
+        else ["Provisional", "Official"]
+    )
     versions = SyllabusVersion.objects.filter(
-        state__in=["Provisional", "Official"]
+        state__in=allowed_states
     ).order_by("-year", "-created")
     selected = version or request.GET.get("version")
     v = get_object_or_404(versions, pk=selected) if selected else versions.first()
-    mode = request.session.get("workspace", "Demo")
     ctx = dict(page="Knowledge map", versions=versions, version=v, mode=mode)
     diagnostic = current(request.user, mode, v)
     ctx.update(diagnostic=diagnostic)
@@ -39,6 +49,17 @@ def knowledge(request, version=None, code=None):
         n = tree.concepts[code]
         candidate = details["investigation"]["candidate"]
         actions = {r["question"].pk: r for r in rows if r["question"]}
+        preview_bundle = concept_learning_bundle(code) if mode == "Preview" else None
+        hist_profile = None
+        hist_rec = None
+        if mode == "Preview":
+            from intelligence.historical_learning import (
+                get_concept_historical_profile,
+                recommend_learning_action,
+            )
+
+            hist_profile = get_concept_historical_profile(code, authorized=True)
+            hist_rec = recommend_learning_action(request.user, code, mode)
         return render(
             request,
             "map/detail.html",
@@ -54,6 +75,9 @@ def knowledge(request, version=None, code=None):
                 row=actions.get(data[code]["item"]),
                 candidate=data.get(candidate),
                 probe=actions.get(details["investigation"].get("item")),
+                preview_bundle=preview_bundle,
+                hist_profile=hist_profile,
+                hist_rec=hist_rec,
             ),
         )
     f = request.GET

@@ -478,6 +478,13 @@ Private checkpoint in `.audit/bio1/manifest.json`. Cells 50, Human systems 50, I
 - **Verification:** `289/289` SQLite OK, **`97/97` PostgreSQL `17.12` OK** (incl. `study.test_journey_auth`, PG stopped cleanly), `6/6` JS OK, Ruff clean, live `:8000` smoke OK, Chrome geometry verified (`sidebar=256px`, `main_left=288px`, `h1_top=112px`). Supabase untouched, `INR 0`. See [PHASE_48_COMBINED_HANDOFF.md](PHASE_48_COMBINED_HANDOFF.md).
 
 
+## Phase 48.5 — Historical NEET Intelligence & Complete Private Academic Access (29 Dec 2026)
+
+- **Owner-supplied PDFs processed offline (native Apple `PDFKit` + `Vision` `.accurate`, `44.7 s`, ₹0 cost):** `9` unique PDFs / `8` distinct exam sessions (`2020–2026` incl. `Re-NEET 2026`), **`1,285 / 1,520` (`84.5%`)** primary questions extracted, `178` NEET 2021 Xylem coaching keys parsed (`0` official NTA keys), `rights_verified=False`. Caught `E1`/`G1` cross-booklet duplicate (`0.502` Jaccard, deduped!) and verified `NEET 2026 Main` vs `Re-NEET 2026` distinct (`0.004` Jaccard).
+- **Format gap addressed:** Historical sample has **`24.1%`** Match/Statement/AR vs **`0.85%`** in original bank. Authored & imported **`18`** brand-new original structured-format families (`orbit-phase485-structured`, `Pending`, **NOT PYQ**).
+- **Private Preview workspace (`study.0013_private_preview`):** Default-disabled opt-in (`areeba` enabled, `is_staff=False`), full access to `50` chapters / `99` topics / `265` concepts / **`11,396`** substantive Pending Qs (`2,321` families, `0` approved), paginated Question Browser, safe inspector, isolated Preview practice, Learn resource bundle, live full-syllabus Preview diagnostic, authorized Historical Explorer, AI Brain summary tool.
+- **DB upgraded safely:** Backup `backups/pre-485-20261229-202315-IST/db.sqlite3`, rehearsal matched live (`34` migs, `61` tables, `11,476` total Qs, `14` attempts preserved, `0600`, `SHA-256: 347802c50b0e0cfdd59ef4685efaad45feb07a65f6b6cb508f996d72456e5182`). See `docs/PHASE_48_5_REPORT.md`.
+
 ## Phase 48.4 Actual Academic Production · 29 December 2026
 
 - **Repaired all `30/30` thin explanations** (`0` student attempts touched; `thin_explanation: 30 → 0`). Verified `2` `phy_missing_units` (`mx-phy-112`, `mx-phy-114`) and `1` `stem_too_short` (`bio2-rsbe-114`) are valid false positives.
@@ -485,3 +492,5 @@ Private checkpoint in `.audit/bio1/manifest.json`. Cells 50, Human systems 50, I
 - **Backup, rehearsal & idempotency:** Backed up `backups/pre-484-*/db.sqlite3`, double-pass rehearsed (`+211/+30`, then `+0/+0`), applied atomically to personal `db.sqlite3` (`11,247 → 11,458` rows; **`11,378` substantive Pending**, **`2,303` families**, **`0` Approved**, **`24` Demo**, **`56` stubs**, `14` student attempts preserved; SHA-256 `b779c937a83ef8d3b6b1fd2a8a95d5b8e8973fa9a356c4804c879a9f3875922a`).
 - **50/50 chapter coverage achieved:** Chapters `>= 20` families jumped **`26/50 → 50/50`** (`0` below 20!).
 - **Verification:** `manage.py check`, `makemigrations --check`, `57/57` focused tests OK (`9.122 s`). Supabase untouched, `ORBIT_AI_MODE=off`, `INR 0`. See [PHASE_48_4_REPORT.md](PHASE_48_4_REPORT.md).
+
+- **Phase 48.5 Addendum (29 Dec 2026):** `intelligence/historical_learning.py` + `265/265` concept historical evidence profiles (`169` observed, `96` `no_observed_sample`) wired into Learn, Diagnostics, AI Brain (`2` new read-only tools), Mistake recovery, bounded Planner (`<=0.15`), Mock provenance, and Content Quality Feedback. Verified `21/21 OK` incl. Student A vs B decision acceptance (`docs/HISTORICAL_LEARNING_INTELLIGENCE.md`, `docs/PYQ_USAGE_POLICY.md`, `docs/HISTORICAL_DECISION_EVALUATION.md`).

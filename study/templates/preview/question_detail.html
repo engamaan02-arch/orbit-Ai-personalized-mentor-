@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load academic %}{% block body %}
+<p style="margin-bottom:10px;"><a href="/preview/questions/">← Back to Question Browser</a></p>
+
+<div class="page-head">
+  <div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+      <span class="subject-tag" data-subject="{{ q.concept.subject }}">{{ q.concept.subject }}</span>
+      <span class="pill">{{ q.state }} · {{ band }} ({{ q.difficulty }})</span>
+      <span class="pill">{{ q.purpose }}</span>
+      {% if eligible %}<span class="pill pill-accent">Unverified Preview Eligible</span>{% else %}<span class="pill pill-warn">Inspection only</span>{% endif %}
+    </div>
+    <h1>{{ q.code }} · {{ q.concept.name }}</h1>
+    <p class="meta-line">Chapter: {{ q.concept.chapter }} · Family: <code>{{ q.family }}</code> · Source: <code>{{ q.reference_id|default:"none" }}</code></p>
+  </div>
+  {% if eligible %}
+  <form method="post" action="/preview/questions/{{ q.pk }}/practice/" style="margin:0;">
+    {% csrf_token %}
+    <button type="submit">Practice in Preview →</button>
+  </form>
+  {% endif %}
+</div>
+
+<section class="card">
+  <h2 style="font-size:20px;line-height:1.45;margin-top:0;">{{ q.stem|academic }}</h2>
+  {% include "diagram.html" with q=q %}
+  <ol type="A" style="padding-left:20px;display:grid;gap:8px;margin:14px 0;">
+    {% for opt in q.options %}
+      <li>{{ opt|academic }}</li>
+    {% endfor %}
+  </ol>
+
+  {% if locked_solution %}
+    <div class="alert alert-warn" role="status">
+      <strong>Solution protected:</strong> You have an active unsubmitted check on this question or family. Submit or end it first to view the key and explanation.
+    </div>
+  {% else %}
+    <details class="definition">
+      <summary>Show unverified draft key &amp; explanation</summary>
+      <div class="card-muted" style="margin-top:8px;padding:12px 16px;border-radius:var(--radius-sm);">
+        <p><strong>Draft Key:</strong> {{ correct_text|default:"Unavailable"|academic }}</p>
+        <p style="margin-top:6px;">{{ q.explanation|default:"No explanation recorded."|academic }}</p>
+        <p class="meta-line" style="margin-top:8px;">Provenance: {{ q.source|default:q.reference_id }} · Authoring: {{ q.authoring }} · NOT specialist-approved.</p>
+      </div>
+    </details>
+  {% endif %}
+</section>
+{% endblock %}

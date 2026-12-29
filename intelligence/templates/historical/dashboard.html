@@ -2,26 +2,31 @@
 {% block body %}
 <div class="page-head">
   <div>
-    <small>Staff only · Evidence-grounded metadata</small>
-    <h1>Historical NEET &amp; AIPMT Intelligence</h1>
-    <p>Verified examination structure metadata (2005–2026). Question-level frequency charts remain hidden until authorized papers and official answer keys are acquired.</p>
+    <small>Authorized private analysis · Evidence-grounded</small>
+    <h1>Historical NEET Intelligence Explorer</h1>
+    <p>Factual analysis of owner-supplied historical PDFs (2020–2026 incl. Re-NEET 2026). Raw copyrighted PDFs remain private and are never served through public routes.</p>
   </div>
-  <span class="pill pill-warn">Metadata only · 0 PYQs</span>
+  {% if summary %}
+    <span class="pill pill-warn">rights_verified=False · {{ summary.sample_size.official_nta_final_keys_parsed }} official keys</span>
+  {% else %}
+    <span class="pill pill-warn">Metadata only · 0 PYQs</span>
+  {% endif %}
 </div>
 
+{% if summary %}
 <div class="stat-grid">
-  <div class="stat-tile"><b>{{ all_count }}</b>Verified sessions (2005–2026)</div>
-  <div class="stat-tile"><b>{{ total_papers }}</b>Authorized papers</div>
-  <div class="stat-tile"><b>{{ total_keys }}</b>Official answer keys</div>
-  <div class="stat-tile"><b>{{ total_parsed }}</b>Historical Qs parsed</div>
+  <div class="stat-tile"><b>{{ summary.files_discovered }}</b>PDFs discovered</div>
+  <div class="stat-tile"><b>{{ summary.distinct_exam_sessions }}</b>Distinct exam sessions</div>
+  <div class="stat-tile"><b>{{ summary.sample_size.primary_extracted_questions }} / {{ summary.sample_size.primary_expected_questions }}</b>Questions extracted ({{ summary.sample_size.overall_extraction_coverage_pct }}%)</div>
+  <div class="stat-tile"><b>{{ summary.sample_size.explicit_coaching_keys_parsed }}</b>Coaching keys parsed</div>
+  <div class="stat-tile"><b>{{ summary.sample_size.official_nta_final_keys_parsed }}</b>Official NTA keys</div>
   <div class="stat-tile"><b>{{ orig_pending }} / {{ orig_approved }}</b>Original Pending / Approved</div>
 </div>
 
-{% if total_parsed == 0 %}
 <div class="alert alert-warn" role="status">
-  <strong>No question-level historical data yet (<code>no_data</code>):</strong> Chapter frequency, concept frequency, question-type distribution, and difficulty distributions are intentionally not fabricated. {{ pack_note }}
+  <strong>Provenance &amp; rights notice:</strong> {{ summary.rights_notice }} Official NTA final answer keys: <code>no_data</code> (0 acquired). {{ summary.disclaimer }}<br>
+  <span class="meta-line">Deduplication: {{ summary.cross_booklet_note }} · {{ summary.reexam_separation_note }}</span>
 </div>
-{% endif %}
 
 <form class="toolbar" method="get">
   <label for="hist-year">Year
@@ -30,13 +35,85 @@
       {% for y in years %}<option value="{{ y }}" {% if year_filter == y %}selected{% endif %}>{{ y }}</option>{% endfor %}
     </select>
   </label>
-  <label for="hist-status" style="flex:2 1 240px;">Status filter
+  <label for="hist-status" style="flex:2 1 240px;">Status filter (matrix)
     <input id="hist-status" name="status" value="{{ status_filter }}" placeholder="cancelled, re-exam, mains...">
   </label>
   <button type="submit">Apply</button>
   <a class="plain btn-sm" href="/historical/">Reset</a>
 </form>
 
+<h2 style="margin-top:16px;">Owner-supplied sessions analyzed (primary unique exams)</h2>
+<div class="table-card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th style="min-width:210px;">Session</th>
+          <th>Booklet</th>
+          <th>Extracted</th>
+          <th>OCR</th>
+          <th>Key Authority</th>
+          <th>Keys</th>
+          <th>Diag</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in supplied_sessions %}
+        <tr>
+          <td class="nowrap">{{ s.year }}</td>
+          <td style="min-width:210px;line-height:1.35;"><strong>{{ s.session }}</strong></td>
+          <td class="nowrap"><code>{{ s.booklet_code|truncatechars:16 }}</code></td>
+          <td class="nowrap">{{ s.extracted_questions }}/{{ s.expected_questions }} <small class="meta-line">({{ s.coverage_pct }}%)</small></td>
+          <td class="nowrap">{{ s.avg_ocr_conf }}</td>
+          <td class="nowrap"><span class="pill {% if s.key_authority == 'coaching_provided' %}pill-accent{% else %}pill-warn{% endif %}">{{ s.key_authority }}</span></td>
+          <td class="nowrap">{{ s.explicit_keys_parsed }}</td>
+          <td class="nowrap">{{ s.diagram_dependent }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-top:16px;">
+  <section class="card">
+    <h2 style="margin-top:0;">Question format mix (N = {{ summary.sample_size.primary_extracted_questions }})</h2>
+    <p class="meta-line" style="margin-bottom:10px;">Multi-label structural counts across extracted primary papers. Descriptive only — never a prediction for 2027.</p>
+    {% for r in format_rows %}
+      <div style="margin-bottom:10px;">
+        <div class="dash-bar" style="margin-bottom:4px;"><span>{{ r.label }}</span><strong>{{ r.count }} ({{ r.pct }}%)</strong></div>
+        <progress max="100" value="{{ r.pct }}" style="width:100%;"></progress>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;">Mapping &amp; difficulty benchmark</h2>
+    <p class="meta-line">Canonical mapping (<code>nmc-2026-map2</code>, {{ syllabus_objectives }} concepts):</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;">
+      {% for k,v in summary.mapping_status.items %}<span class="pill">{{ k }}: {{ v }}</span>{% endfor %}
+    </div>
+    <p class="meta-line">Historical sample structural difficulty estimate (uncalibrated):</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;">
+      {% for k,v in summary.difficulty_distribution_est.items %}<span class="pill">{{ k }}: {{ v }}</span>{% endfor %}
+    </div>
+    <p class="meta-line">Original bank benchmark ({{ summary.difficulty_benchmark_summary.total_evaluated }} Pending evaluated):</p>
+    <p style="margin-top:6px;">Original raw labels: <code>{{ summary.difficulty_benchmark_summary.original_estimated }}</code><br>
+    Historical-ref estimate: <code>{{ summary.difficulty_benchmark_summary.historical_ref_estimated }}</code><br>
+    Downgraded from Hard: <strong>{{ summary.difficulty_benchmark_summary.total_downgraded_from_hard }}</strong></p>
+  </section>
+</div>
+
+<section class="card" style="margin-top:16px;">
+  <h2 style="margin-top:0;">Top mapped chapters (sample N = {{ summary.sample_size.primary_extracted_questions }})</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+    {% for c in summary.top_chapters %}<span class="pill">{{ c.chapter }}: {{ c.count }}</span>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<h2 style="margin-top:20px;">Historical exam metadata matrix (2005–2026)</h2>
 <div class="table-card">
   <div class="table-wrap">
     <table>
@@ -50,7 +127,6 @@
           <th>Q / Att / Min</th>
           <th>Marking</th>
           <th>Status</th>
-          <th>Papers / Keys</th>
         </tr>
       </thead>
       <tbody>
@@ -64,10 +140,9 @@
           <td class="nowrap">{{ s.total_questions }} / {{ s.required_attempted }} / {{ s.duration_min }}</td>
           <td class="nowrap">{{ s.marking_scheme }}</td>
           <td>{{ s.discovery_status }}</td>
-          <td class="nowrap">{{ s.papers_acquired }} / {{ s.answer_keys_acquired }}</td>
         </tr>
         {% empty %}
-        <tr><td colspan="9" class="meta-line" style="text-align:center;padding:24px;">No sessions match this filter.</td></tr>
+        <tr><td colspan="8" class="meta-line" style="text-align:center;padding:24px;">No sessions match this filter.</td></tr>
         {% endfor %}
       </tbody>
     </table>

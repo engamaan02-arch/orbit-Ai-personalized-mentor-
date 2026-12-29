@@ -246,7 +246,12 @@ def onboarding_diagnostic(request):
     gate = _require_verified(request)
     if gate:
         return gate
-    mode = request.session.get("workspace", "Demo")
+    from .preview import can_use_preview
+
+    allow_preview = can_use_preview(request.user)
+    mode = request.session.get("workspace", "Preview" if allow_preview else "Demo")
+    if mode == "Preview" and not allow_preview:
+        mode = "Demo"
     version = journey_service.active_syllabus_version()
     plan = journey_service.build_chapter_blueprint_plan(request.user, version, mode)
     active_diag = request.user.diagnostics.filter(ended=None).first()
@@ -256,6 +261,9 @@ def onboarding_diagnostic(request):
             journey_service.mark_step_complete(request.user, 4)
             return redirect("baseline_report")
         ws = request.POST.get("workspace", mode)
+        if ws == "Preview" and not allow_preview:
+            messages.warning(request, "Private Preview is not enabled for this account.")
+            return redirect("onboarding_diagnostic")
         try:
             sess = diagnostics.begin(request.user, ws)
             ob.baseline_session = sess
@@ -274,6 +282,7 @@ def onboarding_diagnostic(request):
             "active_diag": active_diag,
             "policy": diagnostics.policy(),
             "workspace": mode,
+            "allow_preview": allow_preview,
         },
     )
 

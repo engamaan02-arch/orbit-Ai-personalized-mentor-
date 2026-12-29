@@ -270,7 +270,33 @@ def _t_get_mock_performance(user, workspace: str, **kwargs) -> dict[str, Any]:
 
 
 def _t_get_exam_metadata(user, workspace: str, **kwargs) -> dict[str, Any]:
+    from study.preview import can_use_preview
+
     recs = _pack_records("historical-exams-verified-metadata.json")
+    hist_path = (
+        Path(settings.BASE_DIR)
+        / ".audit/historical-papers/analysis/historical_summary.json"
+    )
+    if (user.is_staff or can_use_preview(user)) and hist_path.is_file():
+        try:
+            hs = json.loads(hist_path.read_text(encoding="utf-8"))
+            return {
+                "status": "ok",
+                "data_origin": "owner_supplied_private_analysis_unverified_rights",
+                "sessions_count": len(recs),
+                "owner_supplied_pdfs": hs.get("files_discovered", 0),
+                "distinct_sessions_analyzed": hs.get("distinct_exam_sessions", 0),
+                "sample_size": hs.get("sample_size", {}),
+                "format_pct": hs.get("format_pct", {}),
+                "mapping_status": hs.get("mapping_status", {}),
+                "top_chapters": hs.get("top_chapters", [])[:12],
+                "difficulty_benchmark": hs.get("difficulty_benchmark_summary", {}),
+                "rights_verified": False,
+                "official_nta_keys": 0,
+                "note": hs.get("disclaimer", ""),
+            }
+        except (OSError, ValueError):
+            pass
     return {
         "status": "ok" if recs else "no_data",
         "data_origin": "verified_metadata_only",
@@ -278,6 +304,41 @@ def _t_get_exam_metadata(user, workspace: str, **kwargs) -> dict[str, Any]:
         "acquired_papers": 0,
         "acquired_answer_keys": 0,
         "note": "Verified session metadata only; zero authorized PYQs/keys ingested.",
+    }
+
+
+def _t_get_historical_learning_profile(user, workspace: str, **kwargs) -> dict[str, Any]:
+    from study.preview import can_use_preview
+
+    from .historical_learning import get_concept_historical_profile
+
+    cid = str(kwargs.get("concept_id", "")).strip()[:40]
+    if not cid:
+        return {"status": "clarification_needed", "note": "Specify a concept_id."}
+    authorized = bool(user.is_staff or can_use_preview(user))
+    return {"status": "ok", **get_concept_historical_profile(cid, authorized=authorized)}
+
+
+def _t_recommend_historical_study_action(user, workspace: str, **kwargs) -> dict[str, Any]:
+    from study.preview import can_use_preview
+
+    from .historical_learning import recommend_learning_action
+
+    cid = str(kwargs.get("concept_id", "")).strip()[:40]
+    if not cid:
+        return {"status": "clarification_needed", "note": "Specify a concept_id."}
+    authorized = bool(user.is_staff or can_use_preview(user))
+    raw_conf = kwargs.get("confidence_pct")
+    conf = int(raw_conf) if isinstance(raw_conf, (int, float)) else None
+    return {
+        "status": "ok",
+        **recommend_learning_action(
+            user,
+            cid,
+            workspace,
+            confidence_pct=conf,
+            authorized_historical=authorized,
+        ),
     }
 
 
@@ -484,6 +545,26 @@ TOOL_REGISTRY: dict[str, ToolSpec] = {
             frozenset({"query"}),
             5,
             _t_search_pyqs,
+        ),
+        ToolSpec(
+            "get_historical_learning_profile",
+            "read_only",
+            DataClass.PUBLIC_ACADEMIC,
+            "Structured factual Historical Evidence Profile for a canonical concept (no future probability claims)",
+            False,
+            frozenset({"concept_id"}),
+            1,
+            _t_get_historical_learning_profile,
+        ),
+        ToolSpec(
+            "recommend_historical_study_action",
+            "recommendation",
+            DataClass.PRIVATE,
+            "Stage-aware study sequence blending authoritative student evidence with historical structure sample",
+            False,
+            frozenset({"concept_id", "confidence_pct"}),
+            1,
+            _t_recommend_historical_study_action,
         ),
         ToolSpec(
             "get_mentor_prefs",

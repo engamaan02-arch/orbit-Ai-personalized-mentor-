@@ -1,0 +1,117 @@
+{% extends "base.html" %}{% load academic %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Private Preview · Unverified Pending inventory</small>
+    <h1>Question Bank Browser</h1>
+    <p>Showing <strong>{{ total_match }}</strong> matching questions (paginated 25/page). Pending items may be used in isolated unverified Preview practice; stubs and quarantined records remain inspection-only.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="button btn-secondary btn-sm" href="/preview/">← Preview Hub</a>
+  </div>
+</div>
+
+{% if active_check %}
+<div class="alert alert-warn">
+  <strong>Active check in progress:</strong> Solutions for matching questions stay hidden until you submit or pause. <a href="{% url 'quiz' active_check.pk %}">Resume active check →</a>
+</div>
+{% endif %}
+
+<form class="toolbar" method="get" style="flex-wrap:wrap;">
+  <label>State
+    <select name="state">
+      <option value="Pending" {% if filters.state == "Pending" %}selected{% endif %}>Substantive Pending</option>
+      <option value="Stub" {% if filters.state == "Stub" %}selected{% endif %}>Stubs (inspect only)</option>
+      <option value="Demo" {% if filters.state == "Demo" %}selected{% endif %}>Demo</option>
+      <option value="Approved" {% if filters.state == "Approved" %}selected{% endif %}>Approved</option>
+      <option value="All" {% if filters.state == "All" %}selected{% endif %}>All states</option>
+    </select>
+  </label>
+  <label>Subject
+    <select name="subject">
+      <option value="">All subjects</option>
+      <option value="Physics" {% if filters.subject == "Physics" %}selected{% endif %}>Physics</option>
+      <option value="Chemistry" {% if filters.subject == "Chemistry" %}selected{% endif %}>Chemistry</option>
+      <option value="Biology" {% if filters.subject == "Biology" %}selected{% endif %}>Biology</option>
+    </select>
+  </label>
+  <label>Chapter
+    <select name="chapter">
+      <option value="">All chapters</option>
+      {% for ch in chapters %}<option value="{{ ch }}" {% if filters.chapter == ch %}selected{% endif %}>{{ ch }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Difficulty
+    <select name="difficulty">
+      <option value="">All</option>
+      {% for d in difficulties %}<option value="{{ d }}" {% if filters.difficulty == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Purpose
+    <select name="purpose">
+      <option value="">All</option>
+      {% for p in purposes %}<option value="{{ p }}" {% if filters.purpose == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Source
+    <select name="source">
+      <option value="">All sources</option>
+      {% for s in sources %}<option value="{{ s }}" {% if filters.source == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Origin
+    <select name="origin">
+      <option value="original" {% if filters.origin == "original" %}selected{% endif %}>Original</option>
+      <option value="historical" {% if filters.origin == "historical" %}selected{% endif %}>Historical PYQ</option>
+      <option value="all" {% if filters.origin == "all" %}selected{% endif %}>All</option>
+    </select>
+  </label>
+  <label style="flex:2 1 200px;">Search
+    <input name="q" value="{{ filters.q }}" placeholder="Stem, code, family, skill, concept...">
+  </label>
+  <button type="submit">Filter</button>
+  <a class="plain btn-sm" href="/preview/questions/">Reset</a>
+</form>
+
+<div class="table-card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="min-width:130px;">Code / Family</th>
+          <th style="min-width:170px;">Subject / Concept</th>
+          <th style="min-width:300px;">Stem</th>
+          <th>Level</th>
+          <th>Purpose</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td><code>{{ row.q.code }}</code><br><small class="meta-line">{{ row.q.reference_id|default:"—" }}</small></td>
+          <td><span class="subject-tag" data-subject="{{ row.q.concept.subject }}">{{ row.q.concept.subject }}</span><br><small>{{ row.q.concept.name|truncatechars:42 }}</small></td>
+          <td style="min-width:280px;line-height:1.45;">{{ row.q.stem|truncatechars:140 }}</td>
+          <td class="nowrap"><span class="pill">{{ row.band }} · {{ row.q.difficulty }}</span></td>
+          <td class="nowrap">{{ row.q.purpose }}</td>
+          <td class="nowrap">
+            {% if row.eligible %}<span class="pill pill-accent">Eligible</span>{% else %}<span class="pill pill-warn">Inspect</span>{% endif %}
+          </td>
+          <td class="nowrap">
+            <a class="button btn-secondary btn-sm" href="/preview/questions/{{ row.q.pk }}/">Inspect</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align:center;padding:24px;" class="meta-line">No questions match your filters.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="pager">
+  {% if page_obj.has_previous %}<a class="button btn-secondary btn-sm" href="?{{ params }}&amp;page={{ page_obj.previous_page_number }}">← Previous</a>{% else %}<span></span>{% endif %}
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} ({{ total_match }} total)</span>
+  {% if page_obj.has_next %}<a class="button btn-secondary btn-sm" href="?{{ params }}&amp;page={{ page_obj.next_page_number }}">Next →</a>{% else %}<span></span>{% endif %}
+</div>
+{% endblock %}

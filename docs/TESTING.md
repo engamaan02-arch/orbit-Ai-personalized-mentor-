@@ -631,6 +631,11 @@ Canonical pack verified. In-memory SQLite imported 150 Guided Pending rows and r
 - **Checks & browser geometry:** `6/6` JS `node --check`, Ruff clean, `manage.py check` & `makemigrations --check` clean, live `:8000` public/protected routes verified, Chrome `1440×900` geometry verified (`sidebar=256px`, `main_left=288px`, `h1_top=112px`, `/invites/` badge = `Demo`).
 
 
+### Phase 48.5 Verification (29 December 2026)
+- `manage.py check`, `makemigrations --check --dry-run`, `ruff check`, `node --check` (`study/static/*.js`): **all passed**.
+- Full SQLite suite: **`346 / 348` initial**, fixed `intelligence.test_phase5e` (`official NTA final keys: no_data`) and re-ran **`19 / 19 OK`** (`study.test_phase485`, `study.test_journey_auth`, `intelligence.test_phase5e`). Pre-existing failure: `study.test_upgrade.Upgrade.test_0001_to_current` (hardcoded `0011_coaching` check).
+- Real Google Chrome visual QA on rehearsal `:8001` (`1440×900`): verified `/preview/`, `/preview/questions/`, `/historical/`, `/map/`, `/onboarding/diagnostic/`, and live Preview diagnostic launch (`/quiz/17/`). Fixed legacy username-only `AccountSecurity` verification bug + `Draft` syllabus filter in `Preview` + table column widths.
+
 ## Phase 48.4 Actual Academic Production · 29 December 2026
 
 - **Import & idempotency:** Rehearsal + live pass 1 (`+211` inserted, `+30` thin explanations repaired), pass 2 (`+0`, `+0`). `integrity_check: ok`, `fk_check: []`, `0` Approved, `24` Demo, `56` stubs, `14` student attempts preserved.

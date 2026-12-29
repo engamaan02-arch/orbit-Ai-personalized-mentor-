@@ -107,4 +107,100 @@
     <p class="meta-line" style="margin-top:8px;"><a href="{{ source }}">{{ version.organization }} · {{ version.year }}</a> {{ node.citation }}</p>
   </section>
 </div>
+
+{% if hist_profile %}
+<section class="card" style="margin-top:16px;">
+  <div class="dash-bar" style="margin-bottom:8px;">
+    <div>
+      <small>Historical evidence (N = {{ hist_profile.source_sample_size }} across {{ hist_profile.source_session_count }} sessions · rights_verified=False)</small>
+      <h2 style="margin:2px 0 0;">How this appeared &amp; how to prepare</h2>
+    </div>
+    <span class="pill {% if hist_profile.observed_appearance_count %}pill-accent{% else %}pill-warn{% endif %}">{{ hist_profile.observed_appearance_count }} observed ({{ hist_profile.sessions_containing_concept }} sessions)</span>
+  </div>
+  <p class="meta-line">{{ hist_profile.future_probability_disclaimer }}</p>
+  {% if hist_profile.question_type_diversity %}
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;">
+      {% for fmt,cnt in hist_profile.question_type_diversity.items %}<span class="pill">{{ fmt }}: {{ cnt }}</span>{% endfor %}
+    </div>
+  {% endif %}
+  {% if hist_profile.observed_reasoning_patterns %}
+    <ul style="margin:8px 0 12px;padding-left:20px;font-size:14px;">
+      {% for pat in hist_profile.observed_reasoning_patterns %}<li><strong>{{ pat.format }}:</strong> {{ pat.method }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% if hist_rec %}
+    <div class="card-muted" style="padding:12px 14px;border-radius:var(--radius-sm);margin-top:10px;">
+      <small>Recommended stage · {{ hist_rec.stage }}</small>
+      <p style="margin:4px 0;">{{ hist_rec.reason }}</p>
+      <p class="meta-line" style="margin:4px 0 0;">Sequence: {{ hist_rec.recommended_sequence|join:" → " }} · Unseen families excluded: {{ hist_rec.excluded_seen_families }}</p>
+    </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if preview_bundle %}
+<section class="card" style="margin-top:16px;">
+  <div class="dash-bar" style="margin-bottom:8px;">
+    <div>
+      <small>Private Preview · Draft / Unverified pending specialist review</small>
+      <h2 style="margin:2px 0 0;">Connected Academic Knowledge</h2>
+    </div>
+    <a class="button btn-secondary btn-sm" href="/preview/questions/?concept={{ node.concept_id }}">All {{ preview_bundle.pending_q_count }} Pending Qs →</a>
+  </div>
+
+  {% if preview_bundle.documents %}
+    <h3>Draft learning notes ({{ preview_bundle.documents|length }})</h3>
+    {% for doc in preview_bundle.documents %}
+      <details class="definition" {% if forloop.first %}open{% endif %}>
+        <summary>{{ doc.title }} · <small>{{ doc.state }} · {{ doc.source_id }}</small></summary>
+        {% for ch in doc.chunks %}
+          <p style="margin-top:8px;white-space:pre-line;">{{ ch.text }}</p>
+        {% endfor %}
+      </details>
+    {% endfor %}
+  {% else %}
+    <p class="meta-line">No draft learning document attached yet for this concept.</p>
+  {% endif %}
+
+  {% if preview_bundle.formulas %}
+    <hr>
+    <h3>Draft formulas ({{ preview_bundle.formulas|length }})</h3>
+    <div class="grid-2" style="gap:8px;">
+      {% for f in preview_bundle.formulas %}
+        <div class="card-muted" style="padding:10px 12px;border-radius:var(--radius-sm);">
+          <strong>{{ f.name }}</strong>
+          <p style="margin:4px 0;"><code>{{ f.expression }}</code>{% if f.units %} <small>({{ f.units }})</small>{% endif %}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if preview_bundle.misconceptions %}
+    <hr>
+    <h3>Common misconceptions (unverified draft)</h3>
+    {% for m in preview_bundle.misconceptions %}
+      <div class="row"><div><strong>{{ m.title|default:m.misconception }}</strong><p class="meta-line">{{ m.correction|default:m.explanation }}</p></div></div>
+    {% endfor %}
+  {% endif %}
+
+  {% if preview_bundle.practice_q or preview_bundle.guided_q %}
+    <hr>
+    <h3>Unverified Preview practice</h3>
+    <div style="display:grid;gap:6px;">
+      {% for q in preview_bundle.practice_q %}
+        <div class="row">
+          <div><a href="/preview/questions/{{ q.pk }}/">{{ q.stem|truncatechars:110 }}</a><p class="meta-line">{{ q.purpose }} · {{ q.difficulty }} · {{ q.code }}</p></div>
+          <form method="post" action="/preview/questions/{{ q.pk }}/practice/" style="margin:0;">{% csrf_token %}<button type="submit" class="btn-secondary btn-sm">Practice</button></form>
+        </div>
+      {% endfor %}
+      {% for q in preview_bundle.guided_q %}
+        <div class="row">
+          <div><a href="/preview/questions/{{ q.pk }}/">{{ q.stem|truncatechars:110 }}</a><p class="meta-line">Guided · {{ q.difficulty }} · {{ q.code }}</p></div>
+          <form method="post" action="/preview/questions/{{ q.pk }}/practice/" style="margin:0;">{% csrf_token %}<button type="submit" class="btn-secondary btn-sm">Try Guided</button></form>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endif %}
 {% endblock %}

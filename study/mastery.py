@@ -238,6 +238,16 @@ def replay(events, p, at):
 def catalog(mode, version=None):
     if mode == "Demo":
         return None, scope(mode, None)
+    if mode == "Preview":
+        from .preview import preview_concept_scope
+
+        version = (
+            version
+            or SyllabusVersion.objects.filter(state__in=["Official", "Provisional", "Draft"])
+            .order_by("-year", "-created")
+            .first()
+        )
+        return version, preview_concept_scope(version)
     version = (
         version
         or SyllabusVersion.objects.filter(state__in=["Official", "Provisional"])
@@ -249,6 +259,8 @@ def catalog(mode, version=None):
 
 def eligible(mode, version, ids, user=None):
     qs = inventory(mode, user).filter(concept_id__in=ids)
+    if mode == "Preview":
+        return qs
     if mode != "Demo":
         if not version:
             return qs.none()
@@ -277,7 +289,7 @@ def evidence(a):
         mapping=q.syllabus,
         concept=q.concept_id,
         workspace=a.workspace,
-        academically_eligible=a.workspace != "Demo",
+        academically_eligible=a.workspace not in ("Demo", "Preview"),
         context=a.learning_context,
         purpose=q.purpose,
         origin=origin,

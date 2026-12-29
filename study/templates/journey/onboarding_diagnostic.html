@@ -27,8 +27,13 @@
   {% else %}
     <form method="post" class="action-row">
       {% csrf_token %}
-      <input type="hidden" name="workspace" value="{{ workspace }}">
-      <button type="submit">Start diagnostic ({{ workspace }}) →</button>
+      {% if allow_preview %}
+        <button type="submit" name="workspace" value="Preview">Start full-syllabus Preview diagnostic →</button>
+        <button type="submit" name="workspace" value="Demo" class="btn-secondary">Demo (3 concepts)</button>
+      {% else %}
+        <input type="hidden" name="workspace" value="{{ workspace }}">
+        <button type="submit">Start diagnostic ({{ workspace }}) →</button>
+      {% endif %}
       <button type="submit" name="action" value="skip_to_report" class="btn-secondary">Skip to baseline report</button>
     </form>
   {% endif %}

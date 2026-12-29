@@ -66,6 +66,10 @@ def scope(mode, version):
                 version="demo-v1", subject__in=SUBJECTS
             ).order_by("pk")
         }
+    if mode == "Preview":
+        from .preview import preview_concept_scope
+
+        return preview_concept_scope(version)
     if not version or version.state not in ("Official", "Provisional"):
         return {}
     tree = Tree(version)
@@ -91,6 +95,11 @@ def pool(session):
     """Fresh academic rights and exposure checks on every delivery."""
     mode = session.workspace
     ids = set(session.config["scope"])
+    if mode == "Preview":
+        from .preview import can_use_preview
+
+        if not can_use_preview(session.user):
+            return []
     if mode == "Reviewed":
         if not session.config["ready"] or not policy()["ready"]:
             return []
@@ -100,7 +109,7 @@ def pool(session):
     ).filter(concept_id__in=ids)
     if mode == "Reviewed":
         qs = qs.filter(syllabus=session.syllabus_id)
-    seen = session.user.attempt_set.all()
+    seen = session.user.attempt_set.filter(workspace=mode) if mode == "Preview" else session.user.attempt_set.all()
     for field in ("code", "fingerprint", "shape"):
         qs = qs.exclude(**{field + "__in": seen.values("question__" + field)})
     return list(
@@ -126,6 +135,10 @@ def eligible_delivery(item):
     s = item.session
     a = item.attempt
     q = a.question
+    if s.workspace == "Preview":
+        from .preview import can_use_preview, is_preview_practice_eligible
+
+        return can_use_preview(s.user) and is_preview_practice_eligible(q)
     if s.workspace == "Reviewed":
         if not policy()["ready"] or q.syllabus != s.syllabus_id:
             return False
@@ -436,27 +449,50 @@ def advance(session):
 @transaction.atomic
 def begin(user, mode, minutes=None, questions=None, version=None):
     lock_student(user)
-    if mode not in ("Demo", "Reviewed") or not hasattr(user, "profile"):
+    if mode not in ("Demo", "Preview", "Reviewed") or not hasattr(user, "profile"):
         raise ValidationError("Choose a workspace and complete your profile.")
+    if mode == "Preview":
+        from .preview import can_use_preview
+
+        if not can_use_preview(user):
+            raise ValidationError(
+                "Private Preview access is not enabled for this account."
+            )
     if (
         user.diagnostics.filter(ended=None).exists()
         or user.attempt_set.filter(submitted=None).exists()
     ):
         raise ValidationError("Resume the current check first.")
     config = policy()
+    if mode == "Preview":
+        config["version"] = "preview-full-syllabus-v1"
+        config["ready"] = False
+        config["provisional"] = True
+        config["rules"] = dict(
+            config["rules"],
+            questions=[18, 12, 10],
+            minutes=[45, 30, 25],
+            allocation={"Physics": 6, "Chemistry": 6, "Biology": 6},
+            purposes=["Diagnostic", "Practice", "Retest", "Retention"],
+        )
     if mode == "Reviewed" and not config["ready"]:
         raise ValidationError(
             "Reviewed diagnostics are unavailable. Academic sign-off and approved inventory are required."
         )
+    allowed_ver_states = (
+        ["Official", "Provisional", "Draft"]
+        if mode == "Preview"
+        else ["Official", "Provisional"]
+    )
     versions = SyllabusVersion.objects.filter(
-        state__in=["Official", "Provisional"]
+        state__in=allowed_ver_states
     ).order_by("-year", "-created")
     syllabus = (
         None
         if mode == "Demo"
         else (versions.filter(pk=version).first() if version else versions.first())
     )
-    if mode == "Reviewed" and not syllabus:
+    if mode in ("Reviewed", "Preview") and not syllabus:
         raise ValidationError("No published syllabus available.")
     for key, cap in (("minutes", minutes), ("questions", questions)):
         if cap is not None:
@@ -465,6 +501,16 @@ def begin(user, mode, minutes=None, questions=None, version=None):
             config["rules"][key] = [min(cap, x) for x in config["rules"][key]]
     catalog = scope(mode, syllabus)
     foundations = []
+    chapter_confidence = {}
+    if mode == "Preview" and syllabus:
+        from .models import ChapterConfidence
+
+        chapter_confidence = {
+            r.node.name: {"status": r.status, "confidence": r.confidence}
+            for r in ChapterConfidence.objects.filter(
+                user=user, syllabus=syllabus
+            ).select_related("node")
+        }
     if mode == "Reviewed":
         foundations = sorted(
             set(
@@ -479,8 +525,25 @@ def begin(user, mode, minutes=None, questions=None, version=None):
     config.update(
         scope=catalog,
         confidence=preparation(user)["confidence"],
+        chapter_confidence=chapter_confidence,
         foundations=foundations,
     )
+    if mode == "Preview":
+        from intelligence.historical_learning import (
+            DEFAULT_RESERVE_POLICY,
+            SUMMARY_PATH,
+            _read_json,
+        )
+
+        hs = _read_json(SUMMARY_PATH)
+        config["historical_intelligence"] = {
+            "sample_size": hs.get("sample_size", {}).get("primary_extracted_questions", 0),
+            "sessions": hs.get("distinct_exam_sessions", 0),
+            "format_pct": hs.get("format_pct", {}),
+            "protect_mock_reserve": DEFAULT_RESERVE_POLICY.protect_mock_reserve,
+            "block_seen_families": DEFAULT_RESERVE_POLICY.block_seen_families,
+            "rights_verified": False,
+        }
     session = DiagnosticSession.objects.create(
         user=user, workspace=mode, syllabus=syllabus, config=config
     )

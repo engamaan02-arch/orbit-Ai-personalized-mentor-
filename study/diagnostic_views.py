@@ -25,16 +25,31 @@ class Limits(forms.Form):
         label="Minutes per stage", min_value=1, max_value=180, required=False
     )
 
+    def __init__(self, *args, allow_preview=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        if allow_preview:
+            self.fields["workspace"].choices = [
+                ("Preview", "Preview · full-syllabus provisional (50 chapters)"),
+                ("Demo", "Demo · unverified (3 concepts)"),
+                ("Reviewed", "Reviewed · approval required"),
+            ]
+
 
 def overview(request):
+    from .preview import can_use_preview
+
     if not hasattr(request.user, "profile"):
         return redirect("/settings/")
     sessions = request.user.diagnostics.order_by("-started")
     active = sessions.filter(ended=None).first()
-    mode = request.session.get("workspace", "Demo")
+    allow_preview = can_use_preview(request.user)
+    mode = request.session.get("workspace", "Preview" if allow_preview else "Demo")
+    if mode == "Preview" and not allow_preview:
+        mode = "Demo"
     form = Limits(
         request.POST if request.method == "POST" else None,
-        initial={"workspace": "Demo" if mode == "Demo" else "Reviewed"},
+        allow_preview=allow_preview,
+        initial={"workspace": mode if mode in ("Demo", "Preview") else "Reviewed"},
     )
     if form.is_valid():
         data = form.cleaned_data

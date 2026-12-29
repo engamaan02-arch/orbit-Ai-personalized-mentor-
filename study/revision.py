@@ -35,7 +35,7 @@ def plan(user, mode, *, at=None, code=None):
     p = policy()
     from .diagnostics import policy as diagnostic_policy
 
-    gated = mode != "Demo" and not diagnostic_policy()["ready"]
+    gated = mode not in ("Demo", "Preview") and not diagnostic_policy()["ready"]
     version, mapping = catalog(mode)
     data = states(user, mode, version=version, at=at, code=code, p=p, mapping=mapping)
     valid = set(data).intersection(mapping)

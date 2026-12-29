@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Staff only · Explicit account opt-in</small>
+    <h1>Private Preview Access Control</h1>
+    <p>Enable or revoke isolated Private Preview access per account. Default is disabled. Enabling Preview grants <strong>zero</strong> staff, reviewer, or approval privileges.</p>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username / Name</th>
+          <th>Role</th>
+          <th>Private Preview</th>
+          <th>Granted At</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.user.id }}</td>
+          <td><strong>{{ row.name }}</strong><br><small><code>{{ row.user.username }}</code></small></td>
+          <td>{% if row.user.is_staff %}Staff{% else %}Student{% endif %}</td>
+          <td>{% if row.enabled %}<span class="pill pill-accent">Enabled</span>{% else %}<span class="pill">Disabled</span>{% endif %}</td>
+          <td class="nowrap">{{ row.granted_at|date:"j M Y H:i"|default:"—" }}</td>
+          <td>
+            <form method="post" style="margin:0;">
+              {% csrf_token %}
+              <input type="hidden" name="user_id" value="{{ row.user.id }}">
+              {% if row.enabled %}
+                <input type="hidden" name="action" value="revoke">
+                <button type="submit" class="btn-secondary btn-sm">Revoke</button>
+              {% else %}
+                <input type="hidden" name="action" value="grant">
+                <button type="submit" class="btn-sm">Enable Preview</button>
+              {% endif %}
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

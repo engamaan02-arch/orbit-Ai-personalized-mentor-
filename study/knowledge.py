@@ -115,7 +115,7 @@ def profiles(tree, user, mode, *, queue_rows=None):
     valid_ids = {
         key
         for key, node in tree.concepts.items()
-        if mode == "Demo"
+        if mode in ("Demo", "Preview")
         or all(x.review == "Reviewed" for x in tree.ancestors(node) + [node])
     }
     allowed = set(
@@ -127,7 +127,7 @@ def profiles(tree, user, mode, *, queue_rows=None):
     for key, n in tree.concepts.items():
         items = history[key]
         # Raw checks from other syllabus versions remain historical activity.
-        if mode != "Demo":
+        if mode not in ("Demo", "Preview"):
             items = [
                 a
                 for a in items

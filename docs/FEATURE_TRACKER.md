@@ -338,3 +338,9 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Thin explanations (`< 20` chars)|`30`|**`0`**|`100%` scientifically enriched|
 |Provisional `L3` / `L4`|`975` / `54`|**`1,129` / `73`**|Long-term targets `3,000` / `667` still open|
 |Diagnostic / Retest / Retention / Mock reserve|`68` / `56` / `59` / `362`|**`134` / `106` / `100` / `479`**|Pending candidate pools only|
+
+
+## Phase 48.5 — Historical NEET Intelligence & Private Preview (29 Dec 2026)
+- Historical PDFs extracted offline (native Apple Vision OCR + `pypdf`, ₹0): `9` unique PDFs, `8` distinct exam sessions (`2020–2026` incl. `Re-NEET 2026`), `1,285/1,520` (`84.5%`) questions extracted, `178` coaching keys (`0` official NTA keys), `rights_verified=False`.
+- Private Preview workspace (`study.0013_private_preview`, default disabled, enabled for `areeba` with `is_staff=False`): `/preview/`, `/preview/questions/` (`11,396` substantive Pending Qs, `2,321` families, `56` stubs inspect-only, `24` demo, `0` approved), `/preview/access/`, `/historical/`, `/map/` (`50` chapters / `265` concepts + connected draft docs/formulas/misconceptions), live full-syllabus Preview diagnostic (`/onboarding/diagnostic/`, `/diagnostics/`).
+- Original structured-format batch: `+18` Match/Statement/AR families (`orbit-phase485-structured`, Pending, NOT PYQ).

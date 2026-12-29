@@ -325,6 +325,6 @@ def email_verified_or_legacy(user: User) -> bool:
     if not getattr(settings, "ORBIT_REQUIRE_EMAIL_VERIFICATION", True):
         return True
     sec = AccountSecurity.objects.filter(user=user).first()
-    if sec is None:
+    if sec is None or not sec.normalized_email:
         return True
     return bool(sec.email_verified)

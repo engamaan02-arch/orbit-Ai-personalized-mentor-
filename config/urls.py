@@ -9,7 +9,7 @@ from intelligence import historical_views as historical
 from intelligence import mentor_views as mentor
 from intelligence import qi_views as qi
 from intelligence.views import lab
-from study import auth_views, diagnostic_views, journey_views, map_views, planner_views
+from study import auth_views, diagnostic_views, journey_views, map_views, planner_views, preview_views
 from study import coaching_views as coach
 from study import views as v
 
@@ -78,6 +78,24 @@ urlpatterns = [
         name="onboarding_roadmap",
     ),
     path("continue/", journey_views.continue_learning_view, name="continue_learning"),
+    # Authorized Isolated Private Preview Workspace
+    path("preview/", preview_views.preview_home, name="preview_home"),
+    path("preview/questions/", preview_views.preview_questions, name="preview_questions"),
+    path(
+        "preview/questions/<int:pk>/",
+        preview_views.preview_question_detail,
+        name="preview_question_detail",
+    ),
+    path(
+        "preview/questions/<int:pk>/practice/",
+        preview_views.preview_question_practice,
+        name="preview_question_practice",
+    ),
+    path(
+        "preview/access/",
+        preview_views.preview_access_admin,
+        name="preview_access_admin",
+    ),
     # Existing Orbit Modules
     path("ai/", lab, name="ai_lab"),
     path("brain/", brain.brain_home, name="brain"),

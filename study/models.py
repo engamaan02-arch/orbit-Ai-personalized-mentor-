@@ -920,6 +920,11 @@ class AccountSecurity(m.Model):
     last_verification_sent = m.DateTimeField(null=True, blank=True)
     terms_accepted_at = m.DateTimeField(null=True, blank=True)
     privacy_accepted_at = m.DateTimeField(null=True, blank=True)
+    preview_enabled = m.BooleanField(default=False)
+    preview_granted_at = m.DateTimeField(null=True, blank=True)
+    preview_granted_by = m.ForeignKey(
+        User, on_delete=m.SET_NULL, null=True, blank=True, related_name="+"
+    )
     created = m.DateTimeField(auto_now_add=True)
     updated = m.DateTimeField(auto_now=True)
 

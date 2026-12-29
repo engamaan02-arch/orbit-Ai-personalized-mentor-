@@ -211,3 +211,11 @@ Gemini public free-model eligibility and India support do not establish actual p
 
 - **Closed:** `24/50` weak chapters closed (**`50/50`** `>= 20` distinct families!); `30/30` thin explanations repaired (`0` left!); Physics non-stub families crossed `500+` (`478 → 562`).
 - **Still open (honest production gaps):** `L3` Challenging **`1,129 / 3,000`** (`-1,871`), `L4` Advanced **`73 / 667`** (`-594`), `Diagnostic` **`134 / 1,000`**, `Retest` **`106 / 750`**, `Retention` **`100 / 750`**, `Mock reserve` **`479 / 1,000`**, `671` remaining heuristic warnings (`396` Bio / `272` Chem domain vocab, `2` valid dimensionless/vector Phy items, `1` valid short Bio stem), **`0` specialist-approved questions**, **`0` acquired historical PYQs**, Supabase untouched, production SMTP pending.
+
+
+## Phase 48.5 Open Items (29 Dec 2026)
+- Official NTA final answer keys: `0` acquired (`178` coaching keys parsed from NEET 2021 only; graphical marks on 2024/2025/2026/Re-NEET 2026 unverified).
+- Rights status: `rights_verified=False` on all `9` owner-supplied PDFs (kept private/Git-ignored under `.audit/historical-papers/`).
+- Format gap: Historical sample has `~24.1%` Match/Statement/AR vs `< 1%` in original bank (`18` original structured families added so far).
+- Legacy upgrade test drift: `study.test_upgrade.Upgrade.test_0001_to_current` still expects `("0011_coaching", False)` instead of current `0013_private_preview`.
+- PostgreSQL 17.12 suite was not re-run in this turn (run before any Supabase migration).

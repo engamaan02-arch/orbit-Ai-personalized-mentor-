@@ -11,7 +11,7 @@ from django.utils.timezone import now
 from .models import Question, ReviewEvent
 from .validation import identify, validate
 
-MODES = ("Demo", "Reviewed", "Independent")
+MODES = ("Demo", "Preview", "Reviewed", "Independent")
 CLASSIFICATIONS = (
     "Exact duplicate",
     "Related question",
@@ -40,6 +40,17 @@ RESERVED = Q(reserved=True) | Q(purpose__in=["Mock", "Simulation"])
 def inventory(mode, user=None, *, purposes=None):
     if mode not in MODES:
         raise ValueError("Unknown workspace.")
+    if mode == "Preview":
+        from .preview import preview_substantive_q
+
+        pool = Question.objects.filter(preview_substantive_q())
+        if purposes is not None:
+            pool = pool.filter(purpose__in=purposes)
+        if user is not None:
+            pool = pool.exclude(
+                family__in=user.attempt_set.filter(workspace="Preview").values("family")
+            )
+        return pool
     pool = Question.objects.filter(
         Q(state="Demo", demo=True) if mode == "Demo" else APPROVED
     )

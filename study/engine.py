@@ -123,7 +123,7 @@ def queue(user, workspace="Demo"):
                 )
                 reason = "Reserved independent item. Starting consumes this family. This is a single check, not an exam score."
             elif (
-                workspace in ("Reviewed", "Demo")
+                workspace in ("Reviewed", "Demo", "Preview")
                 and not issue
                 and mode == "Diagnostic"
                 and (concept.pk, mode) not in fresh
@@ -135,7 +135,7 @@ def queue(user, workspace="Demo"):
                 mode = "Practice" if (concept.pk, "Practice") in fresh else "Sectional"
                 reason = "Use a fresh practice question."
             if (
-                workspace in ("Reviewed", "Demo")
+                workspace in ("Reviewed", "Demo", "Preview")
                 and not issue
                 and not mode
                 and (concept.pk, "Practice") in fresh
