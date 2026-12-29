@@ -184,3 +184,30 @@ Gemini public free-model eligibility and India support do not establish actual p
 
 - **Resolved:** Safari stale-cache unstyled nav root cause (`?v=20261229-ui2` cache-busting + `<meta http-equiv="Cache-Control" content="no-cache">`), global `bank.css` leakage, unreadable white-on-cream `historical/dashboard.html` warning banner and nested `<main>`, input focus double-border, mobile topbar title truncation, `/learning/` active-nav route mapping, and eager `VariableDoesNotExist` lookup in `base.html`.
 - **Honest remaining limits:** Playwright WebKit is **not installed** in this environment — visual QA ran on headless **Chrome** only (do one `Cmd+Shift+R` refresh in real Safari to confirm native WebKit rendering); no formal third-party WCAG 2.2 AA certification; PostgreSQL regression suite was not re-run for this CSS/template-only pass (SQLite `281/281 OK`; zero Python/model/migration edits); all existing academic approval, PYQ rights, and `ORBIT_AI_MODE=off` gates remain unchanged.
+
+
+## Complete Student Journey & Auth Addendum (29 December 2026)
+
+- **Pending persistent migration:** `study.0012_journey_auth` adds 6 additive tables (`AccountSecurity`, `EmailToken`, `RegistrationInvite`, `StudentOnboarding`, `ChapterConfidence`, `DiagnosticBlueprint`). Personal `db.sqlite3` (`32` migrations, `study.0011_coaching`) and Supabase are intentionally **not migrated yet** — follow controlled backup + restore rehearsal + upgrade before running new auth/onboarding routes on personal data.
+- **Email delivery:** Default backend is local `locmem`/`console` (`INR 0`). Production deployment requires configuring an authorized zero-cost/SMTP provider outside Git.
+- **Academic & historical blockers:** `0` approved academic questions/docs/edges, `0` authorized historical NEET/AIPMT papers/keys (NTA prior permission required), `3,814` heuristic quality flags (`2,500` Bio / `1,209` Chem domain vocabulary + `91` Phy units + `30` thin explanations) awaiting specialist review, and official NEET UG 2027 syllabus remains unpublished (`nmc-2026-map2` provisional).
+- **PostgreSQL & WebKit note:** PostgreSQL `17.12` lab was stopped after Phase 7A; run `study.test_journey_auth` + `0012_journey_auth` rehearsal on PG during the controlled upgrade step. Playwright WebKit binary is unavailable — visual QA verified headless Chrome only.
+- **Small UX fix applied post-screenshot:** Renamed `mode` → `reg_mode` on `/invites/` so topbar workspace pill never displays `invite_only`.
+
+
+## Phase 48 Remaining Blockers (29 December 2026)
+
+- **Resolved:** Personal SQLite `study.0012_journey_auth` upgraded & verified (`33` migrations, `60` tables, `51/51` data tables preserved); `/invites/` topbar `invite_only` leak fixed (`reg_mode`); `3,123` false-positive PCB/unit quality flags resolved (`3,814 → 691`); PostgreSQL `17.12` verified (`97/97 OK`).
+- **Still open / blocked:**
+  - **Academic approval:** `0` approved questions/docs/edges (specialist review mandatory).
+  - **Historical PYQs:** `0` acquired authorized papers/keys (`blocked_zero_authorized_papers_and_keys`).
+  - **Difficulty & family gaps:** `L3` (`975` vs `3,000` target), `L4` (`54` vs `667` target), Physics non-stub families (`478` vs `500`), `24/50` chapters below `20` distinct families, `30` thin explanations, `2` numerical Physics items flagged for missing units.
+  - **Supabase:** Still on prior migration state (`0012_journey_auth` not applied live); untouched.
+  - **Production email:** Local `locmem`/`console` backend only (`INR 0`).
+  - **Browser:** Headless Chrome verified; manual real Safari refresh (`Cmd+Shift+R`) pending.
+
+
+## Phase 48.4 Remaining Honest Gaps (29 December 2026)
+
+- **Closed:** `24/50` weak chapters closed (**`50/50`** `>= 20` distinct families!); `30/30` thin explanations repaired (`0` left!); Physics non-stub families crossed `500+` (`478 → 562`).
+- **Still open (honest production gaps):** `L3` Challenging **`1,129 / 3,000`** (`-1,871`), `L4` Advanced **`73 / 667`** (`-594`), `Diagnostic` **`134 / 1,000`**, `Retest` **`106 / 750`**, `Retention` **`100 / 750`**, `Mock reserve` **`479 / 1,000`**, `671` remaining heuristic warnings (`396` Bio / `272` Chem domain vocab, `2` valid dimensionless/vector Phy items, `1` valid short Bio stem), **`0` specialist-approved questions**, **`0` acquired historical PYQs**, Supabase untouched, production SMTP pending.

@@ -301,3 +301,40 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 |Historical `no_data` contrast & nested `<main>` fix|`Accepted`|Dual-theme `.alert-warn` readable in dark & light|
 |Multi-viewport Chromium QA (`ui_qa.py`)|`Accepted`|`15` routes × dark/light × `6` viewports, `0` errors/overflows; WebKit/real Safari manual refresh pending|
 |SQLite Django regression|`Passed`|**`281/281 OK`** (`21.762 s`); zero migrations; `db.sqlite3` SHA-256 preserved|
+
+
+## Complete Student Journey & Auth Addendum (29 December 2026)
+
+|Capability|Status|Boundary|
+|---|---|---|
+|Public entry, email registration, invites, verification & password recovery|`Accepted offline`|Native Django auth (`invite_only` default), SHA-256 tokens, local mail backend (`INR 0`), zero Supabase Auth|
+|Resumable 7-step onboarding & legacy preservation|`Accepted offline`|`StudentOnboarding`; existing users keep history & can skip/resume|
+|Full-syllabus chapter confidence matrix (`confidence.js`)|`Accepted offline`|Dynamic canonical syllabus chapters; unanswered NEVER saved as `0%`|
+|Versioned 4-stage adaptive diagnostic blueprint|`Accepted offline`|High-confidence chapters never skipped; honest missing-inventory notes|
+|Proficiency bands, calibration & printable baseline report|`Accepted offline`|Family independence (`>= 2` families), no fake exam score predictions|
+|Atomic roadmap confirmation & Continue Learning|`Accepted offline`|Reuses authoritative `study.planner` & `engine.queue` (no competing scheduler)|
+|Read-only 11,167-question quality audit|`Completed`|`L1:4372 / L2:5766 / L3:975 / L4:54`; `0` Approved; `0` structural defects|
+|Pending persistent migration (`study.0012_journey_auth`)|`Pending upgrade`|Not applied to personal `db.sqlite3` or Supabase — requires backup + rehearsal|
+|SQLite Django regression|`Passed`|**`289/289 OK`** (`26.545 s`)|
+
+
+## Phase 48 Combined Milestone (29 December 2026)
+
+|Phase|Status|Evidence|
+|---|---|---|
+|48.1 Personal SQLite `0012_journey_auth` upgrade|`Verified`|`51/51` data tables exact match, `33` migrations, `60` tables, `0600`, backup verified|
+|48.2 Master 11,167-question quality audit|`Completed`|`3,814 → 691` flags (false positives resolved), `0` structural defects, `0` Approved|
+|48.3 50-chapter coverage CSV & manifests|`Completed`|`26/50` `>= 20` families, `24/50` below target, `12` private manifests in `.audit/phase48/`|
+|PostgreSQL `17.12` journey/core regression|`Passed`|**`97/97 OK`** (`18.310 s`, PG stopped cleanly)|
+|Live `:8000` & desktop sidebar geometry|`Verified`|`sidebar=256px`, `main_left=288px`, `h1_top=112px`, `0` overflows; Safari WebKit manual check pending|
+
+
+## Phase 48.4 Actual Academic Production (29 December 2026)
+
+|Item|Before|After|Boundary|
+|---|---:|---:|---|
+|Substantive Pending / Distinct families|`11,167` / `2,092`|**`11,378` / `2,303`**|`+211` original Pending (`0` Approved)|
+|Chapters `>= 20` distinct families|`26 / 50`|**`50 / 50`**|`0` weak chapters remaining|
+|Thin explanations (`< 20` chars)|`30`|**`0`**|`100%` scientifically enriched|
+|Provisional `L3` / `L4`|`975` / `54`|**`1,129` / `73`**|Long-term targets `3,000` / `667` still open|
+|Diagnostic / Retest / Retention / Mock reserve|`68` / `56` / `59` / `362`|**`134` / `106` / `100` / `479`**|Pending candidate pools only|

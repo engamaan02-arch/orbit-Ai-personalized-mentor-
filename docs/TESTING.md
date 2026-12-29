@@ -613,3 +613,25 @@ Canonical pack verified. In-memory SQLite imported 150 Guided Pending rows and r
 - **SQLite full regression:** `281/281 OK` in `21.762 s` (fixed 8 literal template phrase assertions after UI wording updates without changing backend tests).
 - **Disposable Visual QA (`.audit/phase7-ui/ui_qa.py`, `ui_qa.sqlite3` on `:8001`):** `16/16` routes HTTP `200`, `15` authenticated routes + Login captured in `.audit/phase7-ui/{before,after}/`, `0` console errors, `0` failed requests, `0` horizontal overflows across `360×800`, `390×844`, `768×1024`, `1024×768`, `1440×900`, `1920×1080` (Chrome headless; WebKit binary not installed).
 - **Personal DB safety:** `db.sqlite3` SHA-256 verified unchanged: `9325be835cf7e035fde0fe658aa31d0a328ed135932c385d93b4a6e07607f218`. Supabase untouched. `ORBIT_AI_MODE=off`, `ORBIT_AI_STOP=1`, external AI spend `INR 0`.
+
+
+## Complete Student Journey & Auth Addendum · 29 December 2026
+
+- **SQLite full regression:** `289/289 OK` in `26.545 s` (includes `study.test_journey_auth`).
+- **Static checks:** `node --check` `6/6` JS OK (incl. `study/static/confidence.js`), Ruff check & format clean on new modules, `manage.py check` clean, `makemigrations --check --dry-run` no changes.
+- **Read-only Quality Audit (`manage.py audit_question_quality`):** `11,167` substantive Pending / `2,092` families / `0` Approved / `0` structural defects / `3,814` heuristic flags / `blocked_zero_authorized_papers_and_keys`.
+- **Visual QA (`.audit/journey/ui_qa_journey.py`, disposable `:8009`):** `welcome`, `register`, `login`, `forgot-password`, `overview`, all 6 onboarding steps, `baseline_report`, `invites`, desktop `1440×900` + mobile `390×844` — `0` console errors, `0` failed requests, `0` overflows (Chrome headless; WebKit not installed).
+- **Personal DB safety:** `32` migrations (latest `study.0011_coaching`), `11,247` rows, `0` new tables (`study.0012_journey_auth` **not** applied). Exact current `db.sqlite3` SHA-256: `bcea491ad332138e238e08c9b97912cfaa2dda054d10dc3508bbeee43dd1d369` (`24,289,280` B; mtime updated by running local server session store, zero schema/academic changes). Supabase untouched, `ORBIT_AI_MODE=off`, `INR 0`.
+
+
+## Phase 48 Combined Milestone · 29 December 2026
+
+- **Personal SQLite upgrade (`study.0012_journey_auth`):** Backup `backups/pre-481-20261229-034713-IST/db.sqlite3` (`0600`), rehearsal `.audit/phase48/rehearsal.sqlite3`, live `db.sqlite3` (`33` migrations, `60` tables, `51/51` data tables exact match, SHA-256 `7dea5c49373dceb3d76b4aecdba184586ab11516a168f4884a0c8c7f1b099446`).
+- **Regressions:** SQLite `289/289 OK` (`26.545 s`); **PostgreSQL `17.12` `97/97 OK`** (`18.310 s`, `study.test_journey_auth`, `test_diagnostics`, `test_planner`, `test_mastery`, `test_phase7a`, cluster stopped cleanly).
+- **Checks & browser geometry:** `6/6` JS `node --check`, Ruff clean, `manage.py check` & `makemigrations --check` clean, live `:8000` public/protected routes verified, Chrome `1440×900` geometry verified (`sidebar=256px`, `main_left=288px`, `h1_top=112px`, `/invites/` badge = `Demo`).
+
+
+## Phase 48.4 Actual Academic Production · 29 December 2026
+
+- **Import & idempotency:** Rehearsal + live pass 1 (`+211` inserted, `+30` thin explanations repaired), pass 2 (`+0`, `+0`). `integrity_check: ok`, `fk_check: []`, `0` Approved, `24` Demo, `56` stubs, `14` student attempts preserved.
+- **Validation:** Independent Python math checks on Physics/Chemistry/Biology numericals, zero dup codes/families/options, `0` missing concepts, `57/57` Django tests (`study.test_journey_auth`, `study.test_diagnostics`, `study.test_content`) OK in `9.122 s`.

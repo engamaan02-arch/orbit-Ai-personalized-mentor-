@@ -658,7 +658,8 @@ code {
   scrollbar-width: none;
 }
 .tabs::-webkit-scrollbar { display: none; }
-.tabs a {
+.tabs a,
+.tabs button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -669,11 +670,15 @@ code {
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   white-space: nowrap;
+  flex-shrink: 0;
   text-decoration: none;
+  border-radius: 0;
 }
-.tabs a:hover { color: var(--ink); text-decoration: none; }
+.tabs a:hover,
+.tabs button:hover { color: var(--ink); text-decoration: none; background: transparent; }
 .tabs a.is-active,
-.tabs a[aria-current="page"] {
+.tabs a[aria-current="page"],
+.tabs button.is-active {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
@@ -894,6 +899,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--surface-2);
   color: var(--muted);
   border: 1px solid var(--line);

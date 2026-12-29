@@ -339,6 +339,6 @@ def invites_view(request):
             "invites": invites,
             "created_code": created_code,
             "error": error,
-            "mode": auth_service.registration_mode(),
+            "reg_mode": auth_service.registration_mode(),
         },
     )

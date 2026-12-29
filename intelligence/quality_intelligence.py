@@ -29,15 +29,15 @@ from typing import Any
 from intelligence.question_predictor import classify_question_type
 
 UNIT_RE = re.compile(
-    r"\b(m/s|m/s\^2|kg|g|mol|molar|j|kj|ev|v|a|ohm|ω|hz|pa|atm|n|w|s|k|°c|l|ml|cm|mm|nm)\b",
+    r"\b(m/s|m/s\^2|m/s²|kg|g|mg|mol|mmol|molar|j|kj|mj|ev|mev|v|mv|kv|a|ma|µa|ua|ohm|kω|ω|hz|khz|mhz|pa|kpa|atm|bar|torr|n|kn|w|kw|mw|s|ms|min|hr|k|°c|l|ml|cm|mm|nm|pm|µm|km|å|f|µf|pf|nf|h|mh|t|c|µc|nc|pc|db|rad|deg)\b|%",
     re.I,
 )
 CHEM_RE = re.compile(
-    r"\b(reaction|molarity|molality|enthalpy|entropy|gibbs|equilibrium|ph|oxidation|reduction|hybridization|isomer|bond|alkene|alkyne|acid|base|electron|orbital|periodic|catalyst|reagent)\b",
+    r"\b(reaction|molarity|molality|normality|enthalpy|entropy|gibbs|equilibrium|ph|poh|pka|pkb|oxidation|reduction|redox|hybridization|hybridisation|isomer|bond|alkane|alkene|alkyne|aryl|alkyl|acid|base|salt|electron|proton|neutron|orbital|periodic|catalyst|reagent|ligand|chelate|coordination|complex|distillation|chromatography|functional|carboxyl|cooh|hydroxyl|aldehyde|ketone|ester|ether|amine|amide|nitrile|benzene|phenol|alcohol|methane|ethane|propane|butane|conformation|staggered|eclipsed|lattice|ionic|covalent|metallic|mole|molar|valenc|electroneg|ionization|ionisation|electrode|cell|faraday|nernst|conductance|solubility|ksp|rate|kinetics|half-life|colligative|osmotic|raoult|henry|ideal|gas|boyle|charles|quantum|bohr|isotope|buffer|titration|halide|halogen|alkali|transition|lanthan|actin|polymer|biomolecule|amino|glucose|oxide|hydride|sulfate|sulphate|nitrate|carbonate|chloride|bromide|iodide|fluoride|crystal|dipole|resonance|inductive|mesomeric|electrophile|nucleophile|sn1|sn2|e1|e2|markovnikov|zaitsev|chiral|optical|enantiomer|diastereomer|carbocation|carbanion|radical|solvent|solute|solution|precipitate|compound|element|molecule|atom|formula|mass|density|volume|pressure|temperature|energy|heat)\b",
     re.I,
 )
 BIO_RE = re.compile(
-    r"\b(cell|atp|dna|rna|enzyme|gene|allele|chromosome|mitosis|meiosis|photosynthesis|respiration|xylem|phloem|neuron|hormone|nephron|heart|lung|immunity|virus|bacteria|fungi|species|ecosystem)\b",
+    r"\b(cell|atp|adp|nadph?|fadh?|dna|rna|mrna|trna|rrna|enzyme|protein|lipid|carbohydrate|amino|glucose|starch|glycogen|cellulose|chitin|gene|allele|chromosome|chromatid|chromatin|centromere|ribosome|mitochondri|chloroplast|lysosome|golgi|vacuole|nucleus|nucleolus|membrane|wall|cytoplasm|organelle|plastid|mitosis|meiosis|cytokinesis|interphase|prophase|metaphase|anaphase|telophase|photosynthesis|photolysis|chlorophyll|calvin|krebs|glycolysis|respiration|fermentation|xylem|phloem|stomata|transpiration|meristem|parenchyma|collenchyma|sclerenchyma|epiderm|cortex|stele|cambium|root|stem|leaf|flower|fruit|seed|tuber|rhizome|bulb|pollen|ovule|embryo|endosperm|pollination|fertilization|germination|auxin|gibberellin|cytokinin|abscisic|ethylene|neuron|axon|dendrite|synapse|brain|spinal|reflex|hormone|pituitary|thyroid|adrenal|pancreas|insulin|glucagon|ovary|testis|nephron|kidney|urine|glomerul|heart|artery|vein|capillary|blood|hemoglobin|haemoglobin|plasma|platelet|leukocyte|erythrocyte|lung|alveol|trachea|bronch|tidal|breath|inspir|expir|vital|muscle|sarcomere|actin|myosin|bone|joint|cartilage|immunity|antibody|antigen|lymph|b-cell|t-cell|vaccine|pathogen|virus|bacteri|fungi|fungus|protist|algae|bryophyte|pteridophyte|gymnosperm|angiosperm|monocot|dicot|chordat|arthropod|mollusc|annelid|nematod|platyhelminth|cnidari|porifer|echinoderm|species|genus|family|order|class|phylum|kingdom|taxon|taxonomy|ecosystem|biome|habitat|niche|population|community|biodiversity|conservation|biopiracy|biotech|plasmid|vector|pcr|restriction|cloning|transgenic|gmo|codon|mutation|transcription|translation|replication|operon|mendel|dominant|recessive|genotype|phenotype|linkage|crossing|pedigree|evolution|darwin|hardy|weinberg|selection|adaptation|fossil|homolog|analog|digestion|enzyme|saliva|gastric|bile|villi|intestin|absorption|excretion|urea|ammonia|uric|endocrine|reproduction|gamete|sperm|ovum|menstrual|placenta|lactation|growth|cycle|tissue|organ|fluid|mosaic|diffusion|osmosis|active|transport|tropism|photoperiod|dormancy|symbiosis|mycorrhiz|lichen|nitrogen|carbon|phosphorus|succession|pyramid|food|chain|web|productivity|decompos|eutrophic|ozone|greenhouse|pollution|extinction|endemic|hotspot|sanctuary|park|reserve|biosphere|ecology|anatomy|morphology|physiology|genetics|biolog|organism|living|microbe|ferment|antibiotic|sludge|sewage|biogas|bt|cry|taq|gel|electrophores)\b",
     re.I,
 )
 MULTI_CONCEPT_RE = re.compile(
@@ -98,7 +98,8 @@ def subject_quality_flags(
         flags.append("blank_option")
 
     if subject == "Physics":
-        if q_type == "numerical" and not UNIT_RE.search(stem + " " + " ".join(options)):
+        has_num_calc = q_type == "numerical" and bool(re.search(r"\d", stem))
+        if has_num_calc and not UNIT_RE.search(stem + " " + " ".join(options)):
             flags.append("phy_missing_units")
     elif subject == "Chemistry":
         if not CHEM_RE.search(stem + " " + explanation):

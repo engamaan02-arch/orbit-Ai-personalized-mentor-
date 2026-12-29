@@ -1,0 +1,51 @@
+subject,chapter_code,chapter_name,grade,concepts_total,concepts_with_q,concepts_with_doc,substantive_pending_q,distinct_families,non_archive_families,L1,L2,L3,L4,guided,practice,diagnostic,retest,retention,approved_independent,flagged_q,diag_target_20_fam_gap
+Biology,b1-ch,Living diversity,11,5,5,5,638,101,98,132,495,2,9,618,15,2,2,1,0,187,0
+Biology,b2-ch,Organism structure,11,5,5,5,463,90,88,100,359,0,4,447,11,2,1,2,0,11,0
+Biology,b3-ch,Cells,11,6,6,6,717,127,124,139,570,4,4,682,19,8,4,4,0,15,0
+Biology,b4-ch,Plant metabolism and growth,11,6,6,6,500,102,100,99,389,7,5,482,13,2,1,2,0,16,0
+Biology,b5-ch,Human systems,11,6,6,6,916,124,120,150,758,4,4,894,16,2,2,2,0,23,0
+Biology,b6-ch,Reproductive systems,12,6,6,6,489,91,89,105,379,3,2,470,14,2,2,1,0,19,0
+Biology,b7-ch,Inheritance and evolution,12,10,10,10,753,155,152,134,606,7,6,728,18,3,2,2,0,22,0
+Biology,b8-ch,Biology and society,12,4,4,4,475,77,75,92,380,2,1,460,11,2,1,1,0,85,0
+Biology,b9-ch,Biotechnology in society,12,3,3,3,467,71,69,84,379,3,1,452,10,2,2,1,0,9,0
+Biology,b10-ch,Ecology,12,6,6,6,482,100,98,102,374,4,2,467,10,2,1,2,0,10,0
+Chemistry,c1-ch,Chemical quantities,11,4,4,4,249,27,23,173,72,4,0,227,8,7,3,4,0,54,0
+Chemistry,c2-ch,Atomic structure,11,6,6,6,94,20,19,63,24,6,1,76,9,3,3,3,0,6,0
+Chemistry,c3-ch,Chemical bonding,11,7,7,7,94,20,19,63,24,6,1,77,9,3,3,2,0,71,0
+Chemistry,c4-ch,Chemical energetics,11,5,5,5,190,20,17,60,72,56,2,174,8,3,3,2,0,0,0
+Chemistry,c5-ch,Solutions,12,5,5,5,334,20,14,211,5,117,1,322,7,2,2,1,0,2,0
+Chemistry,c6-ch,Chemical equilibria,11,6,6,6,212,56,53,76,81,54,1,203,6,1,1,1,0,0,0
+Chemistry,c7-ch,Redox and electric cells,11/12,6,6,6,166,60,58,128,31,6,1,156,7,1,1,1,0,3,0
+Chemistry,c8-ch,Reaction rates,12,4,4,4,236,20,16,109,59,67,1,221,8,3,2,2,0,2,0
+Chemistry,c9-ch,Periodicity,11,4,4,4,94,20,19,65,23,5,1,76,10,3,3,2,0,14,0
+Chemistry,c10-ch,Main group chemistry,11/12,3,3,3,94,20,19,61,23,9,1,75,6,5,4,4,0,10,0
+Chemistry,c11-ch,Transition elements,12,5,5,5,94,20,19,63,23,7,1,79,5,4,3,3,0,5,0
+Chemistry,c12-ch,Coordination chemistry,12,5,5,5,94,20,19,65,23,6,0,79,5,4,3,3,0,2,0
+Chemistry,c13-ch,Organic analysis,11/12,3,3,3,94,20,19,62,25,6,1,77,5,4,4,4,0,9,0
+Chemistry,c14-ch,Organic foundations,11,6,6,6,94,20,19,65,22,7,0,79,6,3,3,3,0,3,0
+Chemistry,c15-ch,Hydrocarbon chemistry,11,6,6,6,121,72,71,58,61,2,0,114,4,1,1,1,0,6,0
+Chemistry,c16-ch,Organohalogen chemistry,12,3,3,3,60,60,60,56,3,0,1,54,3,1,1,1,0,8,0
+Chemistry,c17-ch,Oxygen functional groups,12,7,7,7,145,87,86,114,30,0,1,139,3,1,1,1,0,15,0
+Chemistry,c18-ch,Nitrogen functional groups,12,3,3,3,64,46,45,51,4,9,0,58,3,1,1,1,0,23,0
+Chemistry,c19-ch,Biological molecules,12,6,6,6,124,55,54,100,24,0,0,118,3,1,1,1,0,35,0
+Chemistry,c20-ch,Practical chemistry,11/12,5,5,5,94,20,19,64,24,5,1,78,6,4,3,3,0,4,0
+Physics,p1-ch,Measurement,11,3,3,3,69,20,19,46,17,6,0,52,7,4,3,3,0,0,0
+Physics,p2-ch,Kinematics,11,4,4,4,169,30,27,94,15,59,1,160,6,1,1,1,0,2,0
+Physics,p3-ch,Forces,11,4,4,4,163,20,17,35,64,63,1,147,8,3,3,2,0,0,0
+Physics,p4-ch,Work and energy,11,4,4,4,214,20,16,87,15,112,0,198,9,3,2,2,0,0,0
+Physics,p5-ch,Rotation,11,5,5,5,111,34,32,92,8,10,1,101,7,1,1,1,0,0,0
+Physics,p6-ch,Gravitational fields,11,4,4,4,112,20,18,89,17,5,1,95,8,3,3,3,0,0,0
+Physics,p7-ch,Matter and heat,11,8,8,8,116,20,18,43,13,60,0,102,7,3,2,2,0,0,0
+Physics,p8-ch,Thermal processes,11,4,4,4,110,20,18,89,15,5,1,93,8,3,3,3,0,0,0
+Physics,p9-ch,Kinetic theory,11,4,4,4,114,20,18,91,15,7,1,96,8,4,3,3,0,0,0
+Physics,p10-ch,Periodic motion and waves,11,6,6,6,162,20,17,145,8,9,0,148,7,3,2,2,0,0,0
+Physics,p11-ch,Electric fields,12,6,6,6,165,20,17,97,63,4,1,151,7,3,2,2,0,0,0
+Physics,p12-ch,DC circuits,12,9,9,9,225,28,24,107,6,111,1,203,8,7,3,4,0,0,0
+Physics,p13-ch,Magnetism,12,7,7,7,155,66,64,66,29,57,3,148,4,1,1,1,0,0,0
+Physics,p14-ch,Induction and AC,12,5,5,5,167,20,17,38,13,114,2,153,6,3,3,2,0,0,0
+Physics,p15-ch,Electromagnetic radiation,12,3,3,3,72,23,22,47,14,10,1,67,2,1,1,1,0,0,0
+Physics,p16-ch,Ray and wave optics,12,9,9,9,167,20,17,96,12,58,1,157,5,2,2,1,0,0,0
+Physics,p17-ch,Photons and matter waves,12,3,3,3,109,20,18,87,4,16,2,92,6,4,4,3,0,0,0
+Physics,p18-ch,Atomic and nuclear models,12,4,4,4,138,44,42,60,74,2,2,132,3,1,1,1,0,0,0
+Physics,p19-ch,Semiconductor circuits,12,5,5,5,85,36,35,69,14,1,1,78,4,1,1,1,0,0,0
+Physics,p20-ch,Experimental interpretation,11/12,12,12,12,108,61,60,50,46,12,0,102,3,1,1,1,0,0,0
