@@ -96,6 +96,11 @@
     <p class="meta-line">Only 100%-complete, rights-verified, official NTA/CBSE final-keyed papers can run as authentic historical exams.</p>
     <p style="margin:10px 0;"><span class="pill pill-warn">{{ historical_eligible_count }} eligible verified papers</span></p>
     <p class="meta-line">Owner-supplied historical PDFs remain strictly <strong>analytics-only</strong> until usage rights &amp; official final keys are verified.</p>
+    {% if historical_format_reference.available %}
+    <p class="meta-line" style="margin-top:8px;"><strong>Aggregate format pattern (N={{ historical_format_reference.sample_questions }}, decoupled from playability):</strong>
+      {% for fmt, pct in historical_format_reference.format_pct.items %}<span class="pill" style="margin:2px;">{{ fmt }}: {{ pct }}%</span>{% endfor %}
+    </p>
+    {% endif %}
     <div class="action-row" style="margin-top:12px;">
       <a class="button btn-secondary btn-sm" href="/pyq/">PYQ Eligibility Explorer →</a>
       <a class="button btn-secondary btn-sm" href="/diagnostics/">Adaptive Diagnostics</a>

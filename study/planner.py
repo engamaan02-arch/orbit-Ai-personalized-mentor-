@@ -361,6 +361,13 @@ def candidates(user, mode, at, rules, pref):
                     )
                 )
     foundations = {d for t in tasks for d in t["deps"]}
+    try:
+        from intelligence.historical_learning import (
+            bounded_aggregate_weight as _hist_bw,
+        )
+    except Exception:
+        _hist_bw = None
+    _hist_cache = {}
     for t in tasks:
         t["availability"] = "Blocked" if t["blocks"] else "Eligible"
         t["lifecycle"] = "Blocked" if t["blocks"] else "Deferred"
@@ -370,6 +377,14 @@ def candidates(user, mode, at, rules, pref):
             t["explanation"] += (
                 " Investigate the foundation before the dependent objective."
             )
+        # Apply bounded aggregate historical tie-breaker ONCE per task (never double-counted!)
+        if _hist_bw is not None and not t.get("historical_meta"):
+            cid = t["code"]
+            if cid not in _hist_cache:
+                _hist_cache[cid] = _hist_bw(cid)
+            meta = _hist_cache[cid]
+            t["priority"] = round(t["priority"] + meta["weight"], 4)
+            t["historical_meta"] = meta
     return tasks, source
 
 

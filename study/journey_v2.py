@@ -500,6 +500,15 @@ def build_master_roadmap_summary(user, version: SyllabusVersion | None, workspac
             )
         ),
         "ranked_chapters": ranked,
+        "historical_intelligence": {
+            **live_historical_context_summary(),
+            "decoupled_from_pyq_playability": True,
+            "no_double_counting": True,
+            "note": (
+                "Bounded aggregate historical evidence informs chapter tie-breaking once inside "
+                "compute_chapter_priority_v2 even when playable PYQs = 0."
+            ),
+        },
         "milestones": [
             {"label": "Phase 1 · Foundations & Critical Gaps", "chapters": m1},
             {"label": "Phase 2 · Core Syllabus & Structured Practice", "chapters": m2},

@@ -136,6 +136,53 @@ def get_concept_historical_profile(
     return dict(prof)
 
 
+def get_aggregate_format_distribution() -> dict[str, Any]:
+    """Return strictly aggregate historical question-format percentages (zero text/PDF exposure).
+
+    Decoupled from PYQ playability: works cleanly even when playable_pyqs == 0.
+    """
+    data = _read_json(SUMMARY_PATH)
+    sample = data.get("sample_size") or {}
+    return {
+        "available": bool(data.get("format_distribution")),
+        "format_distribution": dict(data.get("format_distribution") or {}),
+        "format_pct": dict(data.get("format_pct") or {}),
+        "sample_questions": int(sample.get("primary_extracted_questions") or 0),
+        "distinct_sessions": int(data.get("distinct_exam_sessions") or 0),
+        "official_final_keys": int(sample.get("official_nta_final_keys_parsed") or 0),
+        "rights_verified": False,
+        "decoupled_from_pyq_playability": True,
+        "disclaimer": (
+            "Descriptive aggregate distribution from owner-supplied historical PDFs ONLY — "
+            "not a prediction of NEET 2027 format weights and NOT playable PYQs."
+        ),
+    }
+
+
+def bounded_aggregate_weight(concept_id: str, *, cap: float = 0.15) -> dict[str, Any]:
+    """Single-source bounded tie-breaker weight from safe aggregate history (authorized=False).
+
+    Zero restricted question refs, zero double-counting across layers, never zeroes unseen concepts.
+    """
+    prof = get_concept_historical_profile(concept_id, authorized=False)
+    obs = int(prof.get("observed_appearance_count") or 0)
+    sessions = int(prof.get("sessions_containing_concept") or 0)
+    norm = min(1.0, obs / 10.0)
+    safe_cap = max(0.01, min(0.15, float(cap)))
+    weight = round(min(safe_cap, safe_cap * (0.10 + 0.90 * norm)), 4) if obs > 0 else 0.0
+    return {
+        "concept_id": concept_id,
+        "weight": weight,
+        "cap": safe_cap,
+        "observed_appearance_count": obs,
+        "sessions_containing_concept": sessions,
+        "source": "aggregate_historical_non_playable",
+        "decoupled_from_pyq_playability": True,
+        "rights_verified": False,
+        "disclaimer": prof["future_probability_disclaimer"],
+    }
+
+
 def find_historical_structures(concept_id: str, *, authorized: bool = True) -> list[str]:
     p = get_concept_historical_profile(concept_id, authorized=authorized)
     return list(p.get("question_type_diversity", {}).keys())

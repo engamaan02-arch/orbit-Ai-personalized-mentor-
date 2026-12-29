@@ -309,6 +309,18 @@ def select(session, items, candidates, seconds):
         )
         codes = [key for key, active in signals.items() if active]
         score = sum(rules["weights"][key] for key in codes)
+        # Single bounded aggregate historical tie-breaker (max +0.15, zero restricted text/refs!)
+        # Applied strictly in Preview; Reviewed/Demo stay pure student-evidence + syllabus order.
+        hist_bw = 0.0
+        try:
+            from intelligence.historical_learning import bounded_aggregate_weight
+
+            hist_bw = bounded_aggregate_weight(k)["weight"]
+        except Exception:
+            hist_bw = 0.0
+        if hist_bw > 0 and session.workspace == "Preview":
+            score = round(score + hist_bw, 4)
+            codes.append("historical_aggregate_tiebreak")
         if stage == 1:
             rank = (subjects[subject] / allocation, -score)
             codes.append("subject_allocation")

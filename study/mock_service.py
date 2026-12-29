@@ -288,9 +288,14 @@ def _shuffle_options(q: Question, rng: SystemRandom) -> tuple[list[Any], list[in
 
 
 def _pick_family_distinct(
-    qs, *, target: int, seen_families: set[str], rng: SystemRandom
+    qs,
+    *,
+    target: int,
+    seen_families: set[str],
+    rng: SystemRandom,
+    prefer_weights: dict[str, float] | None = None,
 ) -> list[Question]:
-    """Group by family, pick deterministically/shuffled across concepts for coverage."""
+    """Group by family, pick across concepts for coverage (bounded historical tie-break only)."""
     by_concept: dict[str, list[Question]] = defaultdict(list)
     for q in qs.order_by("concept_id", "family", "id"):
         if q.family in seen_families:
@@ -299,6 +304,8 @@ def _pick_family_distinct(
     # Round-robin concepts for broad syllabus coverage inside every mock!
     concept_keys = list(by_concept.keys())
     rng.shuffle(concept_keys)
+    if prefer_weights:
+        concept_keys.sort(key=lambda ck: -float(prefer_weights.get(ck, 0.0)))
     picked: list[Question] = []
     idx = 0
     while len(picked) < target and concept_keys:
@@ -399,24 +406,26 @@ def create_mock_session(
         title = f"Verified Historical Paper · {historical_session_id}"
     elif mode_kind == "full":
         bp = blueprints["neet_full_180_provisional"]
+        # Safe aggregate historical tie-breaker (decoupled from playable PYQs = 0!)
+        try:
+            from intelligence.historical_learning import bounded_aggregate_weight
+
+            hist_weights = {
+                cid: bounded_aggregate_weight(cid)["weight"]
+                for cid in base_qs.values_list("concept_id", flat=True).distinct()
+            }
+        except Exception:
+            hist_weights = {}
         # Order subjects cleanly: Physics → Chemistry → Biology
         for subj in SUBJECT_ORDER:
             quota = FULL_QUOTAS[subj]
-            if subj == "Biology":
-                # Keep full 90 Biology grouped inside Biology section
-                got = _pick_family_distinct(
-                    base_qs.filter(concept__subject=subj),
-                    target=quota,
-                    seen_families=seen_families,
-                    rng=rng,
-                )
-            else:
-                got = _pick_family_distinct(
-                    base_qs.filter(concept__subject=subj),
-                    target=quota,
-                    seen_families=seen_families,
-                    rng=rng,
-                )
+            got = _pick_family_distinct(
+                base_qs.filter(concept__subject=subj),
+                target=quota,
+                seen_families=seen_families,
+                rng=rng,
+                prefer_weights=hist_weights,
+            )
             picked.extend(got)
             if len(got) < quota:
                 shortfalls[subj] = quota - len(got)
@@ -1100,6 +1109,13 @@ def finalize_mock_session(
         "note": "Only tested concepts provide evidence in this mock; untested syllabus chapters remain unknown.",
     }
 
+    try:
+        from intelligence.historical_learning import get_aggregate_format_distribution
+
+        hist_fmt_ref = get_aggregate_format_distribution()
+    except Exception:
+        hist_fmt_ref = {"available": False}
+
     snapshot = {
         "public_id": str(session.public_id),
         "title": session.title,
@@ -1135,6 +1151,7 @@ def finalize_mock_session(
         "concept_findings": concept_findings[:40],
         "recommendations": recommendations[:12],
         "review_items": review_items,
+        "historical_format_reference": hist_fmt_ref,
         "disclaimer": (
             "Scores reflect this specific mock under provisional rules — not a guaranteed NEET 2027 score or rank. "
             "Original Orbit questions are NOT authentic historical examination papers."
@@ -1177,12 +1194,19 @@ def mock_hub_context(user, workspace: str) -> dict[str, Any]:
         .distinct()
         .order_by("concept__subject", "concept__chapter")
     )
+    try:
+        from intelligence.historical_learning import get_aggregate_format_distribution
+
+        hist_fmt_ref = get_aggregate_format_distribution()
+    except Exception:
+        hist_fmt_ref = {"available": False}
     return {
         "supply": supply,
         "sessions": sessions,
         "chapters": chapters,
         "blueprints": MOCK_BLUEPRINTS,
         "confidence_levels": CONFIDENCE_LEVELS,
+        "historical_format_reference": hist_fmt_ref,
         "official_rule_notice": (
             "NEET (UG) 2027 official information bulletin has not yet been published on nta.ac.in / neet.nta.nic.in. "
             "Full-length mock rules (180 MCQs: 45 Physics, 45 Chemistry, 90 Biology; 180 min; +4/-1/0) are provisional."

@@ -102,7 +102,27 @@ GRANT USAGE, SELECT ON SEQUENCE orbit.study_mockexamresponse_id_seq TO orbit_run
 
 ---
 
-## 6. Deferred / Next Phase Items
+## 6. Decoupled Aggregate Historical Intelligence & Autonomous Feedback Loop (Completed)
+
+- **Single-source non-double-counted helpers (`intelligence/historical_learning.py`):**
+  - `get_aggregate_format_distribution()`: strictly aggregate percentages from `historical_summary.json` (`N=2,959`, `17` sessions, `0` official final keys, `rights_verified=False`, zero restricted text/diagrams/PDFs). Works cleanly even when **`playable_pyqs == 0`**.
+  - `bounded_aggregate_weight(concept_id, cap=0.15)`: calls `get_concept_historical_profile(..., authorized=False)` so `historical_question_refs` are always empty; shifts tie-breaks measurably (`obs=10 > obs=0`, strictly `<= 0.15`).
+- **Real decision call sites wired (zero double-counting):**
+  - `study/diagnostics.py:select()`: bounded `+hist_bw` tie-breaker applied strictly in `Preview` (`Reviewed`/`Demo` remain pure student-evidence + syllabus-coverage order).
+  - `study/planner.py:candidates()`: applied **once** per task (`t["historical_meta"]`), never re-added in `schedule()`.
+  - `study/journey_v2.py:build_master_roadmap_summary()`: exposes `historical_intelligence` (`decoupled_from_pyq_playability=True`, `no_double_counting=True`).
+  - `study/mock_service.py` + `mocks/hub.html`: exposes `historical_format_reference` in both Hub and `result_snapshot`, and gently prefers historically observed concepts on equal coverage inside `full` mocks without repeating families.
+- **Autonomous feedback loop verified (`study/test_phase51f1_feedback.py`):**
+  - Submitted mock wrong response (`Fully confident`) → creates `Attempt` + `Mistake` (`Correction assigned`) + `LearningEvent` (`mock_attempt`) → `study/engine.py:queue()` immediately switches concept to **`Retest`** with a **fresh unseen family**.
+- **Isolated PostgreSQL `17.12` grant rehearsal (`orbit_rt_51f1`, `orbit_grant_51f1`):**
+  - `BLUEPRINTS_SEEDED=6`, `ALLOWED_SELECT_BLUEPRINT=6`
+  - **6 / 6 forbidden ops DENIED (`InsufficientPrivilege`):** `INSERT` on `study_mockblueprint`, `DELETE` on `study_mockexamsession`, `UPDATE` & `DELETE` on `study_mockexamitem`, `DELETE` on `study_mockexamresponse`, `ALTER TABLE study_mockexamsession`.
+  - Disposable rehearsal DB & role cleanly dropped.
+- **Final Dual-Backend Regression Suites:**
+  - SQLite: **`396 / 396 PASSED`** (`39.193 s`)
+  - PostgreSQL `17.12`: **`396 / 396 PASSED`** (`52.310 s`, embedded PG stopped cleanly)
+
+## 7. Deferred / Next Phase Items
 
 - **Phase 51B Part 2 academic content authoring (queued cleanly — zero near-duplicate padding):** `17` concepts without Diagnostic, `38` without Retest, `72` without Retention, `40` without Practice, `228` thin explanations (`<40` chars), `247` docs without standalone worked examples.
 - **Live Render deploy & live Supabase `0015` upgrade:** **Pending explicit owner approval** (do NOT auto-push or migrate!).
