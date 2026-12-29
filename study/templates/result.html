@@ -6,7 +6,7 @@
     <span class="pill {% if a.correct %}pill-accent{% else %}pill-warn{% endif %}">{% if a.invalid %}Invalidated{% else %}{{ a.correct|yesno:"Correct,Incorrect,Skipped" }}{% endif %}</span>
   </div>
   <h1 style="margin-bottom:10px;">{% if a.invalid %}Question invalidated{% else %}{{ a.correct|yesno:"Correct answer,Needs review,Skipped" }}{% endif %}</h1>
-  <h3 style="font-weight:550;line-height:1.45;margin-bottom:12px;">{{ a.question.stem|academic }}</h3>
+  <div style="font-weight:550;line-height:1.45;margin-bottom:12px;">{{ a.question.stem|academic }}</div>
   {% include "diagram.html" with q=a.question %}
 
   <p class="meta-line" style="margin-bottom:12px;">Your answer: <strong style="color:var(--ink);">{{ a.selected|academic }}</strong> · Confidence: {{ a.confidence|default:"Not recorded" }}</p>

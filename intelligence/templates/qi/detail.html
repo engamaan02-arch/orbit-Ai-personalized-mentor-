@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load static %}
+{% extends "base.html" %}{% load static academic %}
 {% block body %}
 <link rel="stylesheet" href="{% static 'qi.css' %}?v=20261229-ui2">
 <p style="margin-bottom:10px;"><a href="{% url 'qi_dashboard' %}">← Back to Question Intelligence</a></p>
@@ -12,7 +12,7 @@
 
 <section>
   <h2 style="margin-top:0;">Question statement</h2>
-  <p style="font-size:15.5px;">{{ cand.stem }}</p>
+  <div style="font-size:15.5px;">{{ cand.stem|academic }}</div>
   <ol type="A" style="padding-left:20px;display:grid;gap:6px;margin:12px 0;">
     {% for idx, opt in options %}
       <li class="{% if idx == cand.key %}qi-key{% endif %}">{{ opt }}{% if idx == cand.key %} <span class="pill pill-accent" style="margin-left:6px;">Proposed key</span>{% endif %}</li>

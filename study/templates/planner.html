@@ -79,6 +79,18 @@
     {% if next_task %}<p class="meta-line" style="margin-bottom:10px;">Next planned · <strong style="color:var(--ink);">{{ next_task.kind }} · {{ next_task.name }}</strong> at {{ next_task.start }}</p>{% endif %}
     <p class="meta-line" style="margin-bottom:14px;">{{ data.spent }} minutes already budgeted at generation.{% if record %} {{ completed }} min completed · {{ remaining }} min remaining.{% endif %}{% if data.observed_diagnostic_seconds != None %} Diagnostic time recorded: {{ data.observed_diagnostic_seconds }} s.{% endif %}</p>
 
+    {% if study_blocks %}
+      <div class="orbit-focus-blocks" aria-label="Grouped study focus blocks">
+        {% for b in study_blocks %}
+          <div class="orbit-focus-block">
+            <span class="subject-tag" data-subject="{{ b.subject }}">{{ b.subject }}</span>
+            <strong>{{ b.group }}</strong>
+            <span class="meta">{{ b.start }}–{{ b.end }} · {{ b.minutes }} min{% if b.count > 1 %} ({{ b.count }} tasks){% endif %}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
     {% for row in rows %}
       {% if row.key %}
         <div class="row" style="align-items:flex-start;">

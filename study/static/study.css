@@ -1268,6 +1268,133 @@ tbody tr:hover { background: var(--surface-2); }
 .katex { color: inherit; font-size: 1.03em; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
 
+/* Universal NEET Question Rendering (Match, Assertion-Reason, Statements, Focus Blocks) */
+.orbit-q-structured {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 450;
+  line-height: 1.55;
+  min-width: 0;
+  max-width: 100%;
+}
+.orbit-q-lead {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+.orbit-q-prompt {
+  display: block;
+  font-weight: 550;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.orbit-match-table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.orbit-match-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.94em;
+  table-layout: fixed;
+}
+.orbit-match-table thead th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 650;
+  border-bottom: 1.5px solid var(--line);
+  width: 50%;
+}
+.orbit-match-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--ink);
+}
+.orbit-match-table thead th:first-child,
+.orbit-match-table tbody td:first-child {
+  border-right: 1px solid var(--line);
+}
+.orbit-match-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.orbit-item-key {
+  font-weight: 650;
+  color: var(--accent);
+  margin-right: 4px;
+}
+.orbit-stmt-group { gap: 8px; }
+.orbit-stmt-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.orbit-stmt-badge {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--accent);
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.orbit-stmt-body {
+  color: var(--ink);
+  font-weight: 450;
+}
+.orbit-q-structured sub, .orbit-q-structured sup, h1 sub, h1 sup, h2 sub, h2 sup, h3 sub, h3 sup, li sub, li sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+/* Planner Focus Blocks Summary Strip */
+.orbit-focus-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.orbit-focus-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.orbit-focus-block strong { font-weight: 650; }
+.orbit-focus-block span.meta { color: var(--muted); }
+
+@media (max-width: 600px) {
+  .orbit-stmt-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .orbit-match-table table { font-size: 0.86em; }
+  .orbit-match-table thead th,
+  .orbit-match-table tbody td {
+    padding: 8px 8px;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Footer */
 footer {
   margin-top: 32px;

@@ -18,7 +18,7 @@
     <p class="notice">{{ a.question.concept.task }} Use your notes — this check is for guided practice only.</p>
   {% endif %}
 
-  <h1 style="font-size:clamp(19px,2.2vw,23px);line-height:1.45;font-weight:600;margin:12px 0 16px;">{{ a.question.stem|academic }}</h1>
+  <div role="heading" aria-level="1" style="font-size:clamp(18px,2.1vw,21px);line-height:1.45;font-weight:600;margin:12px 0 16px;">{{ a.question.stem|academic }}</div>
   {% include "diagram.html" with q=a.question %}
 
   <form method="post" id="quiz">

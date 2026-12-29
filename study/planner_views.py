@@ -198,6 +198,7 @@ def display(request, record=None, draft=None, token=None):
             availability=OverrideForm(),
             data=data,
             rows=rows,
+            study_blocks=planner.study_blocks(rows),
             progress=progress,
             record=record,
             current=current and record and current.pk == record.pk,
