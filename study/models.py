@@ -1138,3 +1138,152 @@ class BaselineReportSnapshot(m.Model):
     class Meta:
         indexes = [m.Index(fields=["user", "workspace", "-version"])]
         ordering = ["-version", "-created"]
+
+
+class MockBlueprint(m.Model):
+    """Versioned persistent blueprint for timed mocks, chapter tests and historical papers."""
+
+    MODE_CHOICES = (
+        ("full", "Full Syllabus Mock"),
+        ("subject", "Subject Mock"),
+        ("chapter", "Chapter Test"),
+        ("weak", "Weak-Concept Test"),
+        ("custom", "Custom Practice Test"),
+        ("historical", "Historical Paper"),
+    )
+
+    code = m.SlugField(max_length=64, unique=True)
+    label = m.CharField(max_length=160)
+    mode_kind = m.CharField(max_length=20, choices=MODE_CHOICES, default="full")
+    duration_minutes = m.PositiveSmallIntegerField(
+        default=180, validators=[MinValueValidator(1), MaxValueValidator(360)]
+    )
+    marking = m.JSONField(default=dict)
+    subject_quotas = m.JSONField(default=dict)
+    total_questions = m.PositiveSmallIntegerField(default=180)
+    provisional_rules = m.BooleanField(default=True)
+    rule_source_note = m.CharField(max_length=320, blank=True)
+    is_historical = m.BooleanField(default=False)
+    created = m.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.code} ({self.total_questions} Q · {self.duration_minutes} min)"
+
+
+class MockExamSession(m.Model):
+    """Owner-scoped, workspace-isolated persistent timed mock examination session."""
+
+    STATE_CHOICES = (
+        ("Running", "Running"),
+        ("Submitted", "Submitted"),
+        ("Expired", "Expired"),
+    )
+
+    public_id = m.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    user = m.ForeignKey(User, on_delete=m.CASCADE, related_name="mock_exam_sessions")
+    workspace = m.CharField(max_length=16)
+    blueprint = m.ForeignKey(
+        MockBlueprint, on_delete=m.PROTECT, related_name="sessions"
+    )
+    mode_kind = m.CharField(
+        max_length=20, choices=MockBlueprint.MODE_CHOICES, default="full"
+    )
+    title = m.CharField(max_length=160)
+    subject_filter = m.CharField(max_length=24, blank=True)
+    chapter_filter = m.CharField(max_length=140, blank=True)
+    state = m.CharField(max_length=16, choices=STATE_CHOICES, default="Running")
+    provisional_rules = m.BooleanField(default=True)
+    is_historical = m.BooleanField(default=False)
+    historical_session_id = m.CharField(max_length=64, blank=True)
+    strict_timed = m.BooleanField(default=True)
+    marking_snapshot = m.JSONField(default=dict)
+    duration_minutes = m.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(360)]
+    )
+    started_at = m.DateTimeField()
+    expires_at = m.DateTimeField()
+    submitted_at = m.DateTimeField(null=True, blank=True)
+    submission_reason = m.CharField(max_length=32, blank=True)
+    current_position = m.PositiveSmallIntegerField(default=1)
+    subject_seconds = m.JSONField(default=dict)
+    result_snapshot = m.JSONField(default=dict)
+    concept_findings = m.JSONField(default=list)
+    recommendations = m.JSONField(default=list)
+    shortfalls = m.JSONField(default=dict)
+    created = m.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [
+            m.Index(fields=["user", "workspace", "-started_at"]),
+            m.Index(fields=["state", "expires_at"]),
+        ]
+        constraints = [
+            m.CheckConstraint(
+                condition=m.Q(duration_minutes__gte=1),
+                name="mock_session_positive_duration",
+            )
+        ]
+        ordering = ["-started_at", "-pk"]
+
+
+class MockExamItem(m.Model):
+    """Frozen question snapshot preserving historical evaluation reproducibility."""
+
+    session = m.ForeignKey(
+        MockExamSession, on_delete=m.CASCADE, related_name="items"
+    )
+    position = m.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
+    question = m.ForeignKey(
+        Question, on_delete=m.PROTECT, related_name="mock_items"
+    )
+    family_snapshot = m.CharField(max_length=120)
+    subject_snapshot = m.CharField(max_length=24)
+    chapter_snapshot = m.CharField(max_length=140)
+    concept_code_snapshot = m.CharField(max_length=64)
+    difficulty_snapshot = m.CharField(max_length=20, blank=True)
+    kind_snapshot = m.CharField(max_length=40, blank=True)
+    stem_snapshot = m.TextField()
+    options_snapshot = m.JSONField(default=list)
+    option_order = m.JSONField(default=list)
+    key_snapshot = m.PositiveSmallIntegerField(validators=[MaxValueValidator(3)])
+    accepted_keys_snapshot = m.JSONField(default=list)
+    dropped_snapshot = m.BooleanField(default=False)
+    explanation_snapshot = m.TextField(blank=True)
+    diagram_snapshot = m.TextField(blank=True)
+    was_previously_exposed = m.BooleanField(default=False)
+    provenance_snapshot = m.JSONField(default=dict)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["session", "position"], name="unique_mock_item_pos"
+            ),
+            m.UniqueConstraint(
+                fields=["session", "question"], name="unique_mock_item_question"
+            ),
+            m.UniqueConstraint(
+                fields=["session", "family_snapshot"], name="unique_mock_item_family"
+            ),
+        ]
+        indexes = [m.Index(fields=["session", "subject_snapshot", "position"])]
+        ordering = ["position"]
+
+
+class MockExamResponse(m.Model):
+    """Per-item student response, review state, time and confidence tracking."""
+
+    item = m.OneToOneField(
+        MockExamItem, on_delete=m.CASCADE, related_name="response"
+    )
+    selected_display = m.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MaxValueValidator(3)]
+    )
+    selected_canonical = m.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MaxValueValidator(3)]
+    )
+    marked_for_review = m.BooleanField(default=False)
+    confidence = m.CharField(max_length=24, blank=True)
+    seconds_spent = m.PositiveIntegerField(default=0)
+    outcome = m.CharField(max_length=16, blank=True)
+    marks_awarded = m.SmallIntegerField(null=True, blank=True)
+    saved_at = m.DateTimeField(auto_now=True)

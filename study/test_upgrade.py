@@ -195,6 +195,7 @@ def rehearsal():
         ("0012_journey_auth", False),
         ("0013_private_preview", False),
         ("0014_student_journey_v2", False),
+        ("0015_mock_engine", False),
     ]
     executor.migrate(targets)
     assert before == snapshot()

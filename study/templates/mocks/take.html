@@ -1,0 +1,102 @@
+{% extends "base.html" %}{% load static academic %}{% block body %}
+<div class="mock-topbar" data-exam-id="{{ session.public_id }}" data-remaining="{{ seconds_remaining }}" data-save-url="{% url 'mock_save' session.public_id %}" data-submit-url="{% url 'mock_submit' session.public_id %}" data-result-url="{% url 'mock_result' session.public_id %}">
+  <div class="mock-title">
+    <strong>{{ session.title }}</strong>
+    <small>{% if session.provisional_rules %}Provisional 2027 rules (+4/-1/0){% else %}Historical session rules{% endif %} · {{ session.workspace }}</small>
+  </div>
+  <div class="mock-timer-wrap">
+    <span class="pill pill-accent" id="mock-timer" role="timer" aria-live="off">--:--:--</span>
+    <span class="meta-line" id="mock-save-state" role="status">Saved</span>
+    <button type="button" class="btn-sm" id="mock-open-submit">Submit Exam</button>
+  </div>
+</div>
+
+<div class="mock-layout">
+  <section class="card mock-question-card" id="mock-q-area">
+    <div class="dash-bar" style="margin-bottom:8px;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="subject-tag" data-subject="{{ q.subject }}">{{ q.subject }}</span>
+        <strong>Question {{ q.position }} of {{ q.total_questions }}</strong>
+        <span class="meta-line">{{ q.chapter }}</span>
+      </div>
+      <span class="pill">{{ q.difficulty }}</span>
+    </div>
+
+    <div class="mock-stem">{{ q.stem|academic }}</div>
+    {% if q.diagram %}<div class="mock-diagram"><p class="meta-line">Diagram reference available.</p></div>{% endif %}
+
+    <form id="mock-answer-form" method="post" action="{% url 'mock_save' session.public_id %}">
+      {% csrf_token %}
+      <input type="hidden" name="position" value="{{ q.position }}">
+      <input type="hidden" name="delta_seconds" id="mock-delta-seconds" value="0">
+      <input type="hidden" name="marked_for_review" id="mock-mark-field" value="{% if q.marked_for_review %}1{% else %}0{% endif %}">
+      <input type="hidden" name="next_position" id="mock-next-field" value="{{ next_pos|default:q.position }}">
+
+      <fieldset class="mock-options">
+        <legend class="sr-only">Choose one option</legend>
+        {% for opt in q.options %}
+        <label class="mock-opt{% if q.selected_display == forloop.counter0 %} is-selected{% endif %}">
+          <input type="radio" name="selected_display" value="{{ forloop.counter0 }}"{% if q.selected_display == forloop.counter0 %} checked{% endif %}>
+          <span class="mock-opt-text">{{ opt|academic }}</span>
+        </label>
+        {% endfor %}
+      </fieldset>
+
+      <div class="mock-confidence">
+        <span class="meta-line">Confidence (optional):</span>
+        {% for c in confidence_levels %}
+          <label class="mock-conf-chip">
+            <input type="radio" name="confidence" value="{{ c }}"{% if q.confidence == c %} checked{% endif %}>
+            <span>{{ c }}</span>
+          </label>
+        {% endfor %}
+      </div>
+
+      <div class="mock-controls">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          {% if prev_pos %}<button type="submit" class="btn-secondary btn-sm" data-nav="{{ prev_pos }}">← Previous</button>{% endif %}
+          <button type="button" class="btn-secondary btn-sm" id="mock-clear-btn">Clear Response</button>
+          <button type="button" class="btn-secondary btn-sm" id="mock-review-btn">{% if q.marked_for_review %}Unmark Review{% else %}Mark for Review{% endif %}</button>
+        </div>
+        <button type="submit" class="btn-sm" data-nav="{{ next_pos|default:q.position }}">{% if next_pos %}Save &amp; Next →{% else %}Save Response{% endif %}</button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="card mock-palette-card" aria-label="Question navigation palette">
+    <div class="mock-legend">
+      <span><i class="pal-dot is-answered"></i>Answered ({{ counts.answered }})</span>
+      <span><i class="pal-dot is-answered_and_marked"></i>Ans + Review ({{ counts.answered_and_marked }})</span>
+      <span><i class="pal-dot is-marked_for_review"></i>Review ({{ counts.marked_for_review }})</span>
+      <span><i class="pal-dot is-unanswered"></i>Unanswered ({{ counts.unanswered }})</span>
+    </div>
+    {% for subj, rows in by_subj_palette.items %}
+    <div class="mock-pal-group">
+      <h4>{{ subj }} ({{ rows|length }})</h4>
+      <div class="mock-pal-grid">
+        {% for p in rows %}
+        <a href="?q={{ p.position }}" class="pal-btn is-{{ p.status }}{% if p.position == q.position %} is-current{% endif %}" data-pal-pos="{{ p.position }}" aria-label="Question {{ p.position }}, {{ p.status }}">{{ p.position }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </aside>
+</div>
+
+<dialog id="mock-submit-dialog" class="mock-dialog">
+  <h3>Submit Mock Examination?</h3>
+  <p>Once submitted, answers cannot be edited and solutions will be unlocked for review.</p>
+  <p class="meta-line">
+    Answered: <strong>{{ counts.answered|add:counts.answered_and_marked }}</strong> ·
+    Marked for review: <strong>{{ counts.marked_for_review|add:counts.answered_and_marked }}</strong> ·
+    Unanswered: <strong>{{ counts.unanswered }}</strong>
+  </p>
+  <form method="post" action="{% url 'mock_submit' session.public_id %}" id="mock-final-submit-form" style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+    {% csrf_token %}
+    <button type="button" class="btn-secondary btn-sm" id="mock-cancel-submit">Continue Exam</button>
+    <button type="submit" class="btn-sm">Confirm &amp; Submit</button>
+  </form>
+</dialog>
+
+<script src="{% static 'mock_exam.js' %}?v=20261230-51f1" defer></script>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends "base.html" %}{% load academic %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>{{ session.workspace }} · {{ report.state }} ({{ report.submission_reason }})</small>
+    <h1>{{ report.title }}</h1>
+    <p>{{ report.disclaimer }}</p>
+  </div>
+  <div class="page-head-actions">
+    <span class="pill pill-accent">{{ report.total_score }} / {{ report.max_score }}</span>
+    <a class="button btn-secondary btn-sm" href="{% url 'mock_hub' %}">← All Mocks</a>
+  </div>
+</div>
+
+<div class="stat-grid" style="margin-bottom:16px;">
+  <div class="stat-tile"><b>{{ report.total_score }}</b>Score (max {{ report.max_score }})</div>
+  <div class="stat-tile"><b>{{ report.correct }}</b>Correct (+4)</div>
+  <div class="stat-tile"><b>{{ report.wrong }}</b>Incorrect ({{ report.negative_marks }})</div>
+  <div class="stat-tile"><b>{{ report.blank }}</b>Unattempted (0)</div>
+  <div class="stat-tile"><b>{{ report.accuracy_pct }}%</b>Accuracy</div>
+  <div class="stat-tile"><b>{{ report.mistakes_created }}</b>Mistakes logged</div>
+</div>
+
+<div class="grid-2" style="margin-bottom:16px;">
+  <section class="card">
+    <h2 style="margin-top:0;">Subject-Wise Performance</h2>
+    <div style="display:grid;gap:10px;">
+      {% for subj, s in report.by_subject.items %}
+      <div>
+        <div class="dash-bar" style="margin:0 0 4px;">
+          <strong>{{ subj }}</strong>
+          <span>{{ s.score }}/{{ s.max_score }} · {{ s.correct }}C / {{ s.wrong }}W / {{ s.blank }}B ({{ s.accuracy_pct }}%)</span>
+        </div>
+        <div class="mock-bar-track" role="img" aria-label="{{ subj }} accuracy {{ s.accuracy_pct }} percent">
+          <div class="mock-bar-fill" style="width:{{ s.accuracy_pct }}%;"></div>
+        </div>
+        <p class="meta-line" style="margin:2px 0 0;">Time tracked: {{ s.wall_seconds }} s</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;">Confidence Calibration &amp; Evidence</h2>
+    <p class="meta-line">Evidence sufficiency: <strong>{{ report.evidence_sufficiency }}</strong> · High-confidence wrong: <strong>{{ report.high_confidence_wrong|length }}</strong> · Repeated weak concepts: <strong>{{ report.repeated_mistakes|length }}</strong></p>
+    <div class="table-wrap" style="margin-top:8px;">
+      <table>
+        <thead><tr><th>Confidence</th><th>Correct</th><th>Wrong</th><th>Blank</th></tr></thead>
+        <tbody>
+          {% for conf, c in report.by_confidence.items %}
+          <tr><td>{{ conf }}</td><td>{{ c.correct }}</td><td>{{ c.wrong }}</td><td>{{ c.blank }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="grid-2" style="margin-bottom:16px;">
+  <section class="card">
+    <h3 style="margin-top:0;">Difficulty-Wise Breakdown</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Difficulty</th><th>Correct</th><th>Wrong</th><th>Blank</th></tr></thead>
+        <tbody>
+          {% for diff, d in report.by_difficulty.items %}
+          <tr><td>{{ diff }}</td><td>{{ d.correct }}</td><td>{{ d.wrong }}</td><td>{{ d.blank }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 style="margin-top:0;">Question-Format Breakdown</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Format</th><th>Correct</th><th>Wrong</th><th>Blank</th></tr></thead>
+        <tbody>
+          {% for fmt, d in report.by_format.items %}
+          <tr><td>{{ fmt }}</td><td>{{ d.correct }}</td><td>{{ d.wrong }}</td><td>{{ d.blank }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+{% if report.recommendations %}
+<section class="card" style="margin-bottom:16px;">
+  <h2 style="margin-top:0;">Post-Mock Learning Actions (Connected to Orbit Engines)</h2>
+  <p class="meta-line">Suspected causes remain distinguished from confirmed multi-session gaps. Your Mistake Notebook, Retests, and Planner now reflect this mock evidence.</p>
+  <div style="display:grid;gap:8px;">
+    {% for rec in report.recommendations %}
+    <div class="row" style="align-items:flex-start;">
+      <div>
+        <strong>{{ rec.concept_id }}</strong> <span class="pill {% if rec.priority == 'high' %}pill-warn{% endif %}">{{ rec.priority }} · {{ rec.cause_status }}</span>
+        <p class="meta-line">{{ rec.action }}</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a class="button btn-secondary btn-sm" href="/brain/?concept={{ rec.concept_id }}">Learn →</a>
+        <a class="button btn-secondary btn-sm" href="/review/">Mistakes</a>
+        <a class="button btn-secondary btn-sm" href="/planner/">Planner</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="card" style="margin-bottom:16px;">
+  <h2 style="margin-top:0;">Chapter-Wise Breakdown</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Subject</th><th>Chapter</th><th>Score</th><th>C</th><th>W</th><th>B</th></tr></thead>
+      <tbody>
+        {% for chap, d in report.by_chapter.items %}
+        <tr><td>{{ d.subject }}</td><td>{{ chap }}</td><td>{{ d.score }}</td><td>{{ d.correct }}</td><td>{{ d.wrong }}</td><td>{{ d.blank }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0;">Question-by-Question Review ({{ report.review_items|length }})</h2>
+  {% for item in report.review_items %}
+  <details class="definition" {% if item.outcome == 'wrong' and forloop.counter <= 5 %}open{% endif %}>
+    <summary>
+      <strong>Q{{ item.position }}</strong> · {{ item.subject }} · {{ item.outcome|upper }} ({{ item.marks }})
+      {% if item.was_previously_exposed %}<small class="meta-line">[previously exposed — non-independent]</small>{% endif %}
+    </summary>
+    <div style="padding:8px 0;">
+      <p>{{ item.stem|academic }}</p>
+      <p><strong>Your answer:</strong> {{ item.selected_text|default:"Unanswered"|academic }} · <strong>Correct:</strong> {{ item.correct_text|academic }}</p>
+      {% if item.explanation %}<p class="meta-line"><strong>Explanation:</strong> {{ item.explanation|academic }}</p>{% endif %}
+    </div>
+  </details>
+  {% endfor %}
+</section>
+{% endblock %}
