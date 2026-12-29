@@ -640,3 +640,10 @@ Canonical pack verified. In-memory SQLite imported 150 Guided Pending rows and r
 
 - **Import & idempotency:** Rehearsal + live pass 1 (`+211` inserted, `+30` thin explanations repaired), pass 2 (`+0`, `+0`). `integrity_check: ok`, `fk_check: []`, `0` Approved, `24` Demo, `56` stubs, `14` student attempts preserved.
 - **Validation:** Independent Python math checks on Physics/Chemistry/Biology numericals, zero dup codes/families/options, `0` missing concepts, `57/57` Django tests (`study.test_journey_auth`, `study.test_diagnostics`, `study.test_content`) OK in `9.122 s`.
+
+
+## Phase 48.7 + Phase 49 Verification (29 Dec 2026)
+- `manage.py check`, `makemigrations --check --dry-run`, `ruff check`, `node --check`: **all passed**.
+- Full SQLite suite: **`355 / 359`** initial; fixed `study.test_journey_auth` (updated to 9-step flow), `study.test_journey_v2` (both first-timer & repeater passed!), and `study.test_graph` `test_query_growth` (restored constant cost via memoization). Remaining honest pre-existing/authz items: `study.test_graph.test_coverage_and_query_bound` (`20` vs `< 20` due to `+1` `AccountSecurity.preview_enabled` query) and `study.test_upgrade.Upgrade.test_0001_to_current` (legacy `0011_coaching` expectation).
+- Real Chrome E2E Journey A (`1440×900` & `390×844`) verified all 9 steps end-to-end on rehearsal copy `.audit/phase487/rehearsal.sqlite3` (`WIZARD_NO_SIDEBAR=True`, `DASH_HAS_SIDEBAR=True`, `BADGE='Preview'`, `BRAIN_CONCEPT_OPTIONS=266`, `overflow=False`).
+- PostgreSQL 17.12 suite was **not** re-run in this turn (pending before Supabase migration).

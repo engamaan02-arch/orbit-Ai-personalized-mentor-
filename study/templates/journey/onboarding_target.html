@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Onboarding · Step 6 of 8</small>
+    <h1>Target Score &amp; Exam Timeline</h1>
+    <p>Choose your target after seeing your actual baseline. Your examination date stays editable and provisional until an official date is announced.</p>
+  </div>
+</div>
+{% include "journey/steps_bar.html" %}
+
+<div class="stat-grid" style="margin-bottom:14px;">
+  <div class="stat-tile"><b>{{ tl.days_remaining }}</b>Days remaining</div>
+  <div class="stat-tile"><b>{{ tl.weeks_remaining }}</b>Weeks remaining</div>
+  <div class="stat-tile"><b>{{ tl.latest_comparable_score|default:"—" }}</b>Prior NEET score</div>
+  <div class="stat-tile"><b>{% if tl.target_gap_marks != None %}{{ tl.target_gap_marks }}{% else %}—{% endif %}</b>Comparable gap</div>
+</div>
+
+<div class="alert alert-warn" role="status">
+  <strong>Score projection boundary:</strong> {{ tl.projection_disclaimer }}
+</div>
+
+<section class="card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="grid-3">
+      <label>Target NEET score (100–720)
+        <input name="target" type="number" min="100" max="720" value="{{ profile.target|default:'' }}" placeholder="e.g. 650">
+      </label>
+      <label>Target examination year
+        <input name="exam_year" type="number" min="2026" max="2032" value="{{ tl.exam_year }}" required>
+      </label>
+      <label>Provisional exam date (editable)
+        <input name="provisional_exam_date" type="date" value="{{ tl.exam_date|date:'Y-m-d' }}" required>
+      </label>
+    </div>
+    <div class="action-row" style="justify-content:space-between;margin-top:16px;">
+      <a class="button btn-secondary" href="{% url 'baseline_report' %}">← Back to baseline</a>
+      <button type="submit">Save &amp; compare study capacity →</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

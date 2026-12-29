@@ -465,14 +465,14 @@ def begin(user, mode, minutes=None, questions=None, version=None):
         raise ValidationError("Resume the current check first.")
     config = policy()
     if mode == "Preview":
-        config["version"] = "preview-full-syllabus-v1"
+        config["version"] = "preview-full-syllabus-v2"
         config["ready"] = False
         config["provisional"] = True
         config["rules"] = dict(
             config["rules"],
-            questions=[18, 12, 10],
-            minutes=[45, 30, 25],
-            allocation={"Physics": 6, "Chemistry": 6, "Biology": 6},
+            questions=[50, 25, 15],
+            minutes=[75, 40, 25],
+            allocation={"Physics": 20, "Chemistry": 20, "Biology": 15},
             purposes=["Diagnostic", "Practice", "Retest", "Retention"],
         )
     if mode == "Reviewed" and not config["ready"]:

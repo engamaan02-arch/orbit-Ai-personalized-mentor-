@@ -20,8 +20,9 @@ from .providers import enabled
 
 
 def _workspace(request):
-    ws = request.session.get("workspace", "Demo")
-    return ws if ws in ("Demo", "Reviewed") else "Demo"
+    from study.workspace_resolver import resolve_workspace
+
+    return resolve_workspace(request)
 
 
 def _safe_concepts(workspace):
@@ -29,6 +30,9 @@ def _safe_concepts(workspace):
         return list(
             Concept.objects.filter(version="demo-v1").order_by("subject", "name")
         )
+    if workspace == "Preview":
+        _, mapping = mastery.catalog("Preview")
+        return list(Concept.objects.filter(pk__in=mapping).order_by("subject", "name"))
     _, mapping = mastery.catalog("Reviewed")
     return list(Concept.objects.filter(pk__in=mapping).order_by("subject", "name"))
 

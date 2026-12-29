@@ -52,6 +52,11 @@ urlpatterns = [
         name="onboarding_profile",
     ),
     path(
+        "onboarding/attempts/",
+        journey_views.onboarding_attempts,
+        name="onboarding_attempts",
+    ),
+    path(
         "onboarding/availability/",
         journey_views.onboarding_availability,
         name="onboarding_availability",
@@ -72,6 +77,16 @@ urlpatterns = [
         name="onboarding_diagnostic",
     ),
     path("baseline/", journey_views.baseline_report, name="baseline_report"),
+    path(
+        "onboarding/target/",
+        journey_views.onboarding_target,
+        name="onboarding_target",
+    ),
+    path(
+        "onboarding/capacity/",
+        journey_views.onboarding_capacity,
+        name="onboarding_capacity",
+    ),
     path(
         "onboarding/roadmap/",
         journey_views.onboarding_roadmap,

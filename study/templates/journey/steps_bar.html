@@ -1,8 +1,10 @@
-<nav class="tabs" aria-label="Onboarding steps" style="margin-bottom:18px;">
+<nav class="tabs" aria-label="Onboarding steps" style="margin-bottom:18px;flex-wrap:wrap;">
   <a href="{% url 'onboarding_profile' %}" class="{% if step == 1 %}is-active{% endif %}">1. Profile</a>
-  <a href="{% url 'onboarding_availability' %}" class="{% if step == 2 %}is-active{% endif %}">2. Schedule</a>
+  <a href="{% url 'onboarding_attempts' %}" class="{% if step == 2 %}is-active{% endif %}">2. Attempts</a>
   <a href="{% url 'onboarding_confidence' %}" class="{% if step == 3 %}is-active{% endif %}">3. Confidence</a>
   <a href="{% url 'onboarding_diagnostic' %}" class="{% if step == 4 %}is-active{% endif %}">4. Diagnostic</a>
   <a href="{% url 'baseline_report' %}" class="{% if step == 5 %}is-active{% endif %}">5. Baseline</a>
-  <a href="{% url 'onboarding_roadmap' %}" class="{% if step == 6 %}is-active{% endif %}">6. Roadmap</a>
+  <a href="{% url 'onboarding_target' %}" class="{% if step == 6 %}is-active{% endif %}">6. Target</a>
+  <a href="{% url 'onboarding_capacity' %}" class="{% if step == 7 %}is-active{% endif %}">7. Capacity</a>
+  <a href="{% url 'onboarding_roadmap' %}" class="{% if step == 8 %}is-active{% endif %}">8. Roadmap</a>
 </nav>

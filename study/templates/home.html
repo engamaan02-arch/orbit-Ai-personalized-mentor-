@@ -31,14 +31,14 @@
 
 {% if page == "Today" %}
   {% if continue_rec %}
-  <section class="card-muted" style="padding:14px 18px;">
-    <div class="dash-bar" style="margin:0;">
+  <section class="hero-card" style="padding:18px 20px;margin-bottom:14px;">
+    <div class="dash-bar" style="margin:0;align-items:center;">
       <div>
-        <small>Continue learning</small>
-        <h3 style="margin:2px 0 0;">{{ continue_rec.title }}</h3>
-        <p class="meta-line" style="margin:2px 0 0;">{{ continue_rec.reason }}</p>
+        <small>What should I study right now?{% if target_score %} · Target {{ target_score }}/720{% endif %}{% if exam_days_left != None %} · {{ exam_days_left }} days left{% endif %}</small>
+        <h2 style="margin:4px 0 2px;font-size:20px;">{{ continue_rec.title }}</h2>
+        <p class="meta-line" style="margin:0;">{{ continue_rec.reason }}</p>
       </div>
-      <a class="button btn-sm" href="{{ continue_rec.url }}">{{ continue_rec.cta }}</a>
+      <a class="button" href="{{ continue_rec.url }}">Start today's study →</a>
     </div>
   </section>
   {% endif %}

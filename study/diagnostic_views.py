@@ -37,15 +37,14 @@ class Limits(forms.Form):
 
 def overview(request):
     from .preview import can_use_preview
+    from .workspace_resolver import resolve_workspace
 
     if not hasattr(request.user, "profile"):
         return redirect("/settings/")
     sessions = request.user.diagnostics.order_by("-started")
     active = sessions.filter(ended=None).first()
     allow_preview = can_use_preview(request.user)
-    mode = request.session.get("workspace", "Preview" if allow_preview else "Demo")
-    if mode == "Preview" and not allow_preview:
-        mode = "Demo"
+    mode = resolve_workspace(request)
     form = Limits(
         request.POST if request.method == "POST" else None,
         allow_preview=allow_preview,

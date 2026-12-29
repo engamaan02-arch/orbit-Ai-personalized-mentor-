@@ -1,26 +1,40 @@
-"""Student journey views: onboarding steps 1-7, confidence matrix, full-syllabus
-diagnostic blueprint, baseline report, roadmap confirm, and Continue Learning.
+"""Complete 9-step student journey views (Phase 48.7 + Phase 49).
+
+Uses focused wizard layout (wizard_mode=True) during onboarding, unified
+resolve_workspace() everywhere, zero fake data, strict isolation, and atomic
+StudyPlan activation via study.planner.
 """
 
 from __future__ import annotations
 
 import json
+from datetime import date
 
 from django.contrib import messages
 from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 
-from . import auth_service, diagnostics, journey_service, planner
+from . import (
+    auth_service,
+    diagnostics,
+    journey_service,
+    journey_v2,
+    planner,
+)
 from .locking import lock_student
 from .models import (
     PlanningPreferences,
+    PreviousNeetAttempt,
     Profile,
     StudyPlan,
     SyllabusNode,
     SyllabusVersion,
 )
+from .preview import can_use_preview
+from .workspace_resolver import resolve_workspace
 
 
 def _require_verified(request):
@@ -34,22 +48,24 @@ def onboarding_home(request):
     if gate:
         return gate
     ob = journey_service.get_or_create_onboarding(request.user)
+    if 9 in (ob.completed_steps or []):
+        return redirect("/")
     routes = {
         1: "onboarding_profile",
-        2: "onboarding_availability",
+        2: "onboarding_attempts",
         3: "onboarding_confidence",
         4: "onboarding_diagnostic",
         5: "baseline_report",
-        6: "onboarding_roadmap",
-        7: "onboarding_profile",
+        6: "onboarding_target",
+        7: "onboarding_capacity",
+        8: "onboarding_roadmap",
+        9: "onboarding_profile",
     }
-    if 7 in (ob.completed_steps or []):
-        return redirect("/")
     return redirect(routes.get(ob.current_step, "onboarding_profile"))
 
 
 def onboarding_profile(request):
-    """Step 1: Target exam, year, class status, prep history, target score, language."""
+    """Step 1: Personal & academic profile (minimal, no sensitive IDs/phones/medical data)."""
     gate = _require_verified(request)
     if gate:
         return gate
@@ -63,31 +79,30 @@ def onboarding_profile(request):
             ob.dismissed_for_legacy = True
             ob.save(update_fields=["dismissed_for_legacy", "updated"])
             return redirect("/")
-        profile.name = (request.POST.get("name") or profile.name).strip()[
-            :60
-        ] or request.user.username
+        profile.name = (request.POST.get("name") or profile.name).strip()[:60] or request.user.username
         raw_year = (request.POST.get("exam_year") or "").strip()
         profile.exam_year = int(raw_year) if raw_year.isdigit() else 2027
-        raw_target = (request.POST.get("target") or "").strip()
-        profile.target = int(raw_target) if raw_target.isdigit() else None
         lang = request.POST.get("language") or "Hinglish"
         if lang in ("English", "Hindi", "Hinglish"):
             profile.language = lang
         profile.coaching = (request.POST.get("coaching") or "").strip()[:150]
         profile.save()
 
+        ob.full_name = (request.POST.get("full_name") or "").strip()[:120]
+        ob.age_band = (request.POST.get("age_band") or "").strip()[:24]
         ob.class_status = (request.POST.get("class_status") or "").strip()[:24]
+        pm = (request.POST.get("preparation_mode") or "").strip()
+        if pm in ("Self-study", "Coaching", "Hybrid"):
+            ob.preparation_mode = pm
         ob.prep_history = (request.POST.get("prep_history") or "").strip()[:300]
-        ob.previous_exam_result = (
-            request.POST.get("previous_exam_result") or ""
-        ).strip()[:120]
-        ob.completed_syllabus = (request.POST.get("completed_syllabus") or "").strip()[
-            :1500
-        ]
+        ob.resources = (request.POST.get("resources") or "").strip()[:800]
+        ob.difficulties = (request.POST.get("difficulties") or "").strip()[:800]
         ob.save()
         journey_service.mark_step_complete(request.user, 1)
-        messages.success(request, "Academic profile saved.")
-        return redirect("onboarding_availability")
+        messages.success(request, "Personal and academic profile saved.")
+        if request.POST.get("save_later") == "1":
+            return redirect("/")
+        return redirect("onboarding_attempts")
 
     return render(
         request,
@@ -95,62 +110,115 @@ def onboarding_profile(request):
         {
             "title": "Academic profile",
             "step": 1,
+            "wizard_mode": True,
             "profile": profile,
             "ob": ob,
+        },
+    )
+
+
+def onboarding_attempts(request):
+    """Step 2: Dynamic previous NEET attempts (0 = first attempt, 1, 2, 3, or any higher number)."""
+    gate = _require_verified(request)
+    if gate:
+        return gate
+    ob = journey_service.get_or_create_onboarding(request.user)
+    if request.method == "POST":
+        raw_cnt = (request.POST.get("previous_attempts_count") or "0").strip()
+        cnt = max(0, min(15, int(raw_cnt))) if raw_cnt.isdigit() else 0
+        if request.POST.get("action") == "resize":
+            ob.previous_attempts_count = cnt
+            ob.save(update_fields=["previous_attempts_count", "updated"])
+            return redirect("onboarding_attempts")
+
+        errors = []
+        parsed_rows = []
+        for idx in range(1, cnt + 1):
+            yr_s = (request.POST.get(f"year_{idx}") or "").strip()
+            tot_s = (request.POST.get(f"total_{idx}") or "").strip()
+            phy_s = (request.POST.get(f"physics_{idx}") or "").strip()
+            chm_s = (request.POST.get(f"chemistry_{idx}") or "").strip()
+            bio_s = (request.POST.get(f"biology_{idx}") or "").strip()
+            rk_s = (request.POST.get(f"rank_{idx}") or "").strip()
+            ctx_s = (request.POST.get(f"context_{idx}") or "").strip()[:240]
+
+            if not yr_s.isdigit() or not (2005 <= int(yr_s) <= 2030):
+                errors.append(f"Attempt {idx}: enter a valid year (2005–2030).")
+                continue
+
+            def _opt(val, mx, label):
+                if not val:
+                    return None
+                if not val.isdigit() or int(val) > mx:
+                    errors.append(f"Attempt {idx}: {label} must be 0–{mx}.")
+                    return None
+                return int(val)
+
+            parsed_rows.append(
+                {
+                    "attempt_number": idx,
+                    "exam_year": int(yr_s),
+                    "total_marks": _opt(tot_s, 720, "total marks"),
+                    "physics_marks": _opt(phy_s, 180, "Physics"),
+                    "chemistry_marks": _opt(chm_s, 180, "Chemistry"),
+                    "biology_marks": _opt(bio_s, 360, "Biology"),
+                    "rank": int(rk_s) if rk_s.isdigit() else None,
+                    "preparation_context": ctx_s,
+                }
+            )
+
+        if errors:
+            for e in errors:
+                messages.warning(request, e)
+        else:
+            with transaction.atomic():
+                PreviousNeetAttempt.objects.filter(
+                    user=request.user, attempt_number__gt=cnt
+                ).delete()
+                for row in parsed_rows:
+                    anum = row.pop("attempt_number")
+                    PreviousNeetAttempt.objects.update_or_create(
+                        user=request.user, attempt_number=anum, defaults=row
+                    )
+                ob.previous_attempts_count = cnt
+                ob.save(update_fields=["previous_attempts_count", "updated"])
+            journey_service.mark_step_complete(request.user, 2)
+            messages.success(request, "Previous attempt history saved.")
+            return redirect("onboarding_confidence")
+
+    existing = {
+        a.attempt_number: a
+        for a in PreviousNeetAttempt.objects.filter(user=request.user).order_by("attempt_number")
+    }
+    count = ob.previous_attempts_count or len(existing)
+    if request.GET.get("count", "").isdigit():
+        count = max(0, min(15, int(request.GET["count"])))
+    slots = [
+        {"number": i, "rec": existing.get(i)} for i in range(1, count + 1)
+    ]
+    analysis = journey_v2.compute_attempt_history_analysis(request.user)
+    return render(
+        request,
+        "journey/onboarding_attempts.html",
+        {
+            "title": "Previous NEET attempts",
+            "step": 2,
+            "wizard_mode": True,
+            "ob": ob,
+            "count": count,
+            "slots": slots,
+            "analysis": analysis,
         },
     )
 
 
 def onboarding_availability(request):
-    """Step 2: Daily study time, weekly days, rest days, exam/syllabus target dates."""
-    gate = _require_verified(request)
-    if gate:
-        return gate
-    profile, _ = Profile.objects.get_or_create(
-        user=request.user, defaults={"name": request.user.username}
-    )
-    prefs, _ = PlanningPreferences.objects.get_or_create(user=request.user)
-    ob = journey_service.get_or_create_onboarding(request.user)
-    if request.method == "POST":
-        raw_min = (request.POST.get("minutes") or "").strip()
-        if raw_min.isdigit():
-            profile.minutes = max(15, min(1440, int(raw_min)))
-        raw_wknd = (request.POST.get("weekend_minutes") or "").strip()
-        prefs.weekend_minutes = (
-            max(0, min(1440, int(raw_wknd))) if raw_wknd.isdigit() else None
-        )
-        raw_sess = (request.POST.get("session_minutes") or "").strip()
-        if raw_sess.isdigit():
-            prefs.session_minutes = max(15, min(180, int(raw_sess)))
-        raw_brk = (request.POST.get("break_minutes") or "").strip()
-        if raw_brk.isdigit():
-            prefs.break_minutes = max(5, min(60, int(raw_brk)))
-        profile.routine = (request.POST.get("routine") or "").strip()[:1000]
-        profile.save()
-        prefs.save()
-        raw_days = (request.POST.get("weekly_days") or "").strip()
-        if raw_days.isdigit():
-            ob.weekly_days = max(1, min(7, int(raw_days)))
-            ob.save(update_fields=["weekly_days", "updated"])
-        journey_service.mark_step_complete(request.user, 2)
-        messages.success(request, "Study availability saved.")
-        return redirect("onboarding_confidence")
-
-    return render(
-        request,
-        "journey/onboarding_availability.html",
-        {
-            "title": "Study availability",
-            "step": 2,
-            "profile": profile,
-            "prefs": prefs,
-            "ob": ob,
-        },
-    )
+    """Legacy redirect kept compatible with old bookmarks -> Step 7 capacity."""
+    return redirect("onboarding_capacity")
 
 
 def onboarding_confidence(request):
-    """Step 3: Full-syllabus searchable chapter confidence matrix (ZERO arbitrary defaults!)."""
+    """Step 3: Full-syllabus searchable chapter confidence matrix (50 units, ZERO 50% defaults!)."""
     gate = _require_verified(request)
     if gate:
         return gate
@@ -159,23 +227,19 @@ def onboarding_confidence(request):
     summary = journey_service.confidence_summary(request.user, version)
     if request.method == "POST":
         if not version or summary["total"] == 0:
-            messages.warning(
-                request,
-                "No canonical syllabus chapters are imported on this database yet. You can continue to the dashboard or ask staff to import the verified syllabus.",
-            )
             journey_service.mark_step_complete(request.user, 3)
             return redirect("onboarding_diagnostic")
         if request.POST.get("action") == "confirm":
             if not summary["all_done"]:
                 messages.warning(
                     request,
-                    f"Please rate or mark the remaining {summary['remaining']} chapters before starting the baseline diagnostic.",
+                    f"Please rate or mark the remaining {summary['remaining']} chapters before starting the diagnostic.",
                 )
             else:
                 ob.confidence_confirmed_at = timezone.now()
                 ob.save(update_fields=["confidence_confirmed_at", "updated"])
                 journey_service.mark_step_complete(request.user, 3)
-                messages.success(request, "Chapter confidence matrix confirmed!")
+                messages.success(request, "Chapter confidence map confirmed!")
                 return redirect("onboarding_diagnostic")
     return render(
         request,
@@ -183,6 +247,7 @@ def onboarding_confidence(request):
         {
             "title": "Chapter confidence",
             "step": 3,
+            "wizard_mode": True,
             "summary": summary,
             "ob": ob,
             "active_subject": request.GET.get("subject", "Physics"),
@@ -191,7 +256,7 @@ def onboarding_confidence(request):
 
 
 def save_confidence_api(request):
-    """Owner-scoped JSON autosave endpoint for a single chapter rating."""
+    """Owner-scoped JSON autosave endpoint distinguishing explicit 0% vs unanswered vs not_studied."""
     if request.method != "POST":
         return JsonResponse({"error": "POST required"}, status=405)
     try:
@@ -242,16 +307,12 @@ def save_confidence_api(request):
 
 
 def onboarding_diagnostic(request):
-    """Step 4: Versioned full-syllabus adaptive diagnostic blueprint & honest coverage launcher."""
+    """Step 4: Intelligent full-syllabus adaptive diagnostic blueprint & honest coverage preflight."""
     gate = _require_verified(request)
     if gate:
         return gate
-    from .preview import can_use_preview
-
     allow_preview = can_use_preview(request.user)
-    mode = request.session.get("workspace", "Preview" if allow_preview else "Demo")
-    if mode == "Preview" and not allow_preview:
-        mode = "Demo"
+    mode = resolve_workspace(request)
     version = journey_service.active_syllabus_version()
     plan = journey_service.build_chapter_blueprint_plan(request.user, version, mode)
     active_diag = request.user.diagnostics.filter(ended=None).first()
@@ -278,6 +339,7 @@ def onboarding_diagnostic(request):
         {
             "title": "Baseline diagnostic",
             "step": 4,
+            "wizard_mode": True,
             "plan": plan,
             "active_diag": active_diag,
             "policy": diagnostics.policy(),
@@ -288,46 +350,180 @@ def onboarding_diagnostic(request):
 
 
 def baseline_report(request):
-    """Step 5: Printable chapter-wise proficiency vs confidence report."""
+    """Step 5: Analytical baseline report + versioned BaselineReportSnapshot persistence."""
     gate = _require_verified(request)
     if gate:
         return gate
-    mode = request.session.get("workspace", "Demo")
+    mode = resolve_workspace(request)
     version = journey_service.active_syllabus_version(request.GET.get("version"))
     report = journey_service.build_baseline_report(request.user, version, mode)
+    hist_ctx = journey_v2.live_historical_context_summary()
+    attempt_hist = journey_v2.compute_attempt_history_analysis(request.user)
     subj_filter = (request.GET.get("subject") or "").strip()
-    if subj_filter:
-        report_rows = [r for r in report["rows"] if r["subject"] == subj_filter]
-    else:
-        report_rows = report["rows"]
+    report_rows = (
+        [r for r in report["rows"] if r["subject"] == subj_filter]
+        if subj_filter
+        else report["rows"]
+    )
     if request.method == "POST":
+        journey_v2.persist_baseline_snapshot(request.user, version, mode)
         journey_service.mark_step_complete(request.user, 5)
-        return redirect("onboarding_roadmap")
+        messages.success(request, "Baseline snapshot saved.")
+        return redirect("onboarding_target")
     return render(
         request,
         "journey/baseline_report.html",
         {
             "title": "Academic Baseline Report",
             "step": 5,
+            "wizard_mode": (request.GET.get("wizard") == "1") or not (
+                getattr(request.user, "onboarding", None)
+                and 9 in (request.user.onboarding.completed_steps or [])
+            ),
             "report": report,
             "rows": report_rows,
             "subject_filter": subj_filter,
+            "hist_ctx": hist_ctx,
+            "attempt_hist": attempt_hist,
             "workspace": mode,
         },
     )
 
 
-def onboarding_roadmap(request):
-    """Step 6: Preview & confirm study roadmap atomically via existing study.planner."""
+def onboarding_target(request):
+    """Step 6: Target NEET score & editable provisional exam date (ONLY after baseline!)."""
     gate = _require_verified(request)
     if gate:
         return gate
-    mode = request.session.get("workspace", "Demo")
-    preview = journey_service.build_roadmap_preview(request.user, mode)
+    profile, _ = Profile.objects.get_or_create(
+        user=request.user, defaults={"name": request.user.username}
+    )
+    prefs, _ = PlanningPreferences.objects.get_or_create(user=request.user)
     ob = journey_service.get_or_create_onboarding(request.user)
     if request.method == "POST":
-        from django.db import transaction
+        raw_t = (request.POST.get("target") or "").strip()
+        if raw_t and (not raw_t.isdigit() or not (100 <= int(raw_t) <= 720)):
+            messages.warning(request, "Target score must be between 100 and 720.")
+        else:
+            profile.target = int(raw_t) if raw_t else None
+            raw_yr = (request.POST.get("exam_year") or "").strip()
+            if raw_yr.isdigit() and 2026 <= int(raw_yr) <= 2032:
+                profile.exam_year = int(raw_yr)
+            profile.save()
+            raw_dt = (request.POST.get("provisional_exam_date") or "").strip()
+            if raw_dt:
+                try:
+                    d = date.fromisoformat(raw_dt)
+                    ob.provisional_exam_date = d
+                    prefs.exam_date = d
+                    prefs.save(update_fields=["exam_date"])
+                except ValueError:
+                    messages.warning(request, "Invalid date format; keeping previous provisional date.")
+            ob.target_score_confirmed_at = timezone.now()
+            ob.save(update_fields=["provisional_exam_date", "target_score_confirmed_at", "updated"])
+            journey_service.mark_step_complete(request.user, 6)
+            messages.success(request, "Target score and provisional timeline saved.")
+            return redirect("onboarding_capacity")
 
+    tl = journey_v2.compute_timeline_and_target(request.user)
+    return render(
+        request,
+        "journey/onboarding_target.html",
+        {
+            "title": "Target score & timeline",
+            "step": 6,
+            "wizard_mode": True,
+            "profile": profile,
+            "ob": ob,
+            "tl": tl,
+        },
+    )
+
+
+def onboarding_capacity(request):
+    """Step 7: Daily study capacity, coaching anti-double-counting & interactive 3-8 hr/day scenarios."""
+    gate = _require_verified(request)
+    if gate:
+        return gate
+    profile, _ = Profile.objects.get_or_create(
+        user=request.user, defaults={"name": request.user.username}
+    )
+    prefs, _ = PlanningPreferences.objects.get_or_create(user=request.user)
+    ob = journey_service.get_or_create_onboarding(request.user)
+    mode = resolve_workspace(request)
+    version = journey_service.active_syllabus_version()
+
+    if request.method == "POST":
+        raw_wk = (request.POST.get("weekday_hours") or "").strip()
+        raw_we = (request.POST.get("weekend_hours") or "").strip()
+        try:
+            wk_h = max(1.0, min(14.0, float(raw_wk))) if raw_wk else 4.0
+            we_h = max(0.0, min(14.0, float(raw_we))) if raw_we else wk_h
+        except ValueError:
+            wk_h, we_h = 4.0, 4.0
+        profile.minutes = int(round(wk_h * 60))
+        profile.routine = (request.POST.get("routine") or "").strip()[:1000]
+        profile.save()
+        prefs.weekend_minutes = int(round(we_h * 60))
+        raw_sess = (request.POST.get("session_minutes") or "").strip()
+        if raw_sess.isdigit():
+            prefs.session_minutes = max(15, min(180, int(raw_sess)))
+        raw_brk = (request.POST.get("break_minutes") or "").strip()
+        if raw_brk.isdigit():
+            prefs.break_minutes = max(5, min(60, int(raw_brk)))
+        prefs.save()
+        ob.selected_capacity_hours = wk_h
+        ob.preferred_study_period = (request.POST.get("preferred_study_period") or "").strip()[:24]
+        ob.rest_days = (request.POST.get("rest_days") or "").strip()[:60]
+        ob.capacity_confirmed_at = timezone.now()
+        ob.save(
+            update_fields=[
+                "selected_capacity_hours",
+                "preferred_study_period",
+                "rest_days",
+                "capacity_confirmed_at",
+                "updated",
+            ]
+        )
+        journey_service.mark_step_complete(request.user, 7)
+        messages.success(request, f"Sustainable capacity set to {wk_h:g} hr/day weekday ({we_h:g} hr/day weekend).")
+        return redirect("onboarding_roadmap")
+
+    rest_days_n = len([x for x in (ob.rest_days or "").split(",") if x.strip()])
+    scenarios = journey_v2.compute_capacity_scenarios(
+        request.user,
+        version,
+        mode,
+        custom_weekday_hours=ob.selected_capacity_hours,
+        custom_weekend_hours=(prefs.weekend_minutes / 60.0) if prefs.weekend_minutes else None,
+        rest_days_per_week=rest_days_n,
+    )
+    return render(
+        request,
+        "journey/onboarding_capacity.html",
+        {
+            "title": "Daily study capacity",
+            "step": 7,
+            "wizard_mode": True,
+            "profile": profile,
+            "prefs": prefs,
+            "ob": ob,
+            "scenarios": scenarios,
+        },
+    )
+
+
+def onboarding_roadmap(request):
+    """Step 8: Personalized master roadmap + atomic StudyPlan activation via study.planner."""
+    gate = _require_verified(request)
+    if gate:
+        return gate
+    mode = resolve_workspace(request)
+    version = journey_service.active_syllabus_version()
+    preview = journey_service.build_roadmap_preview(request.user, mode)
+    master = journey_v2.build_master_roadmap_summary(request.user, version, mode)
+    ob = journey_service.get_or_create_onboarding(request.user)
+    if request.method == "POST":
         with transaction.atomic():
             lock_student(request.user)
             plan_data = planner.build(request.user, mode)
@@ -343,22 +539,24 @@ def onboarding_roadmap(request):
                 day=today,
                 generation=(last.generation + 1) if last else 1,
                 policy=plan_data.get("policy", "planning-v1"),
-                reason="Initial personalized roadmap",
+                reason="Initial personalized master roadmap",
                 snapshot=plan_data,
             )
             ob.roadmap_confirmed_at = timezone.now()
             ob.save(update_fields=["roadmap_confirmed_at", "updated"])
-        journey_service.mark_step_complete(request.user, 6)
-        journey_service.mark_step_complete(request.user, 7)
-        messages.success(request, "Your personalized roadmap is active!")
+        journey_service.mark_step_complete(request.user, 8)
+        journey_service.mark_step_complete(request.user, 9)
+        messages.success(request, "Your personalized roadmap is active! Ready for today's study.")
         return redirect("/")
     return render(
         request,
         "journey/onboarding_roadmap.html",
         {
-            "title": "Personalized Roadmap",
-            "step": 6,
+            "title": "Master Roadmap",
+            "step": 8,
+            "wizard_mode": True,
             "preview": preview,
+            "master": master,
             "workspace": mode,
         },
     )
@@ -366,6 +564,6 @@ def onboarding_roadmap(request):
 
 def continue_learning_view(request):
     """Unified Continue Learning redirector using authoritative learning engines."""
-    mode = request.session.get("workspace", "Demo")
+    mode = resolve_workspace(request)
     rec = journey_service.continue_learning(request.user, mode)
     return redirect(rec["url"])

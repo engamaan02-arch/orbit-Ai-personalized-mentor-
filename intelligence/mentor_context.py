@@ -311,7 +311,7 @@ def build_context(
         }
     )
 
-    academic_ready = workspace == "Demo" or bool(dx.policy()["ready"])
+    academic_ready = workspace in ("Demo", "Preview") or bool(dx.policy()["ready"])
 
     local = {
         "workspace": workspace,

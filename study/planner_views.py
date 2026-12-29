@@ -112,7 +112,9 @@ def digest(value):
 
 
 def scope(request):
-    return dict(user=request.user, workspace=request.session.get("workspace", "Demo"))
+    from .workspace_resolver import resolve_workspace
+
+    return dict(user=request.user, workspace=resolve_workspace(request))
 
 
 def stale():

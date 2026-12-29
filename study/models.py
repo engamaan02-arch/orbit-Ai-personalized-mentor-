@@ -963,28 +963,44 @@ class RegistrationInvite(m.Model):
 
 
 class StudentOnboarding(m.Model):
-    """Persistent 7-step onboarding state; existing users are never forced to restart."""
+    """Persistent 9-step onboarding state; existing users are never forced to restart."""
 
     user = m.OneToOneField(User, on_delete=m.CASCADE, related_name="onboarding")
     current_step = m.PositiveSmallIntegerField(
-        default=1, validators=[MinValueValidator(1), MaxValueValidator(7)]
+        default=1, validators=[MinValueValidator(1), MaxValueValidator(9)]
     )
     completed_steps = m.JSONField(default=list)
+    full_name = m.CharField(max_length=120, blank=True)
+    age_band = m.CharField(max_length=24, blank=True)
     class_status = m.CharField(
         max_length=24,
         blank=True,
         choices=choices("Class 11|Class 12|Dropper|Other"),
     )
+    preparation_mode = m.CharField(
+        max_length=24,
+        blank=True,
+        choices=choices("Self-study|Coaching|Hybrid"),
+    )
     prep_history = m.CharField(max_length=300, blank=True)
     previous_exam_result = m.CharField(max_length=120, blank=True)
+    previous_attempts_count = m.PositiveSmallIntegerField(default=0)
+    resources = m.TextField(blank=True, max_length=800)
+    difficulties = m.TextField(blank=True, max_length=800)
     weekly_days = m.PositiveSmallIntegerField(
         default=6, validators=[MinValueValidator(1), MaxValueValidator(7)]
     )
+    preferred_study_period = m.CharField(max_length=24, blank=True)
+    rest_days = m.CharField(max_length=60, blank=True)
     completed_syllabus = m.TextField(blank=True, max_length=1500)
     confidence_confirmed_at = m.DateTimeField(null=True, blank=True)
     baseline_session = m.ForeignKey(
         DiagnosticSession, on_delete=m.SET_NULL, null=True, blank=True, related_name="+"
     )
+    provisional_exam_date = m.DateField(null=True, blank=True)
+    target_score_confirmed_at = m.DateTimeField(null=True, blank=True)
+    selected_capacity_hours = m.FloatField(null=True, blank=True)
+    capacity_confirmed_at = m.DateTimeField(null=True, blank=True)
     roadmap_confirmed_at = m.DateTimeField(null=True, blank=True)
     dismissed_for_legacy = m.BooleanField(default=False)
     updated = m.DateTimeField(auto_now=True)
@@ -1000,8 +1016,11 @@ class ChapterConfidence(m.Model):
         ("rated", "Rated"),
     )
     STUDY_CHOICES = (
-        ("not_started", "Not started"),
+        ("not_started", "Not studied yet"),
+        ("forgotten", "Studied but forgotten"),
+        ("studying", "Currently studying"),
         ("partial", "Partially studied"),
+        ("revising", "Completed, needs revision"),
         ("completed", "Completed"),
     )
 
@@ -1065,3 +1084,57 @@ class DiagnosticBlueprint(m.Model):
     academic_ready = m.BooleanField(default=False)
     config = m.JSONField(default=dict)
     created = m.DateTimeField(auto_now_add=True)
+
+
+class PreviousNeetAttempt(m.Model):
+    """Owner-scoped historical NEET examination attempt history (optional, unknown values allowed)."""
+
+    user = m.ForeignKey(User, on_delete=m.CASCADE, related_name="previous_neet_attempts")
+    attempt_number = m.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
+    exam_year = m.PositiveSmallIntegerField(
+        validators=[MinValueValidator(2005), MaxValueValidator(2030)]
+    )
+    total_marks = m.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MaxValueValidator(720)]
+    )
+    physics_marks = m.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MaxValueValidator(180)]
+    )
+    chemistry_marks = m.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MaxValueValidator(180)]
+    )
+    biology_marks = m.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MaxValueValidator(360)]
+    )
+    rank = m.PositiveIntegerField(null=True, blank=True)
+    preparation_context = m.CharField(max_length=240, blank=True)
+    updated = m.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["user", "attempt_number"],
+                name="unique_previous_neet_attempt_num",
+            )
+        ]
+        ordering = ["attempt_number"]
+
+
+class BaselineReportSnapshot(m.Model):
+    """Versioned snapshot of the student's analytical baseline report (no fake data)."""
+
+    user = m.ForeignKey(User, on_delete=m.CASCADE, related_name="baseline_snapshots")
+    workspace = m.CharField(max_length=20)
+    syllabus = m.ForeignKey(
+        SyllabusVersion, on_delete=m.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    version = m.PositiveIntegerField(default=1)
+    created = m.DateTimeField(auto_now_add=True)
+    summary = m.JSONField(default=dict)
+    chapters = m.JSONField(default=list)
+    calibration = m.JSONField(default=dict)
+    historical_context = m.JSONField(default=dict)
+
+    class Meta:
+        indexes = [m.Index(fields=["user", "workspace", "-version"])]
+        ordering = ["-version", "-created"]

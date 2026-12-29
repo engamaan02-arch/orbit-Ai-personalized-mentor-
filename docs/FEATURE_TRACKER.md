@@ -344,3 +344,8 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 - Historical PDFs extracted offline (native Apple Vision OCR + `pypdf`, ₹0): `9` unique PDFs, `8` distinct exam sessions (`2020–2026` incl. `Re-NEET 2026`), `1,285/1,520` (`84.5%`) questions extracted, `178` coaching keys (`0` official NTA keys), `rights_verified=False`.
 - Private Preview workspace (`study.0013_private_preview`, default disabled, enabled for `areeba` with `is_staff=False`): `/preview/`, `/preview/questions/` (`11,396` substantive Pending Qs, `2,321` families, `56` stubs inspect-only, `24` demo, `0` approved), `/preview/access/`, `/historical/`, `/map/` (`50` chapters / `265` concepts + connected draft docs/formulas/misconceptions), live full-syllabus Preview diagnostic (`/onboarding/diagnostic/`, `/diagnostics/`).
 - Original structured-format batch: `+18` Match/Statement/AR families (`orbit-phase485-structured`, Pending, NOT PYQ).
+
+
+## Phase 48.7 + Phase 49 (29 Dec 2026)
+- Unified Workspace Resolver (`study/workspace_resolver.py`), focused 9-step onboarding wizard (`study.0014_student_journey_v2`), `PreviousNeetAttempt`, `BaselineReportSnapshot`, `3–8 hr/day` capacity scenarios, master roadmap atomic `StudyPlan` activation, unified dashboard (`Start today's study →`), AI Brain `get_student_journey_context` + all `265` concepts in `/brain/` & `/mentor/`.
+- Real Chrome E2E Journey A verified across desktop (`1440×900`) & mobile (`390×844`, `overflow=False`).

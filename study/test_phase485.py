@@ -185,7 +185,7 @@ class PrivatePreviewAndHistoricalTests(TestCase):
     def test_preview_diagnostic_runs_and_isolates_from_reviewed(self):
         sess = diagnostics.begin(self.owner, "Preview")
         self.assertEqual(sess.workspace, "Preview")
-        self.assertEqual(sess.config["version"], "preview-full-syllabus-v1")
+        self.assertEqual(sess.config["version"], "preview-full-syllabus-v2")
         self.assertFalse(sess.config["ready"])
         self.assertEqual(len(sess.config["scope"]), 3)
         self.assertEqual(sess.items.count(), 1)

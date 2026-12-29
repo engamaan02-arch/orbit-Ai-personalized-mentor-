@@ -1,0 +1,88 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Onboarding · Step 7 of 8</small>
+    <h1>Daily Study Capacity</h1>
+    <p>Choose realistic, sustainable self-study hours <strong>excluding coaching class hours</strong> so Orbit never double-counts your schedule.</p>
+  </div>
+</div>
+{% include "journey/steps_bar.html" %}
+
+<div class="stat-grid" style="margin-bottom:14px;">
+  <div class="stat-tile"><b>{{ scenarios.days_remaining }}</b>Days remaining</div>
+  <div class="stat-tile"><b>{{ scenarios.workload.total_workload_hours }} h</b>Est. full workload</div>
+  <div class="stat-tile"><b>{{ scenarios.buffer_pct }}%</b>Sustainable buffer</div>
+  <div class="stat-tile"><b>{{ scenarios.workload.chapters_counted }}</b>Canonical units</div>
+</div>
+
+<div class="table-card" style="margin-bottom:16px;">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Gross Hours</th>
+          <th>Usable (-20%)</th>
+          <th>Coverage</th>
+          <th>Learn / Prac / Rev / Mock</th>
+          <th>Backlog Risk</th>
+          <th>Feasibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sc in scenarios.scenarios %}
+        <tr>
+          <td class="nowrap"><strong>{{ sc.label }}</strong></td>
+          <td class="nowrap">{{ sc.gross_hours }} h</td>
+          <td class="nowrap">{{ sc.usable_hours }} h</td>
+          <td class="nowrap">{{ sc.coverage_pct }}%</td>
+          <td class="nowrap">{{ sc.learn_hours }} / {{ sc.practice_hours }} / {{ sc.revision_hours }} / {{ sc.mock_hours }}</td>
+          <td class="nowrap"><span class="pill {% if sc.backlog_risk == 'Low' %}pill-accent{% elif sc.backlog_risk == 'High' %}pill-warn{% endif %}">{{ sc.backlog_risk }}</span></td>
+          <td>{{ sc.feasibility }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="meta-line" style="margin-bottom:14px;">{{ scenarios.score_forecast_note }}</p>
+
+<section class="card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="grid-3">
+      <label>Weekday self-study hours / day
+        <input name="weekday_hours" type="number" step="0.5" min="1" max="14" value="{{ ob.selected_capacity_hours|default:4 }}" required>
+      </label>
+      <label>Weekend self-study hours / day
+        <input name="weekend_hours" type="number" step="0.5" min="0" max="14" value="{% if prefs.weekend_minutes %}{% widthratio prefs.weekend_minutes 60 1 %}{% else %}5{% endif %}">
+      </label>
+      <label>Preferred study period
+        <select name="preferred_study_period">
+          <option value="Morning" {% if ob.preferred_study_period == "Morning" %}selected{% endif %}>Morning</option>
+          <option value="Afternoon" {% if ob.preferred_study_period == "Afternoon" %}selected{% endif %}>Afternoon</option>
+          <option value="Evening" {% if ob.preferred_study_period == "Evening" %}selected{% endif %}>Evening</option>
+          <option value="Night" {% if ob.preferred_study_period == "Night" %}selected{% endif %}>Late evening</option>
+          <option value="Flexible" {% if ob.preferred_study_period == "Flexible" %}selected{% endif %}>Flexible</option>
+        </select>
+      </label>
+      <label>Session length (minutes)
+        <input name="session_minutes" type="number" min="15" max="180" value="{{ prefs.session_minutes|default:45 }}">
+      </label>
+      <label>Break length (minutes)
+        <input name="break_minutes" type="number" min="5" max="60" value="{{ prefs.break_minutes|default:10 }}">
+      </label>
+      <label>Light / rest days (comma-separated)
+        <input name="rest_days" value="{{ ob.rest_days }}" placeholder="e.g. Sun">
+      </label>
+    </div>
+    <label>Coaching &amp; existing commitments (excluded from self-study count)
+      <textarea name="routine" rows="2" maxlength="1000" placeholder="e.g. School 8 AM–2 PM, Coaching 4–7 PM Mon–Fri">{{ profile.routine }}</textarea>
+    </label>
+    <div class="action-row" style="justify-content:space-between;margin-top:16px;">
+      <a class="button btn-secondary" href="{% url 'onboarding_target' %}">← Back</a>
+      <button type="submit">Save &amp; build master roadmap →</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -13,8 +13,8 @@
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<div class="orbit-shell{% if user.is_authenticated %} is-auth{% endif %}">
-  {% if user.is_authenticated %}
+<div class="orbit-shell{% if user.is_authenticated and not wizard_mode %} is-auth{% endif %}">
+  {% if user.is_authenticated and not wizard_mode %}
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
 
   <aside id="orbit-sidebar" class="sidebar" aria-label="Primary navigation">
@@ -192,7 +192,7 @@
         </div>
         <div class="topbar-actions">
           {% if user.is_authenticated %}
-            {% if workspace %}<span class="ws-badge is-{{ workspace|lower }}" title="Active workspace">{{ workspace }}</span>{% elif mode %}<span class="ws-badge is-{{ mode|lower }}" title="Active workspace">{{ mode }}</span>{% elif request.session.workspace %}<span class="ws-badge is-{{ request.session.workspace|lower }}" title="Active workspace">{{ request.session.workspace }}</span>{% else %}<span class="ws-badge is-demo" title="Active workspace">Demo</span>{% endif %}
+            {% if resolved_workspace %}<span class="ws-badge is-{{ resolved_workspace|lower }}" title="Active workspace">{{ resolved_workspace }}</span>{% elif workspace %}<span class="ws-badge is-{{ workspace|lower }}" title="Active workspace">{{ workspace }}</span>{% else %}<span class="ws-badge is-demo" title="Active workspace">Demo</span>{% endif %}
           {% endif %}
           <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch color theme">
             <span>Light</span>
@@ -204,14 +204,14 @@
       </div>
     </header>
 
-    <main id="main-content" class="orbit-main{% if not user.is_authenticated %} is-guest{% endif %}">
+    <main id="main-content" class="orbit-main{% if not user.is_authenticated or wizard_mode %} is-guest{% endif %}">
       {% for message in messages %}<p class="status-msg" role="status">{{ message }}</p>{% endfor %}
       {% block body %}{% endblock %}
       <footer>Private pilot · Demo content is unverified · Exam rules provisional · AI offline (INR 0)</footer>
     </main>
   </div>
 
-  {% if user.is_authenticated %}
+  {% if user.is_authenticated and not wizard_mode %}
   <nav class="bottom-nav" aria-label="Mobile quick navigation">
     <a href="/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>

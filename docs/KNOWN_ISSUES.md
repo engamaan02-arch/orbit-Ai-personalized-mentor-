@@ -219,3 +219,10 @@ Gemini public free-model eligibility and India support do not establish actual p
 - Format gap: Historical sample has `~24.1%` Match/Statement/AR vs `< 1%` in original bank (`18` original structured families added so far).
 - Legacy upgrade test drift: `study.test_upgrade.Upgrade.test_0001_to_current` still expects `("0011_coaching", False)` instead of current `0013_private_preview`.
 - PostgreSQL 17.12 suite was not re-run in this turn (run before any Supabase migration).
+
+
+## Phase 48.7 + Phase 49 Open Items (29 Dec 2026)
+- `study.test_graph.Knowledge.test_coverage_and_query_bound`: `20` queries vs `< 20` (`+1` real `AccountSecurity.preview_enabled` authz lookup from unified `resolve_workspace`).
+- `study.test_upgrade.Upgrade.test_0001_to_current`: legacy hardcoded `("0011_coaching", False)` expectation predates `0012`/`0013`/`0014`.
+- PostgreSQL 17.12 suite re-run & Supabase dev migration (`0012 → 0014`) pending.
+- Production SMTP, specialist academic approval (`0` approved), official NTA final keys (`0` acquired), and local server `:8000` restart to pick up `0014` Python code (remember to restart `task-2538` cleanly!).

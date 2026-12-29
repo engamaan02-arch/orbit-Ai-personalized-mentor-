@@ -1,58 +1,77 @@
 {% extends "base.html" %}{% block body %}
 <div class="page-head">
   <div>
-    <small>Onboarding · Step 1 of 6</small>
-    <h1>Academic Profile</h1>
-    <p>Optional background helps personalize your starting plan. You can update everything later in Settings.</p>
+    <small>Onboarding · Step 1 of 8</small>
+    <h1>Tell Orbit about your preparation</h1>
+    <p>Only study-relevant preferences are collected — no phone numbers, ID documents, addresses, or medical data.</p>
   </div>
 </div>
 {% include "journey/steps_bar.html" %}
 
-<section style="max-width:740px;">
+<section class="card">
   <form method="post">
     {% csrf_token %}
     <div class="grid-2">
-      <label>Your name
-        <input name="name" maxlength="60" required value="{{ profile.name }}">
+      <label>Preferred name (shown in Orbit)
+        <input name="name" value="{{ profile.name }}" maxlength="60" required>
+      </label>
+      <label>Full name (optional)
+        <input name="full_name" value="{{ ob.full_name }}" maxlength="120" placeholder="Optional">
+      </label>
+      <label>Age band (optional)
+        <select name="age_band">
+          <option value="">Prefer not to say</option>
+          <option value="Under 17" {% if ob.age_band == "Under 17" %}selected{% endif %}>Under 17</option>
+          <option value="17-18" {% if ob.age_band == "17-18" %}selected{% endif %}>17–18</option>
+          <option value="19-20" {% if ob.age_band == "19-20" %}selected{% endif %}>19–20</option>
+          <option value="21+" {% if ob.age_band == "21+" %}selected{% endif %}>21+</option>
+        </select>
+      </label>
+      <label>Preferred language
+        <select name="language">
+          <option value="English" {% if profile.language == "English" %}selected{% endif %}>English</option>
+          <option value="Hinglish" {% if profile.language == "Hinglish" %}selected{% endif %}>Hinglish</option>
+          <option value="Hindi" {% if profile.language == "Hindi" %}selected{% endif %}>Hindi</option>
+        </select>
       </label>
       <label>Target exam year
-        <input name="exam_year" type="number" min="2026" max="2032" value="{{ profile.exam_year|default:2027 }}">
+        <input name="exam_year" type="number" min="2026" max="2032" value="{{ profile.exam_year|default:2027 }}" required>
       </label>
-      <label>Class / stage
+      <label>Current status
         <select name="class_status">
-          <option value="">Choose…</option>
+          <option value="">Choose status</option>
           <option value="Class 11" {% if ob.class_status == "Class 11" %}selected{% endif %}>Class 11</option>
           <option value="Class 12" {% if ob.class_status == "Class 12" %}selected{% endif %}>Class 12</option>
           <option value="Dropper" {% if ob.class_status == "Dropper" %}selected{% endif %}>Dropper / Repeater</option>
           <option value="Other" {% if ob.class_status == "Other" %}selected{% endif %}>Other</option>
         </select>
       </label>
-      <label>Preferred learning language
-        <select name="language">
-          <option value="Hinglish" {% if profile.language == "Hinglish" %}selected{% endif %}>Hinglish</option>
-          <option value="English" {% if profile.language == "English" %}selected{% endif %}>English</option>
-          <option value="Hindi" {% if profile.language == "Hindi" %}selected{% endif %}>Hindi</option>
+      <label>Preparation style
+        <select name="preparation_mode">
+          <option value="">Choose style</option>
+          <option value="Self-study" {% if ob.preparation_mode == "Self-study" %}selected{% endif %}>Self-study</option>
+          <option value="Coaching" {% if ob.preparation_mode == "Coaching" %}selected{% endif %}>Coaching</option>
+          <option value="Hybrid" {% if ob.preparation_mode == "Hybrid" %}selected{% endif %}>Hybrid (Self + Coaching)</option>
         </select>
       </label>
-      <label>Target score (optional)
-        <input name="target" type="number" min="0" max="720" value="{{ profile.target|default_if_none:'' }}" placeholder="e.g. 640">
-      </label>
-      <label>Coaching status (optional)
-        <input name="coaching" maxlength="150" value="{{ profile.coaching }}" placeholder="Self-study / online / offline">
+      <label>Coaching schedule (optional)
+        <input name="coaching" value="{{ profile.coaching }}" maxlength="150" placeholder="e.g. Mon-Fri 4-7 PM">
       </label>
     </div>
-    <label>Previous exam / mock performance (optional)
-      <input name="previous_exam_result" maxlength="120" value="{{ ob.previous_exam_result }}" placeholder="e.g. NEET 2026: 485 or First attempt">
+
+    <label>Available study resources (optional)
+      <textarea name="resources" rows="2" maxlength="800" placeholder="e.g. NCERT textbooks, coaching modules, test series...">{{ ob.resources }}</textarea>
     </label>
-    <label>Preparation history (optional)
-      <input name="prep_history" maxlength="300" value="{{ ob.prep_history }}" placeholder="Brief summary of chapters already studied">
+    <label>Current learning difficulties (optional)
+      <textarea name="difficulties" rows="2" maxlength="800" placeholder="e.g. Physics numericals, organic mechanisms, retaining Biology examples...">{{ ob.difficulties }}</textarea>
     </label>
-    <label>Completed chapters so far (optional)
-      <textarea name="completed_syllabus" rows="3" maxlength="1500" placeholder="List chapters you consider complete or partially done">{{ ob.completed_syllabus }}</textarea>
+    <label>Brief preparation history (optional)
+      <input name="prep_history" value="{{ ob.prep_history }}" maxlength="300" placeholder="First-time aspirant or brief context">
     </label>
-    <div class="action-row" style="justify-content:space-between;">
-      <button type="submit" class="plain btn-sm" name="skip_legacy" value="1" formnovalidate>Skip to dashboard</button>
-      <button type="submit">Save &amp; continue →</button>
+
+    <div class="action-row" style="justify-content:space-between;margin-top:16px;">
+      <button type="submit" name="save_later" value="1" class="btn-secondary">Save &amp; resume later</button>
+      <button type="submit">Save &amp; continue to attempts →</button>
     </div>
   </form>
 </section>

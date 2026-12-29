@@ -366,7 +366,7 @@ class StudentJourneyTests(TestCase):
                 "target": "650",
             },
         )
-        self.assertRedirects(r1, reverse("onboarding_availability"))
+        self.assertRedirects(r1, reverse("onboarding_attempts"))
         ob = StudentOnboarding.objects.get(user=self.u1)
         self.assertEqual(ob.current_step, 2)
 
@@ -375,19 +375,14 @@ class StudentJourneyTests(TestCase):
         self.client.force_login(self.u1)
         self.assertRedirects(
             self.client.get(reverse("onboarding_home")),
-            reverse("onboarding_availability"),
+            reverse("onboarding_attempts"),
         )
 
-        # Step 2: availability
+        # Step 2: previous attempts (0 = first attempt)
         self.assertRedirects(
             self.client.post(
-                reverse("onboarding_availability"),
-                {
-                    "minutes": "180",
-                    "weekly_days": "6",
-                    "session_minutes": "45",
-                    "break_minutes": "10",
-                },
+                reverse("onboarding_attempts"),
+                {"previous_attempts_count": "0"},
             ),
             reverse("onboarding_confidence"),
         )
@@ -526,7 +521,7 @@ class StudentJourneyTests(TestCase):
         # Baseline page renders & marks step 5 -> Roadmap preview -> Atomic StudyPlan confirm
         self.assertEqual(self.client.get(reverse("baseline_report")).status_code, 200)
         self.assertRedirects(
-            self.client.post(reverse("baseline_report")), reverse("onboarding_roadmap")
+            self.client.post(reverse("baseline_report")), reverse("onboarding_target")
         )
         self.assertEqual(
             self.client.get(reverse("onboarding_roadmap")).status_code, 200

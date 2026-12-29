@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load static %}{% block body %}
 <div class="page-head">
   <div>
-    <small>Onboarding · Step 3 of 6</small>
+    <small>Onboarding · Step 3 of 8</small>
     <h1>Chapter Confidence Matrix</h1>
     <p>Rate every chapter from the active canonical syllabus. <strong>Self-confidence is subjective</strong> — it guides starting difficulty and is never stored as mastery. Unanswered chapters are never saved as 0%.</p>
   </div>
@@ -82,8 +82,11 @@
         <button type="button" class="chip-btn {% if row.status == 'not_studied' %}pill-accent{% endif %}" data-status-btn="not_studied">Not studied</button>
         <button type="button" class="chip-btn {% if row.status == 'unsure' %}pill-accent{% endif %}" data-status-btn="unsure">Unsure</button>
         <select data-study-state aria-label="Study state for {{ row.name }}" style="width:auto;min-height:32px;height:32px;margin:0;padding:0 8px;font-size:12.5px;">
-          <option value="not_started" {% if row.study_state == 'not_started' %}selected{% endif %}>Not started</option>
-          <option value="partial" {% if row.study_state == 'partial' %}selected{% endif %}>Partial</option>
+          <option value="not_started" {% if row.study_state == 'not_started' %}selected{% endif %}>Not studied yet</option>
+          <option value="forgotten" {% if row.study_state == 'forgotten' %}selected{% endif %}>Studied but forgotten</option>
+          <option value="studying" {% if row.study_state == 'studying' %}selected{% endif %}>Currently studying</option>
+          <option value="partial" {% if row.study_state == 'partial' %}selected{% endif %}>Partially studied</option>
+          <option value="revising" {% if row.study_state == 'revising' %}selected{% endif %}>Completed, needs revision</option>
           <option value="completed" {% if row.study_state == 'completed' %}selected{% endif %}>Completed</option>
         </select>
       </div>
@@ -92,7 +95,7 @@
   {% endfor %}
 
   <section class="dash-bar" style="margin-top:16px;">
-    <a class="button btn-secondary btn-sm" href="{% url 'onboarding_availability' %}">← Back</a>
+    <a class="button btn-secondary btn-sm" href="{% url 'onboarding_attempts' %}">← Back</a>
     <form method="post" style="margin:0;">
       {% csrf_token %}
       <input type="hidden" name="action" value="confirm">

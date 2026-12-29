@@ -1,13 +1,13 @@
 {% extends "base.html" %}{% block body %}
 <div class="page-head">
   <div>
-    <small>Onboarding · Step 5 of 6 · {{ workspace }} workspace</small>
+    <small>Onboarding · Step 5 of 8 · {{ workspace }} workspace</small>
     <h1>Academic Baseline Report</h1>
     <p>Evidence-based snapshot comparing subjective confidence with independent assessment performance. Uncertainty and unassessed chapters are shown explicitly.</p>
   </div>
   <div class="page-head-actions">
     <button type="button" class="btn-secondary btn-sm" onclick="window.print()">Print report</button>
-    <form method="post" style="margin:0;">{% csrf_token %}<button type="submit" class="btn-sm">Continue to roadmap →</button></form>
+    <form method="post" style="margin:0;">{% csrf_token %}<button type="submit" class="btn-sm">Save snapshot &amp; set target →</button></form>
   </div>
 </div>
 {% include "journey/steps_bar.html" %}
@@ -19,8 +19,13 @@
   <div class="stat-tile"><b>{{ report.priorities|length }}</b>Priority chapters</div>
 </div>
 
-{% if report.historical_status == "blocked_no_authorized_papers" %}
-  <p class="alert alert-warn"><strong>Historical PYQ benchmarking blocked:</strong> Zero authorized NEET/AIPMT question papers and official answer keys are imported. Exam score predictions and historical weightage charts are intentionally omitted.</p>
+{% if hist_ctx.extracted_questions %}
+  <p class="alert alert-warn"><strong>Historical reference context (private, unverified rights):</strong> {{ hist_ctx.extracted_questions }} extracted questions across {{ hist_ctx.distinct_sessions }} sessions ({{ hist_ctx.years_count }} years), {{ hist_ctx.coaching_keys_parsed }} coaching/ExamGOAL keys, <strong>{{ hist_ctx.official_final_keys }} official NTA final keys</strong>. Descriptive only — never used as a NEET 2027 score prediction.</p>
+{% endif %}
+{% if attempt_hist.count %}
+  <section class="card-muted" style="margin-bottom:14px;">
+    <strong>Previous NEET history ({{ attempt_hist.count }} attempt{{ attempt_hist.count|pluralize }}):</strong> Latest {{ attempt_hist.latest_total|default:"—" }}/720 · Best {{ attempt_hist.best_total|default:"—" }}/720 · {{ attempt_hist.trend_note }}
+  </section>
 {% endif %}
 
 <div class="grid-2">

@@ -1,0 +1,74 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>Onboarding · Step 2 of 8</small>
+    <h1>Previous NEET Attempts</h1>
+    <p>Optional history of past attempts. Leave unknown subject scores blank — Orbit never invents missing scores or permanently limits your target.</p>
+  </div>
+</div>
+{% include "journey/steps_bar.html" %}
+
+<section class="card" style="margin-bottom:14px;">
+  <form method="post" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:0;">
+    {% csrf_token %}
+    <label style="margin:0;flex:1 1 260px;">How many times have you previously attempted NEET?
+      <input name="previous_attempts_count" type="number" min="0" max="15" value="{{ count }}" style="margin-top:4px;">
+    </label>
+    <button type="submit" name="action" value="resize" class="btn-secondary">Update form rows</button>
+  </form>
+</section>
+
+{% if analysis.count %}
+<div class="stat-grid" style="margin-bottom:14px;">
+  <div class="stat-tile"><b>{{ analysis.count }}</b>Attempts recorded</div>
+  <div class="stat-tile"><b>{{ analysis.latest_total|default:"—" }}</b>Latest / 720</div>
+  <div class="stat-tile"><b>{{ analysis.best_total|default:"—" }}</b>Best / 720</div>
+  <div class="stat-tile"><b>{{ analysis.data_completeness_pct }}%</b>Completeness</div>
+</div>
+<p class="meta-line" style="margin-bottom:12px;">{{ analysis.trend_note }}</p>
+{% endif %}
+
+<section class="card">
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="previous_attempts_count" value="{{ count }}">
+    {% if count == 0 %}
+      <p class="meta-line" style="margin:0 0 12px;">First-time NEET aspirant — your diagnostic assessment will serve as your initial baseline.</p>
+    {% else %}
+      {% for slot in slots %}
+      <fieldset style="border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;margin-bottom:12px;">
+        <legend style="padding:0 6px;font-weight:600;">Attempt #{{ slot.number }}</legend>
+        <div class="grid-3">
+          <label>Exam year *
+            <input name="year_{{ slot.number }}" type="number" min="2005" max="2030" value="{{ slot.rec.exam_year|default:'' }}" required>
+          </label>
+          <label>Total marks / 720
+            <input name="total_{{ slot.number }}" type="number" min="0" max="720" value="{{ slot.rec.total_marks|default:'' }}" placeholder="Unknown OK">
+          </label>
+          <label>Rank (optional)
+            <input name="rank_{{ slot.number }}" type="number" min="1" value="{{ slot.rec.rank|default:'' }}" placeholder="Optional">
+          </label>
+          <label>Physics / 180
+            <input name="physics_{{ slot.number }}" type="number" min="0" max="180" value="{{ slot.rec.physics_marks|default:'' }}" placeholder="Unknown OK">
+          </label>
+          <label>Chemistry / 180
+            <input name="chemistry_{{ slot.number }}" type="number" min="0" max="180" value="{{ slot.rec.chemistry_marks|default:'' }}" placeholder="Unknown OK">
+          </label>
+          <label>Biology / 360
+            <input name="biology_{{ slot.number }}" type="number" min="0" max="360" value="{{ slot.rec.biology_marks|default:'' }}" placeholder="Unknown OK">
+          </label>
+        </div>
+        <label>Preparation context (optional)
+          <input name="context_{{ slot.number }}" value="{{ slot.rec.preparation_context|default:'' }}" maxlength="240" placeholder="e.g. Self-study, partial syllabus, coaching batch...">
+        </label>
+      </fieldset>
+      {% endfor %}
+    {% endif %}
+
+    <div class="action-row" style="justify-content:space-between;margin-top:16px;">
+      <a class="button btn-secondary" href="{% url 'onboarding_profile' %}">← Back</a>
+      <button type="submit">Save &amp; continue to confidence map →</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

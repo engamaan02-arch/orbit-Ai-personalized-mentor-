@@ -342,6 +342,12 @@ def _t_recommend_historical_study_action(user, workspace: str, **kwargs) -> dict
     }
 
 
+def _t_get_student_journey_context(user, workspace: str, **kwargs) -> dict[str, Any]:
+    from study.journey_v2 import get_student_journey_context
+
+    return {"status": "ok", **get_student_journey_context(user, workspace)}
+
+
 def _t_get_chapter_frequency_reference(user, workspace: str, **kwargs) -> dict[str, Any]:
     from .historical_learning import get_chapter_frequency_reference
 
@@ -593,6 +599,16 @@ TOOL_REGISTRY: dict[str, ToolSpec] = {
             frozenset({"subject", "chapter_code"}),
             15,
             _t_get_chapter_frequency_reference,
+        ),
+        ToolSpec(
+            "get_student_journey_context",
+            "read_only",
+            DataClass.PRIVATE,
+            "Complete owner-scoped onboarding, previous attempts, confidence, baseline snapshot, target, capacity, and plan context",
+            False,
+            frozenset(),
+            1,
+            _t_get_student_journey_context,
         ),
         ToolSpec(
             "get_mentor_prefs",

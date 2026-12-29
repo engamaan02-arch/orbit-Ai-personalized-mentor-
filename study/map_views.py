@@ -14,24 +14,31 @@ from .syllabus import LIMIT, load, parse
 
 
 def knowledge(request, version=None, code=None):
-    if request.user.diagnostics.filter(ended=None, state="Running").exists():
-        return redirect("diagnostics")
-    mode = request.session.get("workspace", "Demo")
-    from .preview import can_use_preview, concept_learning_bundle
+    from .preview import concept_learning_bundle
+    from .workspace_resolver import resolve_workspace
 
-    if mode == "Preview" and not can_use_preview(request.user):
-        mode = "Demo"
-        request.session["workspace"] = "Demo"
+    mode = resolve_workspace(request)
+    if getattr(request, "_orbit_running_diag", False):
+        return redirect("diagnostics")
     allowed_states = (
         ["Draft", "Provisional", "Official"]
         if mode == "Preview"
         else ["Provisional", "Official"]
     )
-    versions = SyllabusVersion.objects.filter(
-        state__in=allowed_states
-    ).order_by("-year", "-created")
+    versions = list(
+        SyllabusVersion.objects.filter(state__in=allowed_states).order_by(
+            "-year", "-created"
+        )
+    )
     selected = version or request.GET.get("version")
-    v = get_object_or_404(versions, pk=selected) if selected else versions.first()
+    if selected:
+        v = next((x for x in versions if x.pk == selected), None)
+        if not v:
+            from django.http import Http404 as _H404
+
+            raise _H404("No SyllabusVersion matches the given query.")
+    else:
+        v = versions[0] if versions else None
     ctx = dict(page="Knowledge map", versions=versions, version=v, mode=mode)
     diagnostic = current(request.user, mode, v)
     ctx.update(diagnostic=diagnostic)

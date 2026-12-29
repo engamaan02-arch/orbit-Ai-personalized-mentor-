@@ -108,12 +108,10 @@ def home(request, page="Today"):
         return redirect("/settings/")
     if user.diagnostics.filter(ended=None, state="Running").exists():
         return redirect("diagnostics")
-    from .preview import available_modes, can_use_preview
+    from .preview import available_modes
+    from .workspace_resolver import resolve_workspace
 
-    mode = request.session.get("workspace", "Demo")
-    if mode == "Preview" and not can_use_preview(user):
-        mode = "Demo"
-        request.session["workspace"] = "Demo"
+    mode = resolve_workspace(request)
     modes = available_modes(user)
     active = (
         user.attempt_set.filter(submitted=None, parked=False)
@@ -166,7 +164,8 @@ def home(request, page="Today"):
             workspace=mode,
             modes=modes,
             available=any(r["question"] or r["guided"] for r in rows),
-            rows=rows,
+            rows=rows[:12] if page == "Today" else rows,
+            total_rows=len(rows),
             task=task,
             active=active,
             done=done,
@@ -186,8 +185,21 @@ def home(request, page="Today"):
             continue_rec=_safe_continue(user, mode) if page == "Today" else None,
             completed=sum(a.workspace == mode for a in today),
             capacity=capacity,
+            exam_days_left=_days_until_exam(user),
+            target_score=user.profile.target,
         ),
     )
+
+
+def _days_until_exam(user):
+    ob = getattr(user, "onboarding", None)
+    d = ob.provisional_exam_date if ob else None
+    if not d:
+        prefs = getattr(user, "planningpreferences", None)
+        d = prefs.exam_date if prefs else None
+    if not d:
+        return None
+    return max(0, (d - localdate()).days)
 
 
 def _safe_continue(user, mode):

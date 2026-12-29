@@ -48,10 +48,10 @@ def get_or_create_onboarding(user) -> StudentOnboarding:
 def mark_step_complete(user, step: int) -> StudentOnboarding:
     ob = get_or_create_onboarding(user)
     done = sorted(
-        {int(x) for x in (ob.completed_steps or []) if 1 <= int(x) <= 7} | {step}
+        {int(x) for x in (ob.completed_steps or []) if 1 <= int(x) <= 9} | {step}
     )
     ob.completed_steps = done
-    next_incomplete = next((s for s in range(1, 8) if s not in done), 7)
+    next_incomplete = next((s for s in range(1, 10) if s not in done), 9)
     ob.current_step = next_incomplete
     ob.save(update_fields=["completed_steps", "current_step", "updated"])
     return ob
@@ -117,7 +117,14 @@ def save_chapter_confidence(
         raise ValidationError("Invalid chapter node for this syllabus version.")
     if status not in {"unanswered", "not_studied", "unsure", "rated"}:
         raise ValidationError("Invalid confidence status.")
-    if study_state not in {"not_started", "partial", "completed"}:
+    if study_state not in {
+        "not_started",
+        "forgotten",
+        "studying",
+        "partial",
+        "revising",
+        "completed",
+    }:
         raise ValidationError("Invalid study state.")
     if status == "rated":
         if (
@@ -651,7 +658,7 @@ def build_baseline_report(
         "priorities": priorities,
         "difficulty": dict(sorted(by_difficulty.items())),
         "concept_vs_num": concept_vs_num,
-        "historical_status": "blocked_no_authorized_papers",
+        "historical_status": "owner_supplied_private_analysis_unverified_keys",
     }
 
 
@@ -694,14 +701,16 @@ def continue_learning(user, workspace: str = "Demo") -> dict:
         }
 
     ob = StudentOnboarding.objects.filter(user=user).first()
-    if ob and not ob.dismissed_for_legacy and 7 not in (ob.completed_steps or []):
+    if ob and not ob.dismissed_for_legacy and 9 not in (ob.completed_steps or []):
         step_urls = {
             1: ("/onboarding/profile/", "Complete your academic profile"),
-            2: ("/onboarding/availability/", "Set your weekly study hours"),
+            2: ("/onboarding/attempts/", "Record previous NEET attempts"),
             3: ("/onboarding/confidence/", "Rate chapter-wise confidence"),
-            4: ("/onboarding/diagnostic/", "Start your baseline diagnostic"),
+            4: ("/onboarding/diagnostic/", "Start your full-syllabus diagnostic"),
             5: ("/baseline/", "Review your baseline report"),
-            6: ("/onboarding/roadmap/", "Confirm your study roadmap"),
+            6: ("/onboarding/target/", "Set your target score & timeline"),
+            7: ("/onboarding/capacity/", "Choose sustainable study capacity"),
+            8: ("/onboarding/roadmap/", "Confirm your master roadmap"),
         }
         url, label = step_urls.get(
             ob.current_step, ("/onboarding/", "Continue onboarding")
@@ -709,7 +718,7 @@ def continue_learning(user, workspace: str = "Demo") -> dict:
         return {
             "kind": "onboarding",
             "title": label,
-            "reason": f"Onboarding step {ob.current_step} of 6 is waiting.",
+            "reason": f"Onboarding step {ob.current_step} of 8 is waiting.",
             "cta": "Continue setup →",
             "url": url,
         }

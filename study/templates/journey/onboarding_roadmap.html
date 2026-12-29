@@ -1,45 +1,53 @@
 {% extends "base.html" %}{% block body %}
 <div class="page-head">
   <div>
-    <small>Onboarding · Step 6 of 6 · {{ workspace }} workspace</small>
-    <h1>Confirm Your Personalized Roadmap</h1>
-    <p>Generated directly by Orbit's adaptive study planner using your availability, coaching commitments, and baseline evidence.</p>
+    <small>Onboarding · Step 8 of 8 · {{ workspace }} workspace</small>
+    <h1>Your Personalized Master Roadmap</h1>
+    <p>Combines your baseline evidence, prerequisite gaps, syllabus workload, retention needs, capped historical sample relevance, coaching schedule, and sustainable capacity.</p>
   </div>
 </div>
 {% include "journey/steps_bar.html" %}
 
-<div class="stat-grid">
-  <div class="stat-tile"><b>{{ preview.plan_data.days.0.study|default:0 }}</b>Today's study min</div>
-  <div class="stat-tile"><b>{{ preview.plan_data.days.0.capacity|default:0 }}</b>Available min today</div>
-  <div class="stat-tile"><b>{{ preview.plan_data.days.0.breaks|default:0 }}</b>Break min</div>
-  <div class="stat-tile"><b>{{ preview.plan_data.deferred|length }}</b>Deferred items</div>
+<div class="stat-grid" style="margin-bottom:14px;">
+  <div class="stat-tile"><b>{{ master.timeline.days_remaining }}</b>Days left</div>
+  <div class="stat-tile"><b>{{ master.selected_capacity_hours }} h/d</b>Selected capacity</div>
+  <div class="stat-tile"><b>{{ master.usable_hours }} h</b>Usable (-20% buffer)</div>
+  <div class="stat-tile"><b>{{ master.workload.total_workload_hours }} h</b>Est. workload</div>
 </div>
 
-<section>
-  <h2 style="margin-top:0;">Proposed today's schedule</h2>
-  {% for row in preview.plan_data.days.0.rows %}
-    {% if row.key %}
-      <div class="row">
-        <div>
-          <span class="subject-tag" data-subject="{{ row.subject }}">{{ row.subject }}</span>
-          <h3 style="margin-top:4px;">{{ row.kind }} · {{ row.name }}</h3>
-          <p class="meta-line">{{ row.start }}–{{ row.end }} · {{ row.minutes }} min · {{ row.explanation }}</p>
-        </div>
-        <span class="pill">{{ row.allocation }}</span>
-      </div>
-    {% else %}
-      <div class="row" style="padding:8px 0;"><span class="meta-line">{{ row.start }}–{{ row.end }} · Short break</span></div>
-    {% endif %}
-  {% empty %}
-    <p class="meta-line">No eligible tasks fit right now. You can adjust availability anytime in Planner.</p>
-  {% endfor %}
-  <hr>
-  <div class="action-row" style="justify-content:space-between;">
-    <a class="button btn-secondary btn-sm" href="{% url 'baseline_report' %}">← Back to report</a>
-    <form method="post" style="margin:0;">
-      {% csrf_token %}
-      <button type="submit">Confirm &amp; activate roadmap →</button>
-    </form>
+{% if not master.feasible %}
+<div class="alert alert-warn" role="status">
+  <strong>Feasibility warning:</strong> {{ master.feasibility_warning }}
+</div>
+{% endif %}
+
+{% for phase in master.milestones %}
+<section class="card" style="margin-bottom:12px;">
+  <h2 style="margin-top:0;font-size:17px;">{{ phase.label }}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Subject</th><th>Chapter</th><th>Status</th><th>Priority</th><th>Est. Hours</th></tr></thead>
+      <tbody>
+        {% for ch in phase.chapters %}
+        <tr>
+          <td><span class="subject-tag" data-subject="{{ ch.subject }}">{{ ch.subject }}</span></td>
+          <td>{{ ch.name }}</td>
+          <td class="meta-line">{{ ch.band }}</td>
+          <td class="nowrap"><code>{{ ch.priority_score }}</code></td>
+          <td class="nowrap">{{ ch.estimated_hours }} h</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
+</section>
+{% endfor %}
+
+<section class="card dash-bar" style="margin-top:16px;">
+  <a class="button btn-secondary" href="{% url 'onboarding_capacity' %}">← Adjust capacity</a>
+  <form method="post" style="margin:0;">
+    {% csrf_token %}
+    <button type="submit">Activate roadmap &amp; start studying →</button>
+  </form>
 </section>
 {% endblock %}

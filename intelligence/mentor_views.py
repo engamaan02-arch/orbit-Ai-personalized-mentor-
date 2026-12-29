@@ -22,7 +22,9 @@ from .providers import Failure, availability, enabled
 
 
 def _workspace(request):
-    return request.session.get("workspace", "Demo")
+    from study.workspace_resolver import resolve_workspace
+
+    return resolve_workspace(request)
 
 
 def _safe_next(request):
@@ -37,6 +39,9 @@ def _safe_concepts(workspace):
         return list(
             Concept.objects.filter(version="demo-v1").order_by("subject", "name")
         )
+    if workspace == "Preview":
+        _, mapping = mastery.catalog("Preview")
+        return list(Concept.objects.filter(pk__in=mapping).order_by("subject", "name"))
     _, mapping = mastery.catalog("Reviewed")
     return list(Concept.objects.filter(pk__in=mapping).order_by("subject", "name"))
 
@@ -46,7 +51,7 @@ def _safe_concepts(workspace):
 @require_http_methods(["GET", "POST"])
 def mentor_home(request, session_id=None):
     workspace = _workspace(request)
-    if workspace not in ("Demo", "Reviewed"):
+    if workspace not in ("Demo", "Preview", "Reviewed"):
         return render(
             request,
             "mentor.html",
@@ -66,7 +71,7 @@ def mentor_home(request, session_id=None):
         request.user.attempt_set.filter(submitted=None).exists()
         or request.user.diagnostics.filter(ended=None).exists()
     )
-    academic_ready = workspace == "Demo" or bool(dx.policy()["ready"])
+    academic_ready = workspace in ("Demo", "Preview") or bool(dx.policy()["ready"])
     result = None
     sessions = []
     current_session = None
