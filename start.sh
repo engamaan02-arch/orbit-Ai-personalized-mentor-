@@ -6,7 +6,7 @@ set -eu
 if [ -n "${ORBIT_PG_CA_PEM:-}" ] && [ -z "${ORBIT_PG_CA:-}" ]; then
     CA_PATH="/tmp/orbit-pg-ca.crt"
     umask 077
-    printf '%s\n' "$ORBIT_PG_CA_PEM" > "$CA_PATH"
+    python -c 'import os, pathlib; pathlib.Path("/tmp/orbit-pg-ca.crt").write_text(os.environ["ORBIT_PG_CA_PEM"].replace("\\n", "\n").strip() + "\n", encoding="utf-8")'
     chmod 600 "$CA_PATH"
     export ORBIT_PG_CA="$CA_PATH"
 fi
