@@ -1,0 +1,663 @@
+{
+  "schema_version": "1.0",
+  "record_type": "historical_exam",
+  "pack_id": "neet-aipmt-2005-2026-metadata",
+  "count": 33,
+  "checksum_sha256": "f122d0e50622a32d179f28f6fcb21f5e8a9de145eab0639249e44a70fcfde33a",
+  "meta": {
+    "note": "Verified factual exam-structure metadata ONLY (2005-2026, 33 sessions). Primary NTA copyright policy snapshot SHA-256 741a8e7c5533bf17d0238292a5463a0b08a7f7b1f33525903617cf9e3a7a7c56 confirms prior permission required before reproducing NTA material.",
+    "summary": {
+      "status": "metadata_only",
+      "sessions": 33,
+      "years_covered": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "year_range": "2005–2026",
+      "sessions_by_year": {
+        "2005": [
+          "Prelims",
+          "Mains (Subjective)"
+        ],
+        "2006": [
+          "Prelims",
+          "Mains (Subjective)"
+        ],
+        "2007": [
+          "Prelims",
+          "Mains (Subjective)"
+        ],
+        "2008": [
+          "Prelims",
+          "Mains (Subjective)"
+        ],
+        "2009": [
+          "Prelims",
+          "Mains (Subjective)"
+        ],
+        "2010": [
+          "Prelims",
+          "Mains"
+        ],
+        "2011": [
+          "Prelims",
+          "Mains"
+        ],
+        "2012": [
+          "Prelims",
+          "Mains"
+        ],
+        "2013": [
+          "Single"
+        ],
+        "2014": [
+          "Single"
+        ],
+        "2015": [
+          "Cancelled (SC order)",
+          "Re-Exam"
+        ],
+        "2016": [
+          "Phase 1",
+          "Phase 2"
+        ],
+        "2017": [
+          "Single"
+        ],
+        "2018": [
+          "Single"
+        ],
+        "2019": [
+          "Single"
+        ],
+        "2020": [
+          "Single (COVID delay)"
+        ],
+        "2021": [
+          "Single (Sec A+B)"
+        ],
+        "2022": [
+          "Single (Sec A+B)"
+        ],
+        "2023": [
+          "Single (Sec A+B)"
+        ],
+        "2024": [
+          "Single (Sec A+B)"
+        ],
+        "2025": [
+          "Single (Pre-COVID reverted)"
+        ],
+        "2026": [
+          "Cancelled (CBI probe)",
+          "Re-Exam"
+        ]
+      },
+      "question_counts_by_year": {
+        "2005": [
+          200,
+          120
+        ],
+        "2006": [
+          200,
+          120
+        ],
+        "2007": [
+          200,
+          120
+        ],
+        "2008": [
+          200,
+          120
+        ],
+        "2009": [
+          200,
+          120
+        ],
+        "2010": [
+          200,
+          120
+        ],
+        "2011": [
+          200,
+          120
+        ],
+        "2012": [
+          200,
+          120
+        ],
+        "2013": [
+          180
+        ],
+        "2014": [
+          180
+        ],
+        "2015": [
+          180,
+          180
+        ],
+        "2016": [
+          180,
+          180
+        ],
+        "2017": [
+          180
+        ],
+        "2018": [
+          180
+        ],
+        "2019": [
+          180
+        ],
+        "2020": [
+          180
+        ],
+        "2021": [
+          200
+        ],
+        "2022": [
+          200
+        ],
+        "2023": [
+          200
+        ],
+        "2024": [
+          200
+        ],
+        "2025": [
+          180
+        ],
+        "2026": [
+          180,
+          180
+        ]
+      },
+      "acquired_question_records": 0,
+      "disclaimer": "Verified structural metadata only — question-level frequency analytics require authorized paper & key acquisition."
+    }
+  },
+  "records": [
+    {
+      "exam_id": "AIPMT-2005-PRE",
+      "exam": "AIPMT",
+      "year": 2005,
+      "session": "Prelims",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 200,
+      "official_date": "2005-04-03",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=200; duration_min=180; marking=+4/-1/0; phy_chem_bio=50/50/100; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2005-MAIN",
+      "exam": "AIPMT",
+      "year": 2005,
+      "session": "Mains (Subjective)",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 120,
+      "official_date": "2005-05-15",
+      "notes": "lifecycle=conducted_approx_date; body=CBSE; attempted=120; duration_min=180; marking=unknown; phy_chem_bio=subjective; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2006-PRE",
+      "exam": "AIPMT",
+      "year": 2006,
+      "session": "Prelims",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 200,
+      "official_date": "2006-04-02",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=200; duration_min=180; marking=+4/-1/0; phy_chem_bio=50/50/100; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2006-MAIN",
+      "exam": "AIPMT",
+      "year": 2006,
+      "session": "Mains (Subjective)",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 120,
+      "official_date": "2006-05-14",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=120; duration_min=180; marking=unknown; phy_chem_bio=subjective; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2007-PRE",
+      "exam": "AIPMT",
+      "year": 2007,
+      "session": "Prelims",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 200,
+      "official_date": "2007-04-01",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=200; duration_min=180; marking=+4/-1/0; phy_chem_bio=50/50/100; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2007-MAIN",
+      "exam": "AIPMT",
+      "year": 2007,
+      "session": "Mains (Subjective)",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 120,
+      "official_date": "2007-05-13",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=120; duration_min=180; marking=unknown; phy_chem_bio=subjective; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2008-PRE",
+      "exam": "AIPMT",
+      "year": 2008,
+      "session": "Prelims",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 200,
+      "official_date": "2008-04-06",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=200; duration_min=180; marking=+4/-1/0; phy_chem_bio=50/50/100; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2008-MAIN",
+      "exam": "AIPMT",
+      "year": 2008,
+      "session": "Mains (Subjective)",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 120,
+      "official_date": "2008-05-11",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=120; duration_min=180; marking=unknown; phy_chem_bio=subjective; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2009-PRE",
+      "exam": "AIPMT",
+      "year": 2009,
+      "session": "Prelims",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 200,
+      "official_date": "2009-04-05",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=200; duration_min=180; marking=+4/-1/0; phy_chem_bio=50/50/100; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2009-MAIN",
+      "exam": "AIPMT",
+      "year": 2009,
+      "session": "Mains (Subjective)",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 120,
+      "official_date": "2009-05-10",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=120; duration_min=180; marking=unknown; phy_chem_bio=subjective; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2010-PRE",
+      "exam": "AIPMT",
+      "year": 2010,
+      "session": "Prelims",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 200,
+      "official_date": "2010-04-03",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=200; duration_min=180; marking=+4/-1/0; phy_chem_bio=50/50/100; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2010-MAIN",
+      "exam": "AIPMT",
+      "year": 2010,
+      "session": "Mains",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 120,
+      "official_date": "2010-05-16",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=120; duration_min=180; marking=unknown; phy_chem_bio=30/30/60; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2011-PRE",
+      "exam": "AIPMT",
+      "year": 2011,
+      "session": "Prelims",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 200,
+      "official_date": "2011-04-03",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=200; duration_min=180; marking=+4/-1/0; phy_chem_bio=50/50/100; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2011-MAIN",
+      "exam": "AIPMT",
+      "year": 2011,
+      "session": "Mains",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 120,
+      "official_date": "2011-05-15",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=120; duration_min=180; marking=unknown; phy_chem_bio=30/30/60; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2012-PRE",
+      "exam": "AIPMT",
+      "year": 2012,
+      "session": "Prelims",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 200,
+      "official_date": "2012-04-01",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=200; duration_min=180; marking=+4/-1/0; phy_chem_bio=50/50/100; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2012-MAIN",
+      "exam": "AIPMT",
+      "year": 2012,
+      "session": "Mains",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 120,
+      "official_date": "2012-05-13",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=120; duration_min=180; marking=unknown; phy_chem_bio=30/30/60; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2013",
+      "exam": "NEET UG",
+      "year": 2013,
+      "session": "Single",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 180,
+      "official_date": "2013-05-05",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2014",
+      "exam": "AIPMT",
+      "year": 2014,
+      "session": "Single",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 180,
+      "official_date": "2014-05-04",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2015-ORIG",
+      "exam": "AIPMT",
+      "year": 2015,
+      "session": "Cancelled (SC order)",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 180,
+      "official_date": "2015-05-03",
+      "notes": "lifecycle=cancelled_leak; body=CBSE; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "AIPMT-2015-RE",
+      "exam": "AIPMT",
+      "year": 2015,
+      "session": "Re-Exam",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 180,
+      "official_date": "2015-07-25",
+      "notes": "lifecycle=conducted_reexam; body=CBSE; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2016-P1",
+      "exam": "NEET UG",
+      "year": 2016,
+      "session": "Phase 1",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 180,
+      "official_date": "2016-05-01",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2016-P2",
+      "exam": "NEET UG",
+      "year": 2016,
+      "session": "Phase 2",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 180,
+      "official_date": "2016-07-24",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2017",
+      "exam": "NEET UG",
+      "year": 2017,
+      "session": "Single",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 180,
+      "official_date": "2017-05-07",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2018",
+      "exam": "NEET UG",
+      "year": 2018,
+      "session": "Single",
+      "paper_code": "unknown",
+      "language": "unknown",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.cbse.gov.in/",
+      "question_count": 180,
+      "official_date": "2018-05-06",
+      "notes": "lifecycle=conducted; body=CBSE; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2019",
+      "exam": "NEET UG",
+      "year": 2019,
+      "session": "Single",
+      "paper_code": "unknown",
+      "language": "11 languages (verify bulletin)",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://neet.nta.nic.in/",
+      "question_count": 180,
+      "official_date": "2019-05-05",
+      "notes": "lifecycle=conducted; body=NTA; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2020",
+      "exam": "NEET UG",
+      "year": 2020,
+      "session": "Single (COVID delay)",
+      "paper_code": "unknown",
+      "language": "11 languages (verify bulletin)",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://neet.nta.nic.in/",
+      "question_count": 180,
+      "official_date": "2020-09-13",
+      "notes": "lifecycle=conducted; body=NTA; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2021",
+      "exam": "NEET UG",
+      "year": 2021,
+      "session": "Single (Sec A+B)",
+      "paper_code": "unknown",
+      "language": "English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://neet.nta.nic.in/",
+      "question_count": 200,
+      "official_date": "2021-09-12",
+      "notes": "lifecycle=conducted; body=NTA; attempted=180; duration_min=200; marking=+4/-1/0; phy_chem_bio=50/50/100 (45/45/90 att.); papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2022",
+      "exam": "NEET UG",
+      "year": 2022,
+      "session": "Single (Sec A+B)",
+      "paper_code": "unknown",
+      "language": "English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://neet.nta.nic.in/",
+      "question_count": 200,
+      "official_date": "2022-07-17",
+      "notes": "lifecycle=conducted; body=NTA; attempted=180; duration_min=200; marking=+4/-1/0; phy_chem_bio=50/50/100 (45/45/90 att.); papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2023",
+      "exam": "NEET UG",
+      "year": 2023,
+      "session": "Single (Sec A+B)",
+      "paper_code": "unknown",
+      "language": "English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://neet.nta.nic.in/",
+      "question_count": 200,
+      "official_date": "2023-05-07",
+      "notes": "lifecycle=conducted; body=NTA; attempted=180; duration_min=200; marking=+4/-1/0; phy_chem_bio=50/50/100 (45/45/90 att.); papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2024",
+      "exam": "NEET UG",
+      "year": 2024,
+      "session": "Single (Sec A+B)",
+      "paper_code": "unknown",
+      "language": "English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://neet.nta.nic.in/",
+      "question_count": 200,
+      "official_date": "2024-05-05",
+      "notes": "lifecycle=conducted; body=NTA; attempted=180; duration_min=200; marking=+4/-1/0; phy_chem_bio=50/50/100 (45/45/90 att.); papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2025",
+      "exam": "NEET UG",
+      "year": 2025,
+      "session": "Single (Pre-COVID reverted)",
+      "paper_code": "unknown",
+      "language": "English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://www.nta.ac.in/",
+      "question_count": 180,
+      "official_date": "2025-05-04",
+      "notes": "lifecycle=conducted; body=NTA; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2026-INIT",
+      "exam": "NEET UG",
+      "year": 2026,
+      "session": "Cancelled (CBI probe)",
+      "paper_code": "unknown",
+      "language": "English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://neet.nta.nic.in/",
+      "question_count": 180,
+      "official_date": "2026-05-03",
+      "notes": "lifecycle=cancelled_probe_ordered; body=NTA; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    },
+    {
+      "exam_id": "NEET-2026-RE",
+      "exam": "NEET UG",
+      "year": 2026,
+      "session": "Re-Exam",
+      "paper_code": "unknown",
+      "language": "English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu",
+      "rights_status": "permission_required_prior_to_ingestion",
+      "data_origin": "official_reference",
+      "source_url": "https://neet.nta.nic.in/",
+      "question_count": 180,
+      "official_date": "2026-06-21",
+      "notes": "lifecycle=conducted_reexam; body=NTA; attempted=180; duration_min=180; marking=+4/-1/0; phy_chem_bio=45/45/90; papers_acquired=0; keys_acquired=0"
+    }
+  ]
+}

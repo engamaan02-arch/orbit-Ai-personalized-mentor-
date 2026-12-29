@@ -349,3 +349,7 @@ Documentation only. Added [PHASE_5B_IMPLEMENTATION_PLAN.md](PHASE_5B_IMPLEMENTAT
 ## Phase 48.7 + Phase 49 (29 Dec 2026)
 - Unified Workspace Resolver (`study/workspace_resolver.py`), focused 9-step onboarding wizard (`study.0014_student_journey_v2`), `PreviousNeetAttempt`, `BaselineReportSnapshot`, `3–8 hr/day` capacity scenarios, master roadmap atomic `StudyPlan` activation, unified dashboard (`Start today's study →`), AI Brain `get_student_journey_context` + all `265` concepts in `/brain/` & `/mentor/`.
 - Real Chrome E2E Journey A verified across desktop (`1440×900`) & mobile (`390×844`, `overflow=False`).
+
+## Phase 50 — Production Packaging & Pilot Readiness (29 Dec 2026)
+- Zero-dep Port-443 HTTPS email backend (`study/email_backends.py`: Brevo & Resend APIs), portable non-infringing runtime bundle (`intelligence/data/` + `intelligence/data_paths.py`), Render Free Blueprint (`render.yaml`, `build.sh`, `start.sh`, `Procfile`, `requirements-production.txt`, `.env.production.example`), session/CSRF cookie hardening & `/healthz/` SSL redirect exemption.
+- Dual-backend regression GREEN (`364/364` SQLite + `364/364` PG `17.12` + `1/1` `orbit10k_checks`), double-pass PG `17.12` academic pack rehearsal GREEN (`11,518` Qs, `0` approved, `0` dupes), read-only Supabase preflight verified (`32` migs, `54` tables, `pgvector 0.8.2`). Live hosted deploy awaits explicit owner approval.

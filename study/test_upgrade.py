@@ -190,16 +190,37 @@ def rehearsal():
         (m.name, back)
         for m, back in executor.migration_plan(targets)
         if m.app_label == "study"
-    ] == [("0011_coaching", False)]
+    ] == [
+        ("0011_coaching", False),
+        ("0012_journey_auth", False),
+        ("0013_private_preview", False),
+        ("0014_student_journey_v2", False),
+    ]
     executor.migrate(targets)
     assert before == snapshot()
     assert restored.execute("pragma integrity_check").fetchall() == [("ok",)]
     assert not original.execute(
         "select 1 from django_migrations where name='0011_coaching'"
     ).fetchall()
+    assert not original.execute(
+        "select 1 from django_migrations where name='0014_student_journey_v2'"
+    ).fetchall()
     original.close()
     assert connection.cursor().execute("PRAGMA foreign_key_check").fetchall() == []
-    from study.models import Attempt, Mistake, Question
+    from study.models import (
+        AccountSecurity,
+        Attempt,
+        BaselineReportSnapshot,
+        Mistake,
+        PreviousNeetAttempt,
+        Question,
+        StudentOnboarding,
+    )
+
+    assert AccountSecurity.objects.count() == 0
+    assert StudentOnboarding.objects.count() == 0
+    assert PreviousNeetAttempt.objects.count() == 0
+    assert BaselineReportSnapshot.objects.count() == 0
 
     assert (
         Attempt.objects.get(pk=origin.pk).user.dailyavailability_set.get().minutes == 0

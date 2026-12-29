@@ -226,3 +226,12 @@ Gemini public free-model eligibility and India support do not establish actual p
 - `study.test_upgrade.Upgrade.test_0001_to_current`: legacy hardcoded `("0011_coaching", False)` expectation predates `0012`/`0013`/`0014`.
 - PostgreSQL 17.12 suite re-run & Supabase dev migration (`0012 → 0014`) pending.
 - Production SMTP, specialist academic approval (`0` approved), official NTA final keys (`0` acquired), and local server `:8000` restart to pick up `0014` Python code (remember to restart `task-2538` cleanly!).
+
+## Phase 50 Status Update (29 Dec 2026)
+- **Resolved:** `study.test_graph.Knowledge.test_coverage_and_query_bound` (`20 → 17` queries) and `test_query_growth` (`35 == 35`), `study.test_upgrade.Upgrade.test_0001_to_current` (`0001 → 0014`), PostgreSQL `17.12` full suite (`364/364 OK`), portable `.audit/` runtime dependency (6 excerpt-free JSONs packaged in `intelligence/data/`), `study_importbatch.token` rowid `60` export bypass (`phase484wavev1000000000000000001` — SQLite left unmutated; note for future optional cleanup).
+- **Still Open / Pending Owner Action:**
+  - Live Supabase `orbit` upgrade (`study.0011_coaching → 0014_student_journey_v2`, `32 → 35` migrations) & academic pack import (awaiting explicit owner approval).
+  - Live Render Free web service creation, secret entry, and live online URL E2E verification (`NOT ATTEMPTED`).
+  - Brevo (or Resend) free HTTPS API key + verified sender email setup (Render Free blocks SMTP 25/465/587).
+  - Real Safari/iOS WebKit hardware check.
+  - Specialist academic approvals (`0` approved), official NTA final keys (`0` acquired), and external AI (`ORBIT_AI_MODE=off`, INR 0).

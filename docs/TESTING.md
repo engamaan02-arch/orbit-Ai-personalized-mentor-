@@ -647,3 +647,11 @@ Canonical pack verified. In-memory SQLite imported 150 Guided Pending rows and r
 - Full SQLite suite: **`355 / 359`** initial; fixed `study.test_journey_auth` (updated to 9-step flow), `study.test_journey_v2` (both first-timer & repeater passed!), and `study.test_graph` `test_query_growth` (restored constant cost via memoization). Remaining honest pre-existing/authz items: `study.test_graph.test_coverage_and_query_bound` (`20` vs `< 20` due to `+1` `AccountSecurity.preview_enabled` query) and `study.test_upgrade.Upgrade.test_0001_to_current` (legacy `0011_coaching` expectation).
 - Real Chrome E2E Journey A (`1440×900` & `390×844`) verified all 9 steps end-to-end on rehearsal copy `.audit/phase487/rehearsal.sqlite3` (`WIZARD_NO_SIDEBAR=True`, `DASH_HAS_SIDEBAR=True`, `BADGE='Preview'`, `BRAIN_CONCEPT_OPTIONS=266`, `overflow=False`).
 - PostgreSQL 17.12 suite was **not** re-run in this turn (pending before Supabase migration).
+
+## Phase 50 Final Dual-Backend & Production Readiness Verification (29 Dec 2026)
+- **SQLite full suite:** **`364 / 364 OK`** (`34.409 s`, `0` failures, `0` errors, `0` skipped) — includes `study.test_graph`, `study.test_upgrade` (`0001 → 0014`), `study.test_journey_auth`, `study.test_journey_v2`, `study.test_phase485`, `study.test_phase50_prod`.
+- **PostgreSQL `17.12` full suite:** **`364 / 364 OK`** (`46.923 s`, `0` failures, `0` errors, `0` skipped, stopped cleanly afterward).
+- **PostgreSQL `17.12` `intelligence.orbit10k_checks`:** **`1 / 1 OK`** (`1.226 s`, `peak_rss: 142 MB`).
+- **PostgreSQL `17.12` E2E probe (real `11,518`-Q pack + portable `intelligence/data/`):** invite signup, single-use email verify, fail-closed `403` pre-grant & cross-account isolation, `/preview/`, `/historical/`, all 9 routes `200`, `/brain/` `289` options, `/map/nmc-2026-map2/ohm/` `200`, `/healthz/` `200 {"status": "ok"}`.
+- **Static, lint, deploy:** `4/4` JS `node --check`, `ruff check` `0` errors, `collectstatic --dry-run` (`203` files), `check --deploy` (`0` errors, intentional `W021` `SECURE_HSTS_PRELOAD=0`).
+- **Rehearsal:** Double-pass zero-PII export/import into PG `17.12` (`21 MB`, SHA-256 `f638426ffceb35146ef520238622961438c0e7db2930d46b3e2fc70102ec2cb7`, Pass 2 = `0` inserts in `1.9 s`).

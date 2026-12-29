@@ -1,0 +1,2123 @@
+{
+  "schema_version": "1.0",
+  "record_type": "formula",
+  "pack_id": "orbit-formulas-phase5e3-145",
+  "count": 141,
+  "checksum_sha256": "3588736e9c22c4b0ebbe63d91bcfd15685108fb868d18f5a1ef2f535597ad1ce",
+  "meta": {
+    "base_count": 120,
+    "added_in_5e3": 21,
+    "status": "pending_review"
+  },
+  "records": [
+    {
+      "id": "f-ohm-vir",
+      "concept_id": "ohm",
+      "subject": "Physics",
+      "name": "Ohm's Law",
+      "expression": "V = I * R",
+      "variables": {
+        "V": "Voltage",
+        "I": "Current",
+        "R": "Resistance"
+      },
+      "units": "V, A, Ω",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-ohm-wire",
+      "concept_id": "ohm",
+      "subject": "Physics",
+      "name": "Wire Resistance",
+      "expression": "R = ρ * L / A",
+      "variables": {
+        "ρ": "Resistivity",
+        "L": "Length",
+        "A": "Area"
+      },
+      "units": "Ω·m, m, m²",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-ohm-power",
+      "concept_id": "ohm",
+      "subject": "Physics",
+      "name": "Resistor Power",
+      "expression": "P = I² * R = V² / R",
+      "variables": {
+        "P": "Power",
+        "I": "Current",
+        "R": "Resistance"
+      },
+      "units": "W",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p12-drift",
+      "concept_id": "p12-1",
+      "subject": "Physics",
+      "name": "Drift Current",
+      "expression": "I = n * e * A * v_d",
+      "variables": {
+        "n": "Carrier density",
+        "e": "Charge",
+        "A": "Area",
+        "v_d": "Drift speed"
+      },
+      "units": "A",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p12-heat",
+      "concept_id": "p12-9",
+      "subject": "Physics",
+      "name": "Joule Heating",
+      "expression": "H = I² * R * t",
+      "variables": {
+        "H": "Heat",
+        "I": "Current",
+        "R": "Resistance",
+        "t": "Time"
+      },
+      "units": "J",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p2-range",
+      "concept_id": "p2-3",
+      "subject": "Physics",
+      "name": "Projectile Range",
+      "expression": "R = u² * sin(2θ) / g",
+      "variables": {
+        "u": "Launch speed",
+        "θ": "Angle",
+        "g": "Gravity"
+      },
+      "units": "m",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p4-ke",
+      "concept_id": "p4-2",
+      "subject": "Physics",
+      "name": "Kinetic Energy",
+      "expression": "K = (1/2) * m * v²",
+      "variables": {
+        "m": "Mass",
+        "v": "Speed"
+      },
+      "units": "J",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p4-spring",
+      "concept_id": "p4-2",
+      "subject": "Physics",
+      "name": "Spring Potential Energy",
+      "expression": "U_s = (1/2) * k * x²",
+      "variables": {
+        "k": "Spring constant",
+        "x": "Extension"
+      },
+      "units": "J",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p5-parallel-axis",
+      "concept_id": "p5-3",
+      "subject": "Physics",
+      "name": "Parallel Axis Theorem",
+      "expression": "I = I_cm + M * d²",
+      "variables": {
+        "M": "Mass",
+        "d": "Offset"
+      },
+      "units": "kg·m²",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p6-escape",
+      "concept_id": "p6-3",
+      "subject": "Physics",
+      "name": "Escape Speed",
+      "expression": "v_e = √(2GM / R)",
+      "variables": {
+        "G": "Gravitational const",
+        "M": "Mass",
+        "R": "Radius"
+      },
+      "units": "m/s",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p7-hydro",
+      "concept_id": "p7-2",
+      "subject": "Physics",
+      "name": "Hydrostatic Pressure",
+      "expression": "P = P_0 + ρ * g * h",
+      "variables": {
+        "ρ": "Density",
+        "g": "Gravity",
+        "h": "Depth"
+      },
+      "units": "Pa",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p8-first-law",
+      "concept_id": "p8-2",
+      "subject": "Physics",
+      "name": "First Law",
+      "expression": "ΔU = Q - W",
+      "variables": {
+        "ΔU": "Internal energy",
+        "Q": "Heat in",
+        "W": "Work by system"
+      },
+      "units": "J",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p9-rms",
+      "concept_id": "p9-2",
+      "subject": "Physics",
+      "name": "RMS Speed",
+      "expression": "v_rms = √(3RT / M)",
+      "variables": {
+        "R": "Gas const",
+        "T": "Kelvin temp",
+        "M": "Molar mass"
+      },
+      "units": "m/s",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p10-pendulum",
+      "concept_id": "p10-2",
+      "subject": "Physics",
+      "name": "Simple Pendulum Period",
+      "expression": "T = 2π * √(L / g)",
+      "variables": {
+        "L": "Length",
+        "g": "Gravity"
+      },
+      "units": "s",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p11-gauss",
+      "concept_id": "p11-2",
+      "subject": "Physics",
+      "name": "Gauss Law Flux",
+      "expression": "Φ_E = q_enc / ε_0",
+      "variables": {
+        "q_enc": "Enclosed charge",
+        "ε_0": "Permittivity"
+      },
+      "units": "N·m²/C",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-mole-n",
+      "concept_id": "mole",
+      "subject": "Chemistry",
+      "name": "Amount from Mass",
+      "expression": "n = m / M",
+      "variables": {
+        "n": "Moles",
+        "m": "Mass",
+        "M": "Molar mass"
+      },
+      "units": "mol",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-mole-molarity",
+      "concept_id": "mole",
+      "subject": "Chemistry",
+      "name": "Molarity",
+      "expression": "C = n / V",
+      "variables": {
+        "C": "Molarity",
+        "n": "Solute moles",
+        "V": "Solution volume (L)"
+      },
+      "units": "mol/L",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c2-bohr",
+      "concept_id": "c2-1",
+      "subject": "Chemistry",
+      "name": "Bohr Energy Levels",
+      "expression": "E_n = -13.6 / n²",
+      "variables": {
+        "n": "Principal quantum number"
+      },
+      "units": "eV",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c2-debroglie",
+      "concept_id": "c2-3",
+      "subject": "Chemistry",
+      "name": "de Broglie Wavelength",
+      "expression": "λ = h / p",
+      "variables": {
+        "h": "Planck const",
+        "p": "Momentum"
+      },
+      "units": "m",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c4-gibbs",
+      "concept_id": "c4-4",
+      "subject": "Chemistry",
+      "name": "Gibbs Free Energy",
+      "expression": "ΔG = ΔH - T * ΔS",
+      "variables": {
+        "ΔH": "Enthalpy",
+        "T": "Kelvin temp",
+        "ΔS": "Entropy"
+      },
+      "units": "J or kJ",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c7-cell",
+      "concept_id": "c7-4",
+      "subject": "Chemistry",
+      "name": "Standard Cell EMF",
+      "expression": "E°_cell = E°_cathode - E°_anode",
+      "variables": {
+        "E°": "Reduction potential"
+      },
+      "units": "V",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c8-first-t12",
+      "concept_id": "c8-2",
+      "subject": "Chemistry",
+      "name": "First-Order Half-Life",
+      "expression": "t_1/2 = ln(2) / k",
+      "variables": {
+        "k": "Rate constant"
+      },
+      "units": "s or min",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p1-rel-err",
+      "concept_id": "p1-3",
+      "subject": "Physics",
+      "name": "Relative Error (Product)",
+      "expression": "ΔZ/Z = a(ΔA/A) + b(ΔB/B) + c(ΔC/C)",
+      "variables": {
+        "Z": "Derived quantity"
+      },
+      "units": "dimensionless",
+      "dimensions": "[1]",
+      "conditions": "Small independent fractional errors",
+      "example": "For Z=AB, add % errors",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p1-dim-force",
+      "concept_id": "p1-2",
+      "subject": "Physics",
+      "name": "Force Dimensions",
+      "expression": "[F] = [MLT^-2]",
+      "variables": {
+        "F": "Force"
+      },
+      "units": "N",
+      "dimensions": "[MLT^-2]",
+      "conditions": "SI mechanical base",
+      "example": "ma = kg·m/s²",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p2-v-u-at",
+      "concept_id": "p2-4",
+      "subject": "Physics",
+      "name": "Velocity-Time",
+      "expression": "v = u + a*t",
+      "variables": {
+        "u": "Initial velocity",
+        "a": "Acceleration",
+        "t": "Time"
+      },
+      "units": "m/s",
+      "dimensions": "[LT^-1]",
+      "conditions": "Constant acceleration",
+      "example": "u=0, a=2, t=5 → v=10 m/s",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p2-s-ut",
+      "concept_id": "p2-4",
+      "subject": "Physics",
+      "name": "Displacement-Time",
+      "expression": "s = u*t + 0.5*a*t²",
+      "variables": {
+        "s": "Displacement"
+      },
+      "units": "m",
+      "dimensions": "[L]",
+      "conditions": "Constant acceleration",
+      "example": "Free fall s=0.5gt²",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p2-v2-u2",
+      "concept_id": "p2-4",
+      "subject": "Physics",
+      "name": "Velocity-Displacement",
+      "expression": "v² = u² + 2*a*s",
+      "variables": {
+        "s": "Displacement"
+      },
+      "units": "m²/s²",
+      "dimensions": "[L²T^-2]",
+      "conditions": "Constant acceleration",
+      "example": "Stopping distance u²/(2a)",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p2-t-flight",
+      "concept_id": "p2-3",
+      "subject": "Physics",
+      "name": "Projectile Time of Flight",
+      "expression": "T = 2*u*sin(θ)/g",
+      "variables": {
+        "u": "Speed",
+        "θ": "Angle"
+      },
+      "units": "s",
+      "dimensions": "[T]",
+      "conditions": "Level ground, no drag",
+      "example": "u=10, 30°, g=10 → 1 s",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p2-h-max",
+      "concept_id": "p2-3",
+      "subject": "Physics",
+      "name": "Projectile Max Height",
+      "expression": "H = u²*sin²(θ)/(2*g)",
+      "variables": {
+        "H": "Height"
+      },
+      "units": "m",
+      "dimensions": "[L]",
+      "conditions": "Level ground, no drag",
+      "example": "u=20, 90°, g=10 → 20 m",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p2-ac",
+      "concept_id": "p2-4",
+      "subject": "Physics",
+      "name": "Centripetal Acceleration",
+      "expression": "a_c = v²/r = ω²*r",
+      "variables": {
+        "v": "Speed",
+        "r": "Radius"
+      },
+      "units": "m/s²",
+      "dimensions": "[LT^-2]",
+      "conditions": "Uniform circular motion",
+      "example": "v=4, r=2 → 8 m/s²",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p3-newton2",
+      "concept_id": "p3-2",
+      "subject": "Physics",
+      "name": "Newton Second Law",
+      "expression": "F = m*a = dp/dt",
+      "variables": {
+        "p": "Momentum"
+      },
+      "units": "N",
+      "dimensions": "[MLT^-2]",
+      "conditions": "Inertial frame, const mass",
+      "example": "2 kg × 3 m/s² = 6 N",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p3-impulse",
+      "concept_id": "p3-2",
+      "subject": "Physics",
+      "name": "Impulse-Momentum",
+      "expression": "J = F_avg*Δt = Δp",
+      "variables": {
+        "J": "Impulse"
+      },
+      "units": "N·s",
+      "dimensions": "[MLT^-1]",
+      "conditions": "Short collision interval",
+      "example": "10 N × 0.2 s = 2 N·s",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p3-fric-s",
+      "concept_id": "p3-3",
+      "subject": "Physics",
+      "name": "Max Static Friction",
+      "expression": "f_s,max = μ_s*N",
+      "variables": {
+        "μ_s": "Coeff",
+        "N": "Normal"
+      },
+      "units": "N",
+      "dimensions": "[MLT^-2]",
+      "conditions": "Dry contacting surfaces",
+      "example": "μ_s=0.4, N=50 → 20 N",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p3-fric-k",
+      "concept_id": "p3-3",
+      "subject": "Physics",
+      "name": "Kinetic Friction",
+      "expression": "f_k = μ_k*N",
+      "variables": {
+        "μ_k": "Coeff",
+        "N": "Normal"
+      },
+      "units": "N",
+      "dimensions": "[MLT^-2]",
+      "conditions": "Sliding motion",
+      "example": "μ_k=0.3, N=50 → 15 N",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p3-bank",
+      "concept_id": "p3-4",
+      "subject": "Physics",
+      "name": "Frictionless Banked Turn",
+      "expression": "tan(θ) = v²/(r*g)",
+      "variables": {
+        "θ": "Bank angle"
+      },
+      "units": "dimensionless",
+      "dimensions": "[1]",
+      "conditions": "Zero friction design speed",
+      "example": "v²=rg tanθ",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p4-work",
+      "concept_id": "p4-1",
+      "subject": "Physics",
+      "name": "Constant-Force Work",
+      "expression": "W = F*s*cos(θ)",
+      "variables": {
+        "θ": "Angle F to s"
+      },
+      "units": "J",
+      "dimensions": "[ML²T^-2]",
+      "conditions": "Constant force",
+      "example": "10 N × 3 m cos0° = 30 J",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p4-k-p",
+      "concept_id": "p4-2",
+      "subject": "Physics",
+      "name": "KE-Momentum Relation",
+      "expression": "K = p²/(2*m)",
+      "variables": {
+        "p": "Momentum",
+        "m": "Mass"
+      },
+      "units": "J",
+      "dimensions": "[ML²T^-2]",
+      "conditions": "Non-relativistic",
+      "example": "Double p → 4× K",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p4-power-fv",
+      "concept_id": "p4-3",
+      "subject": "Physics",
+      "name": "Instantaneous Power",
+      "expression": "P = F·v",
+      "variables": {
+        "F": "Force",
+        "v": "Velocity"
+      },
+      "units": "W",
+      "dimensions": "[ML²T^-3]",
+      "conditions": "Collinear force & velocity",
+      "example": "20 N × 3 m/s = 60 W",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p5-com",
+      "concept_id": "p5-1",
+      "subject": "Physics",
+      "name": "Two-Body Centre of Mass",
+      "expression": "x_cm = (m1*x1 + m2*x2)/(m1 + m2)",
+      "variables": {
+        "m1,m2": "Masses"
+      },
+      "units": "m",
+      "dimensions": "[L]",
+      "conditions": "Point particles",
+      "example": "Equal masses → midpoint",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p5-torque",
+      "concept_id": "p5-2",
+      "subject": "Physics",
+      "name": "Torque Magnitude",
+      "expression": "τ = r*F*sin(θ)",
+      "variables": {
+        "r": "Lever arm"
+      },
+      "units": "N·m",
+      "dimensions": "[ML²T^-2]",
+      "conditions": "Rigid axis",
+      "example": "0.5×4×sin30° = 1 N·m",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p5-angmom",
+      "concept_id": "p5-4",
+      "subject": "Physics",
+      "name": "Angular Momentum",
+      "expression": "L = I*ω",
+      "variables": {
+        "I": "Moment of inertia",
+        "ω": "Angular speed"
+      },
+      "units": "kg·m²/s",
+      "dimensions": "[ML²T^-1]",
+      "conditions": "About symmetry axis",
+      "example": "Conserved if τ_ext=0",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p6-g-h",
+      "concept_id": "p6-1",
+      "subject": "Physics",
+      "name": "Gravity vs Altitude",
+      "expression": "g(h) = g_0*[R/(R+h)]²",
+      "variables": {
+        "h": "Altitude",
+        "R": "Earth radius"
+      },
+      "units": "m/s²",
+      "dimensions": "[LT^-2]",
+      "conditions": "Spherical Earth",
+      "example": "h=R → g_0/4",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p6-kepler",
+      "concept_id": "p6-2",
+      "subject": "Physics",
+      "name": "Kepler Third Law",
+      "expression": "T² ∝ r³",
+      "variables": {
+        "T": "Period",
+        "r": "Semi-major axis"
+      },
+      "units": "s²",
+      "dimensions": "[T²]",
+      "conditions": "Same central mass",
+      "example": "4× r → 8× T",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p6-vorb",
+      "concept_id": "p6-3",
+      "subject": "Physics",
+      "name": "Orbital Speed",
+      "expression": "v_o = √(G*M/r)",
+      "variables": {
+        "M": "Central mass"
+      },
+      "units": "m/s",
+      "dimensions": "[LT^-1]",
+      "conditions": "Circular orbit",
+      "example": "v_e = √2 v_o",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p6-sat-e",
+      "concept_id": "p6-4",
+      "subject": "Physics",
+      "name": "Satellite Total Energy",
+      "expression": "E = -G*M*m/(2*r)",
+      "variables": {
+        "r": "Orbital radius"
+      },
+      "units": "J",
+      "dimensions": "[ML²T^-2]",
+      "conditions": "Bound circular orbit",
+      "example": "E = -K = U/2",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p7-young",
+      "concept_id": "p7-1",
+      "subject": "Physics",
+      "name": "Young's Modulus",
+      "expression": "Y = (F/A)/(ΔL/L)",
+      "variables": {
+        "A": "Area"
+      },
+      "units": "Pa",
+      "dimensions": "[ML^-1T^-2]",
+      "conditions": "Linear elastic limit",
+      "example": "Steel ~2×10¹¹ Pa",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p7-cont",
+      "concept_id": "p7-3",
+      "subject": "Physics",
+      "name": "Continuity Equation",
+      "expression": "A1*v1 = A2*v2",
+      "variables": {
+        "A": "Area",
+        "v": "Speed"
+      },
+      "units": "m³/s",
+      "dimensions": "[L³T^-1]",
+      "conditions": "Steady incompressible flow",
+      "example": "6×1 = 2×v2 → 3 m/s",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p7-bern",
+      "concept_id": "p7-3",
+      "subject": "Physics",
+      "name": "Bernoulli Equation",
+      "expression": "P + 0.5*ρ*v² + ρ*g*h = const",
+      "variables": {
+        "ρ": "Density"
+      },
+      "units": "Pa",
+      "dimensions": "[ML^-1T^-2]",
+      "conditions": "Steady inviscid streamline",
+      "example": "Faster fluid → lower P",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p7-stokes",
+      "concept_id": "p7-4",
+      "subject": "Physics",
+      "name": "Stokes Viscous Drag",
+      "expression": "F = 6*π*η*r*v",
+      "variables": {
+        "η": "Viscosity",
+        "r": "Radius"
+      },
+      "units": "N",
+      "dimensions": "[MLT^-2]",
+      "conditions": "Low-Re sphere in fluid",
+      "example": "Sets terminal velocity",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p8-adiab",
+      "concept_id": "p8-3",
+      "subject": "Physics",
+      "name": "Adiabatic Relation",
+      "expression": "P*V^γ = const",
+      "variables": {
+        "γ": "C_p/C_v"
+      },
+      "units": "Pa·m^(3γ)",
+      "dimensions": "[1]",
+      "conditions": "Quasi-static ideal gas, Q=0",
+      "example": "TV^(γ-1)=const",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p8-carnot",
+      "concept_id": "p8-4",
+      "subject": "Physics",
+      "name": "Carnot Efficiency",
+      "expression": "η = 1 - T_c/T_h",
+      "variables": {
+        "T_c,T_h": "Kelvin temps"
+      },
+      "units": "dimensionless",
+      "dimensions": "[1]",
+      "conditions": "Reversible Carnot engine",
+      "example": "300 K / 600 K → 50%",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p9-pv",
+      "concept_id": "p9-1",
+      "subject": "Physics",
+      "name": "Ideal Gas Pressure",
+      "expression": "P = (1/3)*ρ*v_rms²",
+      "variables": {
+        "ρ": "Gas density"
+      },
+      "units": "Pa",
+      "dimensions": "[ML^-1T^-2]",
+      "conditions": "Ideal kinetic gas",
+      "example": "Links micro & macro",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p9-equi",
+      "concept_id": "p9-3",
+      "subject": "Physics",
+      "name": "Equipartition Energy",
+      "expression": "E_avg = (f/2)*k_B*T",
+      "variables": {
+        "f": "Degrees of freedom"
+      },
+      "units": "J",
+      "dimensions": "[ML²T^-2]",
+      "conditions": "Classical quadratic modes",
+      "example": "Monatomic f=3",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p10-shm-a",
+      "concept_id": "p10-1",
+      "subject": "Physics",
+      "name": "SHM Acceleration",
+      "expression": "a = -ω²*x",
+      "variables": {
+        "ω": "Angular freq",
+        "x": "Displacement"
+      },
+      "units": "m/s²",
+      "dimensions": "[LT^-2]",
+      "conditions": "Linear restoring force",
+      "example": "Max at x=±A",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p10-wave",
+      "concept_id": "p10-4",
+      "subject": "Physics",
+      "name": "Wave Speed",
+      "expression": "v = f*λ",
+      "variables": {
+        "f": "Frequency",
+        "λ": "Wavelength"
+      },
+      "units": "m/s",
+      "dimensions": "[LT^-1]",
+      "conditions": "Harmonic wave",
+      "example": "f=500 Hz, λ=0.68 m → 340 m/s",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p11-coulomb",
+      "concept_id": "p11-1",
+      "subject": "Physics",
+      "name": "Coulomb Law",
+      "expression": "F = k*|q1*q2|/r²",
+      "variables": {
+        "k": "1/(4πε_0)"
+      },
+      "units": "N",
+      "dimensions": "[MLT^-2]",
+      "conditions": "Point charges in vacuum",
+      "example": "Inverse square",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p11-dipole",
+      "concept_id": "p11-3",
+      "subject": "Physics",
+      "name": "Dipole Torque",
+      "expression": "τ = p*E*sin(θ)",
+      "variables": {
+        "p": "Dipole moment"
+      },
+      "units": "N·m",
+      "dimensions": "[ML²T^-2]",
+      "conditions": "Uniform electric field",
+      "example": "Max at θ=90°",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p11-pot",
+      "concept_id": "p11-4",
+      "subject": "Physics",
+      "name": "Point Charge Potential",
+      "expression": "V = k*q/r",
+      "variables": {
+        "q": "Charge"
+      },
+      "units": "V",
+      "dimensions": "[ML²T^-3A^-1]",
+      "conditions": "Zero at infinity",
+      "example": "Scalar superposition",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p12-series",
+      "concept_id": "ohm",
+      "subject": "Physics",
+      "name": "Series Resistance",
+      "expression": "R_eq = R1 + R2",
+      "variables": {
+        "R": "Resistance"
+      },
+      "units": "Ω",
+      "dimensions": "[ML²T^-3A^-2]",
+      "conditions": "Same current",
+      "example": "2 Ω + 5 Ω = 7 Ω",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p12-parallel",
+      "concept_id": "p12-3",
+      "subject": "Physics",
+      "name": "Parallel Resistance",
+      "expression": "1/R_eq = 1/R1 + 1/R2",
+      "variables": {
+        "R": "Resistance"
+      },
+      "units": "Ω",
+      "dimensions": "[ML²T^-3A^-2]",
+      "conditions": "Same voltage",
+      "example": "3 Ω || 6 Ω = 2 Ω",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p12-cell-v",
+      "concept_id": "p12-6",
+      "subject": "Physics",
+      "name": "Terminal Voltage",
+      "expression": "V = E - I*r",
+      "variables": {
+        "E": "EMF",
+        "r": "Internal res"
+      },
+      "units": "V",
+      "dimensions": "[ML²T^-3A^-1]",
+      "conditions": "Discharging real cell",
+      "example": "V < E under load",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p12-bridge",
+      "concept_id": "p12-8",
+      "subject": "Physics",
+      "name": "Balanced Wheatstone",
+      "expression": "R1/R2 = R3/R4",
+      "variables": {
+        "R1..R4": "Arms"
+      },
+      "units": "dimensionless",
+      "dimensions": "[1]",
+      "conditions": "Zero galvanometer current",
+      "example": "No midpoint current",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p13-lorentz",
+      "concept_id": "p13-3",
+      "subject": "Physics",
+      "name": "Magnetic Force on Charge",
+      "expression": "F = q*v*B*sin(θ)",
+      "variables": {
+        "B": "Field"
+      },
+      "units": "N",
+      "dimensions": "[MLT^-2]",
+      "conditions": "Charge moving in B",
+      "example": "Work done = 0",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p13-ampere",
+      "concept_id": "p13-2",
+      "subject": "Physics",
+      "name": "Infinite Wire Field",
+      "expression": "B = μ_0*I/(2*π*r)",
+      "variables": {
+        "r": "Distance"
+      },
+      "units": "T",
+      "dimensions": "[MT^-2A^-1]",
+      "conditions": "Long straight wire",
+      "example": "Proportional to 1/r",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p14-rms",
+      "concept_id": "p14-3",
+      "subject": "Physics",
+      "name": "AC RMS Voltage",
+      "expression": "V_rms = V_0/√2",
+      "variables": {
+        "V_0": "Peak voltage"
+      },
+      "units": "V",
+      "dimensions": "[ML²T^-3A^-1]",
+      "conditions": "Sinusoidal AC",
+      "example": "311 V peak → 220 V rms",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p14-res",
+      "concept_id": "p14-4",
+      "subject": "Physics",
+      "name": "Series RLC Resonance",
+      "expression": "ω_0 = 1/√(L*C)",
+      "variables": {
+        "L": "Inductance",
+        "C": "Capacitance"
+      },
+      "units": "rad/s",
+      "dimensions": "[T^-1]",
+      "conditions": "X_L = X_C",
+      "example": "Min impedance Z=R",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p15-c",
+      "concept_id": "p15-2",
+      "subject": "Physics",
+      "name": "EM Wave Speed",
+      "expression": "c = E_0/B_0 = 1/√(μ_0*ε_0)",
+      "variables": {
+        "E_0,B_0": "Amplitudes"
+      },
+      "units": "m/s",
+      "dimensions": "[LT^-1]",
+      "conditions": "Vacuum",
+      "example": "~3×10⁸ m/s",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p16-mirror",
+      "concept_id": "p16-1",
+      "subject": "Physics",
+      "name": "Mirror Formula",
+      "expression": "1/f = 1/v + 1/u",
+      "variables": {
+        "u,v,f": "Signed distances"
+      },
+      "units": "m",
+      "dimensions": "[L]",
+      "conditions": "Paraxial spherical mirror",
+      "example": "Cartesian sign conv.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p16-lens",
+      "concept_id": "p16-3",
+      "subject": "Physics",
+      "name": "Thin Lens Formula",
+      "expression": "1/f = 1/v - 1/u",
+      "variables": {
+        "f": "Focal length"
+      },
+      "units": "m",
+      "dimensions": "[L]",
+      "conditions": "Thin lens in air",
+      "example": "Power P=1/f (D)",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p16-snell",
+      "concept_id": "p16-2",
+      "subject": "Physics",
+      "name": "Critical Angle",
+      "expression": "sin(θ_c) = n2/n1",
+      "variables": {
+        "n1>n2": "Refractive indices"
+      },
+      "units": "dimensionless",
+      "dimensions": "[1]",
+      "conditions": "Denser to rarer medium",
+      "example": "Glass→air ~42°",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p17-photo",
+      "concept_id": "p17-1",
+      "subject": "Physics",
+      "name": "Photoelectric Equation",
+      "expression": "K_max = h*ν - φ_0 = e*V_0",
+      "variables": {
+        "φ_0": "Work function"
+      },
+      "units": "J or eV",
+      "dimensions": "[ML²T^-2]",
+      "conditions": "ν ≥ ν_0",
+      "example": "Linear with frequency",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p18-massdef",
+      "concept_id": "p18-3",
+      "subject": "Physics",
+      "name": "Nuclear Binding Energy",
+      "expression": "E_b = Δm * c²",
+      "variables": {
+        "Δm": "Mass defect"
+      },
+      "units": "MeV",
+      "dimensions": "[ML²T^-2]",
+      "conditions": "1 u ≈ 931.5 MeV",
+      "example": "Compare E_b/A",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c1-avogadro",
+      "concept_id": "mole",
+      "subject": "Chemistry",
+      "name": "Particle Count",
+      "expression": "N = n * N_A",
+      "variables": {
+        "N_A": "6.022e23 mol^-1"
+      },
+      "units": "entities",
+      "dimensions": "[1]",
+      "conditions": "Specify atom vs molecule",
+      "example": "0.5 mol → 3.011e23",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c1-yield",
+      "concept_id": "c1-4",
+      "subject": "Chemistry",
+      "name": "Percent Yield",
+      "expression": "% Yield = (actual/theoretical)*100",
+      "variables": {
+        "actual,theo": "Same unit"
+      },
+      "units": "%",
+      "dimensions": "[1]",
+      "conditions": "Consistent mass/moles",
+      "example": "18/20×100 = 90%",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c2-heisen",
+      "concept_id": "c2-4",
+      "subject": "Chemistry",
+      "name": "Heisenberg Uncertainty",
+      "expression": "Δx * Δp ≥ h/(4*π)",
+      "variables": {
+        "h": "Planck const"
+      },
+      "units": "J·s",
+      "dimensions": "[ML²T^-1]",
+      "conditions": "Quantum particles",
+      "example": "Limits simultaneous x,p",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c3-bond-ord",
+      "concept_id": "c3-5",
+      "subject": "Chemistry",
+      "name": "MO Bond Order",
+      "expression": "BO = (N_b - N_a)/2",
+      "variables": {
+        "N_b,N_a": "MO electrons"
+      },
+      "units": "dimensionless",
+      "dimensions": "[1]",
+      "conditions": "Diatomic MO theory",
+      "example": "N2: (10-4)/2 = 3",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c4-dg-k",
+      "concept_id": "c4-5",
+      "subject": "Chemistry",
+      "name": "Free Energy & Equilibrium",
+      "expression": "ΔG° = -R*T*ln(K)",
+      "variables": {
+        "K": "Eq constant"
+      },
+      "units": "J/mol",
+      "dimensions": "[ML²T^-2N^-1]",
+      "conditions": "Standard state, const T",
+      "example": "K>1 ↔ ΔG°<0",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c5-molality",
+      "concept_id": "c5-1",
+      "subject": "Chemistry",
+      "name": "Molality",
+      "expression": "m = n_solute / mass_solvent(kg)",
+      "variables": {
+        "m": "Molality"
+      },
+      "units": "mol/kg",
+      "dimensions": "[M^-1N]",
+      "conditions": "Temp-independent",
+      "example": "1 mol / 0.5 kg = 2 m",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c5-raoult",
+      "concept_id": "c5-2",
+      "subject": "Chemistry",
+      "name": "Raoult's Law",
+      "expression": "p_A = x_A * p_A°",
+      "variables": {
+        "x_A": "Mole fraction"
+      },
+      "units": "atm or Pa",
+      "dimensions": "[ML^-1T^-2]",
+      "conditions": "Ideal solution",
+      "example": "Pure A: x_A=1",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c5-dt-b",
+      "concept_id": "c5-4",
+      "subject": "Chemistry",
+      "name": "Boiling Point Elevation",
+      "expression": "ΔT_b = i * K_b * m",
+      "variables": {
+        "i": "van't Hoff factor"
+      },
+      "units": "K",
+      "dimensions": "[Θ]",
+      "conditions": "Dilute solution",
+      "example": "Non-electrolyte i=1",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c5-dt-f",
+      "concept_id": "c5-4",
+      "subject": "Chemistry",
+      "name": "Freezing Point Depression",
+      "expression": "ΔT_f = i * K_f * m",
+      "variables": {
+        "i": "van't Hoff factor"
+      },
+      "units": "K",
+      "dimensions": "[Θ]",
+      "conditions": "Dilute solution",
+      "example": "NaCl ideal i≈2",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c5-osmotic",
+      "concept_id": "c5-4",
+      "subject": "Chemistry",
+      "name": "Osmotic Pressure",
+      "expression": "π = i * C * R * T",
+      "variables": {
+        "C": "Molarity"
+      },
+      "units": "atm",
+      "dimensions": "[ML^-1T^-2]",
+      "conditions": "Dilute solution",
+      "example": "Measures molar mass",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c6-ph",
+      "concept_id": "c6-4",
+      "subject": "Chemistry",
+      "name": "pH Definition",
+      "expression": "pH = -log10([H+])",
+      "variables": {
+        "[H+]": "mol/L"
+      },
+      "units": "dimensionless",
+      "dimensions": "[1]",
+      "conditions": "Aqueous 25°C ref",
+      "example": "10^-3 M → pH 3",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c6-henderson",
+      "concept_id": "c6-5",
+      "subject": "Chemistry",
+      "name": "Henderson-Hasselbalch",
+      "expression": "pH = pK_a + log10([A-]/[HA])",
+      "variables": {
+        "[A-]/[HA]": "Conjugate ratio"
+      },
+      "units": "dimensionless",
+      "dimensions": "[1]",
+      "conditions": "Weak acid buffer",
+      "example": "Equal ratio → pH=pK_a",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c7-dg-cell",
+      "concept_id": "c7-4",
+      "subject": "Chemistry",
+      "name": "Cell Free Energy",
+      "expression": "ΔG° = -n*F*E°_cell",
+      "variables": {
+        "F": "96485 C/mol"
+      },
+      "units": "J/mol",
+      "dimensions": "[ML²T^-2N^-1]",
+      "conditions": "n mol e- transferred",
+      "example": "E°>0 → spontaneous",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c7-faraday",
+      "concept_id": "c7-3",
+      "subject": "Chemistry",
+      "name": "Faraday First Law",
+      "expression": "m = Z*I*t",
+      "variables": {
+        "Z": "Electrochem eq"
+      },
+      "units": "g",
+      "dimensions": "[M]",
+      "conditions": "Steady current",
+      "example": "Q=I×t",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c8-zero-t12",
+      "concept_id": "c8-2",
+      "subject": "Chemistry",
+      "name": "Zero-Order Half-Life",
+      "expression": "t_1/2 = [A]_0/(2*k)",
+      "variables": {
+        "[A]_0": "Init conc"
+      },
+      "units": "s",
+      "dimensions": "[T]",
+      "conditions": "Zero-order rate",
+      "example": "∝ [A]_0",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c8-arrh",
+      "concept_id": "c8-3",
+      "subject": "Chemistry",
+      "name": "Arrhenius Equation",
+      "expression": "k = A * exp(-E_a/(R*T))",
+      "variables": {
+        "E_a": "Activation energy"
+      },
+      "units": "rate unit",
+      "dimensions": "varies",
+      "conditions": "Single barrier step",
+      "example": "Higher T → higher k",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-b4-rq",
+      "concept_id": "b4-5",
+      "subject": "Biology",
+      "name": "Respiratory Quotient",
+      "expression": "RQ = CO2_evolved / O2_consumed",
+      "variables": {
+        "CO2,O2": "Molar/vol ratio"
+      },
+      "units": "dimensionless",
+      "dimensions": "[1]",
+      "conditions": "Same T, P",
+      "example": "Carbs=1.0, Fats<1.0",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-b10-10pct",
+      "concept_id": "b10-3",
+      "subject": "Biology",
+      "name": "Trophic Transfer Rule",
+      "expression": "E_next ≈ 0.10 * E_prev",
+      "variables": {
+        "E": "Assimilated energy"
+      },
+      "units": "kJ/m²/yr",
+      "dimensions": "[ML²T^-2]",
+      "conditions": "Approximate heuristic",
+      "example": "Roughly 90% heat loss",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p16-ydse",
+      "concept_id": "p16-7",
+      "subject": "Physics",
+      "name": "YDSE Fringe Width",
+      "expression": "β = λ * D / d",
+      "variables": {
+        "β": "Fringe width",
+        "λ": "Wavelength",
+        "D": "Screen distance",
+        "d": "Slit separation"
+      },
+      "units": "m",
+      "conditions_of_validity": "Monochromatic coherent slits, D >> d, small angle",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p16-brewster",
+      "concept_id": "p16-9",
+      "subject": "Physics",
+      "name": "Brewster's Law",
+      "expression": "tan(i_B) = n₂ / n₁",
+      "variables": {
+        "i_B": "Polarizing angle",
+        "n₁": "Incident medium index",
+        "n₂": "Refracting medium index"
+      },
+      "units": "dimensionless",
+      "conditions_of_validity": "Reflected and refracted rays are perpendicular",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p16-prism",
+      "concept_id": "p16-4",
+      "subject": "Physics",
+      "name": "Thin Prism Deviation",
+      "expression": "δ = (n - 1) * A",
+      "variables": {
+        "δ": "Deviation angle",
+        "n": "Prism refractive index",
+        "A": "Prism angle"
+      },
+      "units": "rad or °",
+      "conditions_of_validity": "Small prism angle A and near-normal incidence",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p17-debroglie",
+      "concept_id": "p17-3",
+      "subject": "Physics",
+      "name": "de Broglie Wavelength",
+      "expression": "λ = h / p = h / (m * v)",
+      "variables": {
+        "λ": "Matter wavelength",
+        "h": "Planck constant",
+        "p": "Linear momentum",
+        "m": "Mass",
+        "v": "Speed"
+      },
+      "units": "m",
+      "conditions_of_validity": "Non-relativistic speed v << c",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p18-bohr-energy",
+      "concept_id": "p18-2",
+      "subject": "Physics",
+      "name": "Hydrogen Energy Level",
+      "expression": "E_n = -13.6 / n²",
+      "variables": {
+        "E_n": "Energy of nth orbit",
+        "n": "Principal quantum number"
+      },
+      "units": "eV",
+      "conditions_of_validity": "Hydrogen atom only; for H-like ions multiply by Z²",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p13-par-wires",
+      "concept_id": "p13-4",
+      "subject": "Physics",
+      "name": "Force per Length (Parallel Wires)",
+      "expression": "F / L = (μ₀ * I₁ * I₂) / (2 * π * d)",
+      "variables": {
+        "F/L": "Force per unit length",
+        "μ₀": "Free-space permeability",
+        "I₁, I₂": "Currents",
+        "d": "Separation"
+      },
+      "units": "N/m",
+      "conditions_of_validity": "Long straight parallel wires in vacuum",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p13-galv-shunt",
+      "concept_id": "p13-5",
+      "subject": "Physics",
+      "name": "Ammeter Shunt Resistance",
+      "expression": "S = (I_g * G) / (I - I_g)",
+      "variables": {
+        "S": "Shunt resistance",
+        "I_g": "Full-scale galvanometer current",
+        "G": "Galvanometer resistance",
+        "I": "Target range"
+      },
+      "units": "Ω",
+      "conditions_of_validity": "Shunt placed in parallel across galvanometer",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p11-cap-series",
+      "concept_id": "p11-5",
+      "subject": "Physics",
+      "name": "Capacitors in Series",
+      "expression": "1 / C_eq = 1 / C₁ + 1 / C₂",
+      "variables": {
+        "C_eq": "Equivalent capacitance",
+        "C₁, C₂": "Series capacitances"
+      },
+      "units": "F",
+      "conditions_of_validity": "Same charge magnitude on each capacitor",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p11-cap-energy",
+      "concept_id": "p11-6",
+      "subject": "Physics",
+      "name": "Capacitor Energy with Dielectric",
+      "expression": "U = ½ * K * C₀ * V²",
+      "variables": {
+        "U": "Stored energy",
+        "K": "Dielectric constant",
+        "C₀": "Air capacitance",
+        "V": "Potential difference"
+      },
+      "units": "J",
+      "conditions_of_validity": "Battery connected (constant V); if isolated, U = U₀ / K",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p14-transformer",
+      "concept_id": "p14-5",
+      "subject": "Physics",
+      "name": "Ideal Transformer Ratio",
+      "expression": "V_s / V_p = N_s / N_p = I_p / I_s",
+      "variables": {
+        "V_s, V_p": "Secondary/primary rms voltage",
+        "N_s, N_p": "Turns",
+        "I_s, I_p": "Currents"
+      },
+      "units": "dimensionless",
+      "conditions_of_validity": "Ideal lossless AC transformer with complete flux linkage",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p10-beat",
+      "concept_id": "p10-6",
+      "subject": "Physics",
+      "name": "Beat Frequency",
+      "expression": "f_beat = |f₁ - f₂|",
+      "variables": {
+        "f_beat": "Beat frequency",
+        "f₁, f₂": "Source frequencies"
+      },
+      "units": "Hz",
+      "conditions_of_validity": "Two close coherent sound waves",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p10-closed-pipe",
+      "concept_id": "p10-5",
+      "subject": "Physics",
+      "name": "Closed Organ Pipe Harmonics",
+      "expression": "f_n = (2n - 1) * v / (4 * L)",
+      "variables": {
+        "f_n": "nth resonant frequency",
+        "v": "Sound speed",
+        "L": "Pipe length"
+      },
+      "units": "Hz",
+      "conditions_of_validity": "Odd harmonics only; end correction ignored",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p7-capillary",
+      "concept_id": "p7-5",
+      "subject": "Physics",
+      "name": "Capillary Rise Height",
+      "expression": "h = (2 * T * cos(θ)) / (r * ρ * g)",
+      "variables": {
+        "h": "Rise height",
+        "T": "Surface tension",
+        "θ": "Contact angle",
+        "r": "Tube radius",
+        "ρ": "Liquid density",
+        "g": "Gravity"
+      },
+      "units": "m",
+      "conditions_of_validity": "Narrow cylindrical tube open to atmosphere",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p7-expansion",
+      "concept_id": "p7-6",
+      "subject": "Physics",
+      "name": "Linear Thermal Expansion",
+      "expression": "ΔL = L₀ * α * ΔT",
+      "variables": {
+        "ΔL": "Change in length",
+        "L₀": "Initial length",
+        "α": "Linear expansion coefficient",
+        "ΔT": "Temperature change"
+      },
+      "units": "m",
+      "conditions_of_validity": "Small ΔT; isotropic solid (β ≈ 2α, γ ≈ 3α)",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p7-latent",
+      "concept_id": "p7-7",
+      "subject": "Physics",
+      "name": "Latent Heat of Phase Change",
+      "expression": "Q = m * L",
+      "variables": {
+        "Q": "Heat absorbed/released",
+        "m": "Mass transformed",
+        "L": "Specific latent heat"
+      },
+      "units": "J",
+      "conditions_of_validity": "Isothermal phase transition at constant pressure",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p9-mfp",
+      "concept_id": "p9-4",
+      "subject": "Physics",
+      "name": "Mean Free Path",
+      "expression": "λ = 1 / (√2 * π * n * d²)",
+      "variables": {
+        "λ": "Mean free path",
+        "n": "Number density",
+        "d": "Molecular diameter"
+      },
+      "units": "m",
+      "conditions_of_validity": "Ideal dilute gas hard-sphere model",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c4-mayer",
+      "concept_id": "c4-3",
+      "subject": "Chemistry",
+      "name": "Mayer's Relation (Ideal Gas)",
+      "expression": "C_p - C_v = R",
+      "variables": {
+        "C_p": "Molar heat capacity at const P",
+        "C_v": "Molar heat capacity at const V",
+        "R": "Gas constant"
+      },
+      "units": "J/(mol·K)",
+      "conditions_of_validity": "One mole of ideal gas",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c5-vant-hoff",
+      "concept_id": "c5-5",
+      "subject": "Chemistry",
+      "name": "van 't Hoff Factor (Dissociation)",
+      "expression": "i = 1 + α * (n - 1)",
+      "variables": {
+        "i": "van 't Hoff factor",
+        "α": "Degree of dissociation",
+        "n": "Ions per formula unit"
+      },
+      "units": "dimensionless",
+      "conditions_of_validity": "Dilute electrolyte solution undergoing dissociation",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c7-gibbs-cell",
+      "concept_id": "c7-5",
+      "subject": "Chemistry",
+      "name": "Cell Potential & Gibbs Energy",
+      "expression": "ΔG° = -n * F * E°_cell",
+      "variables": {
+        "ΔG°": "Standard Gibbs free energy change",
+        "n": "Moles of electrons",
+        "F": "Faraday constant",
+        "E°_cell": "Standard emf"
+      },
+      "units": "J/mol",
+      "conditions_of_validity": "Standard conditions (298 K, 1 bar, 1 M)",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c6-ksp-ab",
+      "concept_id": "c6-6",
+      "subject": "Chemistry",
+      "name": "Solubility Product (AB Salt)",
+      "expression": "K_sp = s²",
+      "variables": {
+        "K_sp": "Solubility product",
+        "s": "Molar solubility"
+      },
+      "units": "(mol/L)²",
+      "conditions_of_validity": "Sparingly soluble 1:1 salt in pure water without common ion",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c11-spin-only",
+      "concept_id": "c11-2",
+      "subject": "Chemistry",
+      "name": "Spin-Only Magnetic Moment",
+      "expression": "μ = √(n * (n + 2))",
+      "variables": {
+        "μ": "Magnetic moment",
+        "n": "Number of unpaired electrons"
+      },
+      "units": "BM (Bohr magneton)",
+      "conditions_of_validity": "First-row d-block ions where orbital contribution is quenched",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c1-mol-emp",
+      "concept_id": "c1-3",
+      "subject": "Chemistry",
+      "name": "Molecular to Empirical Ratio",
+      "expression": "n = M_molar / M_empirical",
+      "variables": {
+        "n": "Integer multiplier",
+        "M_molar": "Molar mass",
+        "M_empirical": "Empirical formula mass"
+      },
+      "units": "dimensionless",
+      "conditions_of_validity": "Round n to nearest positive integer",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c6-rxn-quotient",
+      "concept_id": "c6-2",
+      "subject": "Chemistry",
+      "name": "Non-Standard Gibbs Energy & Q",
+      "expression": "ΔG = ΔG° + R * T * ln(Q)",
+      "variables": {
+        "ΔG": "Reaction Gibbs energy",
+        "ΔG°": "Standard ΔG",
+        "Q": "Reaction quotient",
+        "T": "Kelvin temp"
+      },
+      "units": "J/mol",
+      "conditions_of_validity": "At equilibrium ΔG = 0 and Q = K",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c8-arrhenius",
+      "concept_id": "c8-4",
+      "subject": "Chemistry",
+      "name": "Arrhenius Rate Equation",
+      "expression": "k = A * exp(-E_a / (R * T))",
+      "variables": {
+        "k": "Rate constant",
+        "A": "Pre-exponential factor",
+        "E_a": "Activation energy",
+        "R": "Gas constant",
+        "T": "Kelvin temp"
+      },
+      "units": "depends on order",
+      "conditions_of_validity": "Single-step temperature-dependent activation barrier",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-b7-hw-alleles",
+      "concept_id": "b7-9",
+      "subject": "Biology",
+      "name": "Hardy-Weinberg Equilibrium",
+      "expression": "p² + 2pq + q² = 1  (with p + q = 1)",
+      "variables": {
+        "p, q": "Dominant and recessive allele frequencies",
+        "p², 2pq, q²": "Genotype frequencies"
+      },
+      "units": "dimensionless",
+      "conditions_of_validity": "Large random-mating population with no mutation, migration, or selection",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-b7-recomb",
+      "concept_id": "b7-3",
+      "subject": "Biology",
+      "name": "Recombination Frequency (Map Distance)",
+      "expression": "RF(%) = (Recombinants / Total offspring) * 100",
+      "variables": {
+        "RF(%)": "Percentage recombinants (= centiMorgans)",
+        "Total": "All test-cross progeny"
+      },
+      "units": "% / cM",
+      "conditions_of_validity": "Valid for short distances; underestimates distant loci due to double crossovers",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-b10-logistic",
+      "concept_id": "b10-2",
+      "subject": "Biology",
+      "name": "Verhulst-Pearl Logistic Growth",
+      "expression": "dN / dt = r * N * ((K - N) / K)",
+      "variables": {
+        "N": "Population size",
+        "r": "Intrinsic growth rate",
+        "K": "Carrying capacity"
+      },
+      "units": "individuals/time",
+      "conditions_of_validity": "Limited resources; inflection at N = K/2",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-b4-geom-growth",
+      "concept_id": "b4-6",
+      "subject": "Biology",
+      "name": "Exponential Plant Growth",
+      "expression": "W₁ = W₀ * e^(r * t)",
+      "variables": {
+        "W₁": "Final size",
+        "W₀": "Initial size",
+        "r": "Relative growth rate",
+        "t": "Time"
+      },
+      "units": "same as W₀",
+      "conditions_of_validity": "Dividing meristematic phase with unrestricted resources",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-b5-vital-cap",
+      "concept_id": "b5-1",
+      "subject": "Biology",
+      "name": "Vital Capacity (VC)",
+      "expression": "VC = TV + IRV + ERV",
+      "variables": {
+        "TV": "Tidal volume",
+        "IRV": "Inspiratory reserve volume",
+        "ERV": "Expiratory reserve volume"
+      },
+      "units": "mL",
+      "conditions_of_validity": "Excludes residual volume (RV); TLC = VC + RV",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-b5-cardiac-out",
+      "concept_id": "b5-2",
+      "subject": "Biology",
+      "name": "Cardiac Output (CO)",
+      "expression": "CO = SV * HR",
+      "variables": {
+        "CO": "Cardiac output",
+        "SV": "Stroke volume",
+        "HR": "Heart rate"
+      },
+      "units": "mL/min",
+      "conditions_of_validity": "Average healthy resting adult ≈ 70 mL × 72/min ≈ 5 L/min",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p1-pct-err",
+      "concept_id": "p1-3",
+      "subject": "Physics",
+      "name": "Fractional Error Propagation",
+      "expression": "ΔZ / Z = |a|(ΔA/A) + |b|(ΔB/B)",
+      "variables": {
+        "Z": "AᵃBᵇ",
+        "ΔZ/Z": "Max fractional error"
+      },
+      "units": "dimensionless",
+      "dimensions": "dimensionless",
+      "conditions_of_validity": "Small independent relative errors",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p2-proj-range",
+      "concept_id": "p2-3",
+      "subject": "Physics",
+      "name": "Horizontal Projectile Range",
+      "expression": "R = u² * sin(2θ) / g",
+      "variables": {
+        "u": "Launch speed",
+        "θ": "Angle",
+        "g": "Gravity"
+      },
+      "units": "m",
+      "dimensions": "[L]",
+      "conditions_of_validity": "Level ground, zero drag",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p2-ucm-ac",
+      "concept_id": "p2-4",
+      "subject": "Physics",
+      "name": "Centripetal Acceleration",
+      "expression": "a_c = v² / r = ω² * r",
+      "variables": {
+        "v": "Speed",
+        "r": "Radius",
+        "ω": "Angular speed"
+      },
+      "units": "m/s²",
+      "dimensions": "[L T⁻²]",
+      "conditions_of_validity": "Uniform circular motion",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p3-banked",
+      "concept_id": "p3-4",
+      "subject": "Physics",
+      "name": "Ideal Banked Turn Angle",
+      "expression": "tan(θ) = v² / (r * g)",
+      "variables": {
+        "θ": "Bank angle",
+        "v": "Speed",
+        "r": "Turn radius"
+      },
+      "units": "dimensionless",
+      "dimensions": "dimensionless",
+      "conditions_of_validity": "Frictionless banked curve",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p4-restitution",
+      "concept_id": "p4-4",
+      "subject": "Physics",
+      "name": "Coefficient of Restitution",
+      "expression": "e = (v₂ - v₁) / (u₁ - u₂)",
+      "variables": {
+        "u₁, u₂": "Pre-impact speeds",
+        "v₁, v₂": "Post-impact speeds"
+      },
+      "units": "dimensionless",
+      "dimensions": "dimensionless",
+      "conditions_of_validity": "Head-on 1D collision (0 ≤ e ≤ 1)",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p5-com-2",
+      "concept_id": "p5-1",
+      "subject": "Physics",
+      "name": "Two-Body Centre of Mass",
+      "expression": "x_cm = (m₁x₁ + m₂x₂) / (m₁ + m₂)",
+      "variables": {
+        "m₁, m₂": "Masses",
+        "x₁, x₂": "Positions"
+      },
+      "units": "m",
+      "dimensions": "[L]",
+      "conditions_of_validity": "Point masses along x-axis",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p5-par-axis",
+      "concept_id": "p5-3",
+      "subject": "Physics",
+      "name": "Parallel Axis Theorem",
+      "expression": "I = I_cm + M * d²",
+      "variables": {
+        "I_cm": "Centroidal inertia",
+        "M": "Total mass",
+        "d": "Axis separation"
+      },
+      "units": "kg·m²",
+      "dimensions": "[M L²]",
+      "conditions_of_validity": "Parallel axes, one through COM",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p6-kepler3",
+      "concept_id": "p6-2",
+      "subject": "Physics",
+      "name": "Kepler's Third Law",
+      "expression": "T₁² / T₂² = (r₁ / r₂)³",
+      "variables": {
+        "T": "Orbital period",
+        "r": "Semi-major axis"
+      },
+      "units": "dimensionless",
+      "dimensions": "dimensionless",
+      "conditions_of_validity": "Same central gravitating mass",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p7-stokes-vt",
+      "concept_id": "p7-4",
+      "subject": "Physics",
+      "name": "Stokes Terminal Velocity",
+      "expression": "v_t = 2 r² (ρ_s - ρ_f) g / (9 η)",
+      "variables": {
+        "r": "Radius",
+        "η": "Viscosity"
+      },
+      "units": "m/s",
+      "dimensions": "[L T⁻¹]",
+      "conditions_of_validity": "Small sphere, laminar flow",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p8-adiab-slope",
+      "concept_id": "p8-3",
+      "subject": "Physics",
+      "name": "Adiabatic vs Isothermal Slope",
+      "expression": "(dP/dV)_adiab = γ * (dP/dV)_iso",
+      "variables": {
+        "γ": "C_p / C_v"
+      },
+      "units": "Pa/m³",
+      "dimensions": "[M L⁻⁴ T⁻²]",
+      "conditions_of_validity": "Quasi-static ideal gas curve",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p9-equipart",
+      "concept_id": "p9-3",
+      "subject": "Physics",
+      "name": "Molar Heat Capacity (Equipartition)",
+      "expression": "C_v = (f / 2) * R; γ = 1 + 2 / f",
+      "variables": {
+        "f": "Degrees of freedom",
+        "R": "Gas constant"
+      },
+      "units": "J/(mol·K)",
+      "dimensions": "[M L² T⁻² mol⁻¹ K⁻¹]",
+      "conditions_of_validity": "Ideal gas without vibrational excitation",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p14-lcr-res",
+      "concept_id": "p14-4",
+      "subject": "Physics",
+      "name": "Series LCR Resonance Frequency",
+      "expression": "ω₀ = 1 / √(L * C)",
+      "variables": {
+        "L": "Inductance",
+        "C": "Capacitance"
+      },
+      "units": "rad/s",
+      "dimensions": "[T⁻¹]",
+      "conditions_of_validity": "X_L = X_C, minimum Z = R",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p16-tir",
+      "concept_id": "p16-2",
+      "subject": "Physics",
+      "name": "Critical Angle for TIR",
+      "expression": "sin(i_c) = n₂ / n₁",
+      "variables": {
+        "n₁": "Denser index",
+        "n₂": "Rarer index"
+      },
+      "units": "dimensionless",
+      "dimensions": "dimensionless",
+      "conditions_of_validity": "n₁ > n₂, light denser → rarer",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-p18-einstein",
+      "concept_id": "p18-4",
+      "subject": "Physics",
+      "name": "Mass-Energy Equivalence",
+      "expression": "Q = Δm * c²  (1 u ≈ 931.5 MeV)",
+      "variables": {
+        "Δm": "Mass defect",
+        "c": "Light speed"
+      },
+      "units": "J / MeV",
+      "dimensions": "[M L² T⁻²]",
+      "conditions_of_validity": "Nuclear binding/fission/fusion",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c2-rydberg",
+      "concept_id": "c2-1",
+      "subject": "Chemistry",
+      "name": "Rydberg Hydrogen Equation",
+      "expression": "1 / λ = R_H * (1/n₁² - 1/n₂²)",
+      "variables": {
+        "R_H": "1.097×10⁷ m⁻¹",
+        "n₁<n₂": "Shell integers"
+      },
+      "units": "m⁻¹",
+      "dimensions": "[L⁻¹]",
+      "conditions_of_validity": "Hydrogen atom spectrum",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c3-mo-bo",
+      "concept_id": "c3-5",
+      "subject": "Chemistry",
+      "name": "MO Bond Order",
+      "expression": "BO = ½ * (N_b - N_a)",
+      "variables": {
+        "N_b": "Bonding e⁻",
+        "N_a": "Antibonding e⁻"
+      },
+      "units": "dimensionless",
+      "dimensions": "dimensionless",
+      "conditions_of_validity": "Diatomic MO diagram",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c4-gibbs-k",
+      "concept_id": "c4-5",
+      "subject": "Chemistry",
+      "name": "Standard Gibbs & Equilibrium",
+      "expression": "ΔG° = -2.303 * R * T * log₁₀(K)",
+      "variables": {
+        "K": "Equilibrium const",
+        "T": "Kelvin temp"
+      },
+      "units": "J/mol",
+      "dimensions": "[M L² T⁻² mol⁻¹]",
+      "conditions_of_validity": "Standard state at temperature T",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c7-kohlrausch",
+      "concept_id": "c7-3",
+      "subject": "Chemistry",
+      "name": "Molar Conductivity & Dilution",
+      "expression": "Λ_m = (κ * 1000) / M",
+      "variables": {
+        "κ": "Specific cond. (S/cm)",
+        "M": "Molarity"
+      },
+      "units": "S·cm²·mol⁻¹",
+      "dimensions": "[M⁻¹ L⁰ T³ A² mol⁻¹]",
+      "conditions_of_validity": "Dilute electrolyte solution",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c8-arrh-2t",
+      "concept_id": "c8-3",
+      "subject": "Chemistry",
+      "name": "Two-Temperature Arrhenius Form",
+      "expression": "log₁₀(k₂ / k₁) = (E_a / 2.303 R)(1/T₁ - 1/T₂)",
+      "variables": {
+        "E_a": "Activation energy"
+      },
+      "units": "dimensionless",
+      "dimensions": "dimensionless",
+      "conditions_of_validity": "Constant E_a over [T₁, T₂]",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-c13-liebig-c",
+      "concept_id": "c13-2",
+      "subject": "Chemistry",
+      "name": "Liebig Carbon Percentage",
+      "expression": "%C = (12 / 44) * (m_CO2 / m_org) * 100",
+      "variables": {
+        "m_CO2": "CO₂ mass"
+      },
+      "units": "%",
+      "dimensions": "dimensionless",
+      "conditions_of_validity": "Complete combustion of organic sample",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "f-b10-npp",
+      "concept_id": "b10-3",
+      "subject": "Biology",
+      "name": "Net Primary Productivity",
+      "expression": "NPP = GPP - R",
+      "variables": {
+        "GPP": "Gross primary productivity",
+        "R": "Respiration loss"
+      },
+      "units": "kcal/(m²·yr)",
+      "dimensions": "[M T⁻³]",
+      "conditions_of_validity": "Ecosystem producer energy budget",
+      "review_state": "pending_review"
+    }
+  ]
+}

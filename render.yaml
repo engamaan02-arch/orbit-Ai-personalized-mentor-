@@ -1,0 +1,70 @@
+# Render Free Blueprint — Private Invite-Only Orbit NEET 2027 Pilot (INR 0)
+# No credit card required; free web service sleeps after 15m idle (~1m cold start).
+# Outbound SMTP ports 25/465/587 are blocked on Render Free; use HTTPS Email API (port 443).
+services:
+  - type: web
+    name: orbit-neet-pilot
+    runtime: python
+    plan: free
+    region: frankfurt
+    autoDeploy: false
+    buildCommand: sh build.sh
+    startCommand: sh start.sh
+    healthCheckPath: /healthz/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.9
+      - key: ORBIT_ENV
+        value: production
+      - key: ORBIT_DB
+        value: postgres
+      - key: ORBIT_PG_MODE
+        value: session
+      - key: ORBIT_PG_PORT
+        value: "5432"
+      - key: ORBIT_PG_NAME
+        value: postgres
+      - key: ORBIT_PG_HOST
+        sync: false
+      - key: ORBIT_PG_USER
+        sync: false
+      - key: ORBIT_PG_PASSWORD
+        sync: false
+      - key: ORBIT_PG_CA_PEM
+        sync: false
+      - key: DJANGO_SECRET_KEY
+        sync: false
+      - key: ORBIT_ALLOWED_HOSTS
+        sync: false
+      - key: ORBIT_CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: ORBIT_SSL_REDIRECT
+        value: "1"
+      - key: ORBIT_HSTS_SECONDS
+        value: "31536000"
+      - key: ORBIT_HSTS_SUBDOMAINS
+        value: "1"
+      - key: ORBIT_HSTS_PRELOAD
+        value: "0"
+      - key: ORBIT_DB_CONN_MAX_AGE
+        value: "60"
+      - key: ORBIT_REGISTRATION_MODE
+        value: invite_only
+      - key: ORBIT_REQUIRE_EMAIL_VERIFICATION
+        value: "1"
+      - key: ORBIT_EMAIL_BACKEND
+        value: study.email_backends.HTTPSAPIEmailBackend
+      - key: ORBIT_EMAIL_PROVIDER
+        value: brevo
+      - key: ORBIT_EMAIL_API_KEY
+        sync: false
+      - key: ORBIT_DEFAULT_FROM_EMAIL
+        sync: false
+      - key: ORBIT_AI_MODE
+        value: off
+      - key: ORBIT_AI_STOP
+        value: "1"
+      - key: ORBIT_AI_EMBEDDING
+        value: "1"
+      - key: ORBIT_AI_VECTOR
+        value: portable

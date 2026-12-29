@@ -12,10 +12,8 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
-from django.conf import settings
 from django.db.models import Q
 from django.utils import timezone
 
@@ -148,7 +146,9 @@ def has_active_assessment_on(user, q: Question) -> bool:
 
 @lru_cache(maxsize=4)
 def _load_pack_cached(filename: str, mtime: float) -> tuple[dict[str, Any], ...]:
-    path = Path(settings.BASE_DIR) / ".audit" / "content-staging" / "json-packs" / filename
+    from intelligence.data_paths import resolve_data_file
+
+    path = resolve_data_file(filename, f".audit/content-staging/json-packs/{filename}")
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
         return tuple(raw.get("records", []))
@@ -157,7 +157,9 @@ def _load_pack_cached(filename: str, mtime: float) -> tuple[dict[str, Any], ...]
 
 
 def _pack(filename: str) -> list[dict[str, Any]]:
-    path = Path(settings.BASE_DIR) / ".audit" / "content-staging" / "json-packs" / filename
+    from intelligence.data_paths import resolve_data_file
+
+    path = resolve_data_file(filename, f".audit/content-staging/json-packs/{filename}")
     if not path.is_file():
         return []
     return list(_load_pack_cached(filename, path.stat().st_mtime))

@@ -24,32 +24,24 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from django.conf import settings
 from django.db.models import Q
 
 from study.models import Attempt, Dependency, Mistake, Question
 from study.preview import preview_substantive_q
 
-PROFILES_PATH = (
-    Path(settings.BASE_DIR)
-    / ".audit"
-    / "historical-papers"
-    / "analysis"
-    / "concept_historical_profiles.json"
+from .data_paths import resolve_data_file
+
+PROFILES_PATH = resolve_data_file(
+    "concept_historical_profiles.json",
+    ".audit/historical-papers/analysis/concept_historical_profiles.json",
 )
-SUMMARY_PATH = (
-    Path(settings.BASE_DIR)
-    / ".audit"
-    / "historical-papers"
-    / "analysis"
-    / "historical_summary.json"
+SUMMARY_PATH = resolve_data_file(
+    "historical_summary.json",
+    ".audit/historical-papers/analysis/historical_summary.json",
 )
-FREQ_REF_PATH = (
-    Path(settings.BASE_DIR)
-    / ".audit"
-    / "historical-papers"
-    / "analysis"
-    / "chapter_frequency_reference.json"
+FREQ_REF_PATH = resolve_data_file(
+    "chapter_frequency_reference.json",
+    ".audit/historical-papers/analysis/chapter_frequency_reference.json",
 )
 
 # Provisional configurable heuristic weights (NOT empirically calibrated educational weights).

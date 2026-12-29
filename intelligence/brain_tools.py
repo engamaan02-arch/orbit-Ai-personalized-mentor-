@@ -10,10 +10,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any, Callable
-
-from django.conf import settings
 
 from study import diagnostics, mastery, revision
 from study.models import (
@@ -46,7 +43,9 @@ class ToolSpec:
 
 
 def _pack_records(filename: str) -> list[dict[str, Any]]:
-    path = Path(settings.BASE_DIR) / ".audit/content-staging/json-packs" / filename
+    from .data_paths import resolve_data_file
+
+    path = resolve_data_file(filename, f".audit/content-staging/json-packs/{filename}")
     if not path.is_file():
         return []
     try:
@@ -273,9 +272,11 @@ def _t_get_exam_metadata(user, workspace: str, **kwargs) -> dict[str, Any]:
     from study.preview import can_use_preview
 
     recs = _pack_records("historical-exams-verified-metadata.json")
-    hist_path = (
-        Path(settings.BASE_DIR)
-        / ".audit/historical-papers/analysis/historical_summary.json"
+    from .data_paths import resolve_data_file
+
+    hist_path = resolve_data_file(
+        "historical_summary.json",
+        ".audit/historical-papers/analysis/historical_summary.json",
     )
     if (user.is_staff or can_use_preview(user)) and hist_path.is_file():
         try:

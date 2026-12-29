@@ -10,10 +10,7 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
-from pathlib import Path
 from typing import Any
-
-from django.conf import settings
 
 from study import diagnostics
 from study.models import Attempt, Dependency, Mistake, Question
@@ -159,7 +156,9 @@ def classify_question_type(
 
 
 def _load_staged_pack(filename: str) -> list[dict[str, Any]]:
-    path = Path(settings.BASE_DIR) / ".audit/content-staging/json-packs" / filename
+    from .data_paths import resolve_data_file
+
+    path = resolve_data_file(filename, f".audit/content-staging/json-packs/{filename}")
     if not path.is_file():
         return []
     try:

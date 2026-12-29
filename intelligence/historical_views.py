@@ -21,20 +21,16 @@ from django.views.decorators.http import require_GET
 from study.models import Question, SyllabusNode
 from study.preview import can_use_preview
 
+from .data_paths import resolve_data_file
+
 MATRIX_PATH = settings.BASE_DIR / "docs" / "NEET_HISTORICAL_ACQUISITION_MATRIX.csv"
-SUMMARY_PATH = (
-    settings.BASE_DIR
-    / ".audit"
-    / "historical-papers"
-    / "analysis"
-    / "historical_summary.json"
+SUMMARY_PATH = resolve_data_file(
+    "historical_summary.json",
+    ".audit/historical-papers/analysis/historical_summary.json",
 )
-META_PACK_PATH = (
-    settings.BASE_DIR
-    / ".audit"
-    / "content-staging"
-    / "json-packs"
-    / "historical-exams-verified-metadata.json"
+META_PACK_PATH = resolve_data_file(
+    "historical-exams-verified-metadata.json",
+    ".audit/content-staging/json-packs/historical-exams-verified-metadata.json",
 )
 
 

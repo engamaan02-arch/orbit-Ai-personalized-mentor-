@@ -1,0 +1,2266 @@
+{
+  "schema_version": "phase485-expanded-v2",
+  "files_discovered": 18,
+  "unique_sha256_pdfs": 18,
+  "distinct_exam_sessions": 17,
+  "years_covered": [
+    2012,
+    2013,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "years_count": 14,
+  "duplicate_booklet_variants": [
+    "booklet-2022021698"
+  ],
+  "cross_booklet_note": "2022021698.pdf (G1) & neet - 2020-question-paper. pdf (E1) share Jaccard 0.5017 -> same NEET 2020 exam, deduplicated.",
+  "reexam_separation_note": "AIPMT 2015 Cancelled vs Re-Exam (Jaccard 0.054), NEET 2016 P1 vs P2 (0.0512), NEET 2026 Main vs Re-NEET 2026 (0.0043) \u2014 all distinct & kept strictly separate.",
+  "sample_size": {
+    "primary_extracted_questions": 2959,
+    "primary_expected_questions": 3080,
+    "overall_extraction_coverage_pct": 96.1,
+    "explicit_coaching_keys_parsed": 1736,
+    "official_nta_final_keys_parsed": 0,
+    "examgoal_oos_flagged": 9
+  },
+  "rights_notice": "All 18 PDFs are owner-supplied local private files. rights_verified=False for all. Raw PDFs & full extracted text stay strictly private/Git-ignored under .audit/historical-papers/.",
+  "disclaimer": "Descriptive expanded sample statistics only (N=2845 extracted questions across 17 distinct sessions, 14 years 2012-2026 excl. 2014). ExamGOAL/coaching keys are unverified vs official final keys. Does NOT predict NEET 2027.",
+  "papers": [
+    {
+      "slug": "aipmt-2012-mains",
+      "file": "AIPMT 2012 Mains Question Paper with Answer Key.pdf",
+      "exam_id": "aipmt-2012-mains",
+      "year": 2012,
+      "session": "AIPMT 2012 Mains",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 120,
+      "required_to_attempt": 120,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0 ( Mains; verify CBSE scheme)",
+      "source_type": "ExamGOAL compilation with answer key (unverified vs official final)",
+      "publisher": "ExamGOAL",
+      "key_authority": "examgoal_compilation_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "include_in_valid_stats": true,
+      "sha256": "2725f842a8c64bd7b73bcc6cc1a5f5f82fcba568868bc018db24b3924a29c29e",
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 37,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 120,
+        "expected_count": 120,
+        "coverage_pct": 100.0,
+        "with_explicit_key": 119,
+        "multiple_accepted_keys": 2,
+        "bonus_or_dropped_keys": 0,
+        "examgoal_oos_count": 1,
+        "uncertain_ocr_count": 0,
+        "diagram_dependent_count": 2,
+        "complete_opt_marker_count": 120
+      },
+      "mapping_counts": {
+        "medium_confidence": 36,
+        "ambiguous": 30,
+        "high_confidence": 35,
+        "unmapped": 19
+      },
+      "subject_counts": {
+        "Biology": 54,
+        "Chemistry": 24,
+        "Physics": 42
+      },
+      "format_counts": {
+        "conceptual_or_factual": 82,
+        "diagram_dependent": 2,
+        "reaction_organic": 12,
+        "numerical_calculation": 27,
+        "statement_based": 1
+      },
+      "difficulty_counts": {
+        "L1": 92,
+        "L2": 15,
+        "L3": 13
+      }
+    },
+    {
+      "slug": "aipmt-2015-cancelled",
+      "file": "AIPMT 2015 Cancelled Paper Question Paper with Answer Key.pdf",
+      "exam_id": "aipmt-2015-cancelled",
+      "year": 2015,
+      "session": "AIPMT 2015 (Cancelled Original)",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "source_type": "ExamGOAL compilation with answer key (unverified vs official final)",
+      "publisher": "ExamGOAL",
+      "key_authority": "examgoal_compilation_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "cancelled_design_evidence_only",
+      "is_primary_for_session": true,
+      "include_in_valid_stats": false,
+      "sha256": "f92f6b2ddc289072c7882ad845c3773dc7ad3ed7840128a1e9d98a0b0c39e884",
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 49,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 180,
+        "expected_count": 180,
+        "coverage_pct": 100.0,
+        "with_explicit_key": 180,
+        "multiple_accepted_keys": 0,
+        "bonus_or_dropped_keys": 0,
+        "examgoal_oos_count": 1,
+        "uncertain_ocr_count": 0,
+        "diagram_dependent_count": 4,
+        "complete_opt_marker_count": 180
+      },
+      "mapping_counts": {
+        "medium_confidence": 55,
+        "ambiguous": 44,
+        "high_confidence": 46,
+        "unmapped": 35
+      },
+      "subject_counts": {
+        "Biology": 75,
+        "Chemistry": 38,
+        "Physics": 67
+      },
+      "format_counts": {
+        "conceptual_or_factual": 137,
+        "reaction_organic": 10,
+        "match_the_following": 1,
+        "numerical_calculation": 29,
+        "statement_based": 2,
+        "diagram_dependent": 4
+      },
+      "difficulty_counts": {
+        "L1": 148,
+        "L3": 9,
+        "L2": 22,
+        "L4": 1
+      }
+    },
+    {
+      "slug": "aipmt-2015-reexam",
+      "file": "AIPMT 2015 Question Paper with Answer Key.pdf",
+      "exam_id": "aipmt-2015-reexam",
+      "year": 2015,
+      "session": "AIPMT 2015 (Re-Examination)",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "source_type": "ExamGOAL compilation with answer key (unverified vs official final)",
+      "publisher": "ExamGOAL",
+      "key_authority": "examgoal_compilation_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "include_in_valid_stats": true,
+      "sha256": "9fde39c9ece2d5c73a4141ed70c049c13e8ff5fe1ec2ea277e04d4c9c4cb37ac",
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 42,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 180,
+        "expected_count": 180,
+        "coverage_pct": 100.0,
+        "with_explicit_key": 180,
+        "multiple_accepted_keys": 0,
+        "bonus_or_dropped_keys": 0,
+        "examgoal_oos_count": 1,
+        "uncertain_ocr_count": 0,
+        "diagram_dependent_count": 1,
+        "complete_opt_marker_count": 180
+      },
+      "mapping_counts": {
+        "ambiguous": 51,
+        "high_confidence": 55,
+        "medium_confidence": 45,
+        "unmapped": 29
+      },
+      "subject_counts": {
+        "Biology": 72,
+        "Chemistry": 38,
+        "Physics": 70
+      },
+      "format_counts": {
+        "conceptual_or_factual": 125,
+        "reaction_organic": 22,
+        "match_the_following": 2,
+        "numerical_calculation": 32,
+        "statement_based": 1,
+        "diagram_dependent": 1
+      },
+      "difficulty_counts": {
+        "L1": 151,
+        "L3": 12,
+        "L2": 16,
+        "L4": 1
+      }
+    },
+    {
+      "slug": "neet-2013",
+      "file": "NEET 2013 Question Paper with Answer Key.pdf",
+      "exam_id": "neet-2013",
+      "year": 2013,
+      "session": "NEET UG 2013 (Single)",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "source_type": "ExamGOAL compilation with answer key (unverified vs official final)",
+      "publisher": "ExamGOAL",
+      "key_authority": "examgoal_compilation_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "include_in_valid_stats": true,
+      "sha256": "5bcd9b79f03c6f4175d15759b492b250adb2faedab700e8b3d9c76f2d76c61a1",
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 48,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 180,
+        "expected_count": 180,
+        "coverage_pct": 100.0,
+        "with_explicit_key": 180,
+        "multiple_accepted_keys": 1,
+        "bonus_or_dropped_keys": 0,
+        "examgoal_oos_count": 1,
+        "uncertain_ocr_count": 0,
+        "diagram_dependent_count": 4,
+        "complete_opt_marker_count": 180
+      },
+      "mapping_counts": {
+        "medium_confidence": 59,
+        "ambiguous": 52,
+        "high_confidence": 35,
+        "unmapped": 34
+      },
+      "subject_counts": {
+        "Biology": 77,
+        "Chemistry": 38,
+        "Physics": 65
+      },
+      "format_counts": {
+        "conceptual_or_factual": 129,
+        "match_the_following": 1,
+        "reaction_organic": 19,
+        "statement_based": 7,
+        "numerical_calculation": 24,
+        "diagram_dependent": 4
+      },
+      "difficulty_counts": {
+        "L1": 151,
+        "L3": 15,
+        "L2": 14
+      }
+    },
+    {
+      "slug": "neet-2016-p1",
+      "file": "NEET 2016 Phase 1 Question Paper with Answer Key.pdf",
+      "exam_id": "neet-2016-p1",
+      "year": 2016,
+      "session": "NEET UG 2016 Phase 1",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "source_type": "ExamGOAL compilation with answer key (unverified vs official final)",
+      "publisher": "ExamGOAL",
+      "key_authority": "examgoal_compilation_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "include_in_valid_stats": true,
+      "sha256": "41bc95f3dea0cb523ecc28c6ee69e0bbd1fa73ddd3d5f4241cf4007a231d2ad8",
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 40,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 180,
+        "expected_count": 180,
+        "coverage_pct": 100.0,
+        "with_explicit_key": 179,
+        "multiple_accepted_keys": 3,
+        "bonus_or_dropped_keys": 0,
+        "examgoal_oos_count": 1,
+        "uncertain_ocr_count": 0,
+        "diagram_dependent_count": 0,
+        "complete_opt_marker_count": 180
+      },
+      "mapping_counts": {
+        "medium_confidence": 59,
+        "high_confidence": 47,
+        "ambiguous": 45,
+        "unmapped": 29
+      },
+      "subject_counts": {
+        "Biology": 81,
+        "Chemistry": 34,
+        "Physics": 65
+      },
+      "format_counts": {
+        "conceptual_or_factual": 117,
+        "statement_based": 7,
+        "reaction_organic": 22,
+        "numerical_calculation": 36,
+        "match_the_following": 3
+      },
+      "difficulty_counts": {
+        "L1": 134,
+        "L2": 22,
+        "L3": 24
+      }
+    },
+    {
+      "slug": "neet-2016-p2",
+      "file": "NEET 2016 Phase 2 Question Paper with Answer Key.pdf",
+      "exam_id": "neet-2016-p2",
+      "year": 2016,
+      "session": "NEET UG 2016 Phase 2",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "source_type": "ExamGOAL compilation with answer key (unverified vs official final)",
+      "publisher": "ExamGOAL",
+      "key_authority": "examgoal_compilation_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "include_in_valid_stats": true,
+      "sha256": "cd5e80650501f6a5c4ea0b82eeacd389fdb7eabbf25aa4a5b10b7a5f787766b8",
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 46,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 180,
+        "expected_count": 180,
+        "coverage_pct": 100.0,
+        "with_explicit_key": 180,
+        "multiple_accepted_keys": 1,
+        "bonus_or_dropped_keys": 0,
+        "examgoal_oos_count": 1,
+        "uncertain_ocr_count": 0,
+        "diagram_dependent_count": 5,
+        "complete_opt_marker_count": 180
+      },
+      "mapping_counts": {
+        "medium_confidence": 52,
+        "ambiguous": 53,
+        "high_confidence": 40,
+        "unmapped": 35
+      },
+      "subject_counts": {
+        "Biology": 74,
+        "Chemistry": 40,
+        "Physics": 66
+      },
+      "format_counts": {
+        "match_the_following": 5,
+        "conceptual_or_factual": 131,
+        "reaction_organic": 11,
+        "diagram_dependent": 5,
+        "numerical_calculation": 34
+      },
+      "difficulty_counts": {
+        "L3": 13,
+        "L1": 147,
+        "L4": 4,
+        "L2": 16
+      }
+    },
+    {
+      "slug": "neet-2017",
+      "file": "NEET 2017 Question Paper with Answer Key.pdf",
+      "exam_id": "neet-2017",
+      "year": 2017,
+      "session": "NEET UG 2017",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "source_type": "ExamGOAL compilation with answer key (unverified vs official final)",
+      "publisher": "ExamGOAL",
+      "key_authority": "examgoal_compilation_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "include_in_valid_stats": true,
+      "sha256": "517c034b9bebb25cdfcabc8f7bd5ce0d11a403627ff9e0eafc2a77a5f694dfca",
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 46,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 180,
+        "expected_count": 180,
+        "coverage_pct": 100.0,
+        "with_explicit_key": 180,
+        "multiple_accepted_keys": 3,
+        "bonus_or_dropped_keys": 0,
+        "examgoal_oos_count": 1,
+        "uncertain_ocr_count": 0,
+        "diagram_dependent_count": 0,
+        "complete_opt_marker_count": 180
+      },
+      "mapping_counts": {
+        "medium_confidence": 58,
+        "high_confidence": 43,
+        "ambiguous": 50,
+        "unmapped": 29
+      },
+      "subject_counts": {
+        "Biology": 78,
+        "Chemistry": 39,
+        "Physics": 63
+      },
+      "format_counts": {
+        "conceptual_or_factual": 126,
+        "statement_based": 8,
+        "reaction_organic": 15,
+        "match_the_following": 3,
+        "numerical_calculation": 29
+      },
+      "difficulty_counts": {
+        "L1": 142,
+        "L2": 22,
+        "L3": 16
+      }
+    },
+    {
+      "slug": "neet-2018",
+      "file": "NEET 2018 Question Paper with Answer Key.pdf",
+      "exam_id": "neet-2018",
+      "year": 2018,
+      "session": "NEET UG 2018",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "source_type": "ExamGOAL compilation with answer key (unverified vs official final)",
+      "publisher": "ExamGOAL",
+      "key_authority": "examgoal_compilation_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "include_in_valid_stats": true,
+      "sha256": "4493107457c4ab8ca604e25db1037a5e057d13756447f87479430c7270ef36e2",
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 44,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 180,
+        "expected_count": 180,
+        "coverage_pct": 100.0,
+        "with_explicit_key": 180,
+        "multiple_accepted_keys": 1,
+        "bonus_or_dropped_keys": 0,
+        "examgoal_oos_count": 1,
+        "uncertain_ocr_count": 0,
+        "diagram_dependent_count": 5,
+        "complete_opt_marker_count": 180
+      },
+      "mapping_counts": {
+        "medium_confidence": 61,
+        "ambiguous": 48,
+        "high_confidence": 41,
+        "unmapped": 30
+      },
+      "subject_counts": {
+        "Biology": 75,
+        "Chemistry": 36,
+        "Physics": 69
+      },
+      "format_counts": {
+        "conceptual_or_factual": 116,
+        "statement_based": 3,
+        "reaction_organic": 16,
+        "match_the_following": 9,
+        "numerical_calculation": 35,
+        "diagram_dependent": 5
+      },
+      "difficulty_counts": {
+        "L1": 135,
+        "L2": 21,
+        "L3": 23,
+        "L4": 1
+      }
+    },
+    {
+      "slug": "neet-2019",
+      "file": "NEET 2019 Question Paper with Answer Key.pdf",
+      "exam_id": "neet-2019",
+      "year": 2019,
+      "session": "NEET UG 2019",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "source_type": "ExamGOAL compilation with answer key (unverified vs official final)",
+      "publisher": "ExamGOAL",
+      "key_authority": "examgoal_compilation_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "include_in_valid_stats": true,
+      "sha256": "77012bbff07de2229f8a56e00c71d8a4c7acd2223ae2ff5cc9eccdde5f543671",
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 49,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 180,
+        "expected_count": 180,
+        "coverage_pct": 100.0,
+        "with_explicit_key": 180,
+        "multiple_accepted_keys": 1,
+        "bonus_or_dropped_keys": 0,
+        "examgoal_oos_count": 1,
+        "uncertain_ocr_count": 0,
+        "diagram_dependent_count": 1,
+        "complete_opt_marker_count": 180
+      },
+      "mapping_counts": {
+        "high_confidence": 44,
+        "medium_confidence": 50,
+        "ambiguous": 52,
+        "unmapped": 34
+      },
+      "subject_counts": {
+        "Biology": 75,
+        "Chemistry": 35,
+        "Physics": 70
+      },
+      "format_counts": {
+        "statement_based": 6,
+        "conceptual_or_factual": 120,
+        "match_the_following": 9,
+        "reaction_organic": 15,
+        "numerical_calculation": 31,
+        "diagram_dependent": 1
+      },
+      "difficulty_counts": {
+        "L2": 21,
+        "L1": 138,
+        "L3": 21
+      }
+    },
+    {
+      "slug": "neet-2020-candidate",
+      "file": "neet - 2020-question-paper. pdf",
+      "year": 2020,
+      "session": "NEET UG 2020 (Phase 1 / Main)",
+      "exam_id": "neet-2020-main",
+      "booklet_code": "E1",
+      "booklet_series": "KANHA",
+      "expected_pages": 24,
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "language": "English",
+      "source_type": "Official booklet scan (third-party PDF copy)",
+      "publisher": "NTA booklet scan (filename labeled 2020; verified 2020-era 180Q KANHA format)",
+      "key_authority": "missing",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "extraction_mode": "vision_ocr",
+      "sha256": "5b6d11dfaa2918e6e638da7a178cbc41a26573967e76c6d1f0e352d533f715f4",
+      "byte_duplicate_of": null,
+      "size_bytes": 7913526,
+      "pages_present": 24,
+      "total_chars": 42538,
+      "avg_ocr_conf": 0.868,
+      "extraction": {
+        "usable_pages": 21,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 170,
+        "expected_count": 180,
+        "coverage_pct": 94.4,
+        "with_explicit_key": 0,
+        "uncertain_ocr_count": 30,
+        "diagram_dependent_count": 1,
+        "complete_opt_marker_count": 131
+      },
+      "mapping_counts": {
+        "unmapped": 136,
+        "medium_confidence": 26,
+        "ambiguous": 5,
+        "high_confidence": 3
+      },
+      "subject_counts": {
+        "Physics": 42,
+        "Chemistry": 42,
+        "Biology": 86
+      },
+      "format_counts": {
+        "conceptual_or_factual": 109,
+        "match_the_following": 14,
+        "reaction_organic": 23,
+        "numerical_calculation": 29,
+        "diagram_dependent": 1
+      },
+      "difficulty_counts": {
+        "L1": 128,
+        "L3": 5,
+        "L2": 37
+      }
+    },
+    {
+      "slug": "booklet-2022021698",
+      "file": "2022021698.pdf",
+      "year": 2020,
+      "session": "NEET UG 2020 (Phase 1 / Main \u2014 alternate booklet code G1)",
+      "exam_id": "neet-2020-main",
+      "booklet_code": "G1",
+      "booklet_series": "KANHA",
+      "expected_pages": 24,
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "language": "English",
+      "source_type": "Official booklet scan (alternate booklet code, same exam as E1)",
+      "publisher": "NTA booklet scan (KANHA series; 66.8% 4-gram containment vs E1 -> same paper)",
+      "key_authority": "missing",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "duplicate_booklet_variant_of_neet_2020_e1",
+      "is_primary_for_session": false,
+      "extraction_mode": "vision_ocr",
+      "sha256": "9e652db6ef4fa1e3d28af0c15f4ecd949676846febf1a4bb4cc8b973a2ba10a0",
+      "byte_duplicate_of": null,
+      "size_bytes": 7896205,
+      "pages_present": 24,
+      "total_chars": 42525,
+      "avg_ocr_conf": 0.856,
+      "extraction": {
+        "usable_pages": 21,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 165,
+        "expected_count": 180,
+        "coverage_pct": 91.7,
+        "with_explicit_key": 0,
+        "uncertain_ocr_count": 23,
+        "diagram_dependent_count": 1,
+        "complete_opt_marker_count": 118
+      },
+      "mapping_counts": {
+        "unmapped": 96,
+        "medium_confidence": 21,
+        "ambiguous": 13,
+        "high_confidence": 35
+      },
+      "subject_counts": {
+        "Physics": 41,
+        "Chemistry": 41,
+        "Biology": 83
+      },
+      "format_counts": {
+        "conceptual_or_factual": 110,
+        "numerical_calculation": 20,
+        "diagram_dependent": 1,
+        "match_the_following": 15,
+        "reaction_organic": 24
+      },
+      "difficulty_counts": {
+        "L1": 131,
+        "L3": 5,
+        "L2": 28,
+        "L4": 1
+      }
+    },
+    {
+      "slug": "neet-2021",
+      "file": "neet - 2021-question-paper-with-solutions.pdf",
+      "year": 2021,
+      "session": "NEET UG 2021 (Main)",
+      "exam_id": "neet-2021-main",
+      "booklet_code": "Unmarked (compilation)",
+      "booklet_series": "Xylem Learning compilation",
+      "expected_pages": 37,
+      "expected_questions": 200,
+      "required_to_attempt": 180,
+      "duration_min": 200,
+      "marking": "+4 / -1 / 0 (Section B: attempt 10 of 15)",
+      "language": "English",
+      "source_type": "Coaching institute reproduction with solutions",
+      "publisher": "Xylem Learning (xylemlearning.com)",
+      "key_authority": "coaching_provided",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "extraction_mode": "pypdf_text",
+      "sha256": "f499bf0822acc0262951b0bac609c3d9e1c2c50c2ec911ed9dccc0bddb8dee0d",
+      "byte_duplicate_of": null,
+      "size_bytes": 1158981,
+      "pages_present": 37,
+      "total_chars": 62029,
+      "avg_ocr_conf": 1.0,
+      "extraction": {
+        "usable_pages": 37,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 192,
+        "expected_count": 200,
+        "coverage_pct": 96.0,
+        "with_explicit_key": 178,
+        "uncertain_ocr_count": 20,
+        "diagram_dependent_count": 2,
+        "complete_opt_marker_count": 172
+      },
+      "mapping_counts": {
+        "unmapped": 101,
+        "medium_confidence": 23,
+        "high_confidence": 48,
+        "ambiguous": 20
+      },
+      "subject_counts": {
+        "Physics": 50,
+        "Chemistry": 49,
+        "Biology": 93
+      },
+      "format_counts": {
+        "conceptual_or_factual": 119,
+        "numerical_calculation": 41,
+        "diagram_dependent": 2,
+        "reaction_organic": 18,
+        "match_the_following": 14,
+        "statement_based": 3,
+        "assertion_reason": 1
+      },
+      "difficulty_counts": {
+        "L1": 133,
+        "L2": 38,
+        "L3": 21
+      }
+    },
+    {
+      "slug": "neet-2022",
+      "file": "neet - 2022-question-paper.pdf",
+      "year": 2022,
+      "session": "NEET UG 2022 (Main)",
+      "exam_id": "neet-2022-main",
+      "booklet_code": "R6",
+      "booklet_series": "Unknown (page 1 starts at Section A)",
+      "expected_pages": 25,
+      "expected_questions": 200,
+      "required_to_attempt": 180,
+      "duration_min": 200,
+      "marking": "+4 / -1 / 0 (Section B: attempt 10 of 15)",
+      "language": "English",
+      "source_type": "Booklet scan (cover sheet omitted)",
+      "publisher": "Unattributed scan (Code R6)",
+      "key_authority": "missing",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "extraction_mode": "vision_ocr",
+      "sha256": "1aad1551857277fe21ddff80c1e7000bac71bba3db722e00b8e6c32b2cf8a2d7",
+      "byte_duplicate_of": null,
+      "size_bytes": 5298470,
+      "pages_present": 25,
+      "total_chars": 65626,
+      "avg_ocr_conf": 0.932,
+      "extraction": {
+        "usable_pages": 25,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 173,
+        "expected_count": 200,
+        "coverage_pct": 86.5,
+        "with_explicit_key": 0,
+        "uncertain_ocr_count": 13,
+        "diagram_dependent_count": 5,
+        "complete_opt_marker_count": 151
+      },
+      "mapping_counts": {
+        "ambiguous": 31,
+        "medium_confidence": 23,
+        "high_confidence": 51,
+        "unmapped": 68
+      },
+      "subject_counts": {
+        "Physics": 34,
+        "Chemistry": 48,
+        "Biology": 91
+      },
+      "format_counts": {
+        "numerical_calculation": 44,
+        "conceptual_or_factual": 76,
+        "match_the_following": 14,
+        "reaction_organic": 29,
+        "diagram_dependent": 5,
+        "statement_based": 28,
+        "assertion_reason": 7
+      },
+      "difficulty_counts": {
+        "L2": 31,
+        "L1": 92,
+        "L4": 8,
+        "L3": 42
+      }
+    },
+    {
+      "slug": "neet-2023-g6",
+      "file": "neet - 2023-question-paper.pdf",
+      "year": 2023,
+      "session": "NEET UG 2023 (Main)",
+      "exam_id": "neet-2023-main",
+      "booklet_code": "G6",
+      "booklet_series": "Bilingual Hindi+English",
+      "expected_pages": 48,
+      "expected_questions": 200,
+      "required_to_attempt": 180,
+      "duration_min": 200,
+      "marking": "+4 / -1 / 0 (Section B: attempt 10 of 15)",
+      "language": "Hindi + English (English pages extracted; Hindi-facing pages skipped to avoid duplicates)",
+      "source_type": "Booklet scan (46 of 48 printed pages present)",
+      "publisher": "Unattributed scan (Code G6_Hindi+English)",
+      "key_authority": "missing",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam_incomplete_pages",
+      "is_primary_for_session": true,
+      "extraction_mode": "vision_ocr",
+      "sha256": "dbd5b4c7e872b19a51ac772921e15f26bbf0db1072ec445e0002a1a6be05ca84",
+      "byte_duplicate_of": null,
+      "size_bytes": 730674,
+      "pages_present": 46,
+      "total_chars": 73635,
+      "avg_ocr_conf": 0.902,
+      "extraction": {
+        "usable_pages": 44,
+        "skipped_bilingual_pages": 2,
+        "extracted_count": 139,
+        "expected_count": 200,
+        "coverage_pct": 69.5,
+        "with_explicit_key": 0,
+        "uncertain_ocr_count": 2,
+        "diagram_dependent_count": 4,
+        "complete_opt_marker_count": 135
+      },
+      "mapping_counts": {
+        "ambiguous": 23,
+        "high_confidence": 41,
+        "unmapped": 56,
+        "medium_confidence": 19
+      },
+      "subject_counts": {
+        "Physics": 34,
+        "Chemistry": 39,
+        "Biology": 66
+      },
+      "format_counts": {
+        "diagram_dependent": 4,
+        "numerical_calculation": 34,
+        "statement_based": 26,
+        "conceptual_or_factual": 57,
+        "reaction_organic": 19,
+        "assertion_reason": 12,
+        "match_the_following": 20
+      },
+      "difficulty_counts": {
+        "L4": 14,
+        "L3": 37,
+        "L2": 21,
+        "L1": 67
+      }
+    },
+    {
+      "slug": "neet-2024",
+      "file": "neet-2024-question-paper-answer-key-final.pdf",
+      "year": 2024,
+      "session": "NEET UG 2024 (Main)",
+      "exam_id": "neet-2024-main",
+      "booklet_code": "Unmarked (typeset reproduction)",
+      "booklet_series": "CorelDRAW reproduction (05-05-2024)",
+      "expected_pages": 29,
+      "expected_questions": 200,
+      "required_to_attempt": 180,
+      "duration_min": 200,
+      "marking": "+4 / -1 / 0 (Section B: attempt 10 of 15)",
+      "language": "English",
+      "source_type": "Coaching/typeset reproduction (graphical key marks not machine-verified)",
+      "publisher": "Unattributed CorelDRAW typeset (05 May 2024)",
+      "key_authority": "graphical_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "extraction_mode": "vision_ocr",
+      "sha256": "6748329170000ba600e77e5a0dee5cf9bb5cccede40e3b5a3e6dd3ffa39a3929",
+      "byte_duplicate_of": null,
+      "size_bytes": 24445885,
+      "pages_present": 29,
+      "total_chars": 62353,
+      "avg_ocr_conf": 0.957,
+      "extraction": {
+        "usable_pages": 29,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 160,
+        "expected_count": 200,
+        "coverage_pct": 80.0,
+        "with_explicit_key": 0,
+        "uncertain_ocr_count": 30,
+        "diagram_dependent_count": 3,
+        "complete_opt_marker_count": 90
+      },
+      "mapping_counts": {
+        "medium_confidence": 22,
+        "ambiguous": 32,
+        "high_confidence": 51,
+        "unmapped": 55
+      },
+      "subject_counts": {
+        "Physics": 41,
+        "Chemistry": 35,
+        "Biology": 84
+      },
+      "format_counts": {
+        "match_the_following": 37,
+        "conceptual_or_factual": 64,
+        "diagram_dependent": 3,
+        "numerical_calculation": 32,
+        "assertion_reason": 3,
+        "statement_based": 19,
+        "reaction_organic": 19
+      },
+      "difficulty_counts": {
+        "L3": 44,
+        "L1": 77,
+        "L4": 4,
+        "L2": 35
+      }
+    },
+    {
+      "slug": "neet-2025-47",
+      "file": "NEET-2025-Answer-Key.pdf",
+      "year": 2025,
+      "session": "NEET UG 2025 (Main)",
+      "exam_id": "neet-2025-main",
+      "booklet_code": "47",
+      "booklet_series": "NARMADA",
+      "expected_pages": 30,
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0 (pre-2021 180Q format restored)",
+      "language": "English",
+      "source_type": "Coaching-annotated booklet scan (Brilliant Study Centre logo on p.30)",
+      "publisher": "Brilliant Study Centre, Pala (annotated NTA booklet 47)",
+      "key_authority": "graphical_coaching_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "valid_historical_exam",
+      "is_primary_for_session": true,
+      "extraction_mode": "vision_ocr",
+      "sha256": "ee33077e4921f1e8303ae794c4911166a630cffaf1d195212aedcfa7d4b92112",
+      "byte_duplicate_of": null,
+      "size_bytes": 12323727,
+      "pages_present": 30,
+      "total_chars": 60266,
+      "avg_ocr_conf": 0.963,
+      "extraction": {
+        "usable_pages": 30,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 140,
+        "expected_count": 180,
+        "coverage_pct": 77.8,
+        "with_explicit_key": 0,
+        "uncertain_ocr_count": 36,
+        "diagram_dependent_count": 6,
+        "complete_opt_marker_count": 53
+      },
+      "mapping_counts": {
+        "unmapped": 49,
+        "medium_confidence": 27,
+        "ambiguous": 22,
+        "high_confidence": 42
+      },
+      "subject_counts": {
+        "Physics": 34,
+        "Chemistry": 31,
+        "Biology": 75
+      },
+      "format_counts": {
+        "conceptual_or_factual": 66,
+        "diagram_dependent": 6,
+        "numerical_calculation": 31,
+        "statement_based": 20,
+        "reaction_organic": 20,
+        "match_the_following": 16,
+        "assertion_reason": 7
+      },
+      "difficulty_counts": {
+        "L1": 78,
+        "L4": 11,
+        "L2": 27,
+        "L3": 24
+      }
+    },
+    {
+      "slug": "neet-2026-main",
+      "file": "NEET-2026-WITH-WATER-MARK-COMP04.05.2026.pdf",
+      "year": 2026,
+      "session": "NEET UG 2026 (Initial / Main, 03\u201304 May 2026)",
+      "exam_id": "neet-2026-main",
+      "booklet_code": "Unmarked (watermarked compilation)",
+      "booklet_series": "Brilliant Pala (updated 04-05-2026 12:15 PM)",
+      "expected_pages": 30,
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "language": "English",
+      "source_type": "Coaching reproduction with watermark (graphical key not machine-verified)",
+      "publisher": "Brilliant Study Centre, Pala (watermarked)",
+      "key_authority": "graphical_coaching_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "separate_session_verify_official_status",
+      "is_primary_for_session": true,
+      "extraction_mode": "vision_ocr",
+      "sha256": "f689c846f84af6a880858587cdfb2e76c76b6ba592e7ddbf859d9d2527acd199",
+      "byte_duplicate_of": null,
+      "size_bytes": 3658358,
+      "pages_present": 30,
+      "total_chars": 58513,
+      "avg_ocr_conf": 0.965,
+      "extraction": {
+        "usable_pages": 30,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 159,
+        "expected_count": 180,
+        "coverage_pct": 88.3,
+        "with_explicit_key": 0,
+        "uncertain_ocr_count": 11,
+        "diagram_dependent_count": 4,
+        "complete_opt_marker_count": 114
+      },
+      "mapping_counts": {
+        "medium_confidence": 27,
+        "ambiguous": 26,
+        "high_confidence": 56,
+        "unmapped": 50
+      },
+      "subject_counts": {
+        "Physics": 35,
+        "Chemistry": 39,
+        "Biology": 85
+      },
+      "format_counts": {
+        "numerical_calculation": 35,
+        "match_the_following": 29,
+        "diagram_dependent": 4,
+        "reaction_organic": 23,
+        "conceptual_or_factual": 82
+      },
+      "difficulty_counts": {
+        "L2": 35,
+        "L3": 25,
+        "L4": 3,
+        "L1": 96
+      }
+    },
+    {
+      "slug": "re-neet-2026",
+      "file": "RE-NEET-QUESTIONS-COMPRESSED.pdf",
+      "year": 2026,
+      "session": "Re-NEET UG 2026 (Separate Re-examination, June 2026)",
+      "exam_id": "re-neet-2026",
+      "booklet_code": "Unmarked (re-exam compilation)",
+      "booklet_series": "Brilliant Pala (PDF created 24-06-2026)",
+      "expected_pages": 28,
+      "expected_questions": 180,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "language": "English",
+      "source_type": "Coaching reproduction with watermark (distinct from Main 2026; Jaccard 0.004)",
+      "publisher": "Brilliant Study Centre, Pala (RE-NEET 2026)",
+      "key_authority": "graphical_coaching_unverified",
+      "rights_status": "owner_supplied_private_unverified",
+      "rights_verified": false,
+      "session_status": "separate_reexam_session_kept_distinct",
+      "is_primary_for_session": true,
+      "extraction_mode": "vision_ocr",
+      "sha256": "04e4d210b50eacc4f5a13d58fb59d1aaf3edf5973c04b195584d185086dacfc1",
+      "byte_duplicate_of": null,
+      "size_bytes": 5703878,
+      "pages_present": 28,
+      "total_chars": 51916,
+      "avg_ocr_conf": 0.947,
+      "extraction": {
+        "usable_pages": 28,
+        "skipped_bilingual_pages": 0,
+        "extracted_count": 152,
+        "expected_count": 180,
+        "coverage_pct": 84.4,
+        "with_explicit_key": 0,
+        "uncertain_ocr_count": 40,
+        "diagram_dependent_count": 11,
+        "complete_opt_marker_count": 64
+      },
+      "mapping_counts": {
+        "high_confidence": 43,
+        "ambiguous": 29,
+        "medium_confidence": 24,
+        "unmapped": 56
+      },
+      "subject_counts": {
+        "Physics": 31,
+        "Chemistry": 39,
+        "Biology": 82
+      },
+      "format_counts": {
+        "conceptual_or_factual": 75,
+        "numerical_calculation": 33,
+        "diagram_dependent": 11,
+        "reaction_organic": 15,
+        "statement_based": 20,
+        "match_the_following": 11,
+        "assertion_reason": 8
+      },
+      "difficulty_counts": {
+        "L1": 88,
+        "L2": 20,
+        "L3": 34,
+        "L4": 10
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "exam_id": "aipmt-2012-mains",
+      "year": 2012,
+      "session": "AIPMT 2012 Mains",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 120,
+      "extracted_questions": 120,
+      "coverage_pct": 100.0,
+      "required_to_attempt": 120,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0 ( Mains; verify CBSE scheme)",
+      "key_authority": "examgoal_compilation_unverified",
+      "explicit_keys_parsed": 119,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 2,
+      "examgoal_oos": 1,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2013",
+      "year": 2013,
+      "session": "NEET UG 2013 (Single)",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "extracted_questions": 180,
+      "coverage_pct": 100.0,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "examgoal_compilation_unverified",
+      "explicit_keys_parsed": 180,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 4,
+      "examgoal_oos": 1,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "aipmt-2015-cancelled",
+      "year": 2015,
+      "session": "AIPMT 2015 (Cancelled Original)",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "extracted_questions": 180,
+      "coverage_pct": 100.0,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "examgoal_compilation_unverified",
+      "explicit_keys_parsed": 180,
+      "session_status": "cancelled_design_evidence_only",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 4,
+      "examgoal_oos": 1,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "aipmt-2015-reexam",
+      "year": 2015,
+      "session": "AIPMT 2015 (Re-Examination)",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "extracted_questions": 180,
+      "coverage_pct": 100.0,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "examgoal_compilation_unverified",
+      "explicit_keys_parsed": 180,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 1,
+      "examgoal_oos": 1,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2016-p1",
+      "year": 2016,
+      "session": "NEET UG 2016 Phase 1",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "extracted_questions": 180,
+      "coverage_pct": 100.0,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "examgoal_compilation_unverified",
+      "explicit_keys_parsed": 179,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 0,
+      "examgoal_oos": 1,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2016-p2",
+      "year": 2016,
+      "session": "NEET UG 2016 Phase 2",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "extracted_questions": 180,
+      "coverage_pct": 100.0,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "examgoal_compilation_unverified",
+      "explicit_keys_parsed": 180,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 5,
+      "examgoal_oos": 1,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2017",
+      "year": 2017,
+      "session": "NEET UG 2017",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "extracted_questions": 180,
+      "coverage_pct": 100.0,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "examgoal_compilation_unverified",
+      "explicit_keys_parsed": 180,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 0,
+      "examgoal_oos": 1,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2018",
+      "year": 2018,
+      "session": "NEET UG 2018",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "extracted_questions": 180,
+      "coverage_pct": 100.0,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "examgoal_compilation_unverified",
+      "explicit_keys_parsed": 180,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 5,
+      "examgoal_oos": 1,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2019",
+      "year": 2019,
+      "session": "NEET UG 2019",
+      "booklet_code": "ExamGOAL",
+      "expected_questions": 180,
+      "extracted_questions": 180,
+      "coverage_pct": 100.0,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "examgoal_compilation_unverified",
+      "explicit_keys_parsed": 180,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 1,
+      "examgoal_oos": 1,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2020-main",
+      "year": 2020,
+      "session": "NEET UG 2020 (Phase 1 / Main)",
+      "booklet_code": "E1",
+      "expected_questions": 180,
+      "extracted_questions": 170,
+      "coverage_pct": 94.4,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "missing",
+      "explicit_keys_parsed": 0,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 0.868,
+      "diagram_dependent": 1,
+      "examgoal_oos": 0,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2021-main",
+      "year": 2021,
+      "session": "NEET UG 2021 (Main)",
+      "booklet_code": "Unmarked (compilation)",
+      "expected_questions": 200,
+      "extracted_questions": 192,
+      "coverage_pct": 96.0,
+      "required_to_attempt": 180,
+      "duration_min": 200,
+      "marking": "+4 / -1 / 0 (Section B: attempt 10 of 15)",
+      "key_authority": "coaching_provided",
+      "explicit_keys_parsed": 178,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 1.0,
+      "diagram_dependent": 2,
+      "examgoal_oos": 0,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2022-main",
+      "year": 2022,
+      "session": "NEET UG 2022 (Main)",
+      "booklet_code": "R6",
+      "expected_questions": 200,
+      "extracted_questions": 173,
+      "coverage_pct": 86.5,
+      "required_to_attempt": 180,
+      "duration_min": 200,
+      "marking": "+4 / -1 / 0 (Section B: attempt 10 of 15)",
+      "key_authority": "missing",
+      "explicit_keys_parsed": 0,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 0.932,
+      "diagram_dependent": 5,
+      "examgoal_oos": 0,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2023-main",
+      "year": 2023,
+      "session": "NEET UG 2023 (Main)",
+      "booklet_code": "G6",
+      "expected_questions": 200,
+      "extracted_questions": 139,
+      "coverage_pct": 69.5,
+      "required_to_attempt": 180,
+      "duration_min": 200,
+      "marking": "+4 / -1 / 0 (Section B: attempt 10 of 15)",
+      "key_authority": "missing",
+      "explicit_keys_parsed": 0,
+      "session_status": "valid_historical_exam_incomplete_pages",
+      "avg_ocr_conf": 0.902,
+      "diagram_dependent": 4,
+      "examgoal_oos": 0,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2024-main",
+      "year": 2024,
+      "session": "NEET UG 2024 (Main)",
+      "booklet_code": "Unmarked (typeset reproduction)",
+      "expected_questions": 200,
+      "extracted_questions": 160,
+      "coverage_pct": 80.0,
+      "required_to_attempt": 180,
+      "duration_min": 200,
+      "marking": "+4 / -1 / 0 (Section B: attempt 10 of 15)",
+      "key_authority": "graphical_unverified",
+      "explicit_keys_parsed": 0,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 0.957,
+      "diagram_dependent": 3,
+      "examgoal_oos": 0,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2025-main",
+      "year": 2025,
+      "session": "NEET UG 2025 (Main)",
+      "booklet_code": "47",
+      "expected_questions": 180,
+      "extracted_questions": 140,
+      "coverage_pct": 77.8,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0 (pre-2021 180Q format restored)",
+      "key_authority": "graphical_coaching_unverified",
+      "explicit_keys_parsed": 0,
+      "session_status": "valid_historical_exam",
+      "avg_ocr_conf": 0.963,
+      "diagram_dependent": 6,
+      "examgoal_oos": 0,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "neet-2026-main",
+      "year": 2026,
+      "session": "NEET UG 2026 (Initial / Main, 03\u201304 May 2026)",
+      "booklet_code": "Unmarked (watermarked compilation)",
+      "expected_questions": 180,
+      "extracted_questions": 159,
+      "coverage_pct": 88.3,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "graphical_coaching_unverified",
+      "explicit_keys_parsed": 0,
+      "session_status": "separate_session_verify_official_status",
+      "avg_ocr_conf": 0.965,
+      "diagram_dependent": 4,
+      "examgoal_oos": 0,
+      "rights_verified": false
+    },
+    {
+      "exam_id": "re-neet-2026",
+      "year": 2026,
+      "session": "Re-NEET UG 2026 (Separate Re-examination, June 2026)",
+      "booklet_code": "Unmarked (re-exam compilation)",
+      "expected_questions": 180,
+      "extracted_questions": 152,
+      "coverage_pct": 84.4,
+      "required_to_attempt": 180,
+      "duration_min": 180,
+      "marking": "+4 / -1 / 0",
+      "key_authority": "graphical_coaching_unverified",
+      "explicit_keys_parsed": 0,
+      "session_status": "separate_reexam_session_kept_distinct",
+      "avg_ocr_conf": 0.947,
+      "diagram_dependent": 11,
+      "examgoal_oos": 0,
+      "rights_verified": false
+    }
+  ],
+  "subject_distribution": {
+    "Biology": 1323,
+    "Chemistry": 644,
+    "Physics": 878
+  },
+  "format_distribution": {
+    "conceptual_or_factual": 1731,
+    "numerical_calculation": 556,
+    "reaction_organic": 308,
+    "match_the_following": 188,
+    "statement_based": 151,
+    "diagram_dependent": 58,
+    "assertion_reason": 38
+  },
+  "format_pct": {
+    "conceptual_or_factual": 60.8,
+    "numerical_calculation": 19.5,
+    "reaction_organic": 10.8,
+    "match_the_following": 6.6,
+    "statement_based": 5.3,
+    "diagram_dependent": 2.0,
+    "assertion_reason": 1.3
+  },
+  "difficulty_distribution_est": {
+    "L1": 1997,
+    "L2": 413,
+    "L3": 378,
+    "L4": 57
+  },
+  "mapping_status": {
+    "medium_confidence": 851,
+    "ambiguous": 469,
+    "high_confidence": 772,
+    "out_of_syllabus_candidate_nmc_2026": 71,
+    "unmapped": 796
+  },
+  "top_chapters": [
+    {
+      "chapter": "Inheritance and evolution",
+      "count": 444
+    },
+    {
+      "chapter": "Human systems",
+      "count": 48
+    },
+    {
+      "chapter": "Chemical equilibria",
+      "count": 44
+    },
+    {
+      "chapter": "Ecology",
+      "count": 43
+    },
+    {
+      "chapter": "Ray and wave optics",
+      "count": 37
+    },
+    {
+      "chapter": "Gravitational fields",
+      "count": 35
+    },
+    {
+      "chapter": "Reproductive systems",
+      "count": 34
+    },
+    {
+      "chapter": "Magnetism",
+      "count": 32
+    },
+    {
+      "chapter": "Reaction rates",
+      "count": 31
+    },
+    {
+      "chapter": "Experimental interpretation",
+      "count": 31
+    },
+    {
+      "chapter": "Cells",
+      "count": 31
+    },
+    {
+      "chapter": "Electric fields",
+      "count": 30
+    },
+    {
+      "chapter": "Semiconductor circuits",
+      "count": 30
+    },
+    {
+      "chapter": "Plant metabolism and growth",
+      "count": 29
+    },
+    {
+      "chapter": "Living diversity",
+      "count": 27
+    },
+    {
+      "chapter": "Chemical bonding",
+      "count": 24
+    },
+    {
+      "chapter": "Rotation",
+      "count": 23
+    },
+    {
+      "chapter": "Organism structure",
+      "count": 21
+    },
+    {
+      "chapter": "Biology and society",
+      "count": 21
+    },
+    {
+      "chapter": "Solutions",
+      "count": 21
+    },
+    {
+      "chapter": "Atomic and nuclear models",
+      "count": 21
+    },
+    {
+      "chapter": "Photons and matter waves",
+      "count": 19
+    },
+    {
+      "chapter": "Biological molecules",
+      "count": 18
+    },
+    {
+      "chapter": "Oxygen functional groups",
+      "count": 18
+    },
+    {
+      "chapter": "Matter and heat",
+      "count": 18
+    }
+  ],
+  "top_concepts": [
+    {
+      "concept_id": "b7-4",
+      "count": 403
+    },
+    {
+      "concept_id": "b5-2",
+      "count": 25
+    },
+    {
+      "concept_id": "c6-6",
+      "count": 22
+    },
+    {
+      "concept_id": "b6-5",
+      "count": 18
+    },
+    {
+      "concept_id": "p19-5",
+      "count": 17
+    },
+    {
+      "concept_id": "b10-1",
+      "count": 17
+    },
+    {
+      "concept_id": "p6-1",
+      "count": 16
+    },
+    {
+      "concept_id": "c8-2",
+      "count": 15
+    },
+    {
+      "concept_id": "c8-3",
+      "count": 14
+    },
+    {
+      "concept_id": "c6-2",
+      "count": 13
+    },
+    {
+      "concept_id": "b5-6",
+      "count": 12
+    },
+    {
+      "concept_id": "b7-10",
+      "count": 12
+    },
+    {
+      "concept_id": "p5-1",
+      "count": 11
+    },
+    {
+      "concept_id": "p13-7",
+      "count": 11
+    },
+    {
+      "concept_id": "p18-2",
+      "count": 11
+    },
+    {
+      "concept_id": "b7-6",
+      "count": 11
+    },
+    {
+      "concept_id": "p11-4",
+      "count": 11
+    },
+    {
+      "concept_id": "p11-6",
+      "count": 10
+    },
+    {
+      "concept_id": "p14-4",
+      "count": 10
+    },
+    {
+      "concept_id": "p17-3",
+      "count": 10
+    },
+    {
+      "concept_id": "b4-6",
+      "count": 10
+    },
+    {
+      "concept_id": "c3-5",
+      "count": 10
+    },
+    {
+      "concept_id": "p19-3",
+      "count": 10
+    },
+    {
+      "concept_id": "c12-2",
+      "count": 10
+    },
+    {
+      "concept_id": "p6-4",
+      "count": 9
+    }
+  ],
+  "repeated_concepts_across_years": [
+    {
+      "concept_id": "b7-4",
+      "years": [
+        2012,
+        2013,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2026
+      ],
+      "count": 403
+    },
+    {
+      "concept_id": "c6-6",
+      "years": [
+        2012,
+        2013,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2026
+      ],
+      "count": 22
+    },
+    {
+      "concept_id": "c6-2",
+      "years": [
+        2012,
+        2013,
+        2015,
+        2017,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "count": 13
+    },
+    {
+      "concept_id": "b5-2",
+      "years": [
+        2013,
+        2015,
+        2016,
+        2019,
+        2020,
+        2021,
+        2022,
+        2024,
+        2025,
+        2026
+      ],
+      "count": 25
+    },
+    {
+      "concept_id": "p19-5",
+      "years": [
+        2012,
+        2013,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2023,
+        2024,
+        2025
+      ],
+      "count": 17
+    },
+    {
+      "concept_id": "c8-2",
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2024,
+        2025,
+        2026
+      ],
+      "count": 15
+    },
+    {
+      "concept_id": "c8-3",
+      "years": [
+        2012,
+        2013,
+        2015,
+        2016,
+        2017,
+        2021,
+        2022,
+        2023,
+        2024,
+        2026
+      ],
+      "count": 14
+    },
+    {
+      "concept_id": "b6-5",
+      "years": [
+        2015,
+        2016,
+        2017,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "count": 18
+    },
+    {
+      "concept_id": "p6-1",
+      "years": [
+        2013,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2025,
+        2026
+      ],
+      "count": 16
+    },
+    {
+      "concept_id": "p5-1",
+      "years": [
+        2012,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2022,
+        2023,
+        2025
+      ],
+      "count": 11
+    },
+    {
+      "concept_id": "p11-6",
+      "years": [
+        2012,
+        2015,
+        2016,
+        2017,
+        2021,
+        2022,
+        2024,
+        2025,
+        2026
+      ],
+      "count": 10
+    },
+    {
+      "concept_id": "p14-4",
+      "years": [
+        2012,
+        2015,
+        2016,
+        2018,
+        2019,
+        2021,
+        2023,
+        2024,
+        2026
+      ],
+      "count": 10
+    },
+    {
+      "concept_id": "b5-6",
+      "years": [
+        2013,
+        2015,
+        2016,
+        2019,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "count": 12
+    },
+    {
+      "concept_id": "b7-6",
+      "years": [
+        2015,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "count": 11
+    },
+    {
+      "concept_id": "p11-4",
+      "years": [
+        2013,
+        2015,
+        2016,
+        2017,
+        2022,
+        2023,
+        2024,
+        2026
+      ],
+      "count": 11
+    },
+    {
+      "concept_id": "p13-7",
+      "years": [
+        2012,
+        2013,
+        2015,
+        2016,
+        2017,
+        2021,
+        2024,
+        2026
+      ],
+      "count": 11
+    },
+    {
+      "concept_id": "p18-2",
+      "years": [
+        2012,
+        2013,
+        2015,
+        2016,
+        2020,
+        2023,
+        2024,
+        2026
+      ],
+      "count": 11
+    },
+    {
+      "concept_id": "p17-3",
+      "years": [
+        2012,
+        2015,
+        2016,
+        2019,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "count": 10
+    },
+    {
+      "concept_id": "b10-1",
+      "years": [
+        2015,
+        2018,
+        2021,
+        2022,
+        2023,
+        2024,
+        2026
+      ],
+      "count": 17
+    },
+    {
+      "concept_id": "b7-10",
+      "years": [
+        2013,
+        2016,
+        2020,
+        2021,
+        2022,
+        2024,
+        2026
+      ],
+      "count": 12
+    },
+    {
+      "concept_id": "b4-6",
+      "years": [
+        2015,
+        2017,
+        2021,
+        2022,
+        2024,
+        2025,
+        2026
+      ],
+      "count": 10
+    },
+    {
+      "concept_id": "c12-2",
+      "years": [
+        2013,
+        2015,
+        2017,
+        2020,
+        2022,
+        2023,
+        2024
+      ],
+      "count": 10
+    },
+    {
+      "concept_id": "c3-5",
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2022,
+        2023
+      ],
+      "count": 10
+    },
+    {
+      "concept_id": "p19-3",
+      "years": [
+        2013,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "count": 10
+    },
+    {
+      "concept_id": "c19-6",
+      "years": [
+        2013,
+        2015,
+        2016,
+        2018,
+        2021,
+        2023,
+        2026
+      ],
+      "count": 9
+    },
+    {
+      "concept_id": "p6-4",
+      "years": [
+        2012,
+        2015,
+        2016,
+        2021,
+        2023,
+        2024,
+        2026
+      ],
+      "count": 9
+    },
+    {
+      "concept_id": "b10-5",
+      "years": [
+        2012,
+        2013,
+        2016,
+        2019,
+        2022,
+        2025,
+        2026
+      ],
+      "count": 8
+    },
+    {
+      "concept_id": "b8-4",
+      "years": [
+        2016,
+        2017,
+        2019,
+        2021,
+        2022,
+        2024,
+        2025
+      ],
+      "count": 7
+    },
+    {
+      "concept_id": "p13-1",
+      "years": [
+        2013,
+        2015,
+        2016,
+        2022,
+        2023,
+        2026
+      ],
+      "count": 9
+    },
+    {
+      "concept_id": "b4-1",
+      "years": [
+        2015,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "count": 8
+    }
+  ],
+  "era_comparison": {
+    "older_2012_2019": {
+      "sessions": 9,
+      "questions": 1560,
+      "format_pct": {
+        "conceptual_or_factual": 69.4,
+        "numerical_calculation": 17.8,
+        "reaction_organic": 9.1,
+        "statement_based": 2.2,
+        "match_the_following": 2.1,
+        "diagram_dependent": 1.4
+      },
+      "diff_est": {
+        "L1": 1238,
+        "L2": 169,
+        "L3": 146,
+        "L4": 7
+      },
+      "examgoal_oos_total": 9,
+      "keys_parsed": 1558
+    },
+    "recent_2020_2026": {
+      "sessions": 8,
+      "questions": 1285,
+      "format_pct": {
+        "conceptual_or_factual": 50.4,
+        "numerical_calculation": 21.7,
+        "reaction_organic": 12.9,
+        "match_the_following": 12.1,
+        "statement_based": 9.0,
+        "assertion_reason": 3.0,
+        "diagram_dependent": 2.8
+      },
+      "diff_est": {
+        "L1": 759,
+        "L2": 244,
+        "L3": 232,
+        "L4": 50
+      },
+      "keys_parsed": 178
+    },
+    "pairwise_jaccard_checks": {
+      "neet_2020_e1_vs_g1": 0.5017,
+      "aipmt_2015_cancelled_vs_reexam": 0.054,
+      "neet_2016_p1_vs_p2": 0.0512,
+      "neet_2026_main_vs_reneet": 0.0043
+    },
+    "valid_scored_session_qs": 2506,
+    "cancelled_or_unverified_session_qs": 339,
+    "valid_only_2012_2019_formats": {
+      "conceptual_or_factual": 68.6,
+      "numerical_calculation": 18.0,
+      "reaction_organic": 9.6,
+      "statement_based": 2.4,
+      "match_the_following": 2.3,
+      "diagram_dependent": 1.3
+    },
+    "valid_only_2020_2026_formats": {
+      "conceptual_or_factual": 51.7,
+      "numerical_calculation": 21.2,
+      "reaction_organic": 11.6,
+      "match_the_following": 11.3,
+      "statement_based": 9.8,
+      "assertion_reason": 3.1,
+      "diagram_dependent": 2.6
+    },
+    "multi_label_note": "Format categories are OVERLAPPING multi-label (167/2959 items carry >=2 tags). Zero observed Assertion-Reason in 2012-2019 does NOT prove it never existed in pre-2012 AIPMT."
+  },
+  "difficulty_benchmark_summary": {
+    "total_evaluated": 11378,
+    "original_estimated": {
+      "L1": 4330,
+      "L2": 6857,
+      "L3": 191
+    },
+    "historical_ref_estimated": {
+      "L1": 10469,
+      "L2": 904,
+      "L3": 5
+    },
+    "total_downgraded_from_hard": 189,
+    "routine_overrated_total": 1,
+    "by_subject": {
+      "Biology": {
+        "total": 5900,
+        "orig_hard": 50,
+        "ref_l3_l4": 1,
+        "downgraded_from_hard": 50
+      },
+      "Chemistry": {
+        "total": 2747,
+        "orig_hard": 74,
+        "ref_l3_l4": 1,
+        "downgraded_from_hard": 74
+      },
+      "Physics": {
+        "total": 2731,
+        "orig_hard": 67,
+        "ref_l3_l4": 3,
+        "downgraded_from_hard": 65
+      }
+    }
+  }
+}

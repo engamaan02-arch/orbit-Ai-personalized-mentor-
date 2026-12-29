@@ -169,13 +169,14 @@ def export_academic_pack(
             "count": b.count,
             "report": b.report,
         }
-        for b in ImportBatch.objects.order_by("pk")
+        for b in ImportBatch.objects.only("id", "digest", "count", "report").order_by("pk")
     ]
     questions = []
     sec_links: list[list[str]] = []
     prereq_links: list[list[str]] = []
     for q in (
         Question.objects.select_related("batch")
+        .defer("batch__token")
         .prefetch_related("secondary", "prerequisites")
         .order_by("code", "version")
     ):

@@ -1,0 +1,1196 @@
+{
+  "schema_version": "1.0",
+  "record_type": "misconception",
+  "pack_id": "orbit-misconceptions-phase5e3-119",
+  "count": 119,
+  "checksum_sha256": "139c3e36e839d652083359ca0311a805f492de5a45f3b572d385f146b0512136",
+  "meta": {
+    "base_count": 92,
+    "added_in_5e3": 27,
+    "status": "pending_review"
+  },
+  "records": [
+    {
+      "id": "m-ohm-univ",
+      "concept_id": "ohm",
+      "subject": "Physics",
+      "statement": "Ohm's law applies linearly to every device",
+      "correction": "Nonlinear devices like diodes do not obey constant-resistance V=IR.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-ohm-slope",
+      "concept_id": "ohm",
+      "subject": "Physics",
+      "statement": "Slope of I-vs-V graph equals resistance",
+      "correction": "Slope of I-vs-V is conductance 1/R; slope of V-vs-I is R.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-ohm-temp",
+      "concept_id": "ohm",
+      "subject": "Physics",
+      "statement": "Resistance stays constant even as temperature rises",
+      "correction": "Metal resistance changes with temperature; Ohm's law assumes fixed T.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p3-3rd",
+      "concept_id": "p3-1",
+      "subject": "Physics",
+      "statement": "Action-reaction forces cancel each other",
+      "correction": "They act on two different bodies, so they cannot cancel on one FBD.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p10-mass",
+      "concept_id": "p10-2",
+      "subject": "Physics",
+      "statement": "Heavier pendulum bob swings faster",
+      "correction": "Small-angle T=2π√(L/g) is independent of bob mass.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-mole-atom",
+      "concept_id": "mole",
+      "subject": "Chemistry",
+      "statement": "1 mol O2 equals 1 mol oxygen atoms",
+      "correction": "1 mol O2 molecules contains 2 mol O atoms.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-mole-mg",
+      "concept_id": "mole",
+      "subject": "Chemistry",
+      "statement": "Divide mg directly by g/mol",
+      "correction": "Always convert mg to g first before n = m/M.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-mole-mass",
+      "concept_id": "mole",
+      "subject": "Chemistry",
+      "statement": "Equal masses of He and Ne have equal atom counts",
+      "correction": "Equal moles, not equal masses, guarantee equal entity counts.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c5-molarity",
+      "concept_id": "c5-1",
+      "subject": "Chemistry",
+      "statement": "Molarity does not depend on temperature",
+      "correction": "Volume changes with T, so molarity changes; molality is T-independent.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c6-cat",
+      "concept_id": "c6-3",
+      "subject": "Chemistry",
+      "statement": "Catalyst shifts equilibrium toward products",
+      "correction": "Catalyst speeds both directions equally and leaves K unchanged.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c4-heat",
+      "concept_id": "c4-1",
+      "subject": "Chemistry",
+      "statement": "Heat and work are state functions",
+      "correction": "Heat q and work w are path functions; U, H, S, G are state functions.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c9-cation",
+      "concept_id": "c9-2",
+      "subject": "Chemistry",
+      "statement": "Cations are larger than parent atoms",
+      "correction": "Removing electrons reduces repulsion/shells, making cations smaller.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-cell-prok-ribo",
+      "concept_id": "cell",
+      "subject": "Biology",
+      "statement": "Prokaryotes lack ribosomes and DNA",
+      "correction": "Prokaryotes have DNA (nucleoid) and 70S ribosomes; they lack a membrane-bound nucleus.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-cell-golgi",
+      "concept_id": "cell",
+      "subject": "Biology",
+      "statement": "Golgi digests endocytosed cargo",
+      "correction": "Golgi modifies/sorts proteins; lysosomes digest in an acidic lumen.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-cell-ser",
+      "concept_id": "cell",
+      "subject": "Biology",
+      "statement": "Smooth ER synthesizes secretory proteins via attached ribosomes",
+      "correction": "Smooth ER lacks ribosomes and synthesizes many lipids; Rough ER carries ribosomes.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b3-s-phase",
+      "concept_id": "b3-6",
+      "subject": "Biology",
+      "statement": "S phase doubles chromosome number from 2n to 4n",
+      "correction": "DNA doubles (2C→4C) while chromosome number stays 2n.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b3-enzyme",
+      "concept_id": "b3-5",
+      "subject": "Biology",
+      "statement": "Enzymes change overall reaction ΔG",
+      "correction": "Enzymes lower activation energy without altering ΔG or equilibrium.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b1-viroid",
+      "concept_id": "b1-3",
+      "subject": "Biology",
+      "statement": "Viroids have a protein capsid like viruses",
+      "correction": "Viroids are infectious free RNA molecules lacking a protein coat.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b4-rq",
+      "concept_id": "b4-5",
+      "subject": "Biology",
+      "statement": "RQ for fats is greater than 1.0",
+      "correction": "RQ is 1.0 for carbohydrates and <1.0 for fats.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b5-co2",
+      "concept_id": "b5-1",
+      "subject": "Biology",
+      "statement": "Most blood CO2 travels bound to platelets",
+      "correction": "Most CO2 travels as bicarbonate ions (HCO3⁻).",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b7-inc",
+      "concept_id": "b7-2",
+      "subject": "Biology",
+      "statement": "Incomplete dominance keeps a 3:1 phenotypic ratio",
+      "correction": "Incomplete dominance gives 1:2:1 for both phenotypic and genotypic ratios.",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p1-sigfig",
+      "concept_id": "p1-3",
+      "subject": "Physics",
+      "statement": "Keep all calculator digits regardless of input precision",
+      "correction": "Round products to least significant figures and sums to least decimal places.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p2-slope",
+      "concept_id": "p2-1",
+      "subject": "Physics",
+      "statement": "Slope of x-t graph gives acceleration",
+      "correction": "Slope of x-t is velocity; slope of v-t is acceleration.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p2-proj",
+      "concept_id": "p2-3",
+      "subject": "Physics",
+      "statement": "At projectile peak both velocity and acceleration are zero",
+      "correction": "Vertical velocity is 0, but horizontal v_x and downward g remain nonzero.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p2-ucm",
+      "concept_id": "p2-4",
+      "subject": "Physics",
+      "statement": "Constant speed in a circle means zero acceleration",
+      "correction": "Velocity direction changes continuously, giving centripetal acceleration v²/r.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p3-fric",
+      "concept_id": "p3-3",
+      "subject": "Physics",
+      "statement": "Static friction always equals μ_s N",
+      "correction": "Static friction self-adjusts up to maximum μ_s N to prevent slipping.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p4-work",
+      "concept_id": "p4-1",
+      "subject": "Physics",
+      "statement": "Any nonzero force automatically does work",
+      "correction": "If displacement is perpendicular to force (cos 90°=0), work done is zero.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p4-coll",
+      "concept_id": "p4-4",
+      "subject": "Physics",
+      "statement": "Inelastic collisions do not conserve momentum",
+      "correction": "Isolated collisions conserve momentum; only kinetic energy drops in inelastic ones.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p5-com",
+      "concept_id": "p5-1",
+      "subject": "Physics",
+      "statement": "Centre of mass must always lie inside the solid material",
+      "correction": "For a hollow ring or L-shape, COM can sit in empty space.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p5-axis",
+      "concept_id": "p5-3",
+      "subject": "Physics",
+      "statement": "Parallel-axis theorem works between any two parallel axes",
+      "correction": "One axis must pass through the body's centre of mass.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p6-g",
+      "concept_id": "p6-1",
+      "subject": "Physics",
+      "statement": "Space-station astronauts float because g is zero",
+      "correction": "At low orbit g is nearly 90% of surface g; they experience continuous free fall.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p6-esc",
+      "concept_id": "p6-3",
+      "subject": "Physics",
+      "statement": "Escape speed depends on the launched satellite's mass",
+      "correction": "v_e = √(2GM/R) depends on planet mass M and radius R, not projectile mass.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p7-bern",
+      "concept_id": "p7-3",
+      "subject": "Physics",
+      "statement": "Higher fluid speed always means higher pressure",
+      "correction": "In steady streamline flow at equal height, higher speed means lower pressure.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p8-iso",
+      "concept_id": "p8-3",
+      "subject": "Physics",
+      "statement": "Adiabatic processes keep temperature constant",
+      "correction": "Adiabatic means Q=0; isothermal keeps ΔT=0.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p8-eff",
+      "concept_id": "p8-4",
+      "subject": "Physics",
+      "statement": "Carnot efficiency uses Celsius temperatures",
+      "correction": "Always convert temperatures to Kelvin (T_c/T_h) before computing 1 - T_c/T_h.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p9-rms",
+      "concept_id": "p9-2",
+      "subject": "Physics",
+      "statement": "Doubling Celsius temperature doubles RMS speed",
+      "correction": "v_rms ∝ √T uses absolute Kelvin temperature T.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p11-flux",
+      "concept_id": "p11-2",
+      "subject": "Physics",
+      "statement": "Zero net electric flux means zero electric field everywhere",
+      "correction": "Zero flux only implies zero net enclosed charge; field can enter and exit.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p12-curr",
+      "concept_id": "p12-1",
+      "subject": "Physics",
+      "statement": "Electrons drift down a wire near the speed of light",
+      "correction": "Drift speed is mm/s scale; the electric field propagates near c.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p12-emf",
+      "concept_id": "p12-6",
+      "subject": "Physics",
+      "statement": "Terminal voltage always equals cell EMF",
+      "correction": "During discharge, V = E - Ir is less than EMF E.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p13-mag",
+      "concept_id": "p13-3",
+      "subject": "Physics",
+      "statement": "Magnetic force changes the speed of a charged particle",
+      "correction": "Magnetic force qv×B is perpendicular to v and does zero work.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p14-lenz",
+      "concept_id": "p14-1",
+      "subject": "Physics",
+      "statement": "Induced current opposes the magnetic field itself",
+      "correction": "Lenz's law opposes the change in magnetic flux.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p16-tir",
+      "concept_id": "p16-2",
+      "subject": "Physics",
+      "statement": "TIR happens moving from rarer to denser medium",
+      "correction": "TIR requires moving from optically denser to rarer medium above θ_c.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p17-photo",
+      "concept_id": "p17-1",
+      "subject": "Physics",
+      "statement": "Brighter light always raises photoelectron kinetic energy",
+      "correction": "Intensity raises current (count); frequency controls maximum kinetic energy.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p19-zener",
+      "concept_id": "p19-4",
+      "subject": "Physics",
+      "statement": "Zener diodes regulate voltage in forward bias",
+      "correction": "Zener voltage regulation operates in reverse breakdown.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c1-emp",
+      "concept_id": "c1-3",
+      "subject": "Chemistry",
+      "statement": "Empirical formula always equals molecular formula",
+      "correction": "Molecular formula is an integer multiple n of the empirical formula.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c2-bohr",
+      "concept_id": "c2-1",
+      "subject": "Chemistry",
+      "statement": "Ground-state hydrogen electron has energy +13.6 eV",
+      "correction": "Bound electron energy is negative (-13.6 eV).",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c2-qn",
+      "concept_id": "c2-5",
+      "subject": "Chemistry",
+      "statement": "For n=2, orbital quantum number l can equal 2",
+      "correction": "Allowed l values are 0 to n-1, so only l=0,1 exist for n=2.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c3-vsepr",
+      "concept_id": "c3-3",
+      "subject": "Chemistry",
+      "statement": "NH3 has tetrahedral molecular shape because steric number is 4",
+      "correction": "Electron geometry is tetrahedral; molecular shape is trigonal pyramidal (1 LP).",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c3-co2",
+      "concept_id": "c3-7",
+      "subject": "Chemistry",
+      "statement": "Polar bonds always create a polar molecule",
+      "correction": "Symmetric cancellation (CO2, CCl4) produces zero net dipole.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c4-spont",
+      "concept_id": "c4-4",
+      "subject": "Chemistry",
+      "statement": "Every exothermic reaction is spontaneous at all temperatures",
+      "correction": "ΔG = ΔH - TΔS decides spontaneity; negative ΔS can oppose ΔH at high T.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c5-ideal",
+      "concept_id": "c5-3",
+      "subject": "Chemistry",
+      "statement": "Adding nonvolatile solute raises vapour pressure",
+      "correction": "Nonvolatile solute lowers solvent mole fraction and vapour pressure.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c6-qk",
+      "concept_id": "c6-2",
+      "subject": "Chemistry",
+      "statement": "At equilibrium, reactant and product concentrations must be equal",
+      "correction": "At equilibrium, forward and reverse rates are equal; concentrations stay constant.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c6-ph",
+      "concept_id": "c6-4",
+      "subject": "Chemistry",
+      "statement": "pH of 10^-8 M HCl is 8 (basic)",
+      "correction": "Include water auto-ionization; dilute strong acid pH remains slightly below 7.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c7-anode",
+      "concept_id": "c7-4",
+      "subject": "Chemistry",
+      "statement": "Anode is always negatively charged in all cells",
+      "correction": "Oxidation always occurs at the anode (negative in galvanic, positive in electrolytic).",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c8-ord",
+      "concept_id": "c8-1",
+      "subject": "Chemistry",
+      "statement": "Reaction order always equals stoichiometric coefficients",
+      "correction": "Order must be determined experimentally except for elementary steps.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c9-ea",
+      "concept_id": "c9-3",
+      "subject": "Chemistry",
+      "statement": "Fluorine has higher electron gain enthalpy magnitude than chlorine",
+      "correction": "Compact 2p shell repulsion makes Cl slightly more negative than F.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b1-vir",
+      "concept_id": "b1-3",
+      "subject": "Biology",
+      "statement": "Viruses are included inside Kingdom Monera",
+      "correction": "Viruses are acellular and excluded from Whittaker's five kingdoms.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b2-xyl",
+      "concept_id": "b2-2",
+      "subject": "Biology",
+      "statement": "Phloem transports water upward only",
+      "correction": "Xylem moves water/minerals upward; phloem translocates food bidirectionally.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b3-mito",
+      "concept_id": "b3-3",
+      "subject": "Biology",
+      "statement": "Mitochondria lack their own DNA and ribosomes",
+      "correction": "Mitochondria contain circular DNA and 70S ribosomes (semi-autonomous).",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b4-c4",
+      "concept_id": "b4-2",
+      "subject": "Biology",
+      "statement": "In C4 plants, RuBisCO sits in mesophyll cells",
+      "correction": "PEP carboxylase acts in mesophyll; RuBisCO works in bundle-sheath cells.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b4-light",
+      "concept_id": "b4-1",
+      "subject": "Biology",
+      "statement": "Oxygen evolved in photosynthesis comes from CO2",
+      "correction": "O2 is liberated by photolysis of H2O during light reactions.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b5-o2",
+      "concept_id": "b5-1",
+      "subject": "Biology",
+      "statement": "Oxygen travels mainly dissolved freely in plasma",
+      "correction": "Most O2 travels bound to hemoglobin as oxyhemoglobin.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b6-df",
+      "concept_id": "b6-1",
+      "subject": "Biology",
+      "statement": "Primary endosperm nucleus in angiosperms is diploid (2n)",
+      "correction": "Double fertilization yields a triploid (3n) primary endosperm nucleus.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b7-link",
+      "concept_id": "b7-3",
+      "subject": "Biology",
+      "statement": "Tightly linked genes assort independently (9:3:3:1)",
+      "correction": "Linked genes on the same chromosome violate independent assortment.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b10-pyr",
+      "concept_id": "b10-4",
+      "subject": "Biology",
+      "statement": "Pyramid of energy can be inverted",
+      "correction": "Pyramid of energy is always upright due to energy loss at each trophic level.",
+      "source_refs": [
+        "orbit-original-drafts"
+      ],
+      "severity": "pedagogical_plausible_unverified",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p16-ydse-white",
+      "concept_id": "p16-7",
+      "subject": "Physics",
+      "statement": "In YDSE with white light, all fringes are pure white or purely separated without overlap",
+      "correction": "Central maximum is white (zero path difference for all wavelengths); adjacent fringes are coloured and overlap farther out.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p16-brewster-zero",
+      "concept_id": "p16-9",
+      "subject": "Physics",
+      "statement": "At Brewster's angle, all light is reflected as polarized light",
+      "correction": "Most light is still refracted (partially polarized); only the reflected beam is completely plane-polarized.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p17-intensity-ke",
+      "concept_id": "p17-2",
+      "subject": "Physics",
+      "statement": "Increasing incident light intensity increases maximum kinetic energy of photoelectrons",
+      "correction": "Intensity raises photoelectron current (above threshold); maximum KE depends only on frequency and work function.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p14-lenz-oppose-b",
+      "concept_id": "p14-1",
+      "subject": "Physics",
+      "statement": "Lenz's law says induced current always opposes the magnetic field itself",
+      "correction": "Induced current opposes the change in magnetic flux (increasing flux opposed; decreasing flux reinforced).",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p11-dielectric-const",
+      "concept_id": "p11-6",
+      "subject": "Physics",
+      "statement": "Inserting a dielectric always increases stored energy in a capacitor",
+      "correction": "Energy increases (K·U₀) when V is constant (battery connected), but decreases (U₀/K) when charge Q is isolated.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p13-emf-work",
+      "concept_id": "p13-7",
+      "subject": "Physics",
+      "statement": "A static magnetic field can increase the kinetic energy of a charged particle",
+      "correction": "Magnetic Lorentz force q(v×B) is always perpendicular to velocity, so it does zero work and cannot change speed.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p10-shm-acc-zero",
+      "concept_id": "p10-3",
+      "subject": "Physics",
+      "statement": "At extreme displacement in SHM, both velocity and acceleration are zero",
+      "correction": "Velocity is momentarily zero at extremes, whereas restoring acceleration |a| = ω²A is maximum there.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p18-bohr-radius",
+      "concept_id": "p18-2",
+      "subject": "Physics",
+      "statement": "Electron total energy is zero in the ground state of hydrogen",
+      "correction": "Ground state energy is -13.6 eV (bound state); E = 0 corresponds to n = ∞ (ionization limit).",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p19-zener-fwd",
+      "concept_id": "p19-4",
+      "subject": "Physics",
+      "statement": "A Zener diode regulates voltage while connected in forward bias",
+      "correction": "Voltage regulation uses Zener breakdown in reverse bias; in forward bias it behaves like a normal diode.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c4-hess-path",
+      "concept_id": "c4-2",
+      "subject": "Chemistry",
+      "statement": "Enthalpy change ΔH depends on the number of intermediate steps taken",
+      "correction": "Enthalpy is a state function, so ΔH depends only on initial and final states (Hess's law).",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c6-cat-eq",
+      "concept_id": "c6-3",
+      "subject": "Chemistry",
+      "statement": "Adding a catalyst shifts the equilibrium position toward products",
+      "correction": "A catalyst speeds forward and reverse rates equally, reducing time to equilibrium without changing K or equilibrium composition.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c6-q-vs-k",
+      "concept_id": "c6-2",
+      "subject": "Chemistry",
+      "statement": "The equilibrium constant K changes when extra reactant is added at constant T",
+      "correction": "Adding reactant changes Q (forcing a shift by Le Chatelier), while K depends solely on temperature.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c5-ideal-dp",
+      "concept_id": "c5-3",
+      "subject": "Chemistry",
+      "statement": "Negative deviation from Raoult's law means weaker A–B interactions than A–A and B–B",
+      "correction": "Negative deviation arises from stronger A–B attraction (ΔH_mix < 0, ΔV_mix < 0), lowering vapour pressure.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c7-anode-sign",
+      "concept_id": "c7-5",
+      "subject": "Chemistry",
+      "statement": "The anode is always the negatively charged electrode in every electrochemical cell",
+      "correction": "Anode is always the site of oxidation; it is negative in galvanic cells but positive in electrolytic cells.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c11-diamag-spin",
+      "concept_id": "c11-2",
+      "subject": "Chemistry",
+      "statement": "All transition metal ions with d-electrons are paramagnetic and coloured",
+      "correction": "d¹⁰ ions (like Zn²⁺, Cu⁺) have zero unpaired electrons and are diamagnetic and typically colourless.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c12-strong-low",
+      "concept_id": "c12-4",
+      "subject": "Chemistry",
+      "statement": "Tetrahedral complexes commonly form low-spin configurations",
+      "correction": "Tetrahedral crystal field splitting Δ_t ≈ (4/9)Δ_o is too small to overcome pairing energy, so almost all are high-spin.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c8-zero-order-t",
+      "concept_id": "c8-1",
+      "subject": "Chemistry",
+      "statement": "Half-life is independent of initial concentration for every reaction order",
+      "correction": "Constant half-life holds only for first-order reactions; for zero-order t½ ∝ [A]₀ and for second-order t½ ∝ 1/[A]₀.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c3-polar-bond",
+      "concept_id": "c3-7",
+      "subject": "Chemistry",
+      "statement": "Every molecule containing polar bonds must itself be a polar molecule",
+      "correction": "Symmetrical geometry can cancel bond dipoles (e.g., CO₂, CCl₄, BF₃), yielding zero net dipole moment.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b3-mitos-meios",
+      "concept_id": "b3-6",
+      "subject": "Biology",
+      "statement": "DNA replication occurs twice during meiosis (before Meiosis I and Meiosis II)",
+      "correction": "DNA replicates only once during the S-phase before Meiosis I; there is no S-phase between Meiosis I and II.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b4-photo-dark",
+      "concept_id": "b4-1",
+      "subject": "Biology",
+      "statement": "The Calvin cycle (light-independent reaction) can occur continuously in total darkness",
+      "correction": "It does not require light directly, but depends on ATP and NADPH continuously generated by light reactions.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b4-c4-no-rubisco",
+      "concept_id": "b4-2",
+      "subject": "Biology",
+      "statement": "C4 plants do not possess RuBisCO at all",
+      "correction": "C4 plants have PEP carboxylase in mesophyll cells and RuBisCO concentrated in bundle sheath cells.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b5-o2-plasma",
+      "concept_id": "b5-1",
+      "subject": "Biology",
+      "statement": "Most oxygen in human blood is transported dissolved in plasma",
+      "correction": "About 97% of O₂ binds reversibly to haemoglobin as oxyhaemoglobin; only ~3% dissolves in plasma.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b5-artery-o2",
+      "concept_id": "b5-2",
+      "subject": "Biology",
+      "statement": "All arteries carry oxygenated blood and all veins carry deoxygenated blood",
+      "correction": "Pulmonary artery carries deoxygenated blood to lungs, and pulmonary vein carries oxygenated blood to the left atrium.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b7-dom-freq",
+      "concept_id": "b7-9",
+      "subject": "Biology",
+      "statement": "A dominant allele automatically becomes the most frequent allele in a population",
+      "correction": "Dominance reflects expression in heterozygotes, not evolutionary fitness or allele frequency.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b7-indep-linked",
+      "concept_id": "b7-3",
+      "subject": "Biology",
+      "statement": "All genes located on the same chromosome always show 100% independent assortment",
+      "correction": "Linked genes on the same chromosome tend to stay together unless separated by crossing over.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b6-lh-fsh",
+      "concept_id": "b6-4",
+      "subject": "Biology",
+      "statement": "Corpus luteum secretes large amounts of LH and FSH during the luteal phase",
+      "correction": "Corpus luteum secretes mainly progesterone (and some estrogen), which inhibits pituitary LH and FSH via negative feedback.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b10-pyramid-inv",
+      "concept_id": "b10-4",
+      "subject": "Biology",
+      "statement": "Pyramids of energy can be inverted in aquatic ecosystems",
+      "correction": "Energy pyramids are always upright in every ecosystem because heat is lost at each trophic transfer; biomass pyramids can be inverted in aquatic systems.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p1-sig-zeros",
+      "concept_id": "p1-3",
+      "subject": "Physics",
+      "statement": "Leading zeros after a decimal point are significant figures",
+      "correction": "Leading zeros only locate the decimal point; 0.0045 has only 2 significant figures.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p2-ucm-zero",
+      "concept_id": "p2-4",
+      "subject": "Physics",
+      "statement": "Uniform circular motion has zero acceleration because speed is constant",
+      "correction": "Direction of velocity changes continuously, producing inward centripetal acceleration a_c = v²/r.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p3-static-max",
+      "concept_id": "p3-3",
+      "subject": "Physics",
+      "statement": "Static friction is always equal to μ_s N whenever a block rests on a rough surface",
+      "correction": "Static friction self-adjusts to match applied force up to its ceiling μ_s N.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p4-inel-ke",
+      "concept_id": "p4-4",
+      "subject": "Physics",
+      "statement": "Kinetic energy is conserved in every collision with no external forces",
+      "correction": "Momentum is conserved; KE is conserved only in perfectly elastic collisions (e = 1).",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p5-com-mid",
+      "concept_id": "p5-1",
+      "subject": "Physics",
+      "statement": "Centre of mass always sits at the geometric midpoint between two objects",
+      "correction": "It sits at the mass-weighted position, closer to the heavier body.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p7-rubber-elast",
+      "concept_id": "p7-1",
+      "subject": "Physics",
+      "statement": "Rubber is more elastic than steel because it stretches farther",
+      "correction": "Elasticity measures resistance to deformation (Young's modulus Y), so steel is far more elastic than rubber.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p8-adiab-iso",
+      "concept_id": "p8-3",
+      "subject": "Physics",
+      "statement": "An adiabatic process keeps temperature constant",
+      "correction": "Adiabatic means zero heat exchange (Q = 0); temperature changes when work is done (ΔU = -W).",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p12-drift-fast",
+      "concept_id": "p12-1",
+      "subject": "Physics",
+      "statement": "Free electrons rush from a wall switch to a bulb at nearly light speed",
+      "correction": "Electron drift speed is mm/s; the electric field propagates near light speed.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-p16-mirror-sign",
+      "concept_id": "p16-1",
+      "subject": "Physics",
+      "statement": "Mirrors and lenses share the exact same formula 1/v - 1/u = 1/f",
+      "correction": "Spherical mirrors use 1/v + 1/u = 1/f; thin lenses use 1/v - 1/u = 1/f.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c1-lim-mass",
+      "concept_id": "c1-4",
+      "subject": "Chemistry",
+      "statement": "The reactant with the smallest gram mass is always the limiting reagent",
+      "correction": "Compare moles divided by balanced stoichiometric coefficients, not raw gram mass.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c2-remove-3d",
+      "concept_id": "c2-6",
+      "subject": "Chemistry",
+      "statement": "Transition metals lose 3d electrons before 4s electrons when forming cations",
+      "correction": "In neutral atoms 4s fills before 3d, but upon ionization 4s electrons are removed FIRST.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c3-hcl-hbond",
+      "concept_id": "c3-6",
+      "subject": "Chemistry",
+      "statement": "HCl forms strong intermolecular hydrogen bonds like HF",
+      "correction": "Strong H-bonding requires small highly electronegative F, O, or N atoms; Cl is too large.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c4-dg0-eq",
+      "concept_id": "c4-5",
+      "subject": "Chemistry",
+      "statement": "At chemical equilibrium ΔG° must equal zero",
+      "correction": "ΔG (instantaneous) = 0 at equilibrium; ΔG° = -RT ln K is zero only when K = 1.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c5-molar-temp",
+      "concept_id": "c5-1",
+      "subject": "Chemistry",
+      "statement": "Molarity and molality are equally unaffected by temperature changes",
+      "correction": "Molarity depends on solution volume (varies with T); molality depends only on solvent mass.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c6-ph8-acid",
+      "concept_id": "c6-4",
+      "subject": "Chemistry",
+      "statement": "10⁻⁸ M HCl has pH = 8 (basic)",
+      "correction": "Include water autoionization (10⁻⁷ M H⁺); total [H⁺] > 10⁻⁷ M so pH ≈ 6.98 (acidic).",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c7-kappa-dil",
+      "concept_id": "c7-3",
+      "subject": "Chemistry",
+      "statement": "Both specific conductivity κ and molar conductivity Λ_m increase on dilution",
+      "correction": "κ decreases (fewer ions per cm³), whereas Λ_m increases strongly.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c16-ch3f-dip",
+      "concept_id": "c16-1",
+      "subject": "Chemistry",
+      "statement": "CH₃F has a higher dipole moment than CH₃Cl because F is more electronegative",
+      "correction": "Longer C–Cl bond length makes μ(CH₃Cl) ≈ 1.86 D slightly exceed μ(CH₃F) ≈ 1.84 D.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-c18-tert-amine",
+      "concept_id": "c18-1",
+      "subject": "Chemistry",
+      "statement": "tert-Butylamine (CH₃)₃C–NH₂ is a tertiary amine",
+      "correction": "Amines are classified by carbons bonded directly to N; it has only one C–N bond, so it is PRIMARY.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b1-virus-both",
+      "concept_id": "b1-3",
+      "subject": "Biology",
+      "statement": "Viruses contain both DNA and RNA inside their protein capsid",
+      "correction": "A virus contains either DNA OR RNA as genetic material, never both.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b1-gymno-3n",
+      "concept_id": "b1-4",
+      "subject": "Biology",
+      "statement": "Gymnosperm endosperm is triploid (3n) like angiosperms",
+      "correction": "Gymnosperm endosperm develops pre-fertilisation from the gametophyte and is haploid (n).",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b2-potato-root",
+      "concept_id": "b2-1",
+      "subject": "Biology",
+      "statement": "Potato tubers are modified roots because they grow underground",
+      "correction": "Potatoes have nodes/buds ('eyes') and are modified underground stems.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b2-tendon-lig",
+      "concept_id": "b2-4",
+      "subject": "Biology",
+      "statement": "Tendons join bone to bone and ligaments join muscle to bone",
+      "correction": "Tendons connect muscle to bone; ligaments connect bone to bone.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b3-comp-vmax",
+      "concept_id": "b3-5",
+      "subject": "Biology",
+      "statement": "Competitive enzyme inhibitors lower V_max",
+      "correction": "They raise apparent K_m while leaving V_max unchanged at saturating substrate.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b4-rq-inv",
+      "concept_id": "b4-5",
+      "subject": "Biology",
+      "statement": "Respiratory quotient (RQ) equals O₂ consumed divided by CO₂ released",
+      "correction": "RQ = CO₂ evolved / O₂ consumed (glucose = 1, fats ≈ 0.7).",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b5-aband-short",
+      "concept_id": "b5-4",
+      "subject": "Biology",
+      "statement": "The A-band shortens when a sarcomere contracts",
+      "correction": "A-band stays constant length; I-band and H-zone shorten.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b6-fert-uterus",
+      "concept_id": "b6-5",
+      "subject": "Biology",
+      "statement": "Human fertilisation normally happens inside the uterus",
+      "correction": "It occurs in the ampullary region of the Fallopian tube.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    },
+    {
+      "id": "m-b9-insul-cpep",
+      "concept_id": "b9-2",
+      "subject": "Biology",
+      "statement": "Mature recombinant human insulin retains the C-peptide chain",
+      "correction": "C-peptide is removed during maturation; active insulin contains only A and B chains linked by disulfide bonds.",
+      "evidence_basis": "pedagogical_plausible_not_empirical",
+      "review_state": "pending_review"
+    }
+  ]
+}

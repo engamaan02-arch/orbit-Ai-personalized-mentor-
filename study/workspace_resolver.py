@@ -43,7 +43,7 @@ def resolve_workspace(request, *, persist: bool = True) -> str:
             mode = running_diag.workspace
             if mode == "Preview" and not allow_preview:
                 mode = "Demo"
-            if persist and hasattr(request, "session"):
+            if persist and hasattr(request, "session") and request.session.get("workspace") != mode:
                 request.session["workspace"] = mode
             request._orbit_workspace = mode
             return mode
@@ -58,7 +58,7 @@ def resolve_workspace(request, *, persist: bool = True) -> str:
             mode = active_att.workspace
             if mode == "Preview" and not allow_preview:
                 mode = "Demo"
-            if persist and hasattr(request, "session"):
+            if persist and hasattr(request, "session") and request.session.get("workspace") != mode:
                 request.session["workspace"] = mode
             request._orbit_workspace = mode
             return mode
@@ -70,9 +70,12 @@ def resolve_workspace(request, *, persist: bool = True) -> str:
     else:
         # 3. Default workspace: authorized private pilot users land in coherent Preview;
         #    everyone else starts in Demo until Reviewed inventory is approved.
+        #    Do not dirty django_session on read-only GET defaults.
         mode = "Preview" if allow_preview else "Demo"
+        request._orbit_workspace = mode
+        return mode
 
-    if persist and hasattr(request, "session"):
+    if persist and hasattr(request, "session") and request.session.get("workspace") != mode:
         request.session["workspace"] = mode
     request._orbit_workspace = mode
     return mode
