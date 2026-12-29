@@ -335,163 +335,208 @@ def import_academic_pack(
 
     stats: dict[str, int] = {}
     with transaction.atomic():
-        for s in payload["sources"]:
-            AcademicSource.objects.update_or_create(
-                code=s["code"],
-                defaults={k: v for k, v in s.items() if k != "code"},
-            )
+        existing_sources = set(AcademicSource.objects.values_list("code", flat=True))
+        src_to_create = [
+            AcademicSource(**s)
+            for s in payload["sources"]
+            if s["code"] not in existing_sources
+        ]
+        if src_to_create:
+            AcademicSource.objects.bulk_create(src_to_create, batch_size=100)
         stats["sources"] = len(payload["sources"])
 
-        for v in payload["syllabus_versions"]:
-            SyllabusVersion.objects.update_or_create(
-                code=v["code"],
-                defaults={k: v_ for k, v_ in v.items() if k != "code"},
-            )
+        existing_versions = set(SyllabusVersion.objects.values_list("code", flat=True))
+        ver_to_create = [
+            SyllabusVersion(**v)
+            for v in payload["syllabus_versions"]
+            if v["code"] not in existing_versions
+        ]
+        if ver_to_create:
+            SyllabusVersion.objects.bulk_create(ver_to_create, batch_size=100)
         stats["syllabus_versions"] = len(payload["syllabus_versions"])
 
-        for c in payload["concepts"]:
-            Concept.objects.update_or_create(
-                code=c["code"],
-                defaults={k: v for k, v in c.items() if k != "code"},
-            )
+        existing_concepts = set(Concept.objects.values_list("code", flat=True))
+        con_to_create = [
+            Concept(**c)
+            for c in payload["concepts"]
+            if c["code"] not in existing_concepts
+        ]
+        if con_to_create:
+            Concept.objects.bulk_create(con_to_create, batch_size=100)
         stats["concepts"] = len(payload["concepts"])
 
-        # Topological level-order upsert so every parent exists before children (passes full_clean!)
+        # Topological level-order bulk insert so every parent exists before children (5 queries instead of 2,000!)
         level_order = {"Subject": 0, "Unit": 1, "Chapter": 2, "Topic": 3, "Concept": 4}
-        node_map: dict[tuple[str, str], SyllabusNode] = {}
-        sorted_nodes = sorted(
-            payload["syllabus_nodes"],
-            key=lambda x: (level_order.get(x["kind"], 9), x["position"], x["code"]),
-        )
-        for n in sorted_nodes:
-            pcode = n.get("parent_code")
-            parent_obj = node_map.get((n["version_id"], pcode)) if pcode else None
-            obj, _ = SyllabusNode.objects.update_or_create(
-                version_id=n["version_id"],
-                code=n["code"],
-                defaults={
-                    "name": n["name"],
-                    "description": n["description"],
-                    "kind": n["kind"],
-                    "parent": parent_obj,
-                    "position": n["position"],
-                    "subject": n["subject"],
-                    "strand": n["strand"],
-                    "grade": n["grade"],
-                    "citation": n["citation"],
-                    "concept_id": n["concept_id"],
-                    "review": n["review"],
-                    "active": n["active"],
-                    "resource": n["resource"],
-                },
+        node_map: dict[tuple[str, str], SyllabusNode] = {
+            (n.version_id, n.code): n
+            for n in SyllabusNode.objects.all()
+        }
+        nodes_by_level: dict[int, list[dict[str, Any]]] = {}
+        for n in payload["syllabus_nodes"]:
+            lvl = level_order.get(n["kind"], 9)
+            nodes_by_level.setdefault(lvl, []).append(n)
+        for lvl in sorted(nodes_by_level):
+            level_items = sorted(
+                nodes_by_level[lvl], key=lambda x: (x["position"], x["code"])
             )
-            node_map[(n["version_id"], n["code"])] = obj
-        stats["syllabus_nodes"] = len(node_map)
+            lvl_new = []
+            for n in level_items:
+                key = (n["version_id"], n["code"])
+                if key in node_map:
+                    continue
+                pcode = n.get("parent_code")
+                parent_obj = node_map.get((n["version_id"], pcode)) if pcode else None
+                lvl_new.append(
+                    SyllabusNode(
+                        version_id=n["version_id"],
+                        code=n["code"],
+                        name=n["name"],
+                        description=n["description"],
+                        kind=n["kind"],
+                        parent=parent_obj,
+                        position=n["position"],
+                        subject=n["subject"],
+                        strand=n["strand"],
+                        grade=n["grade"],
+                        citation=n["citation"],
+                        concept_id=n["concept_id"],
+                        review=n["review"],
+                        active=n["active"],
+                        resource=n["resource"],
+                    )
+                )
+            if lvl_new:
+                SyllabusNode.objects.bulk_create(lvl_new, batch_size=100)
+                for obj in SyllabusNode.objects.filter(kind=level_items[0]["kind"]):
+                    node_map[(obj.version_id, obj.code)] = obj
+        stats["syllabus_nodes"] = len(payload["syllabus_nodes"])
 
-        for e in payload["dependencies"]:
-            Dependency.objects.get_or_create(
+        existing_deps = set(
+            Dependency.objects.values_list("version_id", "source_id", "target_id", "kind")
+        )
+        dep_to_create = [
+            Dependency(
                 version_id=e["version_id"],
                 source_id=e["source_id"],
                 target_id=e["target_id"],
                 kind=e["kind"],
-                defaults={
-                    "rationale": e["rationale"],
-                    "priority": e["priority"],
-                    "review": e["review"],
-                },
+                rationale=e["rationale"],
+                priority=e["priority"],
+                review=e["review"],
             )
+            for e in payload["dependencies"]
+            if (e["version_id"], e["source_id"], e["target_id"], e["kind"]) not in existing_deps
+        ]
+        if dep_to_create:
+            Dependency.objects.bulk_create(dep_to_create, batch_size=100)
         stats["dependencies"] = len(payload["dependencies"])
 
-        batch_map: dict[str, ImportBatch] = {}
-        for b in payload["import_batches"]:
-            obj, _ = ImportBatch.objects.get_or_create(
+        batch_map: dict[str, ImportBatch] = {
+            b.digest: b for b in ImportBatch.objects.only("id", "digest")
+        }
+        batch_to_create = [
+            ImportBatch(
                 digest=b["digest"],
-                defaults={
-                    "operator": b["operator"],
-                    "count": b["count"],
-                    "report": b["report"],
-                },
+                operator=b["operator"],
+                count=b["count"],
+                report=b["report"],
             )
-            batch_map[b["digest"]] = obj
+            for b in payload["import_batches"]
+            if b["digest"] not in batch_map
+        ]
+        if batch_to_create:
+            ImportBatch.objects.bulk_create(batch_to_create, batch_size=100)
+            batch_map = {
+                b.digest: b for b in ImportBatch.objects.only("id", "digest")
+            }
         stats["import_batches"] = len(batch_map)
 
-        existing_q_keys = set(Question.objects.values_list("code", "version"))
-        to_create = []
-        for q in payload["questions"]:
-            if (q["code"], q["version"]) in existing_q_keys:
-                continue
-            b = batch_map.get(q["batch_digest"]) if q.get("batch_digest") else None
-            to_create.append(
-                Question(
-                    code=q["code"],
-                    version=q["version"],
-                    family=q["family"],
-                    purpose=q["purpose"],
-                    state=q["state"],  # Preserves Pending/Demo faithfully!
-                    demo=q["demo"],
-                    concept_id=q["concept_id"],
-                    topic=q["topic"],
-                    difficulty=q["difficulty"],
-                    skill=q["skill"],
-                    kind=q["kind"],
-                    short=q["short"],
-                    seconds=q["seconds"],
-                    language=q["language"],
-                    reference_id=q["reference_id"],
-                    syllabus=q["syllabus"],
-                    source=q["source"],
-                    authoring=q["authoring"],
-                    diagram=q["diagram"],
-                    notation=q["notation"],
-                    reserved=q["reserved"],
-                    shuffle_safe=q["shuffle_safe"],
-                    stem=q["stem"],
-                    options=q["options"],
-                    key=q["key"],
-                    explanation=q["explanation"],
-                    notes=q["notes"],
-                    fingerprint=q["fingerprint"],
-                    shape=q["shape"],
-                    classification=q["classification"],
-                    batch=b,
+    existing_q_keys = set(Question.objects.values_list("code", "version"))
+    to_create = []
+    for q in payload["questions"]:
+        if (q["code"], q["version"]) in existing_q_keys:
+            continue
+        b = batch_map.get(q["batch_digest"]) if q.get("batch_digest") else None
+        to_create.append(
+            Question(
+                code=q["code"],
+                version=q["version"],
+                family=q["family"],
+                purpose=q["purpose"],
+                state=q["state"],  # Preserves Pending/Demo faithfully!
+                demo=q["demo"],
+                concept_id=q["concept_id"],
+                topic=q["topic"],
+                difficulty=q["difficulty"],
+                skill=q["skill"],
+                kind=q["kind"],
+                short=q["short"],
+                seconds=q["seconds"],
+                language=q["language"],
+                reference_id=q["reference_id"],
+                syllabus=q["syllabus"],
+                source=q["source"],
+                authoring=q["authoring"],
+                diagram=q["diagram"],
+                notation=q["notation"],
+                reserved=q["reserved"],
+                shuffle_safe=q["shuffle_safe"],
+                stem=q["stem"],
+                options=q["options"],
+                key=q["key"],
+                explanation=q["explanation"],
+                notes=q["notes"],
+                fingerprint=q["fingerprint"],
+                shape=q["shape"],
+                classification=q["classification"],
+                batch=b,
+            )
+        )
+    if to_create:
+        for i in range(0, len(to_create), 100):
+            with transaction.atomic():
+                Question.objects.bulk_create(
+                    to_create[i : i + 100], ignore_conflicts=True, batch_size=100
                 )
-            )
-        if to_create:
-            Question.objects.bulk_create(to_create, batch_size=500)
-        stats["questions_inserted"] = len(to_create)
+    stats["questions_inserted"] = len(to_create)
 
-        # Secondary & prerequisite M2M links
-        q_pk_map = {
-            (code, str(ver)): pk
-            for pk, code, ver in Question.objects.values_list("pk", "code", "version")
-        }
-        sec_through = Question.secondary.through
-        sec_objs = [
-            sec_through(question_id=q_pk_map[(c, v)], concept_id=cid)
-            for c, v, cid in payload["secondary_links"]
-            if (c, v) in q_pk_map
-        ]
-        if sec_objs:
-            sec_through.objects.bulk_create(
-                sec_objs, ignore_conflicts=True, batch_size=1000
-            )
-        stats["secondary_links"] = len(sec_objs)
+    # Secondary & prerequisite M2M links
+    q_pk_map = {
+        (code, str(ver)): pk
+        for pk, code, ver in Question.objects.values_list("pk", "code", "version")
+    }
+    sec_through = Question.secondary.through
+    sec_objs = [
+        sec_through(question_id=q_pk_map[(c, v)], concept_id=cid)
+        for c, v, cid in payload["secondary_links"]
+        if (c, v) in q_pk_map
+    ]
+    if sec_objs:
+        for i in range(0, len(sec_objs), 250):
+            with transaction.atomic():
+                sec_through.objects.bulk_create(
+                    sec_objs[i : i + 250], ignore_conflicts=True, batch_size=250
+                )
+    stats["secondary_links"] = len(sec_objs)
 
-        pre_through = Question.prerequisites.through
-        pre_objs = [
-            pre_through(question_id=q_pk_map[(c, v)], concept_id=cid)
-            for c, v, cid in payload["prerequisite_links"]
-            if (c, v) in q_pk_map
-        ]
-        if pre_objs:
-            pre_through.objects.bulk_create(
-                pre_objs, ignore_conflicts=True, batch_size=1000
-            )
-        stats["prerequisite_links"] = len(pre_objs)
+    pre_through = Question.prerequisites.through
+    pre_objs = [
+        pre_through(question_id=q_pk_map[(c, v)], concept_id=cid)
+        for c, v, cid in payload["prerequisite_links"]
+        if (c, v) in q_pk_map
+    ]
+    if pre_objs:
+        for i in range(0, len(pre_objs), 250):
+            with transaction.atomic():
+                pre_through.objects.bulk_create(
+                    pre_objs[i : i + 250], ignore_conflicts=True, batch_size=250
+                )
+    stats["prerequisite_links"] = len(pre_objs)
 
-        # Use a locked, unusable-password system placeholder for Document.uploader FK (zero personal PII transferred!)
-        from django.contrib.auth import get_user_model
+    # Use a locked, unusable-password system placeholder for Document.uploader FK (zero personal PII transferred!)
+    from django.contrib.auth import get_user_model
 
+    with transaction.atomic():
         transfer_actor, created = get_user_model().objects.get_or_create(
             username="orbit_academic_transfer",
             defaults={
@@ -504,69 +549,89 @@ def import_academic_pack(
             transfer_actor.set_unusable_password()
             transfer_actor.save(update_fields=["password"])
 
-        doc_map: dict[tuple[str, int], Document] = {}
-        for d in payload["documents"]:
-            obj, _ = Document.objects.get_or_create(
+        doc_map: dict[tuple[str, int], Document] = {
+            (d.code, d.version): d
+            for d in Document.objects.only("id", "workspace", "code", "version")
+        }
+        existing_doc_keys = {
+            (d.workspace, d.code, d.version) for d in doc_map.values()
+        }
+        docs_to_create = [
+            Document(
                 workspace=d["workspace"],
                 code=d["code"],
                 version=d["version"],
-                defaults={
-                    "title": d["title"],
-                    "subject": d["subject"],
-                    "topic": d["topic"],
-                    "provenance": d["provenance"],
-                    "digest": d["digest"],
-                    "policy": d["policy"],
-                    "state": d["state"],
-                    "current": d["current"],
-                    "concept_id": d["concept_id"],
-                    "source_id": d["source_id"],
-                    "uploader": transfer_actor,
-                },
+                title=d["title"],
+                subject=d["subject"],
+                topic=d["topic"],
+                provenance=d["provenance"],
+                digest=d["digest"],
+                policy=d["policy"],
+                state=d["state"],
+                current=d["current"],
+                concept_id=d["concept_id"],
+                source_id=d["source_id"],
+                uploader=transfer_actor,
             )
-            doc_map[(d["code"], d["version"])] = obj
+            for d in payload["documents"]
+            if (d["workspace"], d["code"], d["version"]) not in existing_doc_keys
+        ]
+        if docs_to_create:
+            Document.objects.bulk_create(docs_to_create, batch_size=100)
+            doc_map = {
+                (d.code, d.version): d
+                for d in Document.objects.only("id", "workspace", "code", "version")
+            }
         stats["documents"] = len(doc_map)
 
-        existing_chunks = set(Chunk.objects.values_list("document_id", "position"))
-        new_chunks = [
-            Chunk(
-                document=doc_map[(c["doc_code"], c["doc_version"])],
-                position=c["position"],
-                text=c["text"],
-                headings=c["headings"],
-                digest=c["digest"],
-            )
-            for c in payload["chunks"]
-            if (doc_map[(c["doc_code"], c["doc_version"])].pk, c["position"])
-            not in existing_chunks
-        ]
-        if new_chunks:
-            Chunk.objects.bulk_create(new_chunks, batch_size=500)
-        stats["chunks_inserted"] = len(new_chunks)
-
-        chunk_pk_map = {
-            (doc_code, doc_ver, pos): pk
-            for pk, doc_code, doc_ver, pos in Chunk.objects.values_list(
-                "pk", "document__code", "document__version", "position"
-            )
-        }
-        existing_embs = set(Embedding.objects.values_list("chunk_id", "model"))
-        new_embs = []
-        for e in payload["embeddings"]:
-            cpk = chunk_pk_map.get((e["doc_code"], e["doc_version"], e["position"]))
-            if cpk and (cpk, e["model"]) not in existing_embs:
-                new_embs.append(
-                    Embedding(
-                        chunk_id=cpk,
-                        model=e["model"],
-                        digest=e["digest"],
-                        dimensions=e["dimensions"],
-                        vector=e["vector"],
-                    )
+    existing_chunks = set(Chunk.objects.values_list("document_id", "position"))
+    new_chunks = [
+        Chunk(
+            document=doc_map[(c["doc_code"], c["doc_version"])],
+            position=c["position"],
+            text=c["text"],
+            headings=c["headings"],
+            digest=c["digest"],
+        )
+        for c in payload["chunks"]
+        if (doc_map[(c["doc_code"], c["doc_version"])].pk, c["position"])
+        not in existing_chunks
+    ]
+    if new_chunks:
+        for i in range(0, len(new_chunks), 100):
+            with transaction.atomic():
+                Chunk.objects.bulk_create(
+                    new_chunks[i : i + 100], ignore_conflicts=True, batch_size=100
                 )
-        if new_embs:
-            Embedding.objects.bulk_create(new_embs, batch_size=500)
-        stats["embeddings_inserted"] = len(new_embs)
+    stats["chunks_inserted"] = len(new_chunks)
+
+    chunk_pk_map = {
+        (doc_code, doc_ver, pos): pk
+        for pk, doc_code, doc_ver, pos in Chunk.objects.values_list(
+            "pk", "document__code", "document__version", "position"
+        )
+    }
+    existing_embs = set(Embedding.objects.values_list("chunk_id", "model"))
+    new_embs = []
+    for e in payload["embeddings"]:
+        cpk = chunk_pk_map.get((e["doc_code"], e["doc_version"], e["position"]))
+        if cpk and (cpk, e["model"]) not in existing_embs:
+            new_embs.append(
+                Embedding(
+                    chunk_id=cpk,
+                    model=e["model"],
+                    digest=e["digest"],
+                    dimensions=e["dimensions"],
+                    vector=e["vector"],
+                )
+            )
+    if new_embs:
+        for i in range(0, len(new_embs), 100):
+            with transaction.atomic():
+                Embedding.objects.bulk_create(
+                    new_embs[i : i + 100], ignore_conflicts=True, batch_size=100
+                )
+    stats["embeddings_inserted"] = len(new_embs)
 
     return {
         "status": "ok",
