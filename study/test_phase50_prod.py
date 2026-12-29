@@ -276,3 +276,36 @@ class PostgresCAResolverTests(SimpleTestCase):
             # Missing both rejected loudly
             with self.assertRaises(ImproperlyConfigured):
                 ensure_ca_cert({}, target_path=Path(td) / "none.crt")
+
+
+class ReadOnlyBlueprintTests(TestCase):
+    def test_ensure_blueprint_gracefully_handles_select_only_runtime_role(self):
+        from django.db import ProgrammingError
+
+        from study.journey_service import ensure_blueprint
+        from study.models import DiagnosticBlueprint
+
+        with patch.object(
+            DiagnosticBlueprint.objects,
+            "get_or_create",
+            side_effect=ProgrammingError("permission denied for table study_diagnosticblueprint"),
+        ):
+            bp = ensure_blueprint(None)
+        self.assertEqual(bp.version, "bp-pilot-default")
+        self.assertFalse(bp.academic_ready)
+        self.assertIsNone(bp.pk)
+        self.assertIn("stages", bp.config)
+
+    def test_ensure_blueprint_reads_existing_row_without_inserting(self):
+        from study.journey_service import ensure_blueprint
+        from study.models import DiagnosticBlueprint
+
+        existing = ensure_blueprint(None)
+        self.assertIsNotNone(existing.pk)
+        with patch.object(
+            DiagnosticBlueprint.objects,
+            "get_or_create",
+            side_effect=AssertionError("Must not call get_or_create when row exists"),
+        ):
+            fetched = ensure_blueprint(None)
+        self.assertEqual(fetched.pk, existing.pk)

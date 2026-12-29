@@ -301,37 +301,52 @@ def adaptive_next_difficulty(
 
 
 def ensure_blueprint(version: SyllabusVersion | None) -> DiagnosticBlueprint:
-    """Return a versioned full-syllabus diagnostic blueprint (provisional engineering rules)."""
+    """Return a versioned full-syllabus diagnostic blueprint (provisional engineering rules).
+
+    Read-first so least-privilege runtime roles (SELECT-only on DiagnosticBlueprint)
+    never hit InsufficientPrivilege. Persists only when the role is allowed to insert.
+    """
+    from django.db import DatabaseError, transaction
+
     slug = f"bp-{version.code}" if version else "bp-pilot-default"
-    bp, _ = DiagnosticBlueprint.objects.get_or_create(
-        version=slug,
-        defaults={
-            "syllabus": version,
-            "label": "Provisional Full-Syllabus Diagnostic Blueprint (v1)",
-            "academic_ready": False,
-            "config": {
-                "stages": [
-                    "STAGE A: Broad syllabus screening (all eligible chapters, never skip high confidence)",
-                    "STAGE B: Adaptive confirmation (confidence-driven difficulty L1–L4, fresh families)",
-                    "STAGE C: Prerequisite investigation (direct reviewed foundation edges)",
-                    "STAGE D: Baseline finalization (chapter proficiency bands + uncertainty)",
-                ],
-                "max_questions_per_sitting": 25,
-                "recommended_break_minutes": 10,
-                "difficulty_tiers": ["L1", "L2", "L3", "L4"],
-                "stopping_rules": {
-                    "min_independent_families_for_band": 2,
-                    "max_stage_a_per_chapter": 1,
-                    "max_confirmation_per_chapter": 2,
-                    "max_prerequisite_probes": 1,
-                },
-                "provisional_disclaimer": (
-                    "Engineering heuristics only — not empirically calibrated or specialist-approved."
-                ),
+    existing = DiagnosticBlueprint.objects.filter(version=slug).first()
+    if existing is not None:
+        return existing
+
+    defaults = {
+        "syllabus": version,
+        "label": "Provisional Full-Syllabus Diagnostic Blueprint (v1)",
+        "academic_ready": False,
+        "config": {
+            "stages": [
+                "STAGE A: Broad syllabus screening (all eligible chapters, never skip high confidence)",
+                "STAGE B: Adaptive confirmation (confidence-driven difficulty L1–L4, fresh families)",
+                "STAGE C: Prerequisite investigation (direct reviewed foundation edges)",
+                "STAGE D: Baseline finalization (chapter proficiency bands + uncertainty)",
+            ],
+            "max_questions_per_sitting": 25,
+            "recommended_break_minutes": 10,
+            "difficulty_tiers": ["L1", "L2", "L3", "L4"],
+            "stopping_rules": {
+                "min_independent_families_for_band": 2,
+                "max_stage_a_per_chapter": 1,
+                "max_confirmation_per_chapter": 2,
+                "max_prerequisite_probes": 1,
             },
+            "provisional_disclaimer": (
+                "Engineering heuristics only — not empirically calibrated or specialist-approved."
+            ),
         },
-    )
-    return bp
+    }
+    try:
+        with transaction.atomic():
+            bp, _ = DiagnosticBlueprint.objects.get_or_create(
+                version=slug,
+                defaults=defaults,
+            )
+            return bp
+    except DatabaseError:
+        return DiagnosticBlueprint(version=slug, **defaults)
 
 
 def build_chapter_blueprint_plan(
