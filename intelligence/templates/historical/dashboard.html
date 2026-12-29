@@ -105,6 +105,27 @@
   </section>
 </div>
 
+{% if summary.era_comparison %}
+<section class="card" style="margin-top:16px;">
+  <h2 style="margin-top:0;">Era shift: AIPMT/NEET 2012–2019 vs NEET 2020–2026</h2>
+  <p class="meta-line" style="margin-bottom:10px;">Descriptive comparison across independent extracted cohorts (ExamGOAL 2012–2019: <strong>{{ summary.era_comparison.older_2012_2019.questions }} Qs</strong> vs 2020–2026: <strong>{{ summary.era_comparison.recent_2020_2026.questions }} Qs</strong>). Not a 2027 prediction.</p>
+  <div class="grid-2" style="gap:12px;">
+    <div class="card-muted" style="padding:12px 14px;border-radius:var(--radius-sm);">
+      <small>2012–2019 ({{ summary.era_comparison.older_2012_2019.sessions }} sessions · {{ summary.era_comparison.older_2012_2019.keys_parsed }} keys)</small>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+        {% for k,v in summary.era_comparison.older_2012_2019.format_pct.items %}<span class="pill">{{ k }}: {{ v }}%</span>{% endfor %}
+      </div>
+    </div>
+    <div class="card-muted" style="padding:12px 14px;border-radius:var(--radius-sm);">
+      <small>2020–2026 ({{ summary.era_comparison.recent_2020_2026.sessions }} sessions · {{ summary.era_comparison.recent_2020_2026.keys_parsed }} keys)</small>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+        {% for k,v in summary.era_comparison.recent_2020_2026.format_pct.items %}<span class="pill pill-accent">{{ k }}: {{ v }}%</span>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="card" style="margin-top:16px;">
   <h2 style="margin-top:0;">Top mapped chapters (sample N = {{ summary.sample_size.primary_extracted_questions }})</h2>
   <div style="display:flex;flex-wrap:wrap;gap:6px;">

@@ -342,6 +342,24 @@ def _t_recommend_historical_study_action(user, workspace: str, **kwargs) -> dict
     }
 
 
+def _t_get_chapter_frequency_reference(user, workspace: str, **kwargs) -> dict[str, Any]:
+    from .historical_learning import get_chapter_frequency_reference
+
+    subj = str(kwargs.get("subject", "")).strip() or None
+    ch = str(kwargs.get("chapter_code", "")).strip()[:20] or None
+    out = get_chapter_frequency_reference(
+        subject=subj, chapter_code=ch, include_cross_validation=bool(ch)
+    )
+    # Keep tool output compact when querying broadly
+    if not ch and len(out.get("records", [])) > 15:
+        out = dict(out)
+        out["records"] = sorted(
+            out["records"], key=lambda r: -r["reported_count"]
+        )[:15]
+        out["truncated_to_top"] = 15
+    return out
+
+
 def _t_search_pyqs(user, workspace: str, **kwargs) -> dict[str, Any]:
     q = str(kwargs.get("query", "")).strip()[:200]
     return academic_tools.search_pyqs(user, workspace, q)
@@ -565,6 +583,16 @@ TOOL_REGISTRY: dict[str, ToolSpec] = {
             frozenset({"concept_id", "confidence_pct"}),
             1,
             _t_recommend_historical_study_action,
+        ),
+        ToolSpec(
+            "get_chapter_frequency_reference",
+            "read_only",
+            DataClass.PUBLIC_ACADEMIC,
+            "Unverified external aggregate chapter frequency reference (2010-2026), distinct from extracted paper evidence",
+            False,
+            frozenset({"subject", "chapter_code"}),
+            15,
+            _t_get_chapter_frequency_reference,
         ),
         ToolSpec(
             "get_mentor_prefs",

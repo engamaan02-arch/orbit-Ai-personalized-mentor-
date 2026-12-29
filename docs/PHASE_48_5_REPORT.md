@@ -75,3 +75,12 @@ Tooling: Native macOS arm64 **Apple `PDFKit` + `Vision` (`VNRecognizeTextRequest
 - **Centralized service:** `intelligence/historical_learning.py` wired into Learn (`/map/`), Diagnostics (`study/diagnostics.py`), AI Brain (`get_historical_learning_profile`, `recommend_historical_study_action`), Mistake recovery, bounded Planner priority (`max +0.15`), Mock provenance blueprints, and Content Quality Feedback (`11,396` Qs, `106` overrepresented families `>=10`, `match 0.05% vs 12.1%`, `statement 0.32% vs 9.0%`, `AR 0.45% vs 3.0%`).
 - **Verification:** `21 / 21 OK` (`intelligence.test_historical_learning`, `study.test_phase485`, `intelligence.test_phase5e`, `intelligence.test_phase5f`), Student A vs B distinct decisions verified, mock reserve protected, zero fake PYQ mocks.
 - **Docs:** `docs/HISTORICAL_LEARNING_INTELLIGENCE.md`, `docs/PYQ_USAGE_POLICY.md`, `docs/HISTORICAL_DECISION_EVALUATION.md`.
+
+
+## 7. Addendum — Longitudinal Chapter & Topic Frequency Reference (2010–2026)
+- **External aggregate reference (`owner_supplied_external_aggregate_unverified`):** **`80` entries / `8,211` aggregate reported counts** (Biology `32 / 3,917`, Chemistry `21 / 2,017`, Physics `27 / 2,277`), mapped cleanly onto `48 / 50` canonical `nmc-2026-map2` chapters (`0` duplicate chapters created, `0` fake PYQs inserted).
+- **Missing ≠ zero:** `Ray Optics and Optical Instruments` (`p16-ch`), `c13-ch`, and `p20-ch` explicitly flagged `missing_not_zero`.
+- **Independent cross-validation:** Compared without summing against extracted `2020–2026` sample (`N=1,285` extracted / `526` mapped) → **`6` flagged divergences/missing rows**.
+- **Priority engine (`PRIORITY_WEIGHTS_V1`):** `knowledge_gaps 35%`, `historical_relevance 20%`, `retention_revision 15%`, `prerequisites 15%`, `remaining_syllabus 10%`, `confidence_mismatch 5%`. Direct extracted sample preferred; unverified external aggregate strictly capped `<= 0.08`.
+- **Brain tool:** Added `get_chapter_frequency_reference` (strictly separates external unverified aggregate from extracted paper stats).
+- **Docs:** `docs/CHAPTER_FREQUENCY_REFERENCE.md`, `docs/HISTORICAL_REFERENCE_MAPPING.csv`, `docs/HISTORICAL_PRIORITY_POLICY.md`.

@@ -179,7 +179,7 @@
     <hr>
     <h3>Common misconceptions (unverified draft)</h3>
     {% for m in preview_bundle.misconceptions %}
-      <div class="row"><div><strong>{{ m.title|default:m.misconception }}</strong><p class="meta-line">{{ m.correction|default:m.explanation }}</p></div></div>
+      <div class="row"><div><strong>{{ m.statement }}</strong><p class="meta-line">{{ m.correction }}</p></div></div>
     {% endfor %}
   {% endif %}
 

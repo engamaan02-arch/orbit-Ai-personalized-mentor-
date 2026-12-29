@@ -44,6 +44,24 @@ SUMMARY_PATH = (
     / "analysis"
     / "historical_summary.json"
 )
+FREQ_REF_PATH = (
+    Path(settings.BASE_DIR)
+    / ".audit"
+    / "historical-papers"
+    / "analysis"
+    / "chapter_frequency_reference.json"
+)
+
+# Provisional configurable heuristic weights (NOT empirically calibrated educational weights).
+PRIORITY_WEIGHTS_V1: dict[str, float] = {
+    "knowledge_gaps": 0.35,
+    "historical_relevance": 0.20,
+    "retention_revision": 0.15,
+    "prerequisites": 0.15,
+    "remaining_syllabus": 0.10,
+    "confidence_mismatch": 0.05,
+}
+UNVERIFIED_EXTERNAL_AGGREGATE_CAP = 0.08
 
 
 @dataclass(frozen=True)
@@ -663,4 +681,113 @@ def content_quality_feedback() -> dict[str, Any]:
             "Keep 25 high-volume orb10 Biology families capped during adaptive selection (avoid memorizing variants).",
             "Re-verify Hard-labeled single-step items flagged by the structural benchmark before specialist review.",
         ],
+    }
+
+
+def get_chapter_frequency_reference(
+    *,
+    subject: str | None = None,
+    chapter_code: str | None = None,
+    include_cross_validation: bool = False,
+) -> dict[str, Any]:
+    """Read versioned owner-supplied external aggregate reference (2010-2026) SEPARATELY
+    from extracted historical paper evidence. Never claims official NEET 2027 weightage."""
+    data = _read_json(FREQ_REF_PATH)
+    if not data:
+        return {"status": "no_data", "records": [], "missing_entries": []}
+    recs = data.get("records", [])
+    if subject in ("Physics", "Chemistry", "Biology"):
+        recs = [r for r in recs if r["subject"] == subject]
+    if chapter_code:
+        recs = [r for r in recs if r["canonical_chapter_code"] == chapter_code]
+    out: dict[str, Any] = {
+        "status": "ok",
+        "source_id": data.get("source_id"),
+        "verification_status": data.get("verification_status"),
+        "counting_methodology_status": data.get("counting_methodology_status"),
+        "reconciliation": data.get("reconciliation"),
+        "missing_entries": data.get("missing_entries", []),
+        "matching_count": len(recs),
+        "records": recs,
+        "disclaimer": (
+            "Externally reported aggregate counts (2010-2026) — NOT verified unique PYQs, "
+            "NOT added to imported question inventory, and NOT official NEET 2027 chapter weightages."
+        ),
+    }
+    if include_cross_validation:
+        cv = data.get("cross_validation", {})
+        rows = cv.get("rows", [])
+        if chapter_code:
+            rows = [r for r in rows if r["canonical_chapter_code"] == chapter_code]
+        out["cross_validation"] = {
+            "warning": cv.get("warning"),
+            "external_years": cv.get("external_years"),
+            "extracted_sample_years": cv.get("extracted_sample_years"),
+            "rows": rows,
+        }
+    return out
+
+
+def compute_chapter_priority_v2(
+    *,
+    chapter_code: str,
+    knowledge_gap_score: float,
+    retention_due_score: float,
+    prerequisite_score: float,
+    remaining_syllabus_score: float,
+    confidence_mismatch_score: float,
+    direct_observed_sessions: int = 0,
+    direct_total_sessions: int = 8,
+    weights: dict[str, float] | None = None,
+) -> dict[str, Any]:
+    """Provisional chapter priority engine (35/20/15/15/10/5 heuristic).
+
+    Safety invariants:
+    - Direct extracted historical evidence is preferred over unverified external aggregates.
+    - Unverified external aggregate influence is strictly capped <= 0.08.
+    - Mandatory syllabus coverage and foundational knowledge gaps can NEVER be eliminated.
+    """
+    w = dict(PRIORITY_WEIGHTS_V1)
+    if weights:
+        w.update(weights)
+
+    ref = get_chapter_frequency_reference(chapter_code=chapter_code)
+    ext_rows = ref.get("records", [])
+    ext_sum = sum(r["reported_count"] for r in ext_rows) if ext_rows else None
+    missing_ext = ext_sum is None
+
+    # Direct question-level historical signal preferred; external aggregate strictly capped!
+    direct_signal = min(1.0, direct_observed_sessions / max(1, direct_total_sessions))
+    if direct_observed_sessions > 0:
+        hist_component = direct_signal * w["historical_relevance"]
+        hist_source = "direct_extracted_8_session_sample"
+    elif not missing_ext and ext_sum is not None:
+        # Normalized cautiously vs ~400 merged-chapter upper reference and strictly capped!
+        raw_ext = min(1.0, ext_sum / 400.0) * w["historical_relevance"]
+        hist_component = min(UNVERIFIED_EXTERNAL_AGGREGATE_CAP, raw_ext)
+        hist_source = "external_aggregate_unverified_capped"
+    else:
+        hist_component = 0.0
+        hist_source = "missing_not_zero"
+
+    base_score = (
+        max(0.0, min(1.0, knowledge_gap_score)) * w["knowledge_gaps"]
+        + max(0.0, min(1.0, retention_due_score)) * w["retention_revision"]
+        + max(0.0, min(1.0, prerequisite_score)) * w["prerequisites"]
+        + max(0.0, min(1.0, remaining_syllabus_score)) * w["remaining_syllabus"]
+        + max(0.0, min(1.0, confidence_mismatch_score)) * w["confidence_mismatch"]
+    )
+    total = round(base_score + hist_component, 4)
+    return {
+        "chapter_code": chapter_code,
+        "priority_score": total,
+        "base_student_syllabus_score": round(base_score, 4),
+        "historical_component": round(hist_component, 4),
+        "historical_source": hist_source,
+        "external_reported_count": ext_sum,
+        "external_missing_not_zero": missing_ext,
+        "mandatory_syllabus_retained": True,
+        "weights_used": w,
+        "unverified_external_cap": UNVERIFIED_EXTERNAL_AGGREGATE_CAP,
+        "methodology_note": "Provisional engineering heuristic (NOT scientifically calibrated educational weights).",
     }

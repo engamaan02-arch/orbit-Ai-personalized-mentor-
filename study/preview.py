@@ -196,7 +196,11 @@ def concept_learning_bundle(concept_id: str) -> dict[str, Any]:
     ][:12]
 
     misconceptions = [
-        r
+        {
+            "id": r.get("id"),
+            "statement": r.get("statement") or r.get("title") or r.get("misconception") or "",
+            "correction": r.get("correction") or r.get("explanation") or "",
+        }
         for r in (
             _pack("misconceptions-phase5e3-rich.json")
             or _pack("misconceptions-phase5e3.json")

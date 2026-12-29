@@ -217,8 +217,8 @@ class PrivatePreviewAndHistoricalTests(TestCase):
         summary_path = Path(settings.BASE_DIR) / ".audit/historical-papers/analysis/historical_summary.json"
         if summary_path.is_file():
             hs = json.loads(summary_path.read_text(encoding="utf-8"))
-            self.assertEqual(hs["files_discovered"], 9)
-            self.assertEqual(hs["distinct_exam_sessions"], 8)
+            self.assertEqual(hs["files_discovered"], 18)
+            self.assertEqual(hs["distinct_exam_sessions"], 17)
             self.assertIn("booklet-2022021698", hs["duplicate_booklet_variants"])
             self.assertEqual(hs["sample_size"]["official_nta_final_keys_parsed"], 0)
             self.assertContains(r, "rights_verified=False")
@@ -226,7 +226,7 @@ class PrivatePreviewAndHistoricalTests(TestCase):
             tool_out = brain_tools._t_get_exam_metadata(self.owner, "Preview")
             self.assertEqual(tool_out["official_nta_keys"], 0)
             self.assertFalse(tool_out["rights_verified"])
-            self.assertEqual(tool_out["distinct_sessions_analyzed"], 8)
+            self.assertEqual(tool_out["distinct_sessions_analyzed"], 17)
 
     def test_switch_workspace_sync_and_active_guard(self):
         c = Client()
