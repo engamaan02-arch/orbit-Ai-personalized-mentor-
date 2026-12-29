@@ -10,7 +10,7 @@ from unittest.mock import MagicMock, patch
 
 from django.core.exceptions import ImproperlyConfigured
 from django.core.mail import EmailMessage
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 from intelligence.data_paths import resolve_data_file
 from study.email_backends import HTTPSAPIEmailBackend
@@ -149,3 +149,86 @@ class PortableDataPathsTests(SimpleTestCase):
             self.assertIn("intelligence/data", p.as_posix())
             data = json.loads(p.read_text(encoding="utf-8"))
             self.assertIsInstance(data, dict)
+
+
+class PrivatePilotProvisioningTests(TestCase):
+
+    def test_create_student_and_login_flow_without_brevo(self):
+        from django.contrib.auth.models import User
+        from django.core.management import call_command
+        from django.core.management.base import CommandError
+        from django.test import Client, override_settings
+
+        from study.models import AccountSecurity, Profile, StudentOnboarding
+
+        with patch(
+            "study.management.commands.create_student.getpass",
+            side_effect=[
+                "Strong!PilotPass2027A",
+                "Strong!PilotPass2027A",
+                "Strong!PilotPass2027B",
+                "Strong!PilotPass2027B",
+            ],
+        ):
+            call_command(
+                "create_student",
+                "--username",
+                "amaan_pilot",
+                "--name",
+                "Amaan",
+                "--enable-preview",
+            )
+            call_command(
+                "create_student",
+                "--username",
+                "areeba_pilot",
+                "--name",
+                "Areeba",
+            )
+
+        u1 = User.objects.get(username="amaan_pilot")
+        u2 = User.objects.get(username="areeba_pilot")
+        self.assertFalse(u1.is_staff or u1.is_superuser)
+        self.assertFalse(u2.is_staff or u2.is_superuser)
+        sec1 = AccountSecurity.objects.get(user=u1)
+        sec2 = AccountSecurity.objects.get(user=u2)
+        self.assertFalse(sec1.email_verified)
+        self.assertFalse(sec2.email_verified)
+        self.assertTrue(sec1.preview_enabled)
+        self.assertFalse(sec2.preview_enabled)
+        self.assertEqual(Profile.objects.get(user=u1).name, "Amaan")
+        self.assertEqual(StudentOnboarding.objects.get(user=u1).current_step, 1)
+        self.assertEqual(StudentOnboarding.objects.get(user=u2).current_step, 1)
+
+        with self.assertRaises(CommandError):
+            call_command("create_student", "--username", "amaan_pilot")
+
+        with override_settings(
+            ORBIT_REGISTRATION_MODE="disabled",
+            ORBIT_REQUIRE_EMAIL_VERIFICATION=False,
+            EMAIL_BACKEND="django.core.mail.backends.dummy.EmailBackend",
+        ):
+            c = Client()
+            # Public signup disabled
+            reg = c.get("/register/")
+            self.assertContains(reg, "disabled")
+            # Honest deferred email message on forgot password
+            fp = c.get("/forgot-password/")
+            self.assertContains(fp, "deferred")
+            # Owner-authorized login auto-starts /onboarding/ even with email_verified=False
+            r = c.post(
+                "/login/",
+                {"username": "amaan_pilot", "password": "Strong!PilotPass2027A"},
+            )
+            self.assertEqual(r.status_code, 302)
+            self.assertEqual(r.url, "/onboarding/")
+            self.assertEqual(c.get("/preview/").status_code, 200)
+            # Second student without Preview grant stays isolated (403)
+            c2 = Client()
+            r2 = c2.post(
+                "/login/",
+                {"username": "areeba_pilot", "password": "Strong!PilotPass2027B"},
+            )
+            self.assertEqual(r2.status_code, 302)
+            self.assertEqual(r2.url, "/onboarding/")
+            self.assertEqual(c2.get("/preview/").status_code, 403)

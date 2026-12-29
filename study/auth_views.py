@@ -88,10 +88,19 @@ def login_view(request):
                 request.session.set_expiry(1209600 if remember else 0)
                 if not auth_service.email_verified_or_legacy(user):
                     return redirect("verify_email_notice")
-                next_url = request.POST.get("next") or request.GET.get("next") or "/"
-                if not next_url.startswith("/") or next_url.startswith("//"):
-                    next_url = "/"
-                return redirect(next_url)
+                explicit_next = request.POST.get("next") or request.GET.get("next")
+                if explicit_next and explicit_next.startswith("/") and not explicit_next.startswith("//"):
+                    return redirect(explicit_next)
+                from .models import StudentOnboarding
+
+                ob = StudentOnboarding.objects.filter(user=user).first()
+                if (
+                    ob is not None
+                    and not ob.dismissed_for_legacy
+                    and 9 not in (ob.completed_steps or [])
+                ):
+                    return redirect("onboarding_home")
+                return redirect("/")
     return render(
         request,
         "auth/login.html",
@@ -255,6 +264,7 @@ def forgot_password(request):
                     email, lambda tok: _abs_url(request, "reset_password_token", tok)
                 )
             sent = True
+    dummy_mail = "dummy" in str(getattr(settings, "EMAIL_BACKEND", ""))
     return render(
         request,
         "auth/forgot_password.html",
@@ -263,6 +273,7 @@ def forgot_password(request):
             "sent": sent,
             "error": error,
             "local_backend": auth_service.is_local_email_backend(),
+            "email_deferred": dummy_mail,
         },
     )
 

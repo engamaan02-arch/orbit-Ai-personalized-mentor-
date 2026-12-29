@@ -329,7 +329,7 @@ class AuthAndInviteTests(TestCase):
                 "remember_me": "1",
             },
         )
-        self.assertRedirects(r_log, "/")
+        self.assertRedirects(r_log, "/onboarding/", target_status_code=302)
         self.assertEqual(self.client.session.get_expiry_age(), 1209600)
 
     def test_legacy_account_preserved_and_nonstaff_cannot_access_invites(self):

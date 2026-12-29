@@ -1,9 +1,10 @@
-# Render Free Blueprint — Private Invite-Only Orbit NEET 2027 Pilot (INR 0)
+# Render Free Blueprint — Private Two-Student Orbit NEET 2027 Pilot (INR 0)
 # No credit card required; free web service sleeps after 15m idle (~1m cold start).
-# Outbound SMTP ports 25/465/587 are blocked on Render Free; use HTTPS Email API (port 443).
+# Email delivery (Brevo) deferred: accounts are owner-provisioned, public signup disabled.
+# Local offline AI/RAG enabled; external Groq/Gemini remain hard-blocked in production.
 services:
   - type: web
-    name: orbit-neet-pilot
+    name: orbit-neet-2027
     runtime: python
     plan: free
     region: frankfurt
@@ -49,22 +50,24 @@ services:
       - key: ORBIT_DB_CONN_MAX_AGE
         value: "60"
       - key: ORBIT_REGISTRATION_MODE
-        value: invite_only
+        value: disabled
       - key: ORBIT_REQUIRE_EMAIL_VERIFICATION
-        value: "1"
+        value: "0"
       - key: ORBIT_EMAIL_BACKEND
-        value: study.email_backends.HTTPSAPIEmailBackend
-      - key: ORBIT_EMAIL_PROVIDER
-        value: brevo
-      - key: ORBIT_EMAIL_API_KEY
-        sync: false
-      - key: ORBIT_DEFAULT_FROM_EMAIL
-        sync: false
+        value: django.core.mail.backends.dummy.EmailBackend
       - key: ORBIT_AI_MODE
-        value: off
+        value: offline
       - key: ORBIT_AI_STOP
-        value: "1"
+        value: "0"
       - key: ORBIT_AI_EMBEDDING
         value: "1"
       - key: ORBIT_AI_VECTOR
         value: portable
+      - key: ORBIT_MENTOR_RETENTION_DAYS
+        value: "90"
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: GUNICORN_THREADS
+        value: "4"
+      - key: GUNICORN_TIMEOUT
+        value: "60"
