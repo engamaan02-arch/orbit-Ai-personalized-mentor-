@@ -2,29 +2,36 @@
 <div class="page-head">
   <div>
     <small>Onboarding · Step 4 of 8 · {{ workspace }} workspace</small>
-    <h1>Full-Syllabus Adaptive Diagnostic</h1>
-    <p>Multi-stage adaptive check using your chapter confidence to pick starting difficulty. High-confidence chapters are <strong>never skipped</strong>.</p>
+    <h1>180-Q Baseline Diagnostic (720 Marks)</h1>
+    <p>One full-syllabus NEET-style test (<strong>45 Physics · 45 Chemistry · 90 Biology · 3 hours · +4 / -1 / 0</strong>), calibrated to your chapter confidence ratings. High-confidence chapters are <strong>never skipped</strong>.</p>
   </div>
-  <span class="pill">{{ plan.blueprint.version }}</span>
+  <span class="pill pill-accent">Provisional 2027 Pattern</span>
 </div>
 {% include "journey/steps_bar.html" %}
 
 <div class="stat-grid">
-  <div class="stat-tile"><b>{{ plan.total_chapters }}</b>Canonical chapters</div>
-  <div class="stat-tile"><b>{{ plan.covered_chapters }}</b>With eligible families</div>
-  <div class="stat-tile"><b>{{ plan.missing_chapters }}</b>Coverage limitations</div>
-  <div class="stat-tile"><b>{{ plan.blueprint.config.max_questions_per_sitting }}</b>Max Qs per sitting</div>
+  <div class="stat-tile"><b>180</b>Questions (720 marks)</div>
+  <div class="stat-tile"><b>{{ conf_summary.low }}</b>Low / foundation-first</div>
+  <div class="stat-tile"><b>{{ conf_summary.medium }}</b>Medium / balanced</div>
+  <div class="stat-tile"><b>{{ conf_summary.high }}</b>High / challenge-first</div>
 </div>
 
 <section class="hero-card">
-  <small>How the 4 stages work</small>
+  <small>Single Baseline Test · Confidence-Adaptive Selection</small>
   <ul style="margin:8px 0 12px;padding-left:20px;color:var(--muted);font-size:14px;">
-    {% for st in plan.blueprint.config.stages %}<li>{{ st }}</li>{% endfor %}
+    <li><strong>Low confidence (&lt;40% or not studied):</strong> Easy &amp; foundational questions prioritised first.</li>
+    <li><strong>Medium confidence (40–74%):</strong> Balanced Medium questions prioritised first.</li>
+    <li><strong>High confidence (75%+):</strong> Hard &amp; application questions prioritised first (never skipped).</li>
+    <li><strong>Smooth exam controls:</strong> Jump to any question, edit answers freely before submit, continuous autosave, zero popups.</li>
   </ul>
-  <p class="meta-line">{{ plan.blueprint.config.provisional_disclaimer }}</p>
-  {% if active_diag %}
+
+  {% if active_baseline_mock %}
     <div class="action-row" style="flex-wrap:wrap;gap:8px;">
-      <a class="button" href="{% url 'diagnostic_session' active_diag.pk %}">Resume diagnostic →</a>
+      <a class="button" href="{% url 'mock_take' active_baseline_mock.public_id %}">Resume 180-Q Baseline Diagnostic →</a>
+    </div>
+  {% elif active_diag %}
+    <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+      <a class="button" href="{% url 'diagnostic_session' active_diag.pk %}">Resume previous diagnostic →</a>
       <form method="post" action="{% url 'diagnostic_session' active_diag.pk %}" style="margin:0;">
         {% csrf_token %}
         <input type="hidden" name="revision" value="{{ active_diag.revision }}">
@@ -32,47 +39,41 @@
       </form>
     </div>
   {% else %}
-    <form method="post" class="action-row">
-      {% csrf_token %}
-      {% if allow_preview %}
-        <button type="submit" name="workspace" value="Preview">Start full-syllabus Preview diagnostic →</button>
-        <button type="submit" name="workspace" value="Demo" class="btn-secondary">Demo (3 concepts)</button>
-      {% else %}
-        <input type="hidden" name="workspace" value="{{ workspace }}">
-        <button type="submit">Start diagnostic ({{ workspace }}) →</button>
-      {% endif %}
-      <button type="submit" name="action" value="skip_to_report" class="btn-secondary">Skip to baseline report</button>
-    </form>
-    {% if allow_preview %}
-      <form method="post" action="{% url 'mock_start' %}" class="action-row" style="margin-top:8px;">
+    <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+      <form method="post" action="{% url 'mock_start' %}" style="margin:0;">
         {% csrf_token %}
         <input type="hidden" name="mode_kind" value="baseline_180">
-        <button type="submit" class="btn-secondary">Mandatory 180-Q Baseline Diagnostic (45P / 45C / 90B · 180 min) →</button>
+        <button type="submit">Start 180-Q Baseline Diagnostic (720 Marks · 3h) →</button>
       </form>
-      <p class="meta-line" style="margin-top:6px;">Provisional NEET pattern (+4/-1/0). Refuses to silently shorten below 180 questions.</p>
-    {% endif %}
+      <form method="post" style="margin:0;">
+        {% csrf_token %}
+        <button type="submit" name="action" value="skip_to_report" class="plain btn-sm">Skip to baseline report</button>
+      </form>
+    </div>
   {% endif %}
 </section>
 
 {% if plan.entries %}
-  <h2>Chapter blueprint coverage</h2>
-  <div class="table-card">
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Subject</th><th>Chapter</th><th>Confidence</th><th>Starting strategy</th><th>Eligible inventory</th></tr></thead>
-        <tbody>
-          {% for e in plan.entries %}
-          <tr>
-            <td><span class="subject-tag" data-subject="{{ e.subject }}">{{ e.subject }}</span></td>
-            <td>{{ e.name }}</td>
-            <td class="nowrap">{% if e.confidence_status == 'rated' %}{{ e.confidence_value }}%{% else %}{{ e.confidence_status }}{% endif %}</td>
-            <td>{{ e.strategy.label }} <span class="meta-line">({{ e.strategy.target_tiers|join:"/" }})</span></td>
-            <td class="meta-line">{{ e.coverage_note }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+  <details style="margin-top:16px;">
+    <summary style="cursor:pointer;font-weight:600;">View chapter confidence mapping ({{ plan.total_chapters }} chapters)</summary>
+    <div class="table-card" style="margin-top:10px;">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subject</th><th>Chapter</th><th>Confidence</th><th>Difficulty priority</th><th>Inventory</th></tr></thead>
+          <tbody>
+            {% for e in plan.entries %}
+            <tr>
+              <td><span class="subject-tag" data-subject="{{ e.subject }}">{{ e.subject }}</span></td>
+              <td>{{ e.name }}</td>
+              <td class="nowrap">{% if e.confidence_status == 'rated' %}{{ e.confidence_value }}%{% else %}{{ e.confidence_status }}{% endif %}</td>
+              <td>{{ e.strategy.label }}</td>
+              <td class="meta-line">{{ e.coverage_note }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
-  </div>
+  </details>
 {% endif %}
 {% endblock %}

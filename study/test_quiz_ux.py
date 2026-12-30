@@ -272,6 +272,38 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
         self.assertContains(r, "Pause")
         self.assertContains(r, "End &amp; unlock app")
 
+    def test_confidence_adaptive_ranking_and_six_branch_tree(self):
+        from study.mock_service import _difficulty_rank_for_confidence
+        from study.orchestrator import branch_label_for_concept, build_subject_tree
+
+        # Low confidence => Easy first; High confidence => Hard first (never skips!)
+        low = {"status": "rated", "confidence": 20}
+        high = {"status": "rated", "confidence": 90}
+        self.assertLess(
+            _difficulty_rank_for_confidence("Easy", low),
+            _difficulty_rank_for_confidence("Hard", low),
+        )
+        self.assertLess(
+            _difficulty_rank_for_confidence("Hard", high),
+            _difficulty_rank_for_confidence("Easy", high),
+        )
+
+        # 6 canonical NEET branches
+        self.assertEqual(branch_label_for_concept("Physics", "p1-1", "Mechanics"), "Physics")
+        self.assertEqual(branch_label_for_concept("Chemistry", "c2-1", "Atomic Structure"), "Physical Chemistry")
+        self.assertEqual(branch_label_for_concept("Chemistry", "c14-1", "Hydrocarbons"), "Organic Chemistry")
+        self.assertEqual(branch_label_for_concept("Chemistry", "c10-1", "Coordination Compounds"), "Inorganic Chemistry")
+        self.assertEqual(branch_label_for_concept("Biology", "b2-1", "Plant Kingdom"), "Botany")
+        self.assertEqual(branch_label_for_concept("Biology", "b6-3", "Human Physiology"), "Zoology")
+
+        tree = build_subject_tree(
+            [{"concept": self.concept, "status": "Not assessed", "count": 0, "right": 0, "mode": ""}]
+        )
+        self.assertEqual(len(tree), 1)
+        self.assertEqual(tree[0]["label"], "Inorganic Chemistry")
+        self.assertEqual(tree[0]["chapters"][0]["name"], "Chemical Bonding")
+        self.assertEqual(tree[0]["chapters"][0]["concepts"][0]["concept"], self.concept)
+
     def test_diagnostic_submit_auto_advances_to_next_question(self):
         q3 = Question.objects.create(
             code="q-quiz-3",

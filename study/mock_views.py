@@ -175,9 +175,30 @@ def mock_save(request, public_id):
     return redirect(f"/mocks/{public_id}/?q={target}")
 
 
+def _mark_baseline_complete_if_needed(user, session):
+    is_baseline = (
+        session.blueprint_id
+        and session.blueprint.code == "baseline_diagnostic_180_provisional"
+    )
+    if not is_baseline:
+        return False, False
+    from .journey_service import mark_step_complete
+    from .models import StudentOnboarding
+
+    ob = StudentOnboarding.objects.filter(user=user).first()
+    pending = bool(ob and 9 not in (ob.completed_steps or []))
+    if pending and 4 not in (ob.completed_steps or []):
+        mark_step_complete(user, 4)
+    return True, pending
+
+
 @require_POST
 def mock_submit(request, public_id):
     finalize_mock_session(request.user, public_id, reason="manual")
+    session = get_owned_session(request.user, public_id)
+    is_baseline, pending = _mark_baseline_complete_if_needed(request.user, session)
+    if is_baseline and pending:
+        return redirect("baseline_report")
     return redirect("mock_result", public_id=public_id)
 
 
@@ -192,6 +213,7 @@ def mock_result(request, public_id):
             messages.warning(request, "Submit your mock before viewing results and solutions.")
             return redirect("mock_take", public_id=session.public_id)
 
+    is_baseline, pending = _mark_baseline_complete_if_needed(request.user, session)
     report = session.result_snapshot or {}
     return render(
         request,
@@ -201,5 +223,7 @@ def mock_result(request, public_id):
             "workspace": session.workspace,
             "session": session,
             "report": report,
+            "is_baseline_mock": is_baseline,
+            "onboarding_pending": pending,
         },
     )

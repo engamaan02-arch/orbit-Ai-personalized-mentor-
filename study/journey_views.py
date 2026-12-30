@@ -307,7 +307,9 @@ def save_confidence_api(request):
 
 
 def onboarding_diagnostic(request):
-    """Step 4: Intelligent full-syllabus adaptive diagnostic blueprint & honest coverage preflight."""
+    """Step 4: Single 180-Q / 720-mark NEET-style baseline diagnostic tailored to chapter confidence."""
+    from .models import ChapterConfidence, MockExamSession
+
     gate = _require_verified(request)
     if gate:
         return gate
@@ -316,6 +318,24 @@ def onboarding_diagnostic(request):
     version = journey_service.active_syllabus_version()
     plan = journey_service.build_chapter_blueprint_plan(request.user, version, mode)
     active_diag = request.user.diagnostics.filter(ended=None).first()
+    active_baseline_mock = (
+        MockExamSession.objects.filter(
+            user=request.user,
+            blueprint__code="baseline_diagnostic_180_provisional",
+            state="Running",
+        )
+        .order_by("-started_at")
+        .first()
+    )
+    completed_baseline_mock = (
+        MockExamSession.objects.filter(
+            user=request.user,
+            blueprint__code="baseline_diagnostic_180_provisional",
+            state__in=("Submitted", "Expired"),
+        )
+        .order_by("-submitted_at")
+        .first()
+    )
     completed_diag = (
         request.user.diagnostics.filter(ended__isnull=False)
         .exclude(state="Cancelled")
@@ -326,15 +346,28 @@ def onboarding_diagnostic(request):
     if (
         request.method == "GET"
         and not active_diag
-        and completed_diag
+        and not active_baseline_mock
+        and (completed_baseline_mock or completed_diag)
         and request.GET.get("retake") != "1"
     ):
         if 4 not in (ob.completed_steps or []):
             journey_service.mark_step_complete(request.user, 4)
-        if not ob.baseline_session_id:
+        if completed_diag and not ob.baseline_session_id:
             ob.baseline_session = completed_diag
             ob.save(update_fields=["baseline_session", "updated"])
         return redirect("baseline_report")
+
+    conf_summary = {"low": 0, "medium": 0, "high": 0, "unrated": 0}
+    for row in ChapterConfidence.objects.filter(user=request.user):
+        if row.status == "not_studied" or (row.confidence is not None and row.confidence < 40):
+            conf_summary["low"] += 1
+        elif row.confidence is not None and row.confidence >= 75:
+            conf_summary["high"] += 1
+        elif row.status == "rated" or row.status == "unsure":
+            conf_summary["medium"] += 1
+        else:
+            conf_summary["unrated"] += 1
+
     if request.method == "POST":
         if request.POST.get("action") == "skip_to_report":
             journey_service.mark_step_complete(request.user, 4)
@@ -360,6 +393,8 @@ def onboarding_diagnostic(request):
             "wizard_mode": True,
             "plan": plan,
             "active_diag": active_diag,
+            "active_baseline_mock": active_baseline_mock,
+            "conf_summary": conf_summary,
             "policy": diagnostics.policy(),
             "workspace": mode,
             "allow_preview": allow_preview,

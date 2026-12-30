@@ -176,16 +176,7 @@
 {% if page == "Review" %}
   <details class="p52-accordion" style="margin-top:16px;">
     <summary>Upcoming concept checks &amp; queue ({{ total_rows }})</summary>
-{% else %}
-<div class="section-bar">
-  <h2>{% if page == "Practice" %}Concept Checks{% else %}Priority Concepts{% endif %}</h2>
-  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-    {% if page == "Practice" and pyq_status != None %}<a href="/pyq/">PYQ Explorer ({{ pyq_status.playable_count }} playable) →</a>{% endif %}
-    <a href="/map/">Open Learn Map →</a>
-  </div>
-</div>
 <section>
-{% endif %}
   {% for row in rows %}
   <div class="row">
     <div>
@@ -194,15 +185,11 @@
         {% if row.due %}<span class="meta-line">Due {{ row.due|date:"j M Y" }}</span>{% endif %}
       </div>
       <h3>{{ row.concept.name }}</h3>
-      {% if page == "Practice" or page == "Review" %}
-        {% if active %}
-          <a href="/quiz/{{ active.pk }}/">Resume current check first →</a>
-        {% else %}
-          {% if row.mode %}<p class="meta-line">{{ row.reason }} · {{ row.minutes|human_duration }}</p>{% endif %}
-          {% include "action.html" %}
-        {% endif %}
+      {% if active %}
+        <a href="/quiz/{{ active.pk }}/">Resume current check first →</a>
       {% else %}
-        <p class="meta-line">{% if row.count %}{{ row.right }}/{{ row.count }} independent correct{% else %}No independent checks yet{% endif %}</p>
+        {% if row.mode %}<p class="meta-line">{{ row.reason }} · {{ row.minutes|human_duration }}</p>{% endif %}
+        {% include "action.html" %}
       {% endif %}
     </div>
     <span class="pill {% if row.status == 'Needs practice' %}pill-warn{% endif %}">{{ row.status }}</span>
@@ -210,9 +197,88 @@
   {% empty %}
   <p class="meta-line">No concepts available in this workspace yet.</p>
   {% endfor %}
-{% if page == "Review" %}
+</section>
   </details>
+{% elif page == "Today" or page == "Practice" %}
+<div class="section-bar">
+  <h2>{% if page == "Practice" %}Practice by Subject &amp; Chapter{% else %}Study by Subject &amp; Chapter{% endif %}</h2>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+    {% if page == "Practice" and pyq_status != None %}<a href="/pyq/">PYQ Explorer ({{ pyq_status.playable_count }} playable) →</a>{% endif %}
+    <a href="/map/">Open Learn Map →</a>
+  </div>
+</div>
+<div style="display:grid;gap:10px;">
+  {% for branch in branch_tree %}
+    <details class="card" style="padding:12px 16px;" {% if forloop.first and page == "Today" %}open{% endif %}>
+      <summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="subject-tag" data-subject="{{ branch.subject }}">{{ branch.label }}</span>
+          <span class="meta-line">{{ branch.chapter_count }} chapter{{ branch.chapter_count|pluralize }} · {{ branch.concept_count }} concept{{ branch.concept_count|pluralize }}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          {% if branch.due_count %}<span class="pill pill-warn">{{ branch.due_count }} focus</span>{% endif %}
+          <span class="pill">{% if branch.accuracy_pct != None %}{{ branch.accuracy_pct }}%{% elif branch.assessed_count %}{{ branch.assessed_count }} checked{% else %}Unstarted{% endif %}</span>
+        </div>
+      </summary>
+      <div style="display:grid;gap:8px;margin-top:12px;">
+        {% for ch in branch.chapters %}
+          <details style="border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;" {% if forloop.first and branch.chapter_count == 1 %}open{% endif %}>
+            <summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>{{ ch.name }}</strong>
+              <span class="meta-line">{{ ch.concept_count }} concept{{ ch.concept_count|pluralize }}{% if ch.accuracy_pct != None %} · {{ ch.accuracy_pct }}%{% elif ch.assessed_count %} · {{ ch.assessed_count }} checked{% endif %}</span>
+            </summary>
+            <div style="margin-top:8px;display:grid;gap:6px;">
+              {% for row in ch.concepts %}
+                <div class="row" style="padding:8px 0;">
+                  <div>
+                    <div style="font-weight:550;">{{ row.concept.name }}</div>
+                    {% if page == "Practice" %}
+                      {% if active %}
+                        <a href="/quiz/{{ active.pk }}/">Resume current check first →</a>
+                      {% else %}
+                        {% if row.mode %}<p class="meta-line">{{ row.reason }} · {{ row.minutes|human_duration }}</p>{% endif %}
+                        {% include "action.html" %}
+                      {% endif %}
+                    {% else %}
+                      <p class="meta-line" style="margin:2px 0 0;">{% if row.count %}{{ row.right }}/{{ row.count }} correct{% else %}No independent checks yet{% endif %}{% if row.due %} · Due {{ row.due|date:"j M" }}{% endif %}</p>
+                    {% endif %}
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="pill {% if row.status == 'Needs practice' %}pill-warn{% endif %}">{{ row.status }}</span>
+                    {% if page == "Today" %}<a class="button btn-secondary btn-sm" href="/learning/{{ row.concept.code }}/">Open →</a>{% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+    </details>
+  {% empty %}
+    <section><p class="meta-line">No concepts available in this workspace yet.</p></section>
+  {% endfor %}
+</div>
 {% else %}
+<div class="section-bar">
+  <h2>Priority Concepts</h2>
+  <a href="/map/">Open Learn Map →</a>
+</div>
+<section>
+  {% for row in rows %}
+  <div class="row">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+        <span class="subject-tag" data-subject="{{ row.concept.subject }}">{{ row.concept.subject }}</span>
+        {% if row.due %}<span class="meta-line">Due {{ row.due|date:"j M Y" }}</span>{% endif %}
+      </div>
+      <h3>{{ row.concept.name }}</h3>
+      <p class="meta-line">{% if row.count %}{{ row.right }}/{{ row.count }} independent correct{% else %}No independent checks yet{% endif %}</p>
+    </div>
+    <span class="pill {% if row.status == 'Needs practice' %}pill-warn{% endif %}">{{ row.status }}</span>
+  </div>
+  {% empty %}
+  <p class="meta-line">No concepts available in this workspace yet.</p>
+  {% endfor %}
 </section>
 {% endif %}
 

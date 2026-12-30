@@ -62,8 +62,28 @@ def overview(request):
         else:
             request.session["workspace"] = mode
             return redirect("diagnostic_session", session.pk)
+    from .models import MockExamSession
+
     history = sessions.exclude(ended=None)
     latest_done = history.exclude(state="Cancelled").first()
+    active_baseline_mock = (
+        MockExamSession.objects.filter(
+            user=request.user,
+            blueprint__code="baseline_diagnostic_180_provisional",
+            state="Running",
+        )
+        .order_by("-started_at")
+        .first()
+    )
+    done_baseline_mock = (
+        MockExamSession.objects.filter(
+            user=request.user,
+            blueprint__code="baseline_diagnostic_180_provisional",
+            state__in=("Submitted", "Expired"),
+        )
+        .order_by("-submitted_at")
+        .first()
+    )
     return render(
         request,
         "diagnostics.html",
@@ -71,6 +91,8 @@ def overview(request):
             page="Diagnostics",
             form=form,
             active=active,
+            active_baseline_mock=active_baseline_mock,
+            done_baseline_mock=done_baseline_mock,
             latest_done=latest_done,
             policy=policy(),
             history=history,

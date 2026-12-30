@@ -212,6 +212,7 @@ def home(request, page="Today"):
             modes=modes,
             available=any(r["question"] or r["guided"] for r in rows),
             rows=rows[:6] if page == "Today" else rows,
+            branch_tree=_safe_branch_tree(rows) if page in ("Today", "Practice") else [],
             total_rows=len(rows),
             task=task,
             active=active,
@@ -249,6 +250,12 @@ def _safe_orchestrator(user, mode):
     from .orchestrator import decide_next_activity
 
     return decide_next_activity(user, mode)
+
+
+def _safe_branch_tree(rows):
+    from .orchestrator import build_subject_tree
+
+    return build_subject_tree(rows)
 
 
 def _safe_pyq_status(user, mode):

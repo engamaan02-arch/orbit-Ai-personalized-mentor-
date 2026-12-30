@@ -302,6 +302,36 @@ def _shuffle_options(q: Question, rng: SystemRandom) -> tuple[list[Any], list[in
     return [opts[i] for i in order], order
 
 
+def _chapter_confidence_map(user) -> dict[str, dict[str, Any]]:
+    """Read student's subjective chapter confidence map (read-only)."""
+    from .models import ChapterConfidence
+
+    out: dict[str, dict[str, Any]] = {}
+    for row in ChapterConfidence.objects.filter(user=user).select_related("node"):
+        name = (row.node.name or "").strip().lower()
+        if not name:
+            continue
+        out[name] = {"status": row.status, "confidence": row.confidence}
+    return out
+
+
+def _difficulty_rank_for_confidence(difficulty: str, conf_info: dict[str, Any] | None) -> int:
+    """Rank question difficulty to match chapter confidence (never skips a chapter!)."""
+    diff = (difficulty or "Medium").strip()
+    if not conf_info:
+        order = ("Medium", "Easy", "Hard")
+    else:
+        status = conf_info.get("status")
+        val = conf_info.get("confidence")
+        if status == "not_studied" or (val is not None and val < 40):
+            order = ("Easy", "Medium", "Hard")
+        elif val is not None and val >= 75:
+            order = ("Hard", "Medium", "Easy")
+        else:
+            order = ("Medium", "Easy", "Hard")
+    return order.index(diff) if diff in order else 1
+
+
 def _pick_family_distinct(
     qs,
     *,
@@ -309,13 +339,23 @@ def _pick_family_distinct(
     seen_families: set[str],
     rng: SystemRandom,
     prefer_weights: dict[str, float] | None = None,
+    chapter_confidence: dict[str, dict[str, Any]] | None = None,
 ) -> list[Question]:
-    """Group by family, pick across concepts for coverage (bounded historical tie-break only)."""
+    """Group by family, pick across concepts for coverage (confidence-adaptive + bounded historical tie-break)."""
     by_concept: dict[str, list[Question]] = defaultdict(list)
     for q in qs.order_by("concept_id", "family", "id"):
         if q.family in seen_families:
             continue
         by_concept[q.concept_id].append(q)
+    if chapter_confidence:
+        for ck, bucket in by_concept.items():
+            rng.shuffle(bucket)
+            bucket.sort(
+                key=lambda q: _difficulty_rank_for_confidence(
+                    q.difficulty,
+                    chapter_confidence.get((q.concept.chapter or "").strip().lower()),
+                )
+            )
     # Round-robin concepts for broad syllabus coverage inside every mock!
     concept_keys = list(by_concept.keys())
     rng.shuffle(concept_keys)
@@ -435,6 +475,7 @@ def create_mock_session(
             }
         except Exception:
             hist_weights = {}
+        chap_conf = _chapter_confidence_map(user) if mode_kind == "baseline_180" else None
         # Order subjects cleanly: Physics → Chemistry → Biology
         for subj in SUBJECT_ORDER:
             quota = FULL_QUOTAS[subj]
@@ -444,6 +485,7 @@ def create_mock_session(
                 seen_families=seen_families,
                 rng=rng,
                 prefer_weights=hist_weights,
+                chapter_confidence=chap_conf,
             )
             picked.extend(got)
             if len(got) < quota:
@@ -456,7 +498,7 @@ def create_mock_session(
             )
         dur = duration_minutes or bp.duration_minutes
         title = (
-            "Mandatory 180-Q Baseline Diagnostic (Provisional)"
+            "180-Q Confidence-Adaptive Baseline Diagnostic (720 Marks · Provisional)"
             if mode_kind == "baseline_180"
             else "Full-Length NEET Mock (180 Qs · Provisional)"
         )

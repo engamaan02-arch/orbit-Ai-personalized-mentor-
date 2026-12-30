@@ -154,7 +154,7 @@ class CompleteStudentJourneyV2Tests(TestCase):
         # Step 4: Diagnostic preflight uses unified Preview workspace & 50/25/15 v2 policy
         r4_get = c.get("/onboarding/diagnostic/")
         self.assertEqual(r4_get.status_code, 200)
-        self.assertContains(r4_get, "Start full-syllabus Preview diagnostic")
+        self.assertContains(r4_get, "Start 180-Q Baseline Diagnostic (720 Marks")
 
         # Step 5: Save versioned BaselineReportSnapshot -> Step 6 Target
         r5 = c.post("/baseline/")

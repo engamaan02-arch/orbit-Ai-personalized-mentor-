@@ -7,7 +7,11 @@
   </div>
   <div class="page-head-actions">
     <span class="pill pill-accent">{{ report.total_score }} / {{ report.max_score }}</span>
-    <a class="button btn-secondary btn-sm" href="{% url 'mock_hub' %}">← All Mocks</a>
+    {% if is_baseline_mock %}
+      <a class="button btn-sm" href="{% url 'baseline_report' %}">{% if onboarding_pending %}Continue to Baseline Report (Step 5) →{% else %}Baseline Report →{% endif %}</a>
+    {% else %}
+      <a class="button btn-secondary btn-sm" href="{% url 'mock_hub' %}">← All Mocks</a>
+    {% endif %}
   </div>
 </div>
 

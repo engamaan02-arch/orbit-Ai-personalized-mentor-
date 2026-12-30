@@ -1,122 +1,127 @@
 {% extends "base.html" %}{% block body %}
 <div class="page-head">
   <div>
-    <small>Assessment · Private workspace</small>
-    <h1>Mock Tests &amp; Diagnostics</h1>
-    <p>Adaptive 3-stage checks that sample Physics, Chemistry, and Biology to uncover gaps and verify understanding.</p>
+    <small>Assessment · Single Baseline Test</small>
+    <h1>Baseline Diagnostic (720 Marks)</h1>
+    <p>One full-syllabus 180-question NEET-style test (<strong>45 Physics · 45 Chemistry · 90 Biology · 3 hours · +4 / -1 / 0</strong>), calibrated to your chapter confidence ratings.</p>
   </div>
   <div class="page-head-actions">
-    <a class="button btn-secondary btn-sm" href="/settings/">Preparation profile</a>
+    <a class="button btn-secondary btn-sm" href="/onboarding/confidence/">Confidence Map</a>
+    <a class="button btn-secondary btn-sm" href="/mocks/">All Mock Exams</a>
   </div>
 </div>
 
-<div class="grid">
-  <section class="hero-card">
-    {% if active %}
-      <small>{{ active.workspace }} · {{ active.state }}</small>
-      <h2>{{ active.title }}</h2>
-      <p>Stage {{ active.stage }} of 3. Answers are saved continuously. You can resume, pause to use the rest of Orbit, or end this session now to unlock everything.</p>
-      <div class="action-row" style="flex-wrap:wrap;gap:8px;">
-        <a class="button" href="{% url 'diagnostic_session' active.pk %}">Resume diagnostic →</a>
-        {% if active.state == "Running" %}
-          <form method="post" action="{% url 'diagnostic_session' active.pk %}" style="margin:0;">
-            {% csrf_token %}
-            <input type="hidden" name="revision" value="{{ active.revision }}">
-            <button type="submit" name="command" value="pause" class="btn-secondary">Pause</button>
-          </form>
-        {% endif %}
+<section class="hero-card">
+  {% if active_baseline_mock %}
+    <small>{{ active_baseline_mock.workspace }} · In progress</small>
+    <h2>180-Q Baseline Diagnostic</h2>
+    <p>Your answers autosave continuously. Jump to any question and change answers freely before submitting.</p>
+    <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+      <a class="button" href="{% url 'mock_take' active_baseline_mock.public_id %}">Resume 180-Q Baseline →</a>
+    </div>
+  {% elif active %}
+    <small>{{ active.workspace }} · {{ active.state }}</small>
+    <h2>{{ active.title }}</h2>
+    <p>An older adaptive diagnostic session is open. Resume it, pause to use the rest of Orbit, or end it now to unlock everything.</p>
+    <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+      <a class="button" href="{% url 'diagnostic_session' active.pk %}">Resume diagnostic →</a>
+      {% if active.state == "Running" %}
         <form method="post" action="{% url 'diagnostic_session' active.pk %}" style="margin:0;">
           {% csrf_token %}
           <input type="hidden" name="revision" value="{{ active.revision }}">
-          <button type="submit" name="command" value="finish" class="btn-secondary">End &amp; unlock app</button>
+          <button type="submit" name="command" value="pause" class="btn-secondary">Pause</button>
         </form>
-      </div>
-      {% if latest_done %}
-        <p class="meta-line" style="margin-top:10px;">Already completed a baseline on {{ latest_done.ended|date:"j M Y" }} — <a href="{% url 'baseline_report' %}">View Baseline Report →</a></p>
       {% endif %}
-    {% elif other %}
-      <small>Action required</small>
-      <h2>Finish your active check first</h2>
-      <p>Complete your paused or open practice item before launching a new diagnostic.</p>
-      <div class="action-row">
-        <a class="button" href="{% url 'quiz' other.pk %}">Resume check →</a>
-      </div>
-    {% elif latest_done %}
-      <small>Baseline completed · {{ latest_done.ended|date:"j M Y" }}</small>
-      <h2>Your baseline diagnostic is done</h2>
-      <p>You only need to take the baseline diagnostic once. Use your Baseline Report, Planner, Practice, and Mock Exams to keep progressing.</p>
-      <div class="action-row" style="flex-wrap:wrap;gap:8px;">
-        <a class="button" href="{% url 'baseline_report' %}">View Baseline Report →</a>
-        <a class="button btn-secondary" href="/">Go to Overview</a>
-      </div>
-    {% else %}
-      <small>Adaptive diagnostic · policy {{ policy.version }}</small>
-      <h2>Find what needs focus</h2>
-      <p>Up to {{ policy.rules.questions|join:" / " }} questions and {{ policy.rules.minutes|join:" / " }} minutes across 3 stages. Leave limits blank for defaults.</p>
-      {% if not policy.ready %}
-        <p class="alert alert-warn" style="margin-top:12px;">Reviewed diagnostics stay locked until specialist academic sign-off. Select <strong>Demo</strong> for isolated unverified examples.</p>
-      {% endif %}
-    {% endif %}
-  </section>
-
-  <section>
-    <small>How the 3 stages work</small>
-    <div style="margin-top:10px;display:grid;gap:12px;">
-      <div><strong>01 · Broad baseline</strong><p class="meta-line">Sample distinct learning objectives across PCB.</p></div>
-      <div><strong>02 · Investigation</strong><p class="meta-line">Probe uncertain answers and prerequisite gaps.</p></div>
-      <div><strong>03 · Confirmation</strong><p class="meta-line">Recheck patterns with fresh independent questions.</p></div>
-    </div>
-  </section>
-</div>
-
-{% if not active and not other %}
-<section>
-  {% if latest_done %}
-    <details>
-      <summary style="cursor:pointer;font-weight:600;">Start another optional diagnostic</summary>
-      <form method="post" style="margin-top:12px;">
+      <form method="post" action="{% url 'diagnostic_session' active.pk %}" style="margin:0;">
         {% csrf_token %}
-        {{ form.non_field_errors }}
-        <div class="grid-3">
-          <div>{{ form.workspace.as_field_group }}</div>
-          <div>{{ form.questions.as_field_group }}</div>
-          <div>{{ form.minutes.as_field_group }}</div>
-        </div>
-        <div class="action-row">
-          <button type="submit" class="btn-secondary">Start optional diagnostic →</button>
-        </div>
+        <input type="hidden" name="revision" value="{{ active.revision }}">
+        <button type="submit" name="command" value="finish" class="btn-secondary">End &amp; unlock app</button>
       </form>
-    </details>
+    </div>
+    {% if latest_done or done_baseline_mock %}
+      <p class="meta-line" style="margin-top:10px;">Baseline already completed — <a href="{% url 'baseline_report' %}">View Baseline Report →</a></p>
+    {% endif %}
+  {% elif done_baseline_mock %}
+    <small>Baseline completed · {{ done_baseline_mock.submitted_at|date:"j M Y" }}</small>
+    <h2>Your 180-Q baseline diagnostic is done</h2>
+    <p>Score: <strong>{{ done_baseline_mock.result_snapshot.total_score|default:"—" }} / {{ done_baseline_mock.result_snapshot.max_score|default:"720" }}</strong>. You only need to take the baseline once — use your report, study plan, practice, and mocks to keep progressing.</p>
+    <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+      <a class="button" href="{% url 'mock_result' done_baseline_mock.public_id %}">View Score Report →</a>
+      <a class="button btn-secondary" href="{% url 'baseline_report' %}">Baseline Report</a>
+      <a class="button btn-secondary" href="/">Go to Overview</a>
+    </div>
+  {% elif latest_done %}
+    <small>Baseline completed · {{ latest_done.ended|date:"j M Y" }}</small>
+    <h2>Your baseline diagnostic is done</h2>
+    <p>You only need to take the baseline diagnostic once. You can also take a full 180-Q / 720-mark confidence-adaptive test anytime.</p>
+    <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+      <a class="button" href="{% url 'baseline_report' %}">View Baseline Report →</a>
+      <form method="post" action="{% url 'mock_start' %}" style="margin:0;">
+        {% csrf_token %}
+        <input type="hidden" name="mode_kind" value="baseline_180">
+        <button type="submit" class="btn-secondary">Start 180-Q NEET Baseline (720 Marks)</button>
+      </form>
+    </div>
+  {% elif other %}
+    <small>Action required</small>
+    <h2>Finish your active check first</h2>
+    <p>Complete your open practice item before launching the baseline diagnostic.</p>
+    <div class="action-row"><a class="button" href="{% url 'quiz' other.pk %}">Resume check →</a></div>
   {% else %}
-    <h2 style="margin-top:0;">Start a diagnostic</h2>
-    <form method="post">
-      {% csrf_token %}
-      {{ form.non_field_errors }}
-      <div class="grid-3">
-        <div>{{ form.workspace.as_field_group }}</div>
-        <div>{{ form.questions.as_field_group }}</div>
-        <div>{{ form.minutes.as_field_group }}</div>
-      </div>
-      <div class="action-row">
-        <button type="submit">Start diagnostic →</button>
-      </div>
-    </form>
+    <small>Full Syllabus · Provisional 2027 NEET Pattern (+4 / -1 / 0)</small>
+    <h2>Take your 180-Q Baseline Diagnostic</h2>
+    <p>Difficulty inside every chapter matches your selected confidence level — low-confidence chapters start foundational, high-confidence chapters test application. High-confidence chapters are <strong>never skipped</strong>.</p>
+    <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+      <form method="post" action="{% url 'mock_start' %}" style="margin:0;">
+        {% csrf_token %}
+        <input type="hidden" name="mode_kind" value="baseline_180">
+        <button type="submit">Start 180-Q Baseline Diagnostic (720 Marks · 3h) →</button>
+      </form>
+      <a class="button btn-secondary" href="/onboarding/confidence/">Update Confidence Map</a>
+    </div>
   {% endif %}
 </section>
+
+{% if history %}
+  <h2>Previous diagnostic sessions</h2>
+  <section>
+    {% for s in history %}
+      <div class="row">
+        <div>
+          <a href="{% url 'diagnostic_session' s.pk %}">{{ s.workspace }} · {{ s.started|date:"j M Y, H:i" }}</a>
+          {% if s.outdated %}<p class="meta-line">Grade reviewed after original snapshot</p>{% endif %}
+        </div>
+        <span class="pill">{{ s.state }}</span>
+      </div>
+    {% endfor %}
+  </section>
 {% endif %}
 
-<h2>Previous diagnostics</h2>
-<section>
-  {% for s in history %}
-    <div class="row">
-      <div>
-        <a href="{% url 'diagnostic_session' s.pk %}">{{ s.workspace }} · {{ s.started|date:"j M Y, H:i" }}</a>
-        {% if s.outdated %}<p class="meta-line">Grade reviewed after original snapshot</p>{% endif %}
-      </div>
-      <span class="pill">{{ s.state }}</span>
-    </div>
-  {% empty %}
-    <p class="meta-line">No diagnostic reports yet.</p>
-  {% endfor %}
-</section>
+{% if not active and not other %}
+  <details style="margin-top:16px;">
+    <summary style="cursor:pointer;font-weight:600;">Start another optional diagnostic (advanced)</summary>
+    <section style="margin-top:10px;">
+      <form method="post" action="{% url 'mock_start' %}" style="margin-bottom:14px;">
+        {% csrf_token %}
+        <input type="hidden" name="mode_kind" value="baseline_180">
+        <button type="submit" class="btn-secondary">Retake 180-Q NEET Baseline (720 Marks)</button>
+      </form>
+      <details>
+        <summary class="meta-line" style="cursor:pointer;">Legacy 3-stage short diagnostic</summary>
+        <form method="post" style="margin-top:10px;">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          <div class="grid-3">
+            <div>{{ form.workspace.as_field_group }}</div>
+            <div>{{ form.questions.as_field_group }}</div>
+            <div>{{ form.minutes.as_field_group }}</div>
+          </div>
+          <div class="action-row">
+            <button type="submit" class="btn-secondary">Start legacy diagnostic →</button>
+          </div>
+        </form>
+      </details>
+    </section>
+  </details>
+{% endif %}
 {% endblock %}

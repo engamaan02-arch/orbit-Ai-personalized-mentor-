@@ -505,6 +505,110 @@ def decide_next_activity(user, workspace: str, *, at=None) -> dict[str, Any]:
     }
 
 
+BRANCH_ORDER = (
+    "Physics",
+    "Physical Chemistry",
+    "Organic Chemistry",
+    "Inorganic Chemistry",
+    "Botany",
+    "Zoology",
+)
+
+
+def branch_label_for_concept(subject: str, concept_code: str = "", chapter: str = "") -> str:
+    """Classify every concept into the 6 canonical student-facing NEET branches."""
+    code = (concept_code or "").lower()
+    chap = (chapter or "").lower()
+    if subject == "Physics":
+        return "Physics"
+    if subject == "Chemistry":
+        if code.startswith(("c1-", "c2-", "c3-", "c4-", "c5-", "c6-", "c7-", "c8-")):
+            return "Physical Chemistry"
+        if code.startswith(("c9-", "c10-", "c11-", "c12-", "c20-")):
+            return "Inorganic Chemistry"
+        if code.startswith(("c13-", "c14-", "c15-", "c16-", "c17-", "c18-", "c19-")):
+            return "Organic Chemistry"
+        if any(k in chap for k in ("organic", "hydrocarbon", "haloalkane", "alcohol", "phenol", "ether", "aldehyde", "ketone", "amine", "biomolecule", "polymer", "aromatic")):
+            return "Organic Chemistry"
+        if any(k in chap for k in ("periodic", "block", "coordination", "metallurgy", "hydrogen", "salt", "bonding", "inorganic")):
+            return "Inorganic Chemistry"
+        return "Physical Chemistry"
+    if subject == "Biology":
+        if code.startswith(("b1-", "b2-", "b3-", "b4-", "b6-1", "b6-2")):
+            return "Botany"
+        if code.startswith(("b5-", "b6-3", "b6-4", "b6-5", "b6-6", "b8-")):
+            return "Zoology"
+        if any(k in chap for k in ("animal", "human", "digestion", "breathing", "circulation", "excret", "locomotion", "neural", "endocrine", "reproduct", "health", "disease", "evolution", "zoology", "biotech")):
+            return "Zoology"
+        return "Botany"
+    return subject or "Other"
+
+
+def build_subject_tree(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Organize flat concept queue rows into Branch -> Chapter -> Concept hierarchy."""
+    branches: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        c = row["concept"]
+        b_label = branch_label_for_concept(c.subject, c.code, c.chapter)
+        b = branches.setdefault(
+            b_label,
+            {
+                "label": b_label,
+                "subject": c.subject,
+                "chapters": {},
+                "concept_count": 0,
+                "assessed_count": 0,
+                "right": 0,
+                "count": 0,
+                "due_count": 0,
+            },
+        )
+        ch_name = (c.chapter or "General").strip()
+        ch = b["chapters"].setdefault(
+            ch_name,
+            {
+                "name": ch_name,
+                "concepts": [],
+                "assessed_count": 0,
+                "right": 0,
+                "count": 0,
+                "due_count": 0,
+            },
+        )
+        ch["concepts"].append(row)
+        b["concept_count"] += 1
+        cnt = int(row.get("count") or 0)
+        rgt = int(row.get("right") or 0)
+        if cnt:
+            b["assessed_count"] += 1
+            ch["assessed_count"] += 1
+            b["right"] += rgt
+            b["count"] += cnt
+            ch["right"] += rgt
+            ch["count"] += cnt
+        if row.get("mode") == "Retention" or row.get("status") == "Needs practice":
+            b["due_count"] += 1
+            ch["due_count"] += 1
+
+    ordered_keys = [k for k in BRANCH_ORDER if k in branches] + [
+        k for k in sorted(branches) if k not in BRANCH_ORDER
+    ]
+    result: list[dict[str, Any]] = []
+    for k in ordered_keys:
+        b = branches[k]
+        chap_list = []
+        for ch_name in sorted(b["chapters"]):
+            ch = b["chapters"][ch_name]
+            ch["concept_count"] = len(ch["concepts"])
+            ch["accuracy_pct"] = round(100 * ch["right"] / ch["count"]) if ch["count"] else None
+            chap_list.append(ch)
+        b["chapter_count"] = len(chap_list)
+        b["chapters"] = chap_list
+        b["accuracy_pct"] = round(100 * b["right"] / b["count"]) if b["count"] else None
+        result.append(b)
+    return result
+
+
 def subject_branch_analytics(user, workspace: str) -> dict[str, Any]:
     """Separate honest analytics for Overall, PCB, Chem sub-branches & Bio sub-branches."""
     atts = list(
@@ -524,21 +628,12 @@ def subject_branch_analytics(user, workspace: str) -> dict[str, Any]:
             b["blank"] += 1
 
     for a in atts:
-        subj = a.question.concept.subject
-        code = a.question.concept_id or ""
+        c = a.question.concept
+        subj = c.subject
         _bump(subj, a.correct)
-        if subj == "Chemistry":
-            if code.startswith(("c1-", "c2-", "c3-", "c4-", "c5-", "c6-", "c7-", "c8-")):
-                _bump("Physical Chemistry", a.correct)
-            elif code.startswith(("c9-", "c10-", "c11-", "c12-", "c20-")):
-                _bump("Inorganic Chemistry", a.correct)
-            elif code.startswith(("c13-", "c14-", "c15-", "c16-", "c17-", "c18-", "c19-")):
-                _bump("Organic Chemistry", a.correct)
-        elif subj == "Biology":
-            if code.startswith(("b1-", "b2-", "b3-", "b4-", "b6-1", "b6-2")):
-                _bump("Botany", a.correct)
-            elif code.startswith(("b5-", "b6-3", "b6-4", "b6-5", "b6-6", "b8-")):
-                _bump("Zoology", a.correct)
+        bl = branch_label_for_concept(subj, c.code, c.chapter)
+        if bl != subj:
+            _bump(bl, a.correct)
 
     rows = []
     for label in (
