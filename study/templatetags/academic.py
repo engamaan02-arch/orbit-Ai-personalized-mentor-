@@ -34,7 +34,16 @@ _CHEM_TOKEN_RE = re.compile(
 )
 # Matches simple caret exponents like m^2, s^-1, 10^8, 10^-3, x^2, kg^1 (outside LaTeX)
 _CARET_RE = re.compile(r"(?<![\\])([A-Za-z0-9\)])\^(-?\d{1,3})(?![A-Za-z0-9])")
-_LATEX_SPLIT_RE = re.compile(r"(\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$)", re.S)
+_LATEX_SPLIT_RE = re.compile(
+    r"(\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$|(?<!\\)\$(?!\s)(?:[^$\n]+?)(?<!\s)(?<!\\)\$)",
+    re.S,
+)
+_COMPACT_MATCH_RE = re.compile(
+    r"^(.*?Match\s+([A-F])\s*[–\-]\s*([A-F])\s+with\s+([1-6])\s*[–\-]\s*([1-6])[^.\n]*[.:]?)\s*\n(.+)$",
+    re.I | re.S,
+)
+_BOLD_RE = re.compile(r"\*\*([^*\n]+?)\*\*")
+_CODE_RE = re.compile(r"`([^`\n]+?)`")
 
 _MATCH_HEAD_RE = re.compile(
     r"^(.*?Match\s+(List\s*I|Column\s*I)(?:\s*\(([^)]*)\))?\s+with\s+(List\s*II|Column\s*II)(?:\s*\(([^)]*)\))?\s*[:.\-]?)\s*(.+)$",
@@ -283,6 +292,67 @@ def _try_multi_statement(text: str):
     )
 
 
+def _try_compact_match_table(text: str):
+    """Render Orbit's compact 'Match A–C with 1–3.' newline list format as a 2-column table."""
+    m = _COMPACT_MATCH_RE.match(text.strip())
+    if not m:
+        return None
+    lead = m.group(1).strip()
+    body_lines = [ln.strip() for ln in m.group(6).splitlines() if ln.strip()]
+    left_items = []
+    right_items = []
+    closing_lines = []
+    for ln in body_lines:
+        lm = re.match(r"^([A-F])[.)]\s+(.+)$", ln)
+        rm = re.match(r"^([1-6])[.)]\s+(.+)$", ln)
+        if lm and not right_items:
+            left_items.append((lm.group(1), lm.group(2).strip()))
+        elif rm:
+            right_items.append((rm.group(1), rm.group(2).strip()))
+        elif left_items and right_items:
+            closing_lines.append(ln)
+        else:
+            return None
+    if len(left_items) < 2 or len(right_items) < 2:
+        return None
+    row_count = max(len(left_items), len(right_items))
+    rows_html = []
+    for i in range(row_count):
+        lk, lv = left_items[i] if i < len(left_items) else ("", "")
+        rk, rv = right_items[i] if i < len(right_items) else ("", "")
+        left_cell = (
+            format_html('<span class="orbit-item-key">{}.</span> {}', lk, _render_inline(lv))
+            if lk
+            else ""
+        )
+        right_cell = (
+            format_html('<span class="orbit-item-key">{}.</span> {}', rk, _render_inline(rv))
+            if rk
+            else ""
+        )
+        rows_html.append(format_html("<tr><td>{}</td><td>{}</td></tr>", left_cell, right_cell))
+    parts = [format_html('<span class="orbit-q-lead">{}</span>', _render_inline(lead))]
+    parts.append(
+        format_html(
+            '<div class="orbit-table orbit-match-table"><table>'
+            "<thead><tr><th>Column I</th><th>Column II</th></tr></thead>"
+            "<tbody>{}</tbody></table></div>",
+            format_html_join("", "{}", ((r,) for r in rows_html)),
+        )
+    )
+    if closing_lines:
+        parts.append(
+            format_html(
+                '<span class="orbit-q-prompt">{}</span>',
+                _render_inline(" ".join(closing_lines)),
+            )
+        )
+    return format_html(
+        '<div class="orbit-q-structured">{}</div>',
+        format_html_join("", "{}", ((p,) for p in parts)),
+    )
+
+
 @register.filter
 def academic(text):
     """Render NEET tables, Match, Assertion-Reason, Statements & notation safely."""
@@ -293,12 +363,46 @@ def academic(text):
     if any(line.startswith("|") and line.endswith("|") for line in lines):
         return _render_pipe_table(lines)
 
-    for parser in (_try_match_table, _try_assertion_reason, _try_statements, _try_multi_statement):
+    for parser in (
+        _try_match_table,
+        _try_compact_match_table,
+        _try_assertion_reason,
+        _try_statements,
+        _try_multi_statement,
+    ):
         rendered = parser(raw)
         if rendered is not None:
             return rendered
 
-    # Plain or multi-line fallback with safe chemical/math notation & preserved newlines
+    # Plain or multi-line fallback with safe chemical/math notation & real HTML line breaks
     if len(lines) > 1:
-        return format_html_join("<br>", "{}", ((_render_inline(line),) for line in lines))
+        return format_html_join(
+            mark_safe("<br>"), "{}", ((_render_inline(line),) for line in lines)
+        )
     return _render_inline(raw)
+
+
+@register.filter
+def tutor_md(text):
+    """XSS-safe minimal markdown + math/chemistry renderer for AI Tutor responses."""
+    raw = str(text or "")
+    if not raw.strip():
+        return ""
+    paragraphs = re.split(r"\n{2,}", raw.strip())
+    html_blocks = []
+    for para in paragraphs:
+        p_lines = [ln.rstrip() for ln in para.splitlines()]
+        rendered_lines = []
+        for ln in p_lines:
+            # Render inline LaTeX/chem first via safe escape, then apply **bold** and `code`
+            safe = str(_render_inline(ln))
+            safe = _CODE_RE.sub(r"<code>\1</code>", safe)
+            safe = _BOLD_RE.sub(r"<strong>\1</strong>", safe)
+            rendered_lines.append(mark_safe(safe))
+        html_blocks.append(
+            format_html(
+                '<p class="tutor-p">{}</p>',
+                format_html_join(mark_safe("<br>"), "{}", ((x,) for x in rendered_lines)),
+            )
+        )
+    return format_html_join("", "{}", ((b,) for b in html_blocks))

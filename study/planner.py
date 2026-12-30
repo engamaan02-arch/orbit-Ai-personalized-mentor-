@@ -424,11 +424,14 @@ def schedule(
         groups = Counter()
         subjects = Counter()
         last_end, continuous = recent_session if not days else (None, 0)
+        last_subject = None
+        focus_target = max(25, min(45, pref.session_minutes or 45))
         consumed = used_groups if used_groups and not days else Counter()
         for a, b in slots:
             cursor = a
             if last_end is None or cursor - last_end >= pref.break_minutes:
                 continuous = 0
+                last_subject = None
             while cursor < b and used < budget:
                 # Rotate the first feasible opportunity when both queues compete.
                 balance_order = (
@@ -485,10 +488,20 @@ def schedule(
                         * (subjects[t["subject"]] + groups[t["group"]])
                         // max(1, pref.session_minutes)
                     )
+                    # Keep short tasks (<=10 min) inside coherent subject-focused blocks (25–45 min)
+                    # instead of ping-ponging subjects every 2–6 min, while preserving larger-task balancing!
+                    keep_subject = bool(
+                        last_subject
+                        and n <= 10
+                        and continuous < focus_target
+                        and t["subject"] != last_subject
+                        and not t.get("due")
+                    )
                     choice = (
                         start,
                         t["key"] not in locks,
                         bool(reserve and t["group"] != reserve),
+                        keep_subject,
                         -score,
                         order.get(t["key"], 10**7),
                         n,
@@ -511,10 +524,12 @@ def schedule(
                     )
                 if last_end is None or start - last_end >= pref.break_minutes:
                     continuous = 0
+                    last_subject = None
                 n = t["minutes"]
                 cursor = start + n
                 continuous += n
                 last_end = cursor
+                last_subject = t["subject"]
                 used += n
                 groups[t["group"]] += n
                 subjects[t["subject"]] += n

@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% block body %}
+{% extends "base.html" %}{% load academic %}{% block body %}
 <div class="page-head">
   <div>
     <small>{{ workspace }} workspace · Personalized AI Teacher · {% if ai_active %}Offline fixture{% else %}Offline mode · INR 0{% endif %}</small>
@@ -77,7 +77,7 @@
     </div>
     <span class="pill pill-accent">{{ result.teaching_mode }} · {{ result.depth_used }} · {{ result.language_used }}</span>
   </div>
-  <p style="font-size:15.5px;line-height:1.65;margin-top:10px;">{{ result.answer }}</p>
+  <div class="tutor-answer" style="font-size:15.5px;line-height:1.65;margin-top:10px;">{{ result.answer|tutor_md }}</div>
 
   {% if result.reasoning_summary %}<p style="margin-top:10px;"><strong>Why:</strong> {{ result.reasoning_summary }}</p>{% endif %}
   {% if result.recommended_action %}<p><strong>Next step:</strong> {{ result.recommended_action }}</p>{% endif %}
@@ -89,7 +89,7 @@
   <h3>Academic Citations</h3>
   <ul class="cite-list">
     {% for c in result.citations %}
-    <li><code>{{ c.document }}</code> v{{ c.version }} · {{ c.concept }} · <em>{{ c.review_status }}</em> · score {{ c.score }}<br><span class="meta-line">{{ c.excerpt }}</span></li>
+    <li><code>{{ c.document }}</code> v{{ c.version }} · {{ c.concept }} · <em>{{ c.review_status }}</em> · score {{ c.score }}<br><span class="meta-line">{{ c.excerpt|tutor_md }}</span></li>
     {% endfor %}
   </ul>
   {% endif %}

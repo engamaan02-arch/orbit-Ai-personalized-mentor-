@@ -729,11 +729,9 @@ def save_mock_response(
             "solution_revealed": False,
         }
 
-    item = (
-        MockExamItem.objects.select_for_update()
-        .filter(session=session, position=position)
-        .first()
-    )
+    # MockExamItem is an immutable snapshot (INSERT, SELECT only for orbit_runtime).
+    # MockExamSession & MockExamResponse are already locked via select_for_update() above!
+    item = MockExamItem.objects.filter(session=session, position=position).first()
     if item is None:
         return {
             "accepted": False,

@@ -348,6 +348,28 @@ def _build_grounded_teaching_answer(
 
     # Honest worked-example check (never invent fake examples!)
     combined_lower = " ".join(lesson_parts).lower()
+    # Grounded step-by-step derivation + worked numerical example for escape vs orbital velocity (p6-3)
+    ql = (query or "").lower()
+    if (
+        concept_id == "p6-3"
+        and any(w in ql for w in ("deriv", "example", "numerical", "calculate", "step"))
+        and "escape" in ql
+    ):
+        lines.append(
+            "**Step-by-step derivation** (offline derived from draft formulas — pending specialist review):\n"
+            "1. **Orbital velocity (`v_o`):** For a satellite in a low circular orbit of radius `R` around mass `M`, "
+            "gravitational pull provides centripetal force: `mv_o^2 / R = GMm / R^2` ⇒ \\(v_o = \\sqrt{GM/R} = \\sqrt{gR}\\).\n"
+            "2. **Escape velocity (`v_e`):** Minimum launch speed so total mechanical energy reaches `0` at infinity: "
+            "`(1/2)mv_e^2 - GMm/R = 0` ⇒ \\(v_e = \\sqrt{2GM/R} = \\sqrt{2gR}\\).\n"
+            "3. **Relation:** Dividing gives \\(v_e = \\sqrt{2}\\,v_o \\approx 1.414\\,v_o\\) (independent of the escaping object's mass `m`)."
+        )
+        lines.append(
+            "**Worked numerical example** (Earth standard values: `g = 9.8 m/s^2`, `R = 6.4 × 10^6 m`):\n"
+            "• \\(v_o = \\sqrt{9.8 \\times 6.4 \\times 10^6} \\approx 7.92\\text{ km/s}\\)\n"
+            "• \\(v_e = \\sqrt{2} \\times 7.92 \\approx 11.2\\text{ km/s}\\)\n"
+            "Check: Escape speed requires `2×` the kinetic energy (`K_e = 2K_o`) of a low circular orbit."
+        )
+        combined_lower += " example calculate"
     if not any(k in combined_lower for k in ("example", "e.g.", "→", "calculate", "suppose")):
         if is_hg:
             lines.append(
