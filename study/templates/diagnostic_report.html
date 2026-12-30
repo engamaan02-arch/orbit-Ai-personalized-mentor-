@@ -21,6 +21,14 @@
   <h2>{% if data.independent %}{{ data.correct }} of {{ data.independent }} independent answers correct{% else %}No independent answers{% endif %}</h2>
   <p>{{ data.attempted }} answered · {{ data.assisted }} assisted · {{ data.outcomes.Skipped }} skipped · {{ data.outcomes.Unknown }} unknown · {{ data.excluded|length }} excluded</p>
   <p class="meta-line" style="margin-top:6px;">{{ data.findings|length }} of {{ data.scope }} objectives sampled. {% if s.workspace == "Demo" %}Unverified demo only.{% else %}{{ s.syllabus }} · Reviewed objectives only.{% endif %} Small samples cannot establish exam readiness.</p>
+  <div class="action-row" style="margin-top:12px;">
+    {% if onboarding_pending %}
+      <a class="button" href="{% url 'baseline_report' %}">Continue to Baseline Report (Step 5) →</a>
+    {% else %}
+      <a class="button" href="{% url 'baseline_report' %}">View Baseline Report →</a>
+      <a class="button btn-secondary" href="/">Back to Overview</a>
+    {% endif %}
+  </div>
 </section>
 
 <h2>Subject coverage</h2>

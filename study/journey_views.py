@@ -316,7 +316,25 @@ def onboarding_diagnostic(request):
     version = journey_service.active_syllabus_version()
     plan = journey_service.build_chapter_blueprint_plan(request.user, version, mode)
     active_diag = request.user.diagnostics.filter(ended=None).first()
+    completed_diag = (
+        request.user.diagnostics.filter(ended__isnull=False)
+        .exclude(state="Cancelled")
+        .order_by("-ended", "-pk")
+        .first()
+    )
     ob = journey_service.get_or_create_onboarding(request.user)
+    if (
+        request.method == "GET"
+        and not active_diag
+        and completed_diag
+        and request.GET.get("retake") != "1"
+    ):
+        if 4 not in (ob.completed_steps or []):
+            journey_service.mark_step_complete(request.user, 4)
+        if not ob.baseline_session_id:
+            ob.baseline_session = completed_diag
+            ob.save(update_fields=["baseline_session", "updated"])
+        return redirect("baseline_report")
     if request.method == "POST":
         if request.POST.get("action") == "skip_to_report":
             journey_service.mark_step_complete(request.user, 4)
@@ -359,6 +377,12 @@ def baseline_report(request):
     report = journey_service.build_baseline_report(request.user, version, mode)
     hist_ctx = journey_v2.live_historical_context_summary()
     attempt_hist = journey_v2.compute_attempt_history_analysis(request.user)
+    latest_diag = (
+        request.user.diagnostics.filter(ended__isnull=False)
+        .exclude(state="Cancelled")
+        .order_by("-ended", "-pk")
+        .first()
+    )
     subj_filter = (request.GET.get("subject") or "").strip()
     report_rows = (
         [r for r in report["rows"] if r["subject"] == subj_filter]
@@ -385,6 +409,7 @@ def baseline_report(request):
             "subject_filter": subj_filter,
             "hist_ctx": hist_ctx,
             "attempt_hist": attempt_hist,
+            "latest_diag": latest_diag,
             "workspace": mode,
         },
     )

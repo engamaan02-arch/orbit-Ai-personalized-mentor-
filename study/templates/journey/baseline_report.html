@@ -6,6 +6,7 @@
     <p>Evidence-based snapshot comparing subjective confidence with independent assessment performance. Uncertainty and unassessed chapters are shown explicitly.</p>
   </div>
   <div class="page-head-actions">
+    {% if latest_diag %}<a class="button btn-secondary btn-sm" href="{% url 'diagnostic_session' latest_diag.pk %}">Diagnostic details</a>{% endif %}
     <button type="button" class="btn-secondary btn-sm" onclick="window.print()">Print report</button>
     <form method="post" style="margin:0;">{% csrf_token %}<button type="submit" class="btn-sm">Save snapshot &amp; set target →</button></form>
   </div>

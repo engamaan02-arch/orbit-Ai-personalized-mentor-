@@ -90,6 +90,14 @@ def session_page(request, pk):
         return redirect("diagnostic_session", pk)
     ctx = dict(page="Diagnostic", s=s)
     if s.ended:
+        from .journey_service import mark_step_complete
+        from .models import StudentOnboarding
+
+        ob = StudentOnboarding.objects.filter(user=request.user).first()
+        onboarding_pending = bool(ob and 9 not in (ob.completed_steps or []))
+        if onboarding_pending and s.state != "Cancelled" and 4 not in (ob.completed_steps or []):
+            mark_step_complete(request.user, 4)
+        ctx["onboarding_pending"] = onboarding_pending
         archive = request.GET.get("snapshot") == "1"
         live = report(s)
         ctx.update(

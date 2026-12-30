@@ -705,6 +705,14 @@ def quiz(request, pk):
                 next_item = dx.advance(s)
                 if next_item:
                     return redirect("quiz", next_item.attempt_id)
+            if s.ended and s.state != "Cancelled":
+                from .journey_service import mark_step_complete
+                from .models import StudentOnboarding
+
+                ob = StudentOnboarding.objects.filter(user=request.user).first()
+                if ob and 9 not in (ob.completed_steps or []):
+                    mark_step_complete(request.user, 4)
+                    return redirect("baseline_report")
             return redirect("diagnostic_session", s.pk)
         grade(a)
         return redirect("quiz", pk)

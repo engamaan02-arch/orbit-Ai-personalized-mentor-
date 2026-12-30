@@ -233,6 +233,32 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
         self.assertIsNotNone(self.a2.submitted)
         self.assertIsNone(self.a2.answer)
 
+    def test_finishing_diagnostic_auto_advances_onboarding_to_baseline_report(self):
+        from study.models import StudentOnboarding
+
+        ob = StudentOnboarding.objects.create(
+            user=self.user, current_step=4, completed_steps=[1, 2, 3]
+        )
+        self.client.force_login(self.user)
+        # Finish final diagnostic question (no Q3 exists) => auto-redirect to Step 5 baseline_report!
+        r = self.client.post(
+            reverse("quiz", args=[self.a2.pk]),
+            {"revision": str(self.a2.revision), "action": "skip"},
+        )
+        self.assertRedirects(r, reverse("baseline_report"), fetch_redirect_response=False)
+        ob.refresh_from_db()
+        self.assertIn(4, ob.completed_steps)
+        self.assertEqual(ob.current_step, 5)
+
+        # Visiting /onboarding/diagnostic/ does NOT ask to retake diagnostic — auto-redirects to Step 5!
+        r_step4 = self.client.get(reverse("onboarding_diagnostic"))
+        self.assertRedirects(r_step4, reverse("baseline_report"), fetch_redirect_response=False)
+
+        # Diagnostic report itself shows Continue to Baseline Report button
+        r_rep = self.client.get(reverse("diagnostic_session", args=[self.session.pk]))
+        self.assertEqual(r_rep.status_code, 200)
+        self.assertContains(r_rep, "Continue to Baseline Report (Step 5) →")
+
     def test_diagnostic_submit_auto_advances_to_next_question(self):
         q3 = Question.objects.create(
             code="q-quiz-3",
