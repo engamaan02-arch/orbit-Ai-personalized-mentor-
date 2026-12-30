@@ -425,13 +425,28 @@ def schedule(
         subjects = Counter()
         last_end, continuous = recent_session if not days else (None, 0)
         last_subject = None
+        block_minutes = 0
         focus_target = max(25, min(45, pref.session_minutes or 45))
+        # Determine how many distinct subjects have eligible tasks this day
+        avail_subjects = {
+            t["subject"]
+            for t in eligible.values()
+            if t.get("skip_day") != day.isoformat()
+            and (not t["due"] or due_times[t["key"]].date() <= day)
+        }
+        subj_block_cap = max(
+            focus_target,
+            (budget + max(1, len(avail_subjects)) - 1) // max(1, len(avail_subjects))
+            if len(avail_subjects) > 1
+            else budget,
+        )
         consumed = used_groups if used_groups and not days else Counter()
         for a, b in slots:
             cursor = a
             if last_end is None or cursor - last_end >= pref.break_minutes:
                 continuous = 0
                 last_subject = None
+                block_minutes = 0
             while cursor < b and used < budget:
                 # Rotate the first feasible opportunity when both queues compete.
                 balance_order = (
@@ -488,12 +503,37 @@ def schedule(
                         * (subjects[t["subject"]] + groups[t["group"]])
                         // max(1, pref.session_minutes)
                     )
-                    # Keep short tasks (<=10 min) inside coherent subject-focused blocks (25–45 min)
-                    # instead of ping-ponging subjects every 2–6 min, while preserving larger-task balancing!
+                    # Track eligible subjects currently behind so none get starved all day!
+                    other_zero_exists = any(
+                        s != last_subject and subjects[s] == 0
+                        for s in (
+                            t2["subject"]
+                            for t2 in eligible.values()
+                            if t2.get("skip_day") != day.isoformat()
+                            and (not t2["due"] or due_times[t2["key"]].date() <= day)
+                        )
+                    )
+                    # Stay on short tasks (<=10 min) inside a coherent focus block (25–45 min)
+                    # until EITHER the block reaches focus_target OR the subject exceeds its fair budget
+                    # while another eligible subject still has 0 minutes!
+                    subject_over_budget = bool(
+                        last_subject
+                        and other_zero_exists
+                        and subjects[last_subject] >= subj_block_cap
+                    )
+                    rotate_away = bool(
+                        last_subject
+                        and n <= 10
+                        and t["subject"] == last_subject
+                        and (block_minutes >= focus_target or subject_over_budget)
+                        and other_zero_exists
+                        and not t.get("due")
+                    )
                     keep_subject = bool(
                         last_subject
                         and n <= 10
-                        and continuous < focus_target
+                        and block_minutes < focus_target
+                        and not subject_over_budget
                         and t["subject"] != last_subject
                         and not t.get("due")
                     )
@@ -501,6 +541,7 @@ def schedule(
                         start,
                         t["key"] not in locks,
                         bool(reserve and t["group"] != reserve),
+                        rotate_away,
                         keep_subject,
                         -score,
                         order.get(t["key"], 10**7),
@@ -525,11 +566,16 @@ def schedule(
                 if last_end is None or start - last_end >= pref.break_minutes:
                     continuous = 0
                     last_subject = None
+                    block_minutes = 0
                 n = t["minutes"]
                 cursor = start + n
                 continuous += n
                 last_end = cursor
-                last_subject = t["subject"]
+                if last_subject == t["subject"]:
+                    block_minutes += n
+                else:
+                    block_minutes = n
+                    last_subject = t["subject"]
                 used += n
                 groups[t["group"]] += n
                 subjects[t["subject"]] += n

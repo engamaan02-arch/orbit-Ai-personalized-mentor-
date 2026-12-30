@@ -119,6 +119,30 @@ class LiveProductionQAHotfixTests(TestCase):
         # Coherent subject blocks: Chemistry stays grouped together, then Physics stays grouped together!
         self.assertEqual(seq, ["Chemistry", "Chemistry", "Physics", "Physics", "Physics"])
 
+    def test_p1_planner_prevents_subject_starvation_on_218m_day(self):
+        pref = planner.PlanningPreferences(
+            user=self.user, session_minutes=45, break_minutes=10, windows="* 08:00-14:00"
+        )
+        rules = planner.PlanningPolicy(version="qa").rules
+        # Strongly asymmetric queue: 25 Physics (150m) + 10 Chemistry (60m) + 10 Biology (60m)
+        tasks = []
+        for i in range(25):
+            tasks.append(dict(key=f"p{i}", code=f"p{i}", subject="Physics", group="Learning", minutes=6, priority=30 - (i // 5), due=None, requires=None, blocks=[], deps=[], kind="Lesson", item=None, title=f"P{i}", explanation="", reasons=[]))
+        for i in range(10):
+            tasks.append(dict(key=f"c{i}", code=f"c{i}", subject="Chemistry", group="Learning", minutes=6, priority=20, due=None, requires=None, blocks=[], deps=[], kind="Lesson", item=None, title=f"C{i}", explanation="", reasons=[]))
+        for i in range(10):
+            tasks.append(dict(key=f"b{i}", code=f"b{i}", subject="Biology", group="Learning", minutes=6, priority=18, due=None, requires=None, blocks=[], deps=[], kind="Lesson", item=None, title=f"B{i}", explanation="", reasons=[]))
+        days, _ = planner.schedule(tasks, [(timezone.localdate(), 218, [(480, 840)])], pref, rules)
+        subjs = days[0]["subjects"]
+        # ZERO subject starvation: ALL three subjects MUST receive meaningful study blocks!
+        self.assertGreaterEqual(subjs.get("Physics", 0), 42)
+        self.assertGreaterEqual(subjs.get("Chemistry", 0), 42)
+        self.assertGreaterEqual(subjs.get("Biology", 0), 42)
+        # Also verify blocks stay coherent (not ping-ponging every 6 minutes!)
+        seq = [r["subject"] for r in days[0]["rows"] if r.get("kind") != "Break"]
+        switches = sum(1 for a, b in zip(seq, seq[1:]) if a != b)
+        self.assertLessEqual(switches, 8)
+
     def test_p1_tutor_md_xss_safe_and_escape_velocity_derivation(self):
         rendered = str(tutor_md("**Bold** `v_e` <script>alert(1)</script>\nLine 2"))
         self.assertIn("<strong>Bold</strong>", rendered)

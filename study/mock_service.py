@@ -810,9 +810,10 @@ def finalize_mock_session(
     user, public_id, *, reason: str = "manual", at=None
 ) -> dict[str, Any]:
     """Atomic, row-locked, IDEMPOTENT mock submission + analytics + post-mock learning wiring."""
+    # Lock ONLY study_mockexamsession — do NOT select_related("blueprint") under FOR UPDATE,
+    # because study_mockblueprint is intentionally SELECT-only for orbit_runtime!
     session = (
         MockExamSession.objects.select_for_update()
-        .select_related("blueprint")
         .filter(public_id=public_id)
         .first()
     )
