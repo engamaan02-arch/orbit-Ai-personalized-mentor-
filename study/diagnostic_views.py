@@ -62,6 +62,8 @@ def overview(request):
         else:
             request.session["workspace"] = mode
             return redirect("diagnostic_session", session.pk)
+    history = sessions.exclude(ended=None)
+    latest_done = history.exclude(state="Cancelled").first()
     return render(
         request,
         "diagnostics.html",
@@ -69,8 +71,9 @@ def overview(request):
             page="Diagnostics",
             form=form,
             active=active,
+            latest_done=latest_done,
             policy=policy(),
-            history=sessions.exclude(ended=None),
+            history=history,
             other=request.user.attempt_set.filter(submitted=None).first(),
         ),
     )

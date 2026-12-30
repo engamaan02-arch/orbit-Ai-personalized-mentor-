@@ -23,7 +23,14 @@
   </ul>
   <p class="meta-line">{{ plan.blueprint.config.provisional_disclaimer }}</p>
   {% if active_diag %}
-    <div class="action-row"><a class="button" href="{% url 'diagnostic_session' active_diag.pk %}">Resume diagnostic →</a></div>
+    <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+      <a class="button" href="{% url 'diagnostic_session' active_diag.pk %}">Resume diagnostic →</a>
+      <form method="post" action="{% url 'diagnostic_session' active_diag.pk %}" style="margin:0;">
+        {% csrf_token %}
+        <input type="hidden" name="revision" value="{{ active_diag.revision }}">
+        <button type="submit" name="command" value="finish" class="btn-secondary">End &amp; continue to Baseline Report →</button>
+      </form>
+    </div>
   {% else %}
     <form method="post" class="action-row">
       {% csrf_token %}

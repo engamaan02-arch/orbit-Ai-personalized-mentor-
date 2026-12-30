@@ -259,6 +259,19 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
         self.assertEqual(r_rep.status_code, 200)
         self.assertContains(r_rep, "Continue to Baseline Report (Step 5) →")
 
+        # Diagnostics overview shows baseline done & collapses optional retake
+        r_ov = self.client.get(reverse("diagnostics"))
+        self.assertEqual(r_ov.status_code, 200)
+        self.assertContains(r_ov, "Your baseline diagnostic is done")
+        self.assertContains(r_ov, "Start another optional diagnostic")
+
+    def test_stuck_running_diagnostic_has_pause_and_end_buttons_on_overview(self):
+        self.client.force_login(self.user)
+        r = self.client.get(reverse("diagnostics"))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Pause")
+        self.assertContains(r, "End &amp; unlock app")
+
     def test_diagnostic_submit_auto_advances_to_next_question(self):
         q3 = Question.objects.create(
             code="q-quiz-3",

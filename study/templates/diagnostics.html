@@ -15,16 +15,39 @@
     {% if active %}
       <small>{{ active.workspace }} · {{ active.state }}</small>
       <h2>{{ active.title }}</h2>
-      <p>Stage {{ active.stage }} of 3. Answers are saved continuously. Pause anytime to practice concepts, or finish early to unlock feedback.</p>
-      <div class="action-row">
+      <p>Stage {{ active.stage }} of 3. Answers are saved continuously. You can resume, pause to use the rest of Orbit, or end this session now to unlock everything.</p>
+      <div class="action-row" style="flex-wrap:wrap;gap:8px;">
         <a class="button" href="{% url 'diagnostic_session' active.pk %}">Resume diagnostic →</a>
+        {% if active.state == "Running" %}
+          <form method="post" action="{% url 'diagnostic_session' active.pk %}" style="margin:0;">
+            {% csrf_token %}
+            <input type="hidden" name="revision" value="{{ active.revision }}">
+            <button type="submit" name="command" value="pause" class="btn-secondary">Pause</button>
+          </form>
+        {% endif %}
+        <form method="post" action="{% url 'diagnostic_session' active.pk %}" style="margin:0;">
+          {% csrf_token %}
+          <input type="hidden" name="revision" value="{{ active.revision }}">
+          <button type="submit" name="command" value="finish" class="btn-secondary">End &amp; unlock app</button>
+        </form>
       </div>
+      {% if latest_done %}
+        <p class="meta-line" style="margin-top:10px;">Already completed a baseline on {{ latest_done.ended|date:"j M Y" }} — <a href="{% url 'baseline_report' %}">View Baseline Report →</a></p>
+      {% endif %}
     {% elif other %}
       <small>Action required</small>
       <h2>Finish your active check first</h2>
       <p>Complete your paused or open practice item before launching a new diagnostic.</p>
       <div class="action-row">
         <a class="button" href="{% url 'quiz' other.pk %}">Resume check →</a>
+      </div>
+    {% elif latest_done %}
+      <small>Baseline completed · {{ latest_done.ended|date:"j M Y" }}</small>
+      <h2>Your baseline diagnostic is done</h2>
+      <p>You only need to take the baseline diagnostic once. Use your Baseline Report, Planner, Practice, and Mock Exams to keep progressing.</p>
+      <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+        <a class="button" href="{% url 'baseline_report' %}">View Baseline Report →</a>
+        <a class="button btn-secondary" href="/">Go to Overview</a>
       </div>
     {% else %}
       <small>Adaptive diagnostic · policy {{ policy.version }}</small>
@@ -48,19 +71,37 @@
 
 {% if not active and not other %}
 <section>
-  <h2 style="margin-top:0;">Start a diagnostic</h2>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
-    <div class="grid-3">
-      <div>{{ form.workspace.as_field_group }}</div>
-      <div>{{ form.questions.as_field_group }}</div>
-      <div>{{ form.minutes.as_field_group }}</div>
-    </div>
-    <div class="action-row">
-      <button type="submit">Start diagnostic →</button>
-    </div>
-  </form>
+  {% if latest_done %}
+    <details>
+      <summary style="cursor:pointer;font-weight:600;">Start another optional diagnostic</summary>
+      <form method="post" style="margin-top:12px;">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="grid-3">
+          <div>{{ form.workspace.as_field_group }}</div>
+          <div>{{ form.questions.as_field_group }}</div>
+          <div>{{ form.minutes.as_field_group }}</div>
+        </div>
+        <div class="action-row">
+          <button type="submit" class="btn-secondary">Start optional diagnostic →</button>
+        </div>
+      </form>
+    </details>
+  {% else %}
+    <h2 style="margin-top:0;">Start a diagnostic</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="grid-3">
+        <div>{{ form.workspace.as_field_group }}</div>
+        <div>{{ form.questions.as_field_group }}</div>
+        <div>{{ form.minutes.as_field_group }}</div>
+      </div>
+      <div class="action-row">
+        <button type="submit">Start diagnostic →</button>
+      </div>
+    </form>
+  {% endif %}
 </section>
 {% endif %}
 
