@@ -5,27 +5,67 @@
       <span class="subject-tag" data-subject="{{ a.question.concept.subject }}">{{ a.question.concept.subject }}</span>
       <small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · Question {{ item.position }}</small>
     </div>
-    <span class="pill">Submitted · Read-only</span>
+    <span class="pill">{% if editable %}Submitted · Editable{% else %}Submitted · Paused{% endif %}</span>
   </div>
 
-  <p class="meta-line">Stage {{ item.stage }}/3 · {{ item.session.title }} · Answer locked while diagnostic is running (solutions unlock after you finish).</p>
+  <p class="meta-line">Stage {{ item.stage }}/3 · {{ item.session.title }} · {% if editable %}You can update your answer while the diagnostic is running. Solutions unlock after you finish.{% else %}Resume the diagnostic to edit this answer.{% endif %}</p>
 
   <div role="heading" aria-level="1" style="font-size:clamp(18px,2.1vw,21px);line-height:1.45;font-weight:600;margin:12px 0 16px;">{{ a.question.stem|academic }}</div>
   {% include "diagram.html" with q=a.question %}
 
-  <ol type="A" style="padding-left:20px;display:grid;gap:6px;margin:0 0 14px;">
-    {% for option in a.displayed_options %}
-      <li{% if a.displayed_answer == forloop.counter0 %} style="font-weight:650;color:var(--ink);"{% endif %}>
-        {{ option|academic }}
-        {% if a.displayed_answer == forloop.counter0 %}<span class="pill" style="margin-left:6px;">Your choice</span>{% endif %}
-      </li>
-    {% endfor %}
-  </ol>
+  {% if editable %}
+    <form method="post" action="{{ request.path }}?view=prev" id="prev-quiz">
+      {% csrf_token %}
+      <input type="hidden" name="revision" value="{{ a.revision }}">
+      {% for option in a.displayed_options %}
+        <label class="option">
+          <input type="radio" name="answer" value="{{ forloop.counter0 }}" {% if a.displayed_answer == forloop.counter0 %}checked{% endif %}>
+          <span>{{ option|academic }}</span>
+        </label>
+      {% endfor %}
 
-  <p class="meta-line" style="margin-bottom:14px;">
-    Selected: <strong style="color:var(--ink);">{% if a.answer != None %}{{ a.selected|academic }}{% else %}Skipped{% endif %}</strong>
-    · Confidence: {{ a.confidence|default:"Not recorded" }}
-  </p>
+      <div class="dash-bar" style="margin-top:14px;">
+        <label style="margin:0;flex:1 1 220px;">Confidence (optional)
+          <select name="confidence" style="margin-top:4px;">
+            <option value="">Choose confidence</option>
+            {% for value,label in levels %}<option value="{{ value }}" {% if value == a.confidence %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+        <button class="plain btn-sm" type="button" id="prev-clear" style="margin-top:18px;">Clear selection</button>
+      </div>
+
+      <div class="action-row" style="margin-top:16px;flex-wrap:wrap;gap:8px;">
+        <button type="submit">Save change</button>
+        {% if current_item %}
+          <button type="submit" class="btn-secondary" name="action" value="save_and_return">Save &amp; back to current →</button>
+        {% endif %}
+      </div>
+    </form>
+    <script>
+      (function () {
+        var btn = document.getElementById("prev-clear");
+        var form = document.getElementById("prev-quiz");
+        if (!btn || !form) return;
+        btn.addEventListener("click", function () {
+          var opts = form.querySelectorAll("input[name='answer']");
+          for (var i = 0; i < opts.length; i++) opts[i].checked = false;
+        });
+      })();
+    </script>
+  {% else %}
+    <ol type="A" style="padding-left:20px;display:grid;gap:6px;margin:0 0 14px;">
+      {% for option in a.displayed_options %}
+        <li{% if a.displayed_answer == forloop.counter0 %} style="font-weight:650;color:var(--ink);"{% endif %}>
+          {{ option|academic }}
+          {% if a.displayed_answer == forloop.counter0 %}<span class="pill" style="margin-left:6px;">Your choice</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+    <p class="meta-line" style="margin-bottom:14px;">
+      Selected: <strong style="color:var(--ink);">{% if a.answer != None %}{{ a.selected|academic }}{% else %}Skipped{% endif %}</strong>
+      · Confidence: {{ a.confidence|default:"Not recorded" }}
+    </p>
+  {% endif %}
 
   <hr>
   <div class="action-row" style="margin:0;justify-content:space-between;flex-wrap:wrap;gap:8px;">

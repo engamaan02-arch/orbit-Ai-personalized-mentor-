@@ -132,21 +132,24 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
         self.assertIn("beforeunload", js)
         self.assertIn("pageshow", js)
 
-    def test_q2_links_to_read_only_prev_without_answer_leakage(self):
+    def test_q2_links_to_editable_prev_without_answer_leakage(self):
+        from study.models import LearningEvent, Mistake
+
         self.client.force_login(self.user)
+        Mistake.objects.create(origin=self.a1, status="Correction assigned")
         r2 = self.client.get(reverse("quiz", args=[self.a2.pk]))
         self.assertEqual(r2.status_code, 200)
         self.assertContains(r2, "quiz.js?v=20261230-noconfirm")
         self.assertContains(r2, "← Previous question")
         self.assertContains(r2, f"{reverse('quiz', args=[self.a1.pk])}?view=prev")
 
-        # Read-only previous question view MUST NOT leak explanation or right/wrong verdict
+        # Editable previous question view MUST NOT leak explanation or right/wrong verdict
         rp = self.client.get(f"{reverse('quiz', args=[self.a1.pk])}?view=prev")
         self.assertEqual(rp.status_code, 200)
         self.assertContains(rp, self.q1.stem)
-        self.assertContains(rp, "Your choice")
+        self.assertContains(rp, "Save change")
         self.assertContains(rp, "Back to current question →")
-        self.assertContains(rp, "Submitted · Read-only")
+        self.assertContains(rp, "Submitted · Editable")
         self.assertNotContains(rp, "SECRET_EXPLANATION_Q1_DO_NOT_LEAK")
         self.assertNotContains(rp, "Correct answer")
         self.assertNotContains(rp, "Incorrect")
@@ -159,23 +162,53 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
             fetch_redirect_response=False,
         )
 
-        # POST to submitted item stays blocked and never mutates original snapshot
-        post_r = self.client.post(
-            f"{reverse('quiz', args=[self.a1.pk])}?view=prev",
+        # POST to default URL WITHOUT ?view=prev stays blocked
+        post_blocked = self.client.post(
+            reverse("quiz", args=[self.a1.pk]),
             {"answer": "2", "revision": str(self.a1.revision)},
         )
         self.assertRedirects(
-            post_r,
+            post_blocked,
             reverse("diagnostic_session", args=[self.session.pk]),
             fetch_redirect_response=False,
         )
+
+        # POST to ?view=prev while Running updates answer, withdraws Mistake, preserves original snapshot, logs event, leaks nothing
+        post_edit = self.client.post(
+            f"{reverse('quiz', args=[self.a1.pk])}?view=prev",
+            {
+                "answer": "2",  # key=2 => correct!
+                "confidence": "Fully confident",
+                "revision": str(self.a1.revision),
+                "action": "save_and_return",
+            },
+        )
+        self.assertRedirects(post_edit, reverse("quiz", args=[self.a2.pk]), fetch_redirect_response=False)
+        self.a1.refresh_from_db()
         self.i1.refresh_from_db()
-        self.assertEqual(self.i1.original["answer"], 1)
+        self.assertEqual(self.a1.answer, 2)
+        self.assertTrue(self.a1.correct)
+        self.assertEqual(self.a1.confidence, "Fully confident")
+        self.assertEqual(self.i1.changes, 1)
+        self.assertEqual(self.i1.original["answer"], 1)  # Original snapshot immutable!
+        self.assertEqual(Mistake.objects.get(origin=self.a1).status, "Withdrawn")
+        self.assertTrue(
+            LearningEvent.objects.filter(
+                attempt=self.a1, event__startswith="diagnostic_revised:"
+            ).exists()
+        )
 
         # Cross-student isolation
         self.client.force_login(self.other)
         self.assertEqual(
             self.client.get(f"{reverse('quiz', args=[self.a1.pk])}?view=prev").status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.post(
+                f"{reverse('quiz', args=[self.a1.pk])}?view=prev",
+                {"answer": "0", "revision": str(self.a1.revision)},
+            ).status_code,
             404,
         )
 

@@ -508,8 +508,7 @@ def quiz(request, pk):
         item.session = s
         item.attempt = a
         if (
-            request.method == "GET"
-            and request.GET.get("view") == "prev"
+            request.GET.get("view") == "prev"
             and a.submitted
             and not s.ended
         ):
@@ -526,15 +525,112 @@ def quiz(request, pk):
                 else None
             )
             curr_it = next((it for it in reversed(ordered) if not it.attempt.submitted), None)
+            editable = s.state == "Running"
+            if request.method == "POST":
+                if not editable or saving:
+                    return (
+                        HttpResponse(status=409)
+                        if saving
+                        else redirect("diagnostic_session", s.pk)
+                    )
+                if not dx.eligible_delivery(item):
+                    return redirect("diagnostic_session", s.pk)
+                form = ResponseForm(request.POST)
+                if not form.is_valid():
+                    return HttpResponse("Invalid response", status=400)
+                data = form.cleaned_data
+                if a.revision != data["revision"]:
+                    return HttpResponse("A newer response exists. Reload the question.", status=409)
+                from datetime import timedelta
+
+                old_answer, old_conf, old_correct = a.answer, a.confidence, a.correct
+                action = request.POST.get("action")
+                if action in ("skip", "unknown"):
+                    new_answer = None
+                    new_conf = "I don't know" if action == "unknown" else ""
+                else:
+                    new_answer = (
+                        a.option_order[data["answer"]] if data["answer"] is not None else None
+                    )
+                    new_conf = data["confidence"]
+                a.answer = new_answer
+                a.confidence = new_conf
+                a.correct = None if a.answer is None else a.answer == a.current.key
+                a.independent = (
+                    a.answer is not None
+                    and a.confidence not in ("Guess", "I don't know")
+                    and a.question.purpose != "Guided"
+                )
+                passed = bool(a.correct and a.independent)
+                review_days = s.config.get("review_days", 3)
+                a.due = localdate() + timedelta(days=review_days) if passed else None
+                a.revision += 1
+                a.save(
+                    update_fields=[
+                        "answer",
+                        "confidence",
+                        "correct",
+                        "independent",
+                        "due",
+                        "revision",
+                    ]
+                )
+                if old_answer != new_answer:
+                    item.changes += 1
+                    item.save(update_fields=["changes"])
+                existing_m = Mistake.objects.filter(origin=a).first()
+                if a.correct is False:
+                    merge = dx.open_issue(a)
+                    new_status = "Linked miss" if merge else "Correction assigned"
+                    if existing_m:
+                        if existing_m.status != new_status:
+                            existing_m.status = new_status
+                            existing_m.save(update_fields=["status"])
+                    else:
+                        Mistake.objects.create(
+                            origin=a,
+                            recurrence_of=merge,
+                            status=new_status,
+                        )
+                elif existing_m and existing_m.status != "Withdrawn":
+                    existing_m.status = "Withdrawn"
+                    existing_m.save(update_fields=["status"])
+                LearningEvent.objects.create(
+                    attempt=a,
+                    event=f"diagnostic_revised:{a.revision}"[:80],
+                    policy="diagnostic-revise-v1",
+                    before={
+                        "answer": old_answer,
+                        "confidence": old_conf,
+                        "correct": old_correct,
+                    },
+                    after={
+                        "answer": a.answer,
+                        "confidence": a.confidence,
+                        "correct": a.correct,
+                        "revision": a.revision,
+                    },
+                )
+                messages.success(request, "Answer updated.")
+                if action == "save_and_return" and curr_it:
+                    return redirect("quiz", curr_it.attempt_id)
+                return redirect(f"{request.path}?view=prev")
             return render(
                 request,
                 "quiz_prev.html",
                 dict(
                     a=a,
                     item=item,
+                    editable=editable,
                     prev_item=prev_it,
                     next_submitted=next_sub,
                     current_item=curr_it,
+                    levels=[
+                        ("Guess", "Guessed"),
+                        ("Unsure", "Unsure"),
+                        ("Partially confident", "Fairly confident"),
+                        ("Fully confident", "Very confident"),
+                    ],
                 ),
             )
         if not s.ended and (a.submitted or s.state != "Running"):
