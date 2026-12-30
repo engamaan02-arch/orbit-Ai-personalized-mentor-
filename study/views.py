@@ -602,6 +602,10 @@ def quiz(request, pk):
         if item:
             grade(a, merge=dx.open_issue(a), review_days=s.config["review_days"])
             dx.record(item, a)
+            if s.state == "Running" and not s.ended:
+                next_item = dx.advance(s)
+                if next_item:
+                    return redirect("quiz", next_item.attempt_id)
             return redirect("diagnostic_session", s.pk)
         grade(a)
         return redirect("quiz", pk)

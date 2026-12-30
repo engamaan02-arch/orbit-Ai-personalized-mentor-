@@ -8,7 +8,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from study import diagnostic_policy
+from study import diagnostics as dx
 from study.models import (
     AcademicSource,
     Attempt,
@@ -77,7 +77,14 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
             source="demo",
             syllabus="demo-v1",
         )
-        cfg = {"rules": diagnostic_policy.defaults(), "review_days": 3}
+        cfg = dx.policy() | {
+            "scope": dx.scope("Demo", None),
+            "ready": False,
+            "foundations": [],
+            "confidence": {},
+            "chapter_confidence": {},
+            "dependencies": {},
+        }
         self.session = DiagnosticSession.objects.create(
             user=self.user,
             workspace="Demo",
@@ -171,3 +178,32 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
             self.client.get(f"{reverse('quiz', args=[self.a1.pk])}?view=prev").status_code,
             404,
         )
+
+    def test_diagnostic_submit_auto_advances_to_next_question(self):
+        q3 = Question.objects.create(
+            code="q-quiz-3",
+            family="fam-quiz-3",
+            concept=self.concept,
+            reference=self.src,
+            state="Demo",
+            authoring="Demo",
+            demo=True,
+            purpose="Diagnostic",
+            difficulty="Easy",
+            stem="Bond order of H2?",
+            options=["0", "0.5", "1", "2"],
+            key=2,
+            explanation="H2 has 2 bonding and 0 antibonding electrons.",
+            source="demo",
+            syllabus="demo-v1",
+        )
+        self.client.force_login(self.user)
+        resp = self.client.post(
+            reverse("quiz", args=[self.a2.pk]),
+            {"answer": "0", "confidence": "Partially confident", "revision": str(self.a2.revision)},
+        )
+        self.assertEqual(resp.status_code, 302)
+        next_item = DiagnosticItem.objects.filter(session=self.session, position=3).first()
+        self.assertIsNotNone(next_item)
+        self.assertEqual(next_item.attempt.question_id, q3.pk)
+        self.assertEqual(resp.url, reverse("quiz", args=[next_item.attempt_id]))
