@@ -178,6 +178,6 @@ class PlannerStudyBlocksUITests(TestCase):
         html = r.content.decode()
         self.assertIn("orbit-focus-blocks", html)
         self.assertIn("4 tasks", html)
-        self.assertIn("8 min", html)
+        self.assertIn("8m", html)
         # Individual Start buttons preserved for completion/evidence tracking!
         self.assertEqual(html.count('value="start"'), 4)

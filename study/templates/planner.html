@@ -1,12 +1,12 @@
-{% extends "base.html" %}{% block body %}
+{% extends "base.html" %}{% load academic %}{% block body %}
 <div class="page-head">
   <div>
-    <small>{{ request.session.workspace|default:"Demo" }} workspace · Local study time</small>
-    <h1>{% if draft %}Plan preview{% elif record %}Study plan · {{ record.day }}{% else %}Study Planner{% endif %}</h1>
-    <p>Adaptive daily scheduling based on your real availability, coaching classes, and pending evidence.</p>
+    <small>{{ request.session.workspace|default:"Demo" }} workspace · Study schedule</small>
+    <h1>{% if draft %}Review Plan Changes{% elif record %}Today's Study Plan{% else %}Study Planner{% endif %}</h1>
+    <p>Coherent subject focus blocks built around your free hours, coaching classes, and revision deadlines.</p>
   </div>
   <div class="page-head-actions">
-    <a class="button btn-secondary btn-sm" href="/planner/settings/">Preferences</a>
+    <a class="button btn-secondary btn-sm" href="/planner/settings/">Study Hours &amp; Rules</a>
   </div>
 </div>
 
@@ -17,184 +17,240 @@
 
 <section>
   {% if draft %}
-    <div class="dash-bar" style="margin-bottom:10px;">
+    <div class="dash-bar" style="margin-bottom:8px;">
       <div>
-        <h3>Preview changes</h3>
-        <p class="meta-line">{{ data.delta.added|length }} tasks added · {{ data.delta.removed|length }} removed from today's schedule</p>
+        <small>Preview before applying · Nothing saved yet</small>
+        <h2 style="margin:2px 0 0;">{% if preview_diff.is_first_plan %}Ready to start your plan{% elif preview_diff.has_changes %}What changes today{% else %}No schedule changes needed{% endif %}</h2>
       </div>
-      <form action="/planner/preview/" method="post" style="display:flex;gap:8px;margin:0;">
+      <form action="/planner/preview/" method="post" style="display:flex;gap:8px;flex-wrap:wrap;margin:0;">
         {% csrf_token %}
         <input type="hidden" name="token" value="{{ draft }}">
-        <button type="submit">Apply this plan</button>
-        <a class="button btn-secondary" href="/planner/">Keep current</a>
+        <button type="submit">Apply Plan</button>
+        <a class="button btn-secondary" href="/planner/">Keep Current</a>
       </form>
     </div>
-    {% if data.delta.moved %}<p class="meta-line">Changed times · {{ data.delta.moved|join:", " }}</p>{% endif %}
-    {% if data.delta.added %}<p class="meta-line">Added · {{ data.delta.added|join:", " }}</p>{% endif %}
-    {% if data.delta.removed %}<p class="meta-line">Removed · {{ data.delta.removed|join:", " }}</p>{% endif %}
-  {% else %}
-    <form action="/planner/preview/" method="post">
-      {% csrf_token %}
-      <div class="toolbar" style="padding:0;border:0;background:transparent;margin:0;">
-        <label style="flex:1 1 280px;">Reason for generating or updating plan
-          <input name="reason" maxlength="200" value="{% if record %}Update remaining work{% else %}Plan my study day{% endif %}">
-        </label>
-        <button type="submit">Preview study plan →</button>
+
+    {% if preview_diff %}
+      <div class="p52-delta-grid">
+        <div class="p52-delta-card is-add"><b>{{ preview_diff.added }}</b><span>Newly scheduled today</span></div>
+        <div class="p52-delta-card is-move"><b>{{ preview_diff.moved }}</b><span>Rescheduled times</span></div>
+        <div class="p52-delta-card is-rem"><b>{{ preview_diff.removed }}</b><span>Moved to later day</span></div>
+        <div class="p52-delta-card"><b>{{ preview_diff.unchanged }}</b><span>Unchanged</span></div>
+        <div class="p52-delta-card"><b>{{ preview_diff.old_minutes|human_duration }} → {{ preview_diff.new_minutes|human_duration }}</b><span>Daily study time</span></div>
       </div>
-    </form>
-    <hr>
-    <details>
-      <summary>Change availability for a specific date</summary>
+
+      <p class="meta-line">
+        {% if preview_diff.removed %}Tasks moved off today's timeline are <strong>not deleted</strong> — they remain queued for upcoming days.{% else %}Your updated schedule prioritizes urgent corrections and balanced subject focus blocks.{% endif %}
+      </p>
+
+      {% if preview_diff.has_changes %}
+        <details class="p52-accordion" style="margin-top:12px;margin-bottom:0;">
+          <summary>View detailed changes by subject</summary>
+          {% for subj, items in preview_diff.grouped.items %}
+            <div style="margin-top:10px;">
+              <span class="subject-tag" data-subject="{{ subj }}">{{ subj }}</span>
+              <div class="p52-diff-list">
+                {% for ch in items %}
+                  <div class="p52-diff-row">
+                    <span><strong>{{ ch.status }}:</strong> {{ ch.kind }} · {{ ch.name }}</span>
+                    <span class="meta-line nowrap">{{ ch.detail }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </details>
+      {% else %}
+        <p class="notice" style="margin-top:10px;">Your current schedule already matches your latest study progress and availability.</p>
+      {% endif %}
+    {% endif %}
+  {% else %}
+    <div class="dash-bar" style="margin-bottom:8px;align-items:flex-end;">
+      <form action="/planner/preview/" method="post" style="flex:1 1 320px;margin:0;">
+        {% csrf_token %}
+        <div class="toolbar" style="padding:0;border:0;background:transparent;margin:0;">
+          <label style="flex:1 1 240px;">Update note (optional)
+            <input name="reason" maxlength="200" value="{% if record %}Update remaining work{% else %}Plan my study day{% endif %}">
+          </label>
+          <button type="submit">Preview Updated Plan →</button>
+        </div>
+      </form>
+    </div>
+    <details style="margin-top:10px;">
+      <summary>Adjust free hours for one date</summary>
       <form action="/planner/availability/" method="post" style="margin-top:10px;">
         {% csrf_token %}
         {{ availability.as_p }}
-        <p class="meta-line" style="margin-bottom:10px;">Zero sets a rest day. Leave minutes blank to restore normal daily hours.</p>
-        <button type="submit" class="btn-secondary btn-sm">Update availability</button>
+        <p class="meta-line" style="margin-bottom:10px;">Enter 0 to mark a rest day. Leave minutes blank to return to your normal schedule.</p>
+        <button type="submit" class="btn-secondary btn-sm">Save date override</button>
       </form>
-      {% for day in overrides %}<p class="meta-line" style="margin-top:6px;">{{ day.date }} · {{ day.minutes }} minutes</p>{% endfor %}
+      {% for day in overrides %}<p class="meta-line" style="margin-top:6px;">{{ day.date }} · {% if day.minutes == 0 %}Rest day{% else %}{{ day.minutes|human_duration }}{% endif %}</p>{% endfor %}
     </details>
   {% endif %}
 </section>
 
-{% if record %}
-  <p class="meta-line" style="margin-bottom:12px;">Version {{ record.generation }} · {{ record.policy }} · {{ record.created }} · {{ record.reason }} · {% if current %}<strong style="color:var(--accent);">Active</strong>{% else %}Historical schedule{% endif %}</p>
-  {% if changed %}<p class="alert alert-warn" role="status">Planning inputs changed since this snapshot. Preview an update to refresh remaining work.</p>{% endif %}
+{% if record and changed %}
+  <p class="alert alert-warn" role="status">Your study inputs changed since this plan was saved. Preview an updated plan to refresh remaining work.</p>
 {% endif %}
 
 {% if data %}
-  {% if data.lock_conflicts %}<p class="alert alert-warn" role="status">Protected work cannot fit today or is no longer eligible: {{ data.lock_conflicts|join:", " }}</p>{% endif %}
+  {% if data.lock_conflicts %}<p class="alert alert-warn" role="status">Some protected tasks no longer fit today: {{ data.lock_conflicts|join:", " }}</p>{% endif %}
 
   <div class="stat-grid">
-    <div class="stat-tile"><b>{{ data.days.0.study }}</b>Planned study min</div>
-    <div class="stat-tile"><b>{{ data.days.0.capacity }}</b>Available min today</div>
-    <div class="stat-tile"><b>{{ data.days.0.breaks }}</b>Break min</div>
-    <div class="stat-tile"><b>{{ data.coverage }}/{{ data.objectives }}</b>Concepts assessed</div>
+    <div class="stat-tile"><b>{{ data.days.0.study|human_duration }}</b>Planned today</div>
+    <div class="stat-tile"><b>{{ remaining|human_duration }}</b>Remaining</div>
+    <div class="stat-tile"><b>{{ data.days.0.breaks|human_duration }}</b>Breaks</div>
+    <div class="stat-tile"><b>{{ data.coverage }}/{{ data.objectives }}</b>Concepts checked</div>
   </div>
 
   <section>
     <div class="dash-bar">
-      <h2 style="margin:0;">Today's timeline</h2>
-      {% if active %}<a class="button btn-sm" href="/quiz/{{ active }}/">Resume assessment →</a>{% endif %}
-    </div>
-    {% if next_task %}<p class="meta-line" style="margin-bottom:10px;">Next planned · <strong style="color:var(--ink);">{{ next_task.kind }} · {{ next_task.name }}</strong> at {{ next_task.start }}</p>{% endif %}
-    <p class="meta-line" style="margin-bottom:14px;">{{ data.spent }} minutes already budgeted at generation.{% if record %} {{ completed }} min completed · {{ remaining }} min remaining.{% endif %}{% if data.observed_diagnostic_seconds != None %} Diagnostic time recorded: {{ data.observed_diagnostic_seconds }} s.{% endif %}</p>
-
-    {% if study_blocks %}
-      <div class="orbit-focus-blocks" aria-label="Grouped study focus blocks">
-        {% for b in study_blocks %}
-          <div class="orbit-focus-block">
-            <span class="subject-tag" data-subject="{{ b.subject }}">{{ b.subject }}</span>
-            <strong>{{ b.group }}</strong>
-            <span class="meta">{{ b.start }}–{{ b.end }} · {{ b.minutes }} min{% if b.count > 1 %} ({{ b.count }} tasks){% endif %}</span>
-          </div>
-        {% endfor %}
+      <div>
+        <h2 style="margin:0;">Today's Timeline</h2>
+        <p class="meta-line" style="margin:4px 0 0;">{{ completed|human_duration }} completed of {{ data.days.0.study|human_duration }} planned today ({{ today_pct }}%)</p>
       </div>
-    {% endif %}
-
-    {% for row in rows %}
-      {% if row.key %}
-        <div class="row" style="align-items:flex-start;">
-          <div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px;">
-              <span class="subject-tag" data-subject="{{ row.subject }}">{{ row.subject }}</span>
-              <span class="meta-line nowrap">{{ row.start }}–{{ row.end }} · {{ row.minutes }} min</span>
-            </div>
-            <h3>{{ row.kind }} · {{ row.name }}</h3>
-            <p class="meta-line">{{ row.explanation }}</p>
-            <p class="meta-line">{{ row.allocation }} · {{ row.criteria }}{% if row.locked %} · Protected{% endif %}{% if row.carried %} · Carried over{% endif %}</p>
-            <div class="action-row" style="margin-top:8px;">
-              {% if row.status == "In progress" %}<a class="button btn-sm" href="/quiz/{{ row.attempt }}/">Resume question</a>{% endif %}
-              {% if row.status == "Studying" %}
-                {% if row.coaching %}<a class="button btn-secondary btn-sm" href="/coaching/">View coaching</a>
-                {% elif row.resource %}{% if not changed %}<a class="button btn-secondary btn-sm" href="{{ row.resource }}">Open resource</a>{% else %}<span class="meta-line">Recheck resource in new preview.</span>{% endif %}
-                {% else %}<a class="button btn-secondary btn-sm" href="/review/">Open mistakes</a>{% endif %}
-              {% endif %}
-              {% if current or record and row.status == "Studying" %}
-                <form method="post" action="/planner/{{ record.pk }}/action/" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;">
-                  {% csrf_token %}<input type="hidden" name="key" value="{{ row.key }}"><input type="hidden" name="stamp" value="{{ row.stamp }}">
-                  {% if row.status == "Planned" %}
-                    <button name="command" value="start" class="btn-sm">Start</button>
-                    <button class="btn-secondary btn-sm" name="command" value="lock">{% if row.locked %}Unlock{% else %}Protect{% endif %}</button>
-                    <button class="plain btn-sm" name="command" value="defer">Defer</button>
-                  {% elif row.status == "Studying" %}
-                    <input name="minutes" type="number" min="0" max="1440" placeholder="Min studied" style="width:110px;min-height:32px;height:32px;margin:0;padding:4px 8px;">
-                    <button name="command" value="complete" class="btn-sm">Log done</button>
-                    <button class="plain btn-sm" name="command" value="defer">Stop</button>
-                  {% endif %}
-                </form>
-              {% endif %}
-            </div>
-          </div>
-          <span class="pill">{{ row.status }}</span>
-        </div>
-      {% else %}
-        <div class="row" style="padding:8px 0;">
-          <span class="meta-line">{{ row.start }}–{{ row.end }} · Short break</span>
-        </div>
+      {% if active %}
+        <a class="button btn-sm" href="/quiz/{{ active }}/">Resume Check →</a>
+      {% elif next_task %}
+        <a class="button btn-sm" href="#session-next">Continue Study →</a>
       {% endif %}
-    {% empty %}
-      <p class="meta-line">No task fits today. Check available windows, daily minutes, and blockers below.</p>
-    {% endfor %}
-  </section>
+    </div>
+    <div class="p52-progress-track" role="progressbar" aria-valuenow="{{ today_pct }}" aria-valuemin="0" aria-valuemax="100" aria-label="Today's study completion">
+      <div class="p52-progress-fill" style="width:{{ today_pct }}%;"></div>
+    </div>
 
-  <h2 id="roadmap">Rolling roadmap</h2>
-  <p class="meta-line" style="margin-bottom:10px;">Future slots reflect current evidence and update automatically as you learn.</p>
-  {% for day in data.days %}
-    <section style="padding:14px 18px;margin-bottom:10px;">
-      <details>
-        <summary>{{ day.date }} · {{ day.study }}/{{ day.capacity }} study minutes</summary>
-        <p class="meta-line" style="margin-top:8px;">Total {{ day.total }} min · Fixed coaching {{ day.fixed }} · Flexible {{ day.flexible }} · Independent capacity {{ day.independent_capacity }} · Breaks {{ day.breaks }} min</p>
-        <p class="meta-line">Open windows · {{ day.windows|join:", "|default:"None" }}</p>
-        {% for meeting in day.classes %}<p class="meta-line">{{ meeting.start }}–{{ meeting.end }} · {{ meeting.kind }} · {{ meeting.title }}</p>{% endfor %}
-        {% for warning in day.conflicts %}<p class="alert alert-warn" role="status" style="margin:8px 0;">{{ warning }}</p>{% endfor %}
-        {% for task in day.rows %}<p style="margin:4px 0;"><strong>{{ task.start }}–{{ task.end }}</strong> · {{ task.kind }} {{ task.name }}</p>{% empty %}<p class="meta-line">No eligible work allocated.</p>{% endfor %}
-      </details>
-    </section>
-  {% endfor %}
-
-  <section>
-    <h2 style="margin-top:0;">Capacity &amp; coverage</h2>
-    <p class="meta-line">Known eligible workload {{ data.workload }} min · available {{ data.capacity }} min across {{ data.study_days }} study days through {{ data.horizon_end }} · shortfall {{ data.shortfall }} min.</p>
-    {% if data.estimated_finish %}<p class="meta-line">Eligible tasks fit through {{ data.estimated_finish }} (excludes blocked and future work).</p>{% endif %}
-    {% if data.preferences.syllabus_target %}<p class="meta-line">By syllabus target {{ data.preferences.syllabus_target }} · {{ data.target_capacity }} estimated minutes.</p>{% endif %}
-    {% if data.horizon %}<p class="meta-line">Configured exam horizon · {{ data.horizon }}</p>{% endif %}
-    <hr>
-    <details><summary>Deferred tasks ({{ data.deferred|length }})</summary>{% for task in data.deferred %}<p class="meta-line">{{ task.name }} · {{ task.kind }} · {{ task.deferral }}{% if task.locked %} · Protected{% endif %}</p>{% endfor %}</details>
-    <details><summary>Academic &amp; scheduling blockers ({{ data.blocked|length }})</summary>{% for task in data.blocked %}<p class="meta-line">{{ task.name }} · {{ task.kind }} · {{ task.blocks|join:" · " }}</p>{% endfor %}</details>
-  </section>
-{% endif %}
-
-{% if progress %}
-  <h2>Recent task activity</h2>
-  <section>
-    {% for work in progress %}
-      <div class="row">
-        <div>
-          <strong>{{ work.label }}</strong>
-          {% if work.minutes != None %}<span class="meta-line"> · {{ work.minutes }} min reported</span>{% endif %}
-          <div class="action-row" style="margin-top:4px;">
-            {% if work.status == "Studying" and work.plan %}<a href="/planner/{{ work.plan }}/">Continue →</a>{% endif %}
-            {% if work.attempt %}<a href="/quiz/{{ work.attempt }}/">Assessment →</a>{% endif %}
+    <div class="p52-timeline orbit-focus-blocks" aria-label="Chronological study sessions">
+      {% for item in timeline_sessions %}
+        {% if item.is_break %}
+          <div class="p52-break-row">
+            <strong>{{ item.row.start }}–{{ item.row.end }}</strong>
+            <span>Short break · {{ item.row.minutes|human_duration }}</span>
           </div>
+        {% else %}
+          <details class="p52-session{% if item.is_next %} is-next{% endif %}{% if item.all_done %} is-done{% endif %}"{% if item.is_next %} id="session-next" open{% endif %}>
+            <summary>
+              <div class="p52-session-left">
+                <div class="p52-session-meta">
+                  <span class="subject-tag" data-subject="{{ item.subject }}">{{ item.subject }}</span>
+                  <span class="nowrap">{{ item.start }}–{{ item.end }}</span>
+                  <span>· {{ item.minutes|human_duration }}</span>
+                  <span>· {{ item.done_count }}/{{ item.total_count }} tasks</span>
+                </div>
+                <div class="p52-session-title">{{ item.purpose_label }}</div>
+              </div>
+              <div class="p52-session-right">
+                {% if item.is_next %}<span class="pill pill-accent">Up next</span>{% elif item.all_done %}<span class="pill">Done</span>{% else %}<span class="pill">{{ item.progress_pct }}%</span>{% endif %}
+              </div>
+            </summary>
+            <div class="p52-session-body">
+              {% for row in item.tasks %}
+                <div class="p52-task-item">
+                  <div class="dash-bar" style="margin:0;">
+                    <div>
+                      <strong>{{ row.kind }} · {{ row.name }}</strong>
+                      <div class="meta-line">{{ row.start }}–{{ row.end }} · {{ row.minutes|human_duration }}{% if row.locked %} · Protected{% endif %}{% if row.carried %} · Carried over{% endif %}</div>
+                    </div>
+                    <span class="pill {% if row.status == 'Completed' or row.status == 'Submitted' %}pill-accent{% endif %}">{{ row.status }}</span>
+                  </div>
+                  <div class="action-row" style="margin:0;">
+                    {% if row.status == "In progress" %}<a class="button btn-sm" href="/quiz/{{ row.attempt }}/">Resume check →</a>{% endif %}
+                    {% if row.status == "Studying" %}
+                      {% if row.coaching %}<a class="button btn-secondary btn-sm" href="/coaching/">Open coaching</a>
+                      {% elif row.resource %}{% if not changed %}<a class="button btn-secondary btn-sm" href="{{ row.resource }}">Open lesson</a>{% else %}<span class="meta-line">Refresh preview for updated link.</span>{% endif %}
+                      {% else %}<a class="button btn-secondary btn-sm" href="/review/">Open mistakes</a>{% endif %}
+                    {% endif %}
+                    {% if current or record and row.status == "Studying" %}
+                      <form method="post" action="/planner/{{ record.pk }}/action/" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;">
+                        {% csrf_token %}<input type="hidden" name="key" value="{{ row.key }}"><input type="hidden" name="stamp" value="{{ row.stamp }}">
+                        {% if row.status == "Planned" %}
+                          <button name="command" value="start" class="btn-sm">Start</button>
+                          <button class="btn-secondary btn-sm" name="command" value="lock">{% if row.locked %}Unlock{% else %}Protect{% endif %}</button>
+                          <button class="plain btn-sm" name="command" value="defer">Defer</button>
+                        {% elif row.status == "Studying" %}
+                          <input name="minutes" type="number" min="0" max="1440" placeholder="Min studied" style="width:105px;min-height:32px;height:32px;margin:0;padding:4px 8px;">
+                          <button name="command" value="complete" class="btn-sm">Mark Done</button>
+                          <button class="plain btn-sm" name="command" value="defer">Pause</button>
+                        {% endif %}
+                      </form>
+                    {% endif %}
+                  </div>
+                  <details>
+                    <summary style="font-size:12px;color:var(--muted);">Why scheduled &amp; completion rule</summary>
+                    <p class="meta-line" style="margin:4px 0 0;">{{ row.explanation }} {{ row.allocation }}. {{ row.criteria }}</p>
+                  </details>
+                </div>
+              {% endfor %}
+            </div>
+          </details>
+        {% endif %}
+      {% empty %}
+        <div class="empty-state" style="padding:20px 0;">
+          <h3>No study sessions scheduled today</h3>
+          <p class="meta-line">Check your daily free hours or mark today as a rest day.</p>
         </div>
-        <span class="pill">{{ work.status }}</span>
+      {% endfor %}
+    </div>
+  </section>
+
+  <h2 id="roadmap" style="margin-top:20px;">Rolling roadmap</h2>
+  <div class="p52-day-grid">
+    {% for day in roadmap_days %}
+      <div class="p52-day-card{% if day.is_rest %} is-rest{% endif %}">
+        <details>
+          <summary>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span>{{ day.date }}</span>
+              {% if day.is_rest %}
+                <span class="pill">Rest day</span>
+              {% elif day.study == 0 %}
+                <span class="pill">Unscheduled</span>
+              {% else %}
+                <span class="pill pill-accent">{{ day.study|human_duration }}</span>
+              {% endif %}
+            </div>
+            {% if day.subject_totals %}
+              <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">
+                {% for subj, mins in day.subject_totals.items %}
+                  <span class="subject-tag" data-subject="{{ subj }}">{{ subj }} {{ mins|human_duration }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </summary>
+          <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px;">
+            <p class="meta-line">Available: {{ day.capacity|human_duration }} · Breaks: {{ day.breaks|human_duration }}</p>
+            {% for meeting in day.classes %}<p class="meta-line">Coaching: {{ meeting.start }}–{{ meeting.end }} · {{ meeting.title }}</p>{% endfor %}
+            {% for warning in day.conflicts %}<p class="alert alert-warn" style="margin:6px 0;">{{ warning }}</p>{% endfor %}
+            {% for task in day.rows %}{% if task.key %}<p class="meta-line" style="margin:3px 0;"><strong>{{ task.start }}–{{ task.end }}</strong> · {{ task.kind }} · {{ task.name }}</p>{% endif %}{% empty %}<p class="meta-line">No tasks allocated.</p>{% endfor %}
+          </div>
+        </details>
       </div>
     {% endfor %}
-  </section>
-{% endif %}
+  </div>
 
-{% if events %}
-  <section><details><summary>Activity on this version</summary>{% for event in events|dictsort:"at" %}<p class="meta-line">{{ event.at }} · {{ event.label }} · {{ event.command }} · {{ event.status }}</p>{% endfor %}</details></section>
+  <details class="p52-accordion" style="margin-top:16px;">
+    <summary>Workload, blockers &amp; technical snapshot details</summary>
+    <div class="stat-grid" style="margin-top:10px;">
+      <div class="stat-tile"><b>{{ data.workload|human_duration }}</b>Eligible workload</div>
+      <div class="stat-tile"><b>{{ data.capacity|human_duration }}</b>Available ({{ data.study_days }} days)</div>
+      <div class="stat-tile"><b>{{ data.shortfall|human_duration }}</b>Shortfall</div>
+      <div class="stat-tile"><b>{{ data.blocked|length }}</b>Blocked tasks</div>
+    </div>
+    {% if data.estimated_finish %}<p class="meta-line">Eligible tasks fit through {{ data.estimated_finish }} (does not represent full syllabus completion).</p>{% endif %}
+    {% if record %}<p class="meta-line">Plan v{{ record.generation }} · {{ record.policy }} · {{ record.created }} · {{ record.reason }} · {% if current %}Active{% else %}Historical schedule{% endif %}</p>{% endif %}
+    {% if data.deferred %}<details style="margin-top:8px;"><summary>Deferred tasks ({{ data.deferred|length }})</summary>{% for task in data.deferred %}<p class="meta-line">{{ task.name }} · {{ task.kind }} · {{ task.deferral }}</p>{% endfor %}</details>{% endif %}
+    {% if data.blocked %}<details style="margin-top:8px;"><summary>Blocked tasks ({{ data.blocked|length }})</summary>{% for task in data.blocked %}<p class="meta-line">{{ task.name }} · {{ task.kind }} · {{ task.blocks|join:" · " }}</p>{% endfor %}</details>{% endif %}
+  </details>
 {% endif %}
 
 {% if history %}
-  <h2>Plan history</h2>
-  <section>
+  <details class="p52-accordion">
+    <summary>Previous plan versions ({{ history|length }})</summary>
     {% for plan in history %}
-      <div class="row">
-        <div><a href="/planner/{{ plan.pk }}/">{{ plan.day }} · version {{ plan.generation }}</a><p class="meta-line">{{ plan.reason }}</p></div>
+      <div class="row" style="padding:8px 0;">
+        <a href="/planner/{{ plan.pk }}/">{{ plan.day }} · v{{ plan.generation }}</a>
+        <span class="meta-line">{{ plan.reason }}</span>
       </div>
     {% endfor %}
-  </section>
+  </details>
 {% endif %}
 {% endblock %}

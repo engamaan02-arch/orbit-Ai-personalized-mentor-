@@ -16,10 +16,10 @@
 </div>
 
 {% if workspace == "Independent" %}
-<p class="alert alert-warn"><strong>Independent workspace:</strong> Checks consume reserved questions. Each check is one item without an exam score.</p>
+<p class="alert alert-warn"><strong>Independent workspace:</strong> Checks use reserved unseen questions one at a time.</p>
 {% endif %}
 {% if workspace != "Demo" and not available and not active %}
-<p class="notice" role="status">No fresh approved questions are available in this workspace yet. Switch to Demo for isolated unverified examples.</p>
+<p class="notice" role="status">No fresh approved questions are available in this workspace yet. Switch to Demo for sample practice or Preview if enabled.</p>
 {% endif %}
 
 {% if page == "Review" %}
@@ -30,67 +30,55 @@
 {% endif %}
 
 {% if page == "Today" %}
-  {% if continue_rec %}
-  <section class="hero-card" style="padding:18px 20px;margin-bottom:14px;">
-    <div class="dash-bar" style="margin:0;align-items:center;">
-      <div>
-        <small>What should I study right now?{% if target_score %} · Target {{ target_score }}/720{% endif %}{% if exam_days_left != None %} · {{ exam_days_left }} days left{% endif %}</small>
-        <h2 style="margin:4px 0 2px;font-size:20px;">{{ continue_rec.title }}</h2>
-        <p class="meta-line" style="margin:0;">{{ continue_rec.reason }}</p>
-      </div>
-      <a class="button" href="{{ continue_rec.url }}">Start today's study →</a>
-    </div>
-  </section>
-  {% endif %}
-  {% if study_plan %}
-  <section class="card-muted">
-    <div class="dash-bar" style="margin:0;">
-      <div>
-        <small>Active plan · version {{ study_plan.generation }}</small>
-        <h3 style="margin-top:4px;">{% if study_plan.snapshot.days %}{{ study_plan.snapshot.days.0.study }}{% else %}{{ study_plan.snapshot.capacity_minutes|default:"—" }}{% endif %} minutes planned today</h3>
-      </div>
-      <a class="button btn-secondary btn-sm" href="/planner/">Open plan →</a>
-    </div>
-  </section>
-  {% endif %}
-
   <div class="grid">
     <section class="hero-card">
       {% if active %}
         <small>In progress</small>
         <h2>Continue your {{ active.question.purpose|lower }}</h2>
-        <p>Your last saved response is ready to resume right where you left off.</p>
-        <div class="action-row">
-          <a class="button" href="/quiz/{{ active.pk }}/">Resume check →</a>
-        </div>
+        <p>Your saved answer is ready right where you left off.</p>
+        <div class="action-row"><a class="button" href="/quiz/{{ active.pk }}/">Resume Check →</a></div>
       {% elif task %}
         <div class="dash-bar" style="margin-bottom:4px;">
-          <small>Recommended next · {{ task.minutes }} min</small>
+          <small>What should I study next? · {{ task.minutes|human_duration }}{% if target_score %} · Target {{ target_score }}/720{% endif %}</small>
           <span class="subject-tag" data-subject="{{ task.concept.subject }}">{{ task.concept.subject }}</span>
         </div>
         <h2>{{ task.concept.name }}</h2>
         <p>{{ task.reason }}</p>
-        {% if task.mode == "Retest" %}<p class="meta-line"><a href="/quiz/{{ task.last.pk }}/">Review last explanation →</a></p>{% endif %}
+        {% if task.mode == "Retest" %}<p class="meta-line"><a href="/quiz/{{ task.last.pk }}/">Review previous explanation →</a></p>{% endif %}
         {% include "action.html" with row=task %}
+        {% if continue_rec %}<p class="meta-line" style="margin-top:8px;"><a href="{{ continue_rec.url }}">Start today's study →</a></p>{% endif %}
+      {% elif continue_rec %}
+        <small>What should I study next?{% if target_score %} · Target {{ target_score }}/720{% endif %}{% if exam_days_left != None %} · {{ exam_days_left }} days left{% endif %}</small>
+        <h2>{{ continue_rec.title }}</h2>
+        <p>{{ continue_rec.reason }}</p>
+        <div class="action-row"><a class="button" href="{{ continue_rec.url }}">Start today's study →</a></div>
       {% else %}
         <small>Ready when you are</small>
-        <h2>No check scheduled right now</h2>
-        <p>Ask AI Tutor what to focus on next, explore concepts in Learn, or start a quick practice item.</p>
+        <h2>Pick your next study block</h2>
+        <p>Open your study plan, ask AI Tutor a doubt, or jump into a quick practice check.</p>
         <div class="action-row">
-          <a class="button" href="/brain/">Ask AI Tutor →</a>
-          <a class="button btn-secondary" href="/practice/">Browse practice</a>
+          <a class="button" href="/planner/">Open Study Plan →</a>
+          <a class="button btn-secondary" href="/brain/">Ask AI Tutor</a>
         </div>
       {% endif %}
     </section>
 
     <section>
-      <small>Today's study time</small>
-      <h2 style="font-size:28px;margin:6px 0 4px;">{{ minutes }} <span style="font-size:15px;font-weight:500;color:var(--muted);">min</span></h2>
-      <p class="meta-line">{{ capacity }} min open after planned work and a 20% buffer.</p>
+      <div class="dash-bar" style="margin:0;">
+        <div>
+          <small>Today's time budget</small>
+          <h2 style="font-size:26px;margin:4px 0 2px;">{{ minutes|human_duration }}</h2>
+          <p class="meta-line" style="margin:0;">{{ capacity|human_duration }} open (includes 20% rest buffer).</p>
+        </div>
+        {% if study_plan %}<a class="button btn-secondary btn-sm" href="/planner/">Timeline →</a>{% endif %}
+      </div>
+      {% if study_plan and study_plan.snapshot.days %}
+        <p class="meta-line" style="margin-top:8px;">Active plan: <strong>{{ study_plan.snapshot.days.0.study|human_duration }}</strong> scheduled today (v{{ study_plan.generation }}).</p>
+      {% endif %}
       <hr>
       <details>
-        <summary>Adjust today's availability</summary>
-        <form action="/time/" method="post">
+        <summary>Adjust today's free time</summary>
+        <form action="/time/" method="post" style="margin-top:8px;">
           {% csrf_token %}
           <label>Total free minutes today
             <input name="minutes" type="number" min="0" max="1440" value="{{ minutes }}" required>
@@ -105,75 +93,106 @@
   </div>
 
   <div class="stats">
-    <a href="/progress/"><b>{{ completed }}</b> Checks today</a>
-    <a href="/review/"><b>{{ opened }}</b> Open mistakes</a>
-    <a href="/learning/"><b>{{ awaiting }}</b> Awaiting delayed check</a>
-    <a href="/learning/"><b>{{ due }}</b> Reviews due</a>
+    <a href="/progress/"><b>{{ completed }}</b>Checks today</a>
+    <a href="/review/"><b>{{ opened }}</b>Open mistakes</a>
+    <a href="/learning/"><b>{{ awaiting }}</b>Delayed checks</a>
+    <a href="/learning/"><b>{{ due }}</b>Reviews due</a>
   </div>
 {% endif %}
 
 {% if page == "Review" %}
-  <div class="section-bar" style="margin-top:0;">
-    <h2>Mistake notebook</h2>
-    <span class="pill">{{ issues|length }} recorded</span>
+  <div class="p52-filter-row" aria-label="Filter mistakes">
+    <a class="p52-chip-filter{% if review_filter == 'pending' %} is-active{% endif %}" href="/review/?status=pending{% if review_q %}&amp;q={{ review_q|urlencode }}{% endif %}">Pending</a>
+    <a class="p52-chip-filter{% if review_filter == 'due' %} is-active{% endif %}" href="/review/?status=due{% if review_q %}&amp;q={{ review_q|urlencode }}{% endif %}">Due Today</a>
+    <a class="p52-chip-filter{% if review_filter == 'resolved' %} is-active{% endif %}" href="/review/?status=resolved{% if review_q %}&amp;q={{ review_q|urlencode }}{% endif %}">Resolved</a>
+    <a class="p52-chip-filter{% if review_filter == 'all' %} is-active{% endif %}" href="/review/?status=all{% if review_q %}&amp;q={{ review_q|urlencode }}{% endif %}">All ({{ total_issues }})</a>
   </div>
+  <form class="p52-search-row" method="get" action="/review/">
+    <input type="hidden" name="status" value="{{ review_filter }}">
+    <input name="q" value="{{ review_q }}" placeholder="Search concept, subject, or question text..." aria-label="Search mistakes">
+    <button type="submit" class="btn-secondary btn-sm">Search</button>
+  </form>
+
   {% for m in issues %}
   <section>
     <div class="dash-bar" style="margin-bottom:8px;">
-      <span class="subject-tag" data-subject="{{ m.origin.question.concept.subject }}">{{ m.origin.question.concept.subject }}</span>
-      <span class="pill {% if m.status == 'Open' %}pill-warn{% endif %}">#{{ m.pk }} · {{ m.status }}</span>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="subject-tag" data-subject="{{ m.origin.question.concept.subject }}">{{ m.origin.question.concept.subject }}</span>
+        <span class="meta-line">{{ m.origin.question.concept.chapter }} · {{ m.origin.question.concept.name }}</span>
+      </div>
+      <span class="pill {% if m.status == 'Correction assigned' or m.status == 'Reopened' or m.status == 'Linked miss' %}pill-warn{% endif %}">{{ m.status|friendly_label }}</span>
     </div>
-    <h3>{{ m.origin.question.stem|academic }}</h3>
-    <p class="meta-line">{{ m.origin.question.concept.name }}{% if m.recurrence_of_id %} · Recurrence of #{{ m.recurrence_of_id }}{% endif %}</p>
+    <div style="font-size:15px;line-height:1.6;">{{ m.origin.question.stem|academic }}</div>
     {% include "diagram.html" with q=m.origin.question %}
     <hr>
     <p><strong>Your answer:</strong> {{ m.origin.selected|academic }}</p>
     <p>{% if m.origin.invalid %}Invalidated question{% else %}<strong>Correct:</strong> {{ m.origin.solution|academic }} — {{ m.origin.current.explanation|academic }}{% endif %}</p>
-    {% if m.legacy %}<p class="meta-line">Legacy record · {{ m.legacy.status }}</p>{% endif %}
-    {% for check in m.checks.all %}
-      <p class="meta-line"><a href="/quiz/{{ check.pk }}/">{{ check.question.purpose }} · {{ check.started|date:"j M H:i" }}</a> · {% if check.submitted %}{{ check.correct|yesno:"Correct,Incorrect,Skipped" }} · {{ check.confidence }}{% else %}In progress{% endif %}</p>
-    {% endfor %}
     <div class="dash-bar" style="margin:12px 0 0;">
-      <span class="meta-line">{{ m.cause }}{% if m.note %} · {{ m.note }}{% endif %}</span>
+      <span class="meta-line">Cause: <strong>{{ m.cause }}</strong>{% if m.note %} · {{ m.note }}{% endif %}</span>
       <div class="action-row" style="margin:0;">
-        <a class="button btn-secondary btn-sm" href="/mistake/{{ m.pk }}/">Edit note</a>
-        <a class="plain btn-sm" href="/quiz/{{ m.origin.pk }}/">View result</a>
+        <a class="button btn-secondary btn-sm" href="/brain/?concept={{ m.origin.question.concept.code }}">Teach concept →</a>
+        <a class="button btn-secondary btn-sm" href="/mistake/{{ m.pk }}/">Edit cause</a>
+        <a class="plain btn-sm" href="/quiz/{{ m.origin.pk }}/">Details</a>
       </div>
     </div>
   </section>
   {% empty %}
   <section class="empty-state">
-    <h3>No mistakes recorded yet</h3>
-    <p>Incorrect independent checks will automatically appear here for guided correction.</p>
+    <h3>No mistakes match this filter</h3>
+    <p>{% if review_filter == 'all' %}Incorrect independent checks will appear here automatically for correction.{% else %}Try switching to All or start a quick practice session.{% endif %}</p>
     <div class="action-row" style="justify-content:center;">
-      <a class="button btn-secondary" href="/practice/">Start practicing</a>
+      <a class="button btn-secondary btn-sm" href="/review/?status=all">Show All</a>
+      <a class="button btn-sm" href="/practice/">Start Practice</a>
     </div>
   </section>
   {% endfor %}
 {% endif %}
 
+{% if page == "Progress" and subject_summary %}
+  <section>
+    <h2 style="margin-top:0;">Subject Performance Summary</h2>
+    <p class="meta-line" style="margin-bottom:12px;">Independent checks only. Unassessed chapters are never counted as 0% mastery.</p>
+    {% for s in subject_summary %}
+      <div class="p52-sub-bar">
+        <div class="dash-bar" style="margin:0;">
+          <div>
+            <span class="subject-tag" data-subject="{{ s.subject }}">{{ s.subject }}</span>
+            <span class="meta-line" style="margin-left:6px;">{{ s.assessed }}/{{ s.total }} concepts checked</span>
+          </div>
+          <strong>{% if s.accuracy_pct != None %}{{ s.right }}/{{ s.count }} ({{ s.accuracy_pct }}%){% else %}Not assessed yet{% endif %}</strong>
+        </div>
+        <div class="p52-progress-track"><div class="p52-progress-fill" style="width:{{ s.accuracy_pct|default:0 }}%;"></div></div>
+      </div>
+    {% endfor %}
+  </section>
+{% endif %}
+
+{% if page == "Review" %}
+  <details class="p52-accordion" style="margin-top:16px;">
+    <summary>Upcoming concept checks &amp; queue ({{ total_rows }})</summary>
+{% else %}
 <div class="section-bar">
-  <h2>{% if page == "Review" %}Revision queue{% elif page == "Practice" %}Concept checks{% else %}Focus concepts{% endif %}</h2>
-  <div style="display:flex;gap:12px;align-items:center;">
+  <h2>{% if page == "Practice" %}Concept Checks{% else %}Priority Concepts{% endif %}</h2>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
     {% if page == "Practice" and pyq_status != None %}<a href="/pyq/">PYQ Explorer ({{ pyq_status.playable_count }} playable) →</a>{% endif %}
-    <a href="/map/">Open full map →</a>
+    <a href="/map/">Open Learn Map →</a>
   </div>
 </div>
 <section>
+{% endif %}
   {% for row in rows %}
   <div class="row">
     <div>
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
         <span class="subject-tag" data-subject="{{ row.concept.subject }}">{{ row.concept.subject }}</span>
-        {% if row.due %}<span class="meta-line">Review {{ row.due|date:"j M Y" }}</span>{% endif %}
+        {% if row.due %}<span class="meta-line">Due {{ row.due|date:"j M Y" }}</span>{% endif %}
       </div>
       <h3>{{ row.concept.name }}</h3>
-      {% if row.issue %}{% if page == "Today" or page == "Progress" %}<p class="meta-line">Issue #{{ row.issue.pk }} · {{ row.issue.cause }}</p>{% endif %}{% endif %}
       {% if page == "Practice" or page == "Review" %}
         {% if active %}
           <a href="/quiz/{{ active.pk }}/">Resume current check first →</a>
         {% else %}
-          {% if row.mode %}<p class="meta-line">{{ row.reason }} · {{ row.minutes }} min</p>{% endif %}
+          {% if row.mode %}<p class="meta-line">{{ row.reason }} · {{ row.minutes|human_duration }}</p>{% endif %}
           {% include "action.html" %}
         {% endif %}
       {% else %}
@@ -185,35 +204,57 @@
   {% empty %}
   <p class="meta-line">No concepts available in this workspace yet.</p>
   {% endfor %}
+{% if page == "Review" %}
+  </details>
+{% else %}
 </section>
+{% endif %}
 
 {% if page == "Today" or page == "Progress" %}
-  <div class="section-bar">
-    <h2>External mocks</h2>
-    <a href="/mock/">+ Record mock</a>
-  </div>
-  <section>
-    <p class="meta-line" style="margin-bottom:10px;">Personal target score: <strong style="color:var(--ink);">{{ user.profile.target|default_if_none:"Not set" }}</strong></p>
-    {% for mock in mocks %}
-      <div class="row">
-        <div>
-          <h3>{{ mock.title }}</h3>
-          <span class="meta-line">{{ mock.date }} · Self-reported</span>
-        </div>
-        <span class="pill pill-accent">{{ mock.score }}/{{ mock.maximum }}</span>
+  <div class="grid-2" style="margin-top:16px;">
+    <section>
+      <div class="dash-bar" style="margin-bottom:8px;">
+        <h2 style="margin:0;">Orbit Timed Mocks</h2>
+        <a href="/mocks/">All Mocks →</a>
       </div>
-    {% empty %}
-      <p class="meta-line">No mock test scores recorded yet.</p>
-    {% endfor %}
-  </section>
+      {% for bm in builtin_mocks %}
+        <div class="row">
+          <div>
+            <strong>{{ bm.title }}</strong>
+            <div class="meta-line">{{ bm.started_at|date:"j M Y" }} · {{ bm.state|friendly_label }}</div>
+          </div>
+          <a class="pill pill-accent" href="{% url 'mock_result' bm.public_id %}">{% if bm.result_snapshot %}{{ bm.result_snapshot.total_score }}/{{ bm.result_snapshot.max_score }}{% else %}Report{% endif %}</a>
+        </div>
+      {% empty %}
+        <p class="meta-line">No built-in mocks completed yet. <a href="/mocks/">Start a timed mock →</a></p>
+      {% endfor %}
+    </section>
+
+    <section>
+      <div class="dash-bar" style="margin-bottom:8px;">
+        <h2 style="margin:0;">External Mock Scores</h2>
+        <a href="/mock/">+ Add score</a>
+      </div>
+      <p class="meta-line" style="margin-bottom:8px;">Target score: <strong style="color:var(--ink);">{{ user.profile.target|default_if_none:"Not set" }}</strong>{% if exam_days_left != None %} · {{ exam_days_left }} days left{% endif %}</p>
+      {% for mock in mocks %}
+        <div class="row">
+          <div>
+            <strong>{{ mock.title }}</strong>
+            <div class="meta-line">{{ mock.date }} · Self-reported</div>
+          </div>
+          <span class="pill">{{ mock.score }}/{{ mock.maximum }}</span>
+        </div>
+      {% empty %}
+        <p class="meta-line">No external coaching mock scores logged yet.</p>
+      {% endfor %}
+    </section>
+  </div>
 {% endif %}
 
 {% if page == "Progress" %}
-  <div class="section-bar">
-    <h2>{{ workspace }} attempt history</h2>
-  </div>
-  <p class="meta-line" style="margin-bottom:12px;">Guided practice, guesses, “I don’t know”, and skips are excluded from independent evidence counts. No readiness percentage is fabricated.</p>
-  <section>
+  <details class="p52-accordion" style="margin-top:16px;">
+    <summary>Recent attempt history ({{ workspace }})</summary>
+    <p class="meta-line" style="margin:6px 0 10px;">Guided practice, guesses, and skips are kept separate from independent mastery evidence.</p>
     {% for a in done %}
     <div class="row">
       <div>
@@ -225,6 +266,6 @@
     {% empty %}
     <p class="meta-line">No checks completed yet.</p>
     {% endfor %}
-  </section>
+  </details>
 {% endif %}
 {% endblock %}

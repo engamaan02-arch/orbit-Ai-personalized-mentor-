@@ -406,3 +406,61 @@ def tutor_md(text):
             )
         )
     return format_html_join("", "{}", ((b,) for b in html_blocks))
+
+
+_FRIENDLY_LABELS = {
+    "low_sample": "Early sample — more checks needed",
+    "moderate_sample": "Moderate sample",
+    "sufficient_sample": "Solid sample",
+    "suspected_misconception": "Possible concept confusion",
+    "confirmed_recurring_gap": "Repeated gap",
+    "suspected_concept_gap": "Needs focused practice",
+    "insufficient_evidence": "Single miss — verify with a recheck",
+    "auto_expired": "Auto-submitted on timer expiry",
+    "manual": "Submitted by student",
+    "concept_explanation": "Concept lesson first",
+    "foundational_original": "Basic practice",
+    "guided_practice": "Guided practice",
+    "independent_original": "Independent check",
+    "eligible_historical_pyq": "Historical PYQ step",
+    "misconception_analysis": "Review mistake pattern",
+    "fresh_independent_retest": "Fresh retest due",
+    "delayed_retention": "Delayed recall check",
+    "mixed_concept_application": "Mixed application",
+    "mock_examination": "Full mock ready",
+    "Correction assigned": "Needs correction",
+    "Linked miss": "Repeat miss",
+    "Reopened": "Reopened",
+    "Provisionally resolved": "Awaiting delayed check",
+    "Resolved": "Resolved",
+    "Withdrawn": "Withdrawn",
+    "Running": "In progress",
+    "Submitted": "Completed",
+    "Expired": "Time ended",
+}
+
+
+@register.filter
+def human_duration(minutes):
+    """Format minute integers cleanly for students (e.g. 214 -> '3h 34m', 45 -> '45m')."""
+    try:
+        total = max(0, int(round(float(minutes))))
+    except (TypeError, ValueError):
+        return "0m"
+    hours, mins = divmod(total, 60)
+    if hours and mins:
+        return f"{hours}h {mins}m"
+    if hours:
+        return f"{hours}h"
+    return f"{mins}m"
+
+
+@register.filter
+def friendly_label(value):
+    """Translate internal engine identifiers into clear, student-friendly labels."""
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    if raw in _FRIENDLY_LABELS:
+        return _FRIENDLY_LABELS[raw]
+    return raw.replace("_", " ").capitalize()

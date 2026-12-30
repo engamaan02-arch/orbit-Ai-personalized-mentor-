@@ -173,6 +173,123 @@ def display(request, record=None, draft=None, token=None):
                 )
             )
     current = latest(request)
+    timeline_sessions = []
+    next_session_idx = None
+    for row in rows:
+        if not row.get("key"):
+            timeline_sessions.append({"is_break": True, "row": row})
+            continue
+        subj = row.get("subject") or "General"
+        is_coaching = bool(row.get("coaching"))
+        can_group = (
+            timeline_sessions
+            and not timeline_sessions[-1].get("is_break")
+            and not timeline_sessions[-1].get("is_coaching")
+            and not is_coaching
+            and timeline_sessions[-1]["subject"] == subj
+        )
+        if can_group:
+            s = timeline_sessions[-1]
+            s["end"] = row["end"]
+            s["minutes"] += int(row.get("minutes") or 0)
+            s["tasks"].append(row)
+            if row["status"] in ("Submitted", "Completed"):
+                s["done_count"] += 1
+                s["done_minutes"] += int(row.get("minutes") or 0)
+            if row["status"] in ("Planned", "In progress", "Studying"):
+                s["has_open"] = True
+        else:
+            done_one = row["status"] in ("Submitted", "Completed")
+            timeline_sessions.append(
+                {
+                    "is_break": False,
+                    "is_coaching": is_coaching,
+                    "subject": subj,
+                    "start": row["start"],
+                    "end": row["end"],
+                    "minutes": int(row.get("minutes") or 0),
+                    "tasks": [row],
+                    "done_count": 1 if done_one else 0,
+                    "done_minutes": int(row.get("minutes") or 0) if done_one else 0,
+                    "has_open": row["status"] in ("Planned", "In progress", "Studying"),
+                    "is_next": False,
+                }
+            )
+    for idx, s in enumerate(timeline_sessions):
+        if s.get("is_break"):
+            continue
+        s["total_count"] = len(s["tasks"])
+        s["all_done"] = s["done_count"] == s["total_count"]
+        s["progress_pct"] = (
+            round(100 * s["done_count"] / s["total_count"]) if s["total_count"] else 0
+        )
+        purposes = list(dict.fromkeys(t.get("kind", "") for t in s["tasks"] if t.get("kind")))
+        s["purpose_label"] = " · ".join(purposes[:2]) + (
+            f" +{len(purposes) - 2}" if len(purposes) > 2 else ""
+        )
+        if next_session_idx is None and s["has_open"]:
+            s["is_next"] = True
+            next_session_idx = idx
+
+    preview_diff = None
+    if draft and data:
+        delta = data.get("delta") or {}
+        old_study = int(current.snapshot["days"][0]["study"]) if (current and current.snapshot.get("days")) else 0
+        new_study = int(data["days"][0]["study"]) if data.get("days") else 0
+        old_map = {
+            r["key"]: r
+            for r in (current.snapshot["days"][0]["rows"] if (current and current.snapshot.get("days")) else [])
+            if r.get("key")
+        }
+        new_map = {r["key"]: r for r in rows if r.get("key")}
+        grouped_changes = {}
+        unchanged_n = 0
+        for key, nr in new_map.items():
+            orow = old_map.get(key)
+            if not orow:
+                grouped_changes.setdefault(nr.get("subject", "General"), []).append(
+                    {"status": "Added", "name": nr.get("name", key), "kind": nr.get("kind", ""), "detail": f"New slot {nr['start']}–{nr['end']} ({nr['minutes']}m)"}
+                )
+            elif orow.get("start") != nr.get("start") or orow.get("end") != nr.get("end"):
+                grouped_changes.setdefault(nr.get("subject", "General"), []).append(
+                    {"status": "Moved", "name": nr.get("name", key), "kind": nr.get("kind", ""), "detail": f"{orow.get('start')}–{orow.get('end')} → {nr['start']}–{nr['end']}"}
+                )
+            else:
+                unchanged_n += 1
+        for key, orow in old_map.items():
+            if key not in new_map:
+                grouped_changes.setdefault(orow.get("subject", "General"), []).append(
+                    {"status": "Moved to later day", "name": orow.get("name", key), "kind": orow.get("kind", ""), "detail": f"Was {orow.get('start')}–{orow.get('end')} (not deleted)"}
+                )
+        preview_diff = {
+            "added": len(delta.get("added") or []),
+            "removed": len(delta.get("removed") or []),
+            "moved": len(delta.get("moved") or []),
+            "unchanged": unchanged_n,
+            "old_minutes": old_study,
+            "new_minutes": new_study,
+            "delta_minutes": new_study - old_study,
+            "has_changes": bool(grouped_changes),
+            "grouped": grouped_changes,
+            "is_first_plan": current is None,
+        }
+
+    roadmap_days = []
+    if data:
+        for d in data.get("days", []):
+            is_rest = (d.get("capacity", 0) == 0 and d.get("fixed", 0) == 0)
+            subj_totals = d.get("subjects") or {}
+            roadmap_days.append(
+                d
+                | {
+                    "is_rest": is_rest,
+                    "subject_totals": subj_totals,
+                    "task_count": sum(1 for t in (d.get("rows") or []) if t.get("key")),
+                }
+            )
+
+    total_today = completed + remaining
+    today_pct = round(100 * completed / total_today) if total_today else 0
     return render(
         request,
         "planner.html",
@@ -198,6 +315,10 @@ def display(request, record=None, draft=None, token=None):
             availability=OverrideForm(),
             data=data,
             rows=rows,
+            timeline_sessions=timeline_sessions,
+            preview_diff=preview_diff,
+            roadmap_days=roadmap_days,
+            today_pct=today_pct,
             study_blocks=planner.study_blocks(rows),
             progress=progress,
             record=record,

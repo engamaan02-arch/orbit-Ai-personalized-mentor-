@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load academic %}{% block body %}
 <div class="page-head">
   <div>
-    <small>{{ session.workspace }} · {{ report.state }} ({{ report.submission_reason }})</small>
+    <small>{{ session.workspace }} · {{ report.state|friendly_label }} ({{ report.submission_reason|friendly_label }})</small>
     <h1>{{ report.title }}</h1>
     <p>{{ report.disclaimer }}</p>
   </div>
@@ -41,7 +41,7 @@
 
   <section class="card">
     <h2 style="margin-top:0;">Confidence Calibration &amp; Evidence</h2>
-    <p class="meta-line">Evidence sufficiency: <strong>{{ report.evidence_sufficiency }}</strong> · High-confidence wrong: <strong>{{ report.high_confidence_wrong|length }}</strong> · Repeated weak concepts: <strong>{{ report.repeated_mistakes|length }}</strong></p>
+    <p class="meta-line">Sample quality: <strong>{{ report.evidence_sufficiency|friendly_label }}</strong> · High-confidence misses: <strong>{{ report.high_confidence_wrong|length }}</strong> · Repeat weak concepts: <strong>{{ report.repeated_mistakes|length }}</strong></p>
     <div class="table-wrap" style="margin-top:8px;">
       <table>
         <thead><tr><th>Confidence</th><th>Correct</th><th>Wrong</th><th>Blank</th></tr></thead>
@@ -98,7 +98,7 @@
     {% for rec in report.recommendations %}
     <div class="row" style="align-items:flex-start;">
       <div>
-        <strong>{{ rec.concept_id }}</strong> <span class="pill {% if rec.priority == 'high' %}pill-warn{% endif %}">{{ rec.priority }} · {{ rec.cause_status }}</span>
+        <strong>{{ rec.concept_id }}</strong> <span class="pill {% if rec.priority == 'high' %}pill-warn{% endif %}">{{ rec.priority|friendly_label }} · {{ rec.cause_status|friendly_label }}</span>
         <p class="meta-line">{{ rec.action }}</p>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">

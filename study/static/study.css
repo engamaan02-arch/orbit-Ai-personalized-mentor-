@@ -1550,3 +1550,215 @@ output { color: var(--muted); font-size: 13px; }
   .mock-topbar { position: static; }
   .mock-pal-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+/* ---------- Phase 52 Student-First UX Components & Overflow Hardening ---------- */
+.grid > *, .grid-2 > *, .card, section, main { min-width: 0; }
+.mock-form-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) {
+  .mock-form-2col { grid-template-columns: 1fr; }
+  .page-head { gap: 10px; }
+  .dash-bar { flex-wrap: wrap; gap: 8px; }
+}
+
+.p52-progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.p52-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+
+.p52-delta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.p52-delta-card {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.p52-delta-card b { display: block; font-size: 20px; color: var(--ink); line-height: 1.2; }
+.p52-delta-card span { font-size: 12px; color: var(--muted); }
+.p52-delta-card.is-add { border-color: var(--ok-border); background: var(--ok-soft); }
+.p52-delta-card.is-move { border-color: var(--info-border); background: var(--info-soft); }
+.p52-delta-card.is-rem { border-color: var(--warn-border); background: var(--warn-soft); }
+
+.p52-diff-list { display: grid; gap: 6px; margin-top: 8px; }
+.p52-diff-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 13.5px;
+}
+
+/* Vertical Chronological Study Session Timeline */
+.p52-timeline {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.p52-session {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.p52-session.is-next {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 1px var(--accent-border);
+}
+.p52-session.is-done { opacity: 0.78; }
+.p52-session > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink);
+}
+.p52-session > summary::-webkit-details-marker { display: none; }
+.p52-session-left { display: grid; gap: 4px; min-width: 0; flex: 1 1 220px; }
+.p52-session-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.p52-session-title { font-size: 15.5px; font-weight: 650; color: var(--ink); overflow-wrap: anywhere; }
+.p52-session-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.p52-session-body {
+  border-top: 1px solid var(--line);
+  padding: 10px 16px 14px;
+  display: grid;
+  gap: 10px;
+  background: var(--bg);
+}
+.p52-task-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--surface);
+  display: grid;
+  gap: 6px;
+}
+.p52-break-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  border-left: 3px dashed var(--line-strong);
+  margin-left: 10px;
+}
+
+/* Rolling Roadmap Day Cards */
+.p52-day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.p52-day-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: var(--surface);
+  min-width: 0;
+}
+.p52-day-card.is-rest {
+  background: var(--surface-2);
+  border-style: dashed;
+}
+.p52-day-card summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  list-style: none;
+}
+.p52-day-card summary::-webkit-details-marker { display: none; }
+
+/* Revision Filters & Subject Bars */
+.p52-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.p52-chip-filter {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.p52-chip-filter.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.p52-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.p52-search-row input { flex: 1 1 200px; margin: 0; min-height: 38px; height: 38px; }
+.p52-advanced {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.p52-advanced > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); }
+.p52-advanced[open] > .teacher-controls { margin-top: 10px; }
+.p52-accordion {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  background: var(--surface);
+  margin-bottom: 12px;
+}
+.p52-accordion > summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.p52-tutor-composer textarea {
+  font-size: 15.5px;
+  min-height: 96px;
+  padding: 12px 14px;
+}
+.tutor-p { margin: 0 0 10px; }
+.tutor-p:last-child { margin-bottom: 0; }
+.p52-sub-bar { display: grid; gap: 6px; margin-bottom: 12px; }
+.p52-is-hidden { display: none !important; }
+@media (max-width: 420px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p52-day-grid { grid-template-columns: 1fr; }
+  .p52-session > summary { padding: 12px; }
+}
+.table-wrap table { min-width: 480px; }
+.table-wrap th, .table-wrap td { overflow-wrap: normal; word-break: normal; }

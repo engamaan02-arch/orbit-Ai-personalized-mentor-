@@ -156,6 +156,53 @@ def home(request, page="Today"):
     used = sum(5 if a.question.purpose == "Retest" else 2 for a in today)
     capacity = max(0, minutes * 4 // 5 - used)
     task = next((r for r in rows if r["question"] and r["minutes"] <= capacity), None)
+
+    # Phase 52: Built-in mocks alongside external mocks (read-only)
+    from .models import MockExamSession
+
+    builtin_mocks = list(
+        MockExamSession.objects.filter(user=user, workspace=mode)
+        .exclude(state="Running")
+        .order_by("-submitted_at", "-started_at")[:5]
+    ) if page in ("Today", "Progress") else []
+
+    # Phase 52: Revision filters & search
+    review_filter = (request.GET.get("status") or "pending").strip().lower()
+    review_q = (request.GET.get("q") or "").strip()
+    filtered_issues = issues
+    if page == "Review":
+        if review_filter == "pending":
+            filtered_issues = issues.exclude(status__in=["Resolved", "Withdrawn"])
+        elif review_filter == "due":
+            filtered_issues = issues.filter(status__in=["Correction assigned", "Linked miss", "Reopened"])
+        elif review_filter == "resolved":
+            filtered_issues = issues.filter(status__in=["Resolved", "Provisionally resolved"])
+        if review_q:
+            from django.db.models import Q
+
+            filtered_issues = filtered_issues.filter(
+                Q(origin__question__concept__name__icontains=review_q)
+                | Q(origin__question__concept__subject__icontains=review_q)
+                | Q(origin__question__stem__icontains=review_q)
+                | Q(cause__icontains=review_q)
+            )
+
+    # Phase 52: Subject performance summary for Analytics (/progress/)
+    subject_summary = []
+    if page == "Progress":
+        by_s = {}
+        for r in rows:
+            s = r["concept"].subject
+            d = by_s.setdefault(s, {"subject": s, "total": 0, "assessed": 0, "right": 0, "count": 0})
+            d["total"] += 1
+            if r["count"]:
+                d["assessed"] += 1
+                d["right"] += r["right"]
+                d["count"] += r["count"]
+        for d in by_s.values():
+            d["accuracy_pct"] = round(100 * d["right"] / d["count"]) if d["count"] else None
+            subject_summary.append(d)
+
     return render(
         request,
         "home.html",
@@ -164,12 +211,16 @@ def home(request, page="Today"):
             workspace=mode,
             modes=modes,
             available=any(r["question"] or r["guided"] for r in rows),
-            rows=rows[:12] if page == "Today" else rows,
+            rows=rows[:6] if page == "Today" else rows,
             total_rows=len(rows),
             task=task,
             active=active,
-            done=done,
-            issues=issues,
+            done=done[:40] if page == "Progress" else done,
+            issues=filtered_issues,
+            total_issues=issues.count(),
+            review_filter=review_filter,
+            review_q=review_q,
+            subject_summary=subject_summary,
             awaiting=issues.filter(status="Provisionally resolved").count(),
             opened=issues.filter(recurrence_of=None)
             .exclude(status__in=["Resolved", "Provisionally resolved", "Withdrawn"])
@@ -177,6 +228,7 @@ def home(request, page="Today"):
             due=sum(r["mode"] == "Retention" for r in rows),
             minutes=minutes,
             mocks=user.mock_set.order_by("-date", "-pk"),
+            builtin_mocks=builtin_mocks,
             study_plan=user.studyplan_set.filter(day=localdate(), workspace=mode)
             .order_by("-generation")
             .first()

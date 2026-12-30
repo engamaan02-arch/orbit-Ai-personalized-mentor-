@@ -1,11 +1,11 @@
 {% extends "base.html" %}{% load academic %}{% block body %}
 <div class="page-head">
   <div>
-    <small>{{ workspace }} workspace · Personalized AI Teacher · {% if ai_active %}Offline fixture{% else %}Offline mode · INR 0{% endif %}</small>
+    <small>{{ workspace }} workspace · Personalized AI Teacher</small>
     <h1>AI Tutor</h1>
-    <p>Ask concept doubts, numerical setups, mistake explanations, or quick study plans grounded in your Orbit learning state.</p>
+    <p>Ask concept doubts, step-by-step derivations, mistake explanations, or study plans based on your Orbit progress.</p>
   </div>
-  <span class="pill {% if ai_active %}pill-accent{% endif %}">{% if ai_active %}Local engine active{% else %}Offline · ₹0 external spend{% endif %}</span>
+  <span class="pill">Offline · ₹0 external AI</span>
 </div>
 
 <nav class="tabs" aria-label="AI Tutor views">
@@ -13,94 +13,103 @@
   <a href="/mentor/">Sessions &amp; Memory</a>
 </nav>
 
-{% if not ai_active %}
-<p class="notice" role="note">Offline deterministic mode is active. Explanations, mistake reviews, and study plan proposals use authorized local Orbit engines only — no external AI API requests are made.</p>
-{% endif %}
-
-<section>
-  <form method="post" action="/brain/">
+<section class="p52-tutor-composer">
+  <form method="post" action="/brain/" id="tutor-form">
     {% csrf_token %}
-    <div class="teacher-controls">
-      <label>Teaching mode
-        <select name="mode">
-          {% for key, spec in teacher_modes.items %}
-          <option value="{{ key }}"{% if selected_mode == key %} selected{% endif %}>{{ spec.label }}</option>
-          {% endfor %}
-        </select>
-      </label>
-      <label>Depth
-        <select name="depth">
-          {% for key, label in depth_levels %}
-          <option value="{{ key }}"{% if selected_depth == key %} selected{% endif %}>{{ label }}</option>
-          {% endfor %}
-        </select>
-      </label>
-      <label>Language
-        <select name="language">
-          {% for lang in languages %}
-          <option value="{{ lang }}"{% if selected_lang == lang %} selected{% endif %}>{{ lang }}</option>
-          {% endfor %}
-        </select>
-      </label>
-      <label>Concept (optional)
-        <select name="concept">
-          <option value="">Any concept</option>
-          {% for c in concepts %}
-          <option value="{{ c.code }}"{% if selected_concept == c.code %} selected{% endif %}>{{ c.subject }}: {{ c.name }}</option>
-          {% endfor %}
-        </select>
-      </label>
-    </div>
-
-    <label for="brain-query">Your question
-      <textarea id="brain-query" name="query" rows="3" maxlength="500" placeholder="Ask about a concept, formula, mistake, revision plan, or PYQ topic — e.g. 'I have 2 hours today' or 'current aur voltage ka relation'">{{ query }}</textarea>
+    <label for="brain-query">What would you like help with?
+      <textarea id="brain-query" name="query" rows="3" maxlength="500" placeholder="e.g. Explain escape velocity vs orbital velocity with derivation and a numerical example — or 'law of definite proportions Hinglish mein samjhao'">{{ query }}</textarea>
     </label>
 
-    <div class="action-row" style="justify-content:space-between;">
-      <div class="chip-row" style="margin:0;">
-        <button type="submit" class="chip-btn" name="query" value="What should I study today?">Today's priority</button>
-        <button type="submit" class="chip-btn" name="query" value="I have 2 hours today">Plan 2 hours</button>
-        <button type="submit" class="chip-btn" name="query" value="Explain my recent mistakes">My mistakes</button>
-        <button type="submit" class="chip-btn" name="query" value="Show historical PYQs on electrostatics">PYQ status</button>
-      </div>
-      <button type="submit">Ask Orbit →</button>
+    <div class="p52-search-row" style="margin-top:8px;">
+      <input type="text" id="concept-search" list="orbit-concepts-list" placeholder="Optional: type a chapter or concept (e.g. Gravitation, Ohm, Cell)..." aria-label="Search concept" autocomplete="off">
+      <input type="hidden" name="concept" id="concept-code-hidden" value="{{ selected_concept }}">
+      <datalist id="orbit-concepts-list">
+        {% for c in concepts %}
+        <option value="{{ c.subject }}: {{ c.name }} [{{ c.code }}]"></option>
+        {% endfor %}
+      </datalist>
+      <button type="submit" id="tutor-submit-btn">Ask Orbit →</button>
     </div>
+
+    <div class="chip-row" style="margin-top:8px;">
+      <button type="submit" class="chip-btn" name="query" value="Explain my recent mistakes and what to do next">Explain My Mistake</button>
+      <button type="submit" class="chip-btn" name="query" value="Teach this concept from basics with formula">Teach From Basics</button>
+      <button type="submit" class="chip-btn" name="query" value="Give me one practice question">Give Me Practice</button>
+      <button type="submit" class="chip-btn" name="query" value="I have 2 hours today, what should I study?">Plan 2 Hours</button>
+    </div>
+
+    <details class="p52-advanced">
+      <summary>Advanced options (language, teaching mode &amp; depth)</summary>
+      <div class="teacher-controls">
+        <label>Language
+          <select name="language">
+            {% for lang in languages %}
+            <option value="{{ lang }}"{% if selected_lang == lang %} selected{% endif %}>{{ lang }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Teaching mode
+          <select name="mode">
+            {% for key, spec in teacher_modes.items %}
+            <option value="{{ key }}"{% if selected_mode == key %} selected{% endif %}>{{ spec.label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Explanation depth
+          <select name="depth">
+            {% for key, label in depth_levels %}
+            <option value="{{ key }}"{% if selected_depth == key %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <p class="meta-line" style="margin-top:6px;">Uses local Orbit notes, formulas, and learning history only. External generative APIs are disabled (₹0 spend).</p>
+    </details>
   </form>
 </section>
+
+<script>
+(function(){
+  var inp = document.getElementById("concept-search");
+  var hid = document.getElementById("concept-code-hidden");
+  var form = document.getElementById("tutor-form");
+  var btn = document.getElementById("tutor-submit-btn");
+  if (!inp || !hid) return;
+  inp.addEventListener("change", function(){
+    var m = inp.value.match(/\[([^\]]+)\]\s*$/);
+    hid.value = m ? m[1] : (inp.value.trim() === "" ? "" : hid.value);
+  });
+  if (form && btn) {
+    form.addEventListener("submit", function(){
+      var m = inp.value.match(/\[([^\]]+)\]\s*$/);
+      if (m) hid.value = m[1];
+      else if (inp.value.trim() === "") hid.value = "";
+      btn.textContent = "Thinking...";
+    });
+  }
+})();
+</script>
 
 {% if result %}
 <section aria-live="polite">
   <div class="dash-bar">
     <div>
-      <small>Intent · {{ result.intent }}{% if result.secondary_intents %} + {{ result.secondary_intents|join:", " }}{% endif %}</small>
-      <h2 style="margin:2px 0 0;">Orbit Response</h2>
+      <small>{{ result.language_used }} · {{ result.depth_used|friendly_label }}</small>
+      <h2 style="margin:2px 0 0;">Orbit Tutor</h2>
     </div>
-    <span class="pill pill-accent">{{ result.teaching_mode }} · {{ result.depth_used }} · {{ result.language_used }}</span>
+    <span class="pill pill-accent">{{ result.teaching_mode|friendly_label }}</span>
   </div>
-  <div class="tutor-answer" style="font-size:15.5px;line-height:1.65;margin-top:10px;">{{ result.answer|tutor_md }}</div>
+  <div class="tutor-answer" style="font-size:15.5px;line-height:1.68;margin-top:10px;">{{ result.answer|tutor_md }}</div>
 
-  {% if result.reasoning_summary %}<p style="margin-top:10px;"><strong>Why:</strong> {{ result.reasoning_summary }}</p>{% endif %}
-  {% if result.recommended_action %}<p><strong>Next step:</strong> {{ result.recommended_action }}</p>{% endif %}
-  {% if result.uncertainty %}<p class="meta-line" style="margin-top:8px;"><strong>Evidence note:</strong> {{ result.uncertainty }}{% if result.missing_resources %} · Missing: {{ result.missing_resources|join:", " }}{% endif %}</p>{% endif %}
-  {% if result.restrictions %}<p class="meta-line"><strong>Safeguards:</strong> {{ result.restrictions|join:", " }}</p>{% endif %}
-
-  {% if result.citations %}
-  <hr>
-  <h3>Academic Citations</h3>
-  <ul class="cite-list">
-    {% for c in result.citations %}
-    <li><code>{{ c.document }}</code> v{{ c.version }} · {{ c.concept }} · <em>{{ c.review_status }}</em> · score {{ c.score }}<br><span class="meta-line">{{ c.excerpt|tutor_md }}</span></li>
-    {% endfor %}
-  </ul>
-  {% endif %}
+  {% if result.recommended_action %}<p style="margin-top:12px;"><strong>Next step:</strong> {{ result.recommended_action }}</p>{% endif %}
 
   {% if result.plan_proposal %}
   <hr>
-  <h3>Proposed Study Plan (Preview — Confirmation Required)</h3>
-  <p class="meta-line">{{ result.plan_proposal.capacity_minutes }} minutes · {{ result.plan_proposal.reason }}</p>
+  <h3>Proposed Study Plan (Confirm Before Saving)</h3>
+  <p class="meta-line">{{ result.plan_proposal.capacity_minutes|human_duration }} · {{ result.plan_proposal.reason }}</p>
   <ul class="plan-list">
     {% for b in result.plan_proposal.blocks %}
-    <li><strong>{{ b.block }}</strong><span class="pill">{{ b.minutes }} min</span></li>
+    <li><strong>{{ b.block }}</strong><span class="pill">{{ b.minutes|human_duration }}</span></li>
     {% endfor %}
   </ul>
   <form method="post" action="/brain/confirm/">
@@ -109,18 +118,31 @@
   </form>
   {% endif %}
 
-  {% if result.pyq_intelligence %}
-  <p class="meta-line" style="margin-top:8px;"><strong>PYQ progression:</strong> <code>{{ result.pyq_intelligence.progression.stage }}</code> — {{ result.pyq_intelligence.progression.reason }} (weight {{ result.pyq_intelligence.historical_weight.historical_weight }} / cap {{ result.pyq_intelligence.historical_weight.cap }}). <a href="/pyq/?concept={{ result.pyq_intelligence.progression.concept_id }}">Check PYQ eligibility →</a></p>
+  {% if result.citations %}
+  <details class="p52-accordion" style="margin-top:14px;margin-bottom:0;">
+    <summary>Sources &amp; citations ({{ result.citations|length }})</summary>
+    <ul class="cite-list" style="margin-top:8px;">
+      {% for c in result.citations %}
+      <li><strong>{{ c.concept }}</strong> · <em>{{ c.review_status }}</em><br><span class="meta-line">{{ c.excerpt|tutor_md }}</span></li>
+      {% endfor %}
+    </ul>
+  </details>
   {% endif %}
-  <div class="action-row" style="margin-top:16px;">
-    <a class="button btn-secondary btn-sm" href="/mentor/?mode={{ result.mentor_mode_key|default:'learn_basics' }}">Continue in Sessions →</a>
-    <a class="button btn-secondary btn-sm" href="/pyq/">PYQ Explorer</a>
-    <a class="button btn-secondary btn-sm" href="/diagnostics/">Mock Tests</a>
+
+  {% if result.uncertainty or result.pyq_intelligence %}
+  <details style="margin-top:10px;">
+    <summary style="font-size:12.5px;color:var(--muted);">Notes &amp; progression details</summary>
+    {% if result.uncertainty %}<p class="meta-line" style="margin-top:6px;">{{ result.uncertainty }}</p>{% endif %}
+    {% if result.pyq_intelligence %}<p class="meta-line" style="margin-top:4px;">Stage: <strong>{{ result.pyq_intelligence.progression.stage|friendly_label }}</strong> — {{ result.pyq_intelligence.progression.reason }} <a href="/pyq/?concept={{ result.pyq_intelligence.progression.concept_id }}">Check PYQ status →</a></p>{% endif %}
+    {% if result.provider_status %}<p class="meta-line" style="margin-top:4px;">Engine: {{ result.provider_status.provider }} · {{ result.metrics.elapsed_ms }} ms · ₹0 external spend</p>{% endif %}
+  </details>
+  {% endif %}
+
+  <div class="action-row" style="margin-top:14px;">
+    <a class="button btn-secondary btn-sm" href="/mentor/?mode={{ result.mentor_mode_key|default:'learn_basics' }}">Continue Session →</a>
     <a class="button btn-secondary btn-sm" href="/practice/">Practice</a>
+    <a class="button btn-secondary btn-sm" href="/planner/">Study Plan</a>
   </div>
-  {% if result.provider_status %}
-  <p class="meta-line" style="margin-top:12px;">Engine: <code>{{ result.provider_status.provider }}</code> ({{ result.provider_status.reason }}) · {{ result.metrics.tool_calls }} tool calls · {{ result.metrics.elapsed_ms }} ms</p>
-  {% endif %}
 </section>
 {% endif %}
 {% endblock %}

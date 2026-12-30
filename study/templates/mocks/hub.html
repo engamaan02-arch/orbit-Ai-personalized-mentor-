@@ -1,143 +1,124 @@
-{% extends "base.html" %}{% block body %}
+{% extends "base.html" %}{% load academic %}{% block body %}
 <div class="page-head">
   <div>
-    <small>{{ workspace }} workspace · Persistent Timed Mock Examinations</small>
+    <small>{{ workspace }} workspace · Timed Exam Practice</small>
     <h1>Mock Exams</h1>
-    <p>Original Orbit timed simulations separate from adaptive diagnostics and untimed practice.</p>
+    <p>Original Orbit timed simulations with server-side countdown, autosave, and instant mistake tracking.</p>
   </div>
   <span class="pill pill-warn">NEET 2027 rules: Provisional</span>
 </div>
 
-<div class="alert alert-warn" role="status">
-  <strong>Official rules notice:</strong> {{ official_rule_notice }} Original Orbit questions are <strong>not</strong> authentic historical examination papers.
-</div>
-
-<div class="grid-2" style="margin-bottom:16px;">
-  <section class="hero-card">
-    <small>Full-length simulation · 180 compulsory MCQs</small>
-    <h2>Full Syllabus NEET Mock</h2>
-    <p class="meta-line">Physics 45 · Chemistry 45 · Biology 90 · 180 min · +4 / -1 / 0 (max 720). Strict server-side timer; no answer leakage.</p>
-    <form method="post" action="{% url 'mock_start' %}" style="margin-top:12px;">
+<section class="hero-card" style="margin-bottom:16px;">
+  <div class="dash-bar" style="margin:0;align-items:center;">
+    <div>
+      <small>Full syllabus · 180 MCQs · 3h · +4 / -1 / 0 (max 720)</small>
+      <h2 style="margin:4px 0 4px;">Full-Length NEET Mock</h2>
+      <p class="meta-line" style="margin:0;">Physics 45 · Chemistry 45 · Biology 90. Strict timer — answers stay hidden until you submit.</p>
+    </div>
+    <form method="post" action="{% url 'mock_start' %}" style="margin:0;">
       {% csrf_token %}
       <input type="hidden" name="mode_kind" value="full">
-      <button type="submit" {% if supply.max_full_mocks < 1 %}disabled{% endif %}>Start 180-Question Mock →</button>
-      {% if supply.max_full_mocks < 1 %}<span class="meta-line" style="margin-left:8px;">Insufficient fresh independent families in {{ workspace }}.</span>{% endif %}
+      <button type="submit" {% if supply.max_full_mocks < 1 %}disabled{% endif %}>Start Full Mock →</button>
     </form>
-  </section>
+  </div>
+  {% if supply.max_full_mocks < 1 %}<p class="meta-line" style="margin-top:8px;">Not enough unseen independent questions in {{ workspace }} right now. Try a smaller timed test below.</p>{% endif %}
+</section>
 
-  <section class="card">
-    <small>Mock question supply intelligence (independent non-Guided families)</small>
-    <h3 style="margin:6px 0 8px;">Max consecutive fresh full mocks: <strong>{{ supply.max_full_mocks }}</strong></h3>
-    <div style="display:grid;gap:6px;font-size:13.5px;">
-      {% for subj, info in supply.per_subject.items %}
-      <div class="row" style="padding:6px 0;">
-        <span><strong>{{ subj }}</strong> ({{ info.unique_families }} families, {{ info.required_per_mock }}/mock)</span>
-        <span class="pill">{{ info.max_consecutive_mocks }} mocks</span>
-      </div>
-      {% endfor %}
-    </div>
-    <hr>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px;">
-      {% for key, ms in supply.milestones.items %}
-        <span class="pill {% if ms.feasible %}pill-accent{% else %}pill-warn{% endif %}">
-          {{ ms.target_mocks }} mocks: {% if ms.feasible %}Ready{% else %}Short {% for s,n in ms.shortfalls.items %}{{ s }} -{{ n }}{% endfor %}{% endif %}
-        </span>
-      {% endfor %}
-    </div>
-    <p class="meta-line" style="margin-top:8px;">{{ supply.note }}</p>
-  </section>
-</div>
-
-<div class="grid-2" style="margin-bottom:16px;">
-  <section class="card">
-    <h3 style="margin-bottom:10px;">Subject &amp; Targeted Timed Tests</h3>
-    <form method="post" action="{% url 'mock_start' %}" style="display:grid;gap:10px;">
-      {% csrf_token %}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <label style="margin:0;">Mode
-          <select name="mode_kind">
-            <option value="subject">Subject Mock (45 / 90 Qs)</option>
-            <option value="weak">Weak-Concept Test (20 Qs)</option>
-            <option value="chapter">Chapter Test (15 Qs)</option>
-            <option value="custom">Custom Practice Test</option>
-          </select>
-        </label>
-        <label style="margin:0;">Subject
-          <select name="subject">
-            <option value="">All / Mixed</option>
-            {% for s in subjects %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
-          </select>
-        </label>
-      </div>
-      <label style="margin:0;">Chapter (optional, for Chapter / Custom)
-        <select name="chapter">
-          <option value="">Any chapter</option>
-          {% for subj, chap in chapters %}<option value="{{ chap }}">{{ subj }}: {{ chap }}</option>{% endfor %}
+<section class="card" style="margin-bottom:16px;">
+  <h2 style="margin-top:0;">Targeted Timed Tests</h2>
+  <p class="meta-line" style="margin-bottom:12px;">Pick a focused test — only the relevant options are shown.</p>
+  <form method="post" action="{% url 'mock_start' %}" id="mock-custom-form" style="display:grid;gap:10px;">
+    {% csrf_token %}
+    <div class="mock-form-2col">
+      <label style="margin:0;">Test type
+        <select name="mode_kind" id="mock-mode-select">
+          <option value="subject">Subject Mock (45 / 90 Qs)</option>
+          <option value="weak">Weak-Concept Test (20 Qs)</option>
+          <option value="chapter">Chapter Test (15 Qs)</option>
+          <option value="custom">Custom Practice Test</option>
         </select>
       </label>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <label style="margin:0;">Questions (optional)
-          <input name="question_count" type="number" min="1" max="180" placeholder="Default">
-        </label>
-        <label style="margin:0;">Minutes (optional)
-          <input name="duration_minutes" type="number" min="5" max="360" placeholder="Default">
-        </label>
-      </div>
-      <label style="display:flex;gap:8px;align-items:center;margin:0;font-size:13.5px;">
-        <input type="checkbox" name="allow_partial" value="1" style="width:auto;">
-        Allow fewer questions if fresh families run short (disclosed honestly)
+      <label style="margin:0;" id="mock-subj-wrap">Subject
+        <select name="subject" id="mock-subj-select">
+          <option value="">All / Mixed</option>
+          {% for s in subjects %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+        </select>
       </label>
-      <button type="submit" class="btn-secondary">Launch Timed Test →</button>
-    </form>
-  </section>
-
-  <section class="card">
-    <h3 style="margin-bottom:8px;">Verified Historical Paper Mode</h3>
-    <p class="meta-line">Only 100%-complete, rights-verified, official NTA/CBSE final-keyed papers can run as authentic historical exams.</p>
-    <p style="margin:10px 0;"><span class="pill pill-warn">{{ historical_eligible_count }} eligible verified papers</span></p>
-    <p class="meta-line">Owner-supplied historical PDFs remain strictly <strong>analytics-only</strong> until usage rights &amp; official final keys are verified.</p>
-    {% if historical_format_reference.available %}
-    <p class="meta-line" style="margin-top:8px;"><strong>Aggregate format pattern (N={{ historical_format_reference.sample_questions }}, decoupled from playability):</strong>
-      {% for fmt, pct in historical_format_reference.format_pct.items %}<span class="pill" style="margin:2px;">{{ fmt }}: {{ pct }}%</span>{% endfor %}
-    </p>
-    {% endif %}
-    <div class="action-row" style="margin-top:12px;">
-      <a class="button btn-secondary btn-sm" href="/pyq/">PYQ Eligibility Explorer →</a>
-      <a class="button btn-secondary btn-sm" href="/diagnostics/">Adaptive Diagnostics</a>
-      <a class="button btn-secondary btn-sm" href="/practice/">Untimed Practice</a>
     </div>
-  </section>
-</div>
 
-<section class="card">
+    <label style="margin:0;" id="mock-chap-wrap" class="p52-is-hidden">Chapter
+      <select name="chapter" id="mock-chap-select">
+        <option value="">Any chapter</option>
+        {% for subj, chap in chapters %}<option value="{{ chap }}" data-subject="{{ subj }}">{{ subj }}: {{ chap }}</option>{% endfor %}
+      </select>
+    </label>
+
+    <div class="mock-form-2col" id="mock-custom-opts" style="display:none;">
+      <label style="margin:0;">Questions
+        <input name="question_count" type="number" min="1" max="180" placeholder="e.g. 20">
+      </label>
+      <label style="margin:0;">Minutes
+        <input name="duration_minutes" type="number" min="5" max="360" placeholder="e.g. 25">
+      </label>
+    </div>
+
+    <label style="display:flex;gap:8px;align-items:center;margin:0;font-size:13px;color:var(--muted);">
+      <input type="checkbox" name="allow_partial" value="1" style="width:auto;">
+      Allow fewer questions if fresh ones run short
+    </label>
+    <div><button type="submit" class="btn-secondary">Start Timed Test →</button></div>
+  </form>
+</section>
+
+<script>
+(function(){
+  var mode = document.getElementById("mock-mode-select");
+  var chapWrap = document.getElementById("mock-chap-wrap");
+  var customOpts = document.getElementById("mock-custom-opts");
+  var subjSel = document.getElementById("mock-subj-select");
+  var chapSel = document.getElementById("mock-chap-select");
+  if (!mode) return;
+  function sync() {
+    var v = mode.value;
+    if (chapWrap) chapWrap.classList.toggle("p52-is-hidden", v !== "chapter" && v !== "custom");
+    if (customOpts) customOpts.style.display = (v === "custom" || v === "chapter" || v === "subject") ? "grid" : "none";
+  }
+  function filterChaps() {
+    if (!subjSel || !chapSel) return;
+    var s = subjSel.value;
+    Array.prototype.forEach.call(chapSel.options, function(opt){
+      if (!opt.value) return;
+      opt.hidden = Boolean(s && opt.getAttribute("data-subject") !== s);
+    });
+  }
+  mode.addEventListener("change", sync);
+  if (subjSel) subjSel.addEventListener("change", filterChaps);
+  sync();
+  filterChaps();
+})();
+</script>
+
+<section class="card" style="margin-bottom:16px;">
   <div class="dash-bar" style="margin-bottom:8px;">
-    <h2 style="margin:0;">Your Mock History ({{ workspace }})</h2>
+    <h2 style="margin:0;">Your Mock History</h2>
     <span class="pill">{{ sessions|length }}</span>
   </div>
   {% if sessions %}
   <div class="table-wrap">
     <table>
-      <thead>
-        <tr>
-          <th>Mock</th>
-          <th>Started</th>
-          <th>State</th>
-          <th>Score</th>
-          <th>Action</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Mock</th><th>Date</th><th>Status</th><th>Score</th><th></th></tr></thead>
       <tbody>
         {% for s in sessions %}
         <tr>
-          <td><strong>{{ s.title }}</strong>{% if s.provisional_rules %} <small class="meta-line">(provisional)</small>{% endif %}</td>
-          <td class="nowrap">{{ s.started_at|date:"j M Y H:i" }}</td>
-          <td class="nowrap"><span class="pill {% if s.state == 'Running' %}pill-accent{% endif %}">{{ s.state }}</span></td>
+          <td><strong>{{ s.title }}</strong></td>
+          <td class="nowrap">{{ s.started_at|date:"j M Y" }}</td>
+          <td class="nowrap"><span class="pill {% if s.state == 'Running' %}pill-accent{% endif %}">{{ s.state|friendly_label }}</span></td>
           <td class="nowrap">{% if s.result_snapshot %}{{ s.result_snapshot.total_score }}/{{ s.result_snapshot.max_score }}{% else %}—{% endif %}</td>
           <td class="nowrap">
             {% if s.state == "Running" %}
               <a class="button btn-sm" href="{% url 'mock_take' s.public_id %}">Resume →</a>
             {% else %}
-              <a class="button btn-secondary btn-sm" href="{% url 'mock_result' s.public_id %}">View Report →</a>
+              <a class="button btn-secondary btn-sm" href="{% url 'mock_result' s.public_id %}">Report →</a>
             {% endif %}
           </td>
         </tr>
@@ -146,7 +127,22 @@
     </table>
   </div>
   {% else %}
-    <p class="meta-line">No persistent mocks started yet in {{ workspace }}.</p>
+    <p class="meta-line">No timed mocks started yet in {{ workspace }}.</p>
   {% endif %}
 </section>
+
+<details class="p52-accordion">
+  <summary>Question supply, historical PYQ eligibility &amp; exam rule details</summary>
+  <p class="meta-line" style="margin-top:8px;"><strong>Official rules notice:</strong> {{ official_rule_notice }} Original Orbit questions are not authentic historical examination papers.</p>
+  <p class="meta-line" style="margin-top:6px;"><strong>Max consecutive fresh full mocks:</strong> {{ supply.max_full_mocks }}</p>
+  <div style="display:grid;gap:6px;margin-top:6px;">
+    {% for subj, info in supply.per_subject.items %}
+    <div class="row" style="padding:6px 0;">
+      <span><strong>{{ subj }}</strong> · {{ info.unique_families }} families ({{ info.required_per_mock }}/mock)</span>
+      <span class="pill">{{ info.max_consecutive_mocks }} mocks</span>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="meta-line" style="margin-top:8px;"><strong>{{ historical_eligible_count }} eligible verified papers</strong> available for authentic historical exam mode. <a href="/pyq/">Open PYQ Eligibility Explorer →</a></p>
+</details>
 {% endblock %}
