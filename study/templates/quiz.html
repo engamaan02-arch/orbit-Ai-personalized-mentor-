@@ -6,7 +6,10 @@
       <small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · {{ a.question.purpose }}{% if not item %} · 1 of 1{% endif %}</small>
     </div>
     {% if item %}
-      <span class="pill"><span data-seconds="{{ b.seconds }}">{{ b.seconds }}s</span> left</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill"><span data-seconds="{{ b.seconds }}">{{ b.seconds }}s</span> left</span>
+        <button type="submit" form="quiz" class="btn-secondary btn-sm" name="action" value="pause">Save &amp; pause</button>
+      </div>
     {% endif %}
   </div>
 
@@ -65,7 +68,6 @@
           {% endif %}
           <button class="btn-secondary btn-sm" name="action" value="skip">Skip</button>
           <button class="btn-secondary btn-sm" name="action" value="unknown">I don’t know</button>
-          <button class="plain btn-sm" name="action" value="pause">Save &amp; pause</button>
         </div>
         <span class="meta-line">Solutions unlock after diagnostic</span>
       </div>
