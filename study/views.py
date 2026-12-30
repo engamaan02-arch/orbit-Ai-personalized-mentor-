@@ -695,6 +695,9 @@ def quiz(request, pk):
         if saving:
             a.save()
             return JsonResponse({"revision": a.revision})
+        if item and action not in ("skip", "unknown", "pause") and a.answer is None:
+            messages.warning(request, "Please choose an answer, or click Skip.")
+            return redirect("quiz", pk)
         if item:
             grade(a, merge=dx.open_issue(a), review_days=s.config["review_days"])
             dx.record(item, a)

@@ -55,8 +55,17 @@ window.addEventListener('beforeunload', event => {
   }
 });
 let submitting = false;
-form.onsubmit = () => {
+form.onsubmit = event => {
   if (pending || dirty || conflict || submitting) return false;
+  const action = event.submitter?.value || 'submit';
+  const checked = form.querySelector('input[name="answer"]:checked');
+  const hasSkip = !!form.querySelector('button[value="skip"]');
+  if (hasSkip && action !== 'skip' && action !== 'unknown' && action !== 'pause' && !checked) {
+    statusText.textContent = 'Please choose an answer, or click Skip.';
+    const firstOpt = form.querySelector('input[name="answer"]');
+    if (firstOpt) firstOpt.focus();
+    return false;
+  }
   submitting = true;
   if (submitButton) submitButton.disabled = true;
   return true;

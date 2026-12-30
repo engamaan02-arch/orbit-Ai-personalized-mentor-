@@ -108,7 +108,7 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
             attempt=self.a1,
             stage=1,
             position=1,
-            selection={"reason": "test"},
+            selection={"reason": "test", "skill": "Concept", "codes": [], "probe_for": None},
             original={"answer": 1, "correct": False},
         )
         self.a2 = Attempt.objects.create(
@@ -123,7 +123,7 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
             attempt=self.a2,
             stage=1,
             position=2,
-            selection={"reason": "test"},
+            selection={"reason": "test", "skill": "Concept", "codes": [], "probe_for": None},
         )
 
     def test_quiz_js_has_no_confirm_popup_and_keeps_beforeunload(self):
@@ -139,7 +139,7 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
         Mistake.objects.create(origin=self.a1, status="Correction assigned")
         r2 = self.client.get(reverse("quiz", args=[self.a2.pk]))
         self.assertEqual(r2.status_code, 200)
-        self.assertContains(r2, "quiz.js?v=20261230-noconfirm")
+        self.assertContains(r2, "quiz.js?v=20261230-reqans")
         self.assertContains(r2, "← Previous question")
         self.assertContains(r2, f"{reverse('quiz', args=[self.a1.pk])}?view=prev")
 
@@ -211,6 +211,27 @@ class QuizSubmitAndPreviousQuestionTests(TestCase):
             ).status_code,
             404,
         )
+
+    def test_blank_submit_stays_on_question_until_option_or_skip(self):
+        self.client.force_login(self.user)
+        resp = self.client.post(
+            reverse("quiz", args=[self.a2.pk]),
+            {"revision": str(self.a2.revision)},
+        )
+        self.assertRedirects(resp, reverse("quiz", args=[self.a2.pk]))
+        self.a2.refresh_from_db()
+        self.assertIsNone(self.a2.submitted)
+        self.assertFalse(DiagnosticItem.objects.filter(session=self.session, position=3).exists())
+
+        # Explicit Skip action DOES proceed without an answer
+        skip_r = self.client.post(
+            reverse("quiz", args=[self.a2.pk]),
+            {"revision": str(self.a2.revision), "action": "skip"},
+        )
+        self.assertEqual(skip_r.status_code, 302)
+        self.a2.refresh_from_db()
+        self.assertIsNotNone(self.a2.submitted)
+        self.assertIsNone(self.a2.answer)
 
     def test_diagnostic_submit_auto_advances_to_next_question(self):
         q3 = Question.objects.create(
