@@ -11,6 +11,7 @@ from intelligence import pyq_views as pyq
 from intelligence import qi_views as qi
 from intelligence.views import lab
 from study import (
+    analytics_views,
     auth_views,
     diagnostic_views,
     journey_views,
@@ -132,6 +133,8 @@ urlpatterns = [
     path("mocks/<uuid:public_id>/save/", mock_views.mock_save, name="mock_save"),
     path("mocks/<uuid:public_id>/submit/", mock_views.mock_submit, name="mock_submit"),
     path("mocks/<uuid:public_id>/result/", mock_views.mock_result, name="mock_result"),
+    path("analytics/", analytics_views.analytics_home, name="analytics_home"),
+    path("report-question/", analytics_views.report_question, name="report_question"),
     path("qi/", qi.qi_dashboard, name="qi_dashboard"),
     path("qi/<int:candidate_id>/", qi.qi_detail, name="qi_detail"),
     path("qi/<int:candidate_id>/review/", qi.qi_review, name="qi_review"),

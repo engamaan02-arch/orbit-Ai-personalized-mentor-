@@ -42,7 +42,7 @@ def mock_hub(request):
 def mock_start(request):
     workspace = resolve_workspace(request)
     mode_kind = (request.POST.get("mode_kind") or "full").strip()
-    if mode_kind not in ("full", "subject", "chapter", "weak", "custom", "historical"):
+    if mode_kind not in ("full", "baseline_180", "subject", "chapter", "weak", "custom", "historical"):
         mode_kind = "full"
     subject_filter = (request.POST.get("subject") or "").strip()
     chapter_filter = (request.POST.get("chapter") or "").strip()

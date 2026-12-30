@@ -98,6 +98,9 @@
     <a href="/learning/"><b>{{ awaiting }}</b>Delayed checks</a>
     <a href="/learning/"><b>{{ due }}</b>Reviews due</a>
   </div>
+  {% if orchestrator_decision and orchestrator_decision.backlog_recovery.needs_recovery %}
+    <p class="alert alert-warn" role="status">{{ orchestrator_decision.backlog_recovery.message }} <a href="/planner/">Open revised plan →</a></p>
+  {% endif %}
 {% endif %}
 
 {% if page == "Review" %}
@@ -150,7 +153,10 @@
 
 {% if page == "Progress" and subject_summary %}
   <section>
-    <h2 style="margin-top:0;">Subject Performance Summary</h2>
+    <div class="dash-bar" style="margin-bottom:8px;">
+      <h2 style="margin:0;">Subject Performance Summary</h2>
+      <a class="button btn-secondary btn-sm" href="/analytics/">Deep Analytics →</a>
+    </div>
     <p class="meta-line" style="margin-bottom:12px;">Independent checks only. Unassessed chapters are never counted as 0% mastery.</p>
     {% for s in subject_summary %}
       <div class="p52-sub-bar">

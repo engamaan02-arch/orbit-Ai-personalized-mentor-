@@ -113,11 +113,11 @@ def compute_timeline_and_target(user, *, reference_date: date | None = None) -> 
     CRITICAL: Never multiplies diagnostic accuracy by 720 as an established NEET score!
     """
     today = reference_date or timezone.localdate()
-    ob = journey_service.get_or_create_onboarding(user)
+    ob = StudentOnboarding.objects.filter(user=user).first()
     profile = getattr(user, "profile", None)
     prefs = PlanningPreferences.objects.filter(user=user).first()
     exam_year = (profile.exam_year if profile else None) or 2027
-    exam_date = ob.provisional_exam_date or (prefs.exam_date if prefs else None)
+    exam_date = (ob.provisional_exam_date if ob else None) or (prefs.exam_date if prefs else None)
     if exam_date is None:
         # Editable provisional placeholder: first Sunday of May in target year (clearly labeled provisional!)
         exam_date = date(exam_year, 5, 2)

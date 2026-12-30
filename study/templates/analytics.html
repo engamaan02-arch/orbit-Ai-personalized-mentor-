@@ -1,0 +1,82 @@
+{% extends "base.html" %}{% load academic %}{% block body %}
+<div class="page-head">
+  <div>
+    <small>{{ workspace }} workspace · Evidence-based preparation analytics</small>
+    <h1>Deep Analytics</h1>
+    <p>Separate views for full timed mocks, Physics, Chemistry sub-branches, and Biology. Unassessed chapters are never treated as 0% mastery.</p>
+  </div>
+  <a class="button btn-secondary btn-sm" href="/progress/">← Summary</a>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-tile"><b>{{ total_independent }}</b>Independent checks</div>
+  <div class="stat-tile"><b>{{ mock_trend|length }}</b>Timed mocks completed</div>
+  <div class="stat-tile"><b>{% if decision.target_feasibility.target_score %}{{ decision.target_feasibility.target_score }}/720{% else %}—{% endif %}</b>Target score</div>
+  <div class="stat-tile"><b>{{ decision.backlog_recovery.streak_days }}d</b>Active streak</div>
+</div>
+
+<div class="grid-2" style="margin-bottom:16px;">
+  <section>
+    <h2 style="margin-top:0;">Target Gap &amp; Capacity</h2>
+    {% if decision.target_feasibility.latest_full_mock_score != None %}
+      <p>Latest full mock: <strong>{{ decision.target_feasibility.latest_full_mock_score }}/720</strong>
+        {% if decision.target_feasibility.score_gap != None %} · Gap to target: <strong>{{ decision.target_feasibility.score_gap }}</strong> marks{% endif %}
+      </p>
+    {% else %}
+      <p class="meta-line">No full-length 180-Q mock completed yet. <a href="/mocks/">Start a baseline mock →</a></p>
+    {% endif %}
+    <p class="meta-line">Remaining usable capacity: <strong>{{ decision.target_feasibility.usable_hours_remaining }} h</strong>{% if decision.target_feasibility.days_remaining != None %} across {{ decision.target_feasibility.days_remaining }} days{% endif %}.</p>
+    <p class="meta-line" style="margin-top:6px;">{{ decision.target_feasibility.sustainable_note }}</p>
+  </section>
+
+  <section>
+    <h2 style="margin-top:0;">Assessment &amp; Backlog Status</h2>
+    <p><strong>Next check cadence:</strong> {{ decision.assessment_cadence.reason }}</p>
+    <p class="meta-line" style="margin-top:6px;">{{ decision.backlog_recovery.message }}</p>
+    <div class="action-row" style="margin-top:10px;">
+      <a class="button btn-sm" href="{{ decision.primary_action.url }}">{{ decision.primary_action.title }} →</a>
+    </div>
+  </section>
+</div>
+
+<section style="margin-bottom:16px;">
+  <h2 style="margin-top:0;">Subject &amp; Sub-Branch Performance</h2>
+  <p class="meta-line" style="margin-bottom:12px;">Independent non-guess attempts only. Small practice counts are separated from full timed mock scores.</p>
+  {% for b in branches %}
+    <div class="p52-sub-bar">
+      <div class="dash-bar" style="margin:0;">
+        <div>
+          <strong>{{ b.label }}</strong>
+          <span class="meta-line" style="margin-left:6px;">{% if b.total %}{{ b.correct }}C / {{ b.wrong }}W ({{ b.total }} checks){% else %}Not assessed yet{% endif %}</span>
+        </div>
+        <strong>{% if b.accuracy_pct != None %}{{ b.accuracy_pct }}%{% else %}—{% endif %}</strong>
+      </div>
+      <div class="p52-progress-track"><div class="p52-progress-fill" style="width:{{ b.accuracy_pct|default:0 }}%;"></div></div>
+    </div>
+  {% endfor %}
+</section>
+
+<section>
+  <h2 style="margin-top:0;">Timed Mock Score Trend</h2>
+  {% if mock_trend %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Mock</th><th>Type</th><th>Score</th><th>Negative</th></tr></thead>
+        <tbody>
+          {% for m in mock_trend %}
+          <tr>
+            <td class="nowrap">{{ m.date }}</td>
+            <td><a href="/mocks/{{ m.public_id }}/result/"><strong>{{ m.title }}</strong></a></td>
+            <td class="nowrap">{{ m.mode_kind|friendly_label }}</td>
+            <td class="nowrap"><strong>{{ m.score }}/{{ m.max_score }}</strong> ({{ m.pct }}%)</td>
+            <td class="nowrap">{{ m.negative_marks }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="meta-line">No completed timed mocks yet. Full-mock trends will appear here separately from practice scores.</p>
+  {% endif %}
+</section>
+{% endblock %}

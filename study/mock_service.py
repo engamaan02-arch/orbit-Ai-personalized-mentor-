@@ -58,6 +58,21 @@ DEFAULT_BLUEPRINTS: tuple[dict[str, Any], ...] = (
         "is_historical": False,
     },
     {
+        "code": "baseline_diagnostic_180_provisional",
+        "label": "Mandatory Full-Syllabus Baseline Diagnostic (180 Qs · 180 min · Provisional)",
+        "mode_kind": "full",
+        "duration_minutes": 180,
+        "marking": DEFAULT_MARKING,
+        "subject_quotas": FULL_QUOTAS,
+        "total_questions": 180,
+        "provisional_rules": True,
+        "rule_source_note": (
+            "Full-syllabus baseline diagnostic using balanced difficulty & independent families. "
+            "Never silently shortened below 180 questions."
+        ),
+        "is_historical": False,
+    },
+    {
         "code": "subject_mock_45",
         "label": "Subject-Wise Timed Mock (45 Qs · 45 min)",
         "mode_kind": "subject",
@@ -404,8 +419,12 @@ def create_mock_session(
             HISTORICAL_EXAM_RULES.get("2025_plus", {}).get("duration_minutes", 180)
         )
         title = f"Verified Historical Paper · {historical_session_id}"
-    elif mode_kind == "full":
-        bp = blueprints["neet_full_180_provisional"]
+    elif mode_kind in ("full", "baseline_180"):
+        bp = blueprints[
+            "baseline_diagnostic_180_provisional"
+            if mode_kind == "baseline_180"
+            else "neet_full_180_provisional"
+        ]
         # Safe aggregate historical tie-breaker (decoupled from playable PYQs = 0!)
         try:
             from intelligence.historical_learning import bounded_aggregate_weight
@@ -429,14 +448,18 @@ def create_mock_session(
             picked.extend(got)
             if len(got) < quota:
                 shortfalls[subj] = quota - len(got)
-        if shortfalls and not allow_partial_custom:
+        if shortfalls and (mode_kind == "baseline_180" or not allow_partial_custom):
             raise InsufficientSupplyError(
                 f"Insufficient fresh family-distinct questions for full 180-Q mock: {shortfalls}. "
-                "Previously exposed families are never silently reused.",
+                "Previously exposed families are never silently reused and 180-Q baseline is never shortened.",
                 shortfalls,
             )
         dur = duration_minutes or bp.duration_minutes
-        title = "Full-Length NEET Mock (180 Qs · Provisional)"
+        title = (
+            "Mandatory 180-Q Baseline Diagnostic (Provisional)"
+            if mode_kind == "baseline_180"
+            else "Full-Length NEET Mock (180 Qs · Provisional)"
+        )
     elif mode_kind == "subject":
         subj = subject_filter if subject_filter in SUBJECT_ORDER else "Physics"
         bp = blueprints["subject_mock_45"]
@@ -970,6 +993,7 @@ def finalize_mock_session(
         review_items.append(
             {
                 "position": it.position,
+                "code": (it.provenance_snapshot or {}).get("code", ""),
                 "concept_id": cid,
                 "subject": subj,
                 "chapter": chap,

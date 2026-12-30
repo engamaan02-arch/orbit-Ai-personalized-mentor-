@@ -240,8 +240,15 @@ def home(request, page="Today"):
             exam_days_left=_days_until_exam(user),
             target_score=user.profile.target,
             pyq_status=_safe_pyq_status(user, mode) if page == "Practice" else None,
+            orchestrator_decision=_safe_orchestrator(user, mode) if page == "Today" else None,
         ),
     )
+
+
+def _safe_orchestrator(user, mode):
+    from .orchestrator import decide_next_activity
+
+    return decide_next_activity(user, mode)
 
 
 def _safe_pyq_status(user, mode):

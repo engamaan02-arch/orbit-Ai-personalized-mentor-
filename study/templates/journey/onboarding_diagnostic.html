@@ -36,6 +36,14 @@
       {% endif %}
       <button type="submit" name="action" value="skip_to_report" class="btn-secondary">Skip to baseline report</button>
     </form>
+    {% if allow_preview %}
+      <form method="post" action="{% url 'mock_start' %}" class="action-row" style="margin-top:8px;">
+        {% csrf_token %}
+        <input type="hidden" name="mode_kind" value="baseline_180">
+        <button type="submit" class="btn-secondary">Mandatory 180-Q Baseline Diagnostic (45P / 45C / 90B · 180 min) →</button>
+      </form>
+      <p class="meta-line" style="margin-top:6px;">Provisional NEET pattern (+4/-1/0). Refuses to silently shorten below 180 questions.</p>
+    {% endif %}
   {% endif %}
 </section>
 
