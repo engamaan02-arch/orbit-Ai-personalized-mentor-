@@ -1,0 +1,173 @@
+"""Regression tests for one-click quiz submit (no confirm dialog) and read-only previous question view."""
+
+from pathlib import Path
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import timezone
+
+from study import diagnostic_policy
+from study.models import (
+    AcademicSource,
+    Attempt,
+    Concept,
+    DiagnosticItem,
+    DiagnosticSession,
+    Profile,
+    Question,
+)
+
+User = get_user_model()
+
+
+class QuizSubmitAndPreviousQuestionTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user("qa_quiz", password="pw")
+        self.other = User.objects.create_user("other_quiz", password="pw")
+        Profile.objects.create(user=self.user, name="QA Quiz", minutes=120, target=600)
+        Profile.objects.create(user=self.other, name="Other Quiz", minutes=120, target=600)
+        self.src = AcademicSource.objects.create(
+            code="syn-quiz-src",
+            category="Demo",
+            name="Synthetic Quiz Source",
+            provider="Orbit",
+            reference="SYN-QUIZ",
+            syllabus="demo-v1",
+        )
+        self.concept = Concept.objects.create(
+            code="c-quiz",
+            subject="Chemistry",
+            chapter="Chemical Bonding",
+            name="Bond Order",
+            task="Review MOT bond order.",
+        )
+        self.q1 = Question.objects.create(
+            code="q-quiz-1",
+            family="fam-quiz-1",
+            concept=self.concept,
+            reference=self.src,
+            state="Demo",
+            authoring="Demo",
+            demo=True,
+            purpose="Diagnostic",
+            difficulty="Easy",
+            stem="Bond order of a species with 10 bonding and 4 antibonding electrons?",
+            options=["1", "2", "3", "2.5"],
+            key=2,
+            explanation="SECRET_EXPLANATION_Q1_DO_NOT_LEAK",
+            source="demo",
+            syllabus="demo-v1",
+        )
+        self.q2 = Question.objects.create(
+            code="q-quiz-2",
+            family="fam-quiz-2",
+            concept=self.concept,
+            reference=self.src,
+            state="Demo",
+            authoring="Demo",
+            demo=True,
+            purpose="Diagnostic",
+            difficulty="Easy",
+            stem="Bond order of He2?",
+            options=["0", "0.5", "1", "2"],
+            key=0,
+            explanation="SECRET_EXPLANATION_Q2_DO_NOT_LEAK",
+            source="demo",
+            syllabus="demo-v1",
+        )
+        cfg = {"rules": diagnostic_policy.defaults(), "review_days": 3}
+        self.session = DiagnosticSession.objects.create(
+            user=self.user,
+            workspace="Demo",
+            state="Running",
+            stage=1,
+            config=cfg,
+        )
+        self.a1 = Attempt.objects.create(
+            user=self.user,
+            question=self.q1,
+            family=self.q1.family,
+            workspace="Demo",
+            answer=1,
+            confidence="Unsure",
+            submitted=timezone.now(),
+            correct=False,
+            independent=True,
+        )
+        self.i1 = DiagnosticItem.objects.create(
+            session=self.session,
+            attempt=self.a1,
+            stage=1,
+            position=1,
+            selection={"reason": "test"},
+            original={"answer": 1, "correct": False},
+        )
+        self.a2 = Attempt.objects.create(
+            user=self.user,
+            question=self.q2,
+            family=self.q2.family,
+            workspace="Demo",
+            independent=True,
+        )
+        self.i2 = DiagnosticItem.objects.create(
+            session=self.session,
+            attempt=self.a2,
+            stage=1,
+            position=2,
+            selection={"reason": "test"},
+        )
+
+    def test_quiz_js_has_no_confirm_popup_and_keeps_beforeunload(self):
+        js = (Path(settings.BASE_DIR) / "study" / "static" / "quiz.js").read_text()
+        self.assertNotIn("confirm(", js)
+        self.assertIn("beforeunload", js)
+        self.assertIn("pageshow", js)
+
+    def test_q2_links_to_read_only_prev_without_answer_leakage(self):
+        self.client.force_login(self.user)
+        r2 = self.client.get(reverse("quiz", args=[self.a2.pk]))
+        self.assertEqual(r2.status_code, 200)
+        self.assertContains(r2, "quiz.js?v=20261230-noconfirm")
+        self.assertContains(r2, "← Previous question")
+        self.assertContains(r2, f"{reverse('quiz', args=[self.a1.pk])}?view=prev")
+
+        # Read-only previous question view MUST NOT leak explanation or right/wrong verdict
+        rp = self.client.get(f"{reverse('quiz', args=[self.a1.pk])}?view=prev")
+        self.assertEqual(rp.status_code, 200)
+        self.assertContains(rp, self.q1.stem)
+        self.assertContains(rp, "Your choice")
+        self.assertContains(rp, "Back to current question →")
+        self.assertContains(rp, "Submitted · Read-only")
+        self.assertNotContains(rp, "SECRET_EXPLANATION_Q1_DO_NOT_LEAK")
+        self.assertNotContains(rp, "Correct answer")
+        self.assertNotContains(rp, "Incorrect")
+
+        # Default URL without ?view=prev still redirects to diagnostic_session
+        rd = self.client.get(reverse("quiz", args=[self.a1.pk]))
+        self.assertRedirects(
+            rd,
+            reverse("diagnostic_session", args=[self.session.pk]),
+            fetch_redirect_response=False,
+        )
+
+        # POST to submitted item stays blocked and never mutates original snapshot
+        post_r = self.client.post(
+            f"{reverse('quiz', args=[self.a1.pk])}?view=prev",
+            {"answer": "2", "revision": str(self.a1.revision)},
+        )
+        self.assertRedirects(
+            post_r,
+            reverse("diagnostic_session", args=[self.session.pk]),
+            fetch_redirect_response=False,
+        )
+        self.i1.refresh_from_db()
+        self.assertEqual(self.i1.original["answer"], 1)
+
+        # Cross-student isolation
+        self.client.force_login(self.other)
+        self.assertEqual(
+            self.client.get(f"{reverse('quiz', args=[self.a1.pk])}?view=prev").status_code,
+            404,
+        )

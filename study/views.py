@@ -507,6 +507,36 @@ def quiz(request, pk):
         s = DiagnosticSession.objects.select_for_update().get(pk=item.session_id)
         item.session = s
         item.attempt = a
+        if (
+            request.method == "GET"
+            and request.GET.get("view") == "prev"
+            and a.submitted
+            and not s.ended
+        ):
+            ordered = list(
+                DiagnosticItem.objects.filter(session=s)
+                .select_related("attempt")
+                .order_by("position", "pk")
+            )
+            idx = next((i for i, it in enumerate(ordered) if it.pk == item.pk), None)
+            prev_it = ordered[idx - 1] if idx and idx > 0 else None
+            next_sub = (
+                ordered[idx + 1]
+                if idx is not None and idx + 1 < len(ordered) and ordered[idx + 1].attempt.submitted
+                else None
+            )
+            curr_it = next((it for it in reversed(ordered) if not it.attempt.submitted), None)
+            return render(
+                request,
+                "quiz_prev.html",
+                dict(
+                    a=a,
+                    item=item,
+                    prev_item=prev_it,
+                    next_submitted=next_sub,
+                    current_item=curr_it,
+                ),
+            )
         if not s.ended and (a.submitted or s.state != "Running"):
             return (
                 HttpResponse(status=409)
@@ -575,12 +605,22 @@ def quiz(request, pk):
             return redirect("diagnostic_session", s.pk)
         grade(a)
         return redirect("quiz", pk)
+    prev_item = (
+        DiagnosticItem.objects.filter(
+            session=item.session, position__lt=item.position, attempt__submitted__isnull=False
+        )
+        .order_by("-position", "-pk")
+        .first()
+        if item
+        else None
+    )
     return render(
         request,
         "quiz.html",
         dict(
             a=a,
             item=item,
+            prev_item=prev_item,
             b=dx.budget(s, dx.sequence(s)) if item else None,
             levels=[
                 ("Guess", "Guessed"),

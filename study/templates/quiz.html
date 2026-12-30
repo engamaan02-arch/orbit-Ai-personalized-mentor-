@@ -60,6 +60,9 @@
       <hr>
       <div class="action-row" style="margin:0;justify-content:space-between;">
         <div class="action-row" style="margin:0;">
+          {% if prev_item %}
+            <a class="button btn-secondary btn-sm" href="{% url 'quiz' prev_item.attempt_id %}?view=prev">← Previous question</a>
+          {% endif %}
           <button class="btn-secondary btn-sm" name="action" value="skip">Skip</button>
           <button class="btn-secondary btn-sm" name="action" value="unknown">I don’t know</button>
           <button class="plain btn-sm" name="action" value="pause">Save &amp; pause</button>
@@ -69,5 +72,5 @@
     {% endif %}
   </form>
 </div>
-<script defer src="{% static 'quiz.js' %}?v=20261229-ui2"></script>
+<script defer src="{% static 'quiz.js' %}?v=20261230-noconfirm"></script>
 {% endblock %}

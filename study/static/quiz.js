@@ -54,13 +54,17 @@ window.addEventListener('beforeunload', event => {
     event.returnValue = true;
   }
 });
-form.onsubmit = event => {
-  if (pending || dirty || conflict) return false;
-  const action = event.submitter?.value;
-  if (action === 'pause') return true;
-  if (action === 'skip' || action === 'unknown') return confirm('Continue without an answer?');
-  return confirm(form.elements.answer.value ? 'Submit this answer?' : 'Submit unanswered?');
+let submitting = false;
+form.onsubmit = () => {
+  if (pending || dirty || conflict || submitting) return false;
+  submitting = true;
+  if (submitButton) submitButton.disabled = true;
+  return true;
 };
+window.addEventListener('pageshow', () => {
+  submitting = false;
+  if (submitButton && !pending && !conflict) submitButton.disabled = false;
+});
 const timer = document.querySelector('[data-seconds]');
 if (timer) {
   let deadline = Date.now() + Number(timer.dataset.seconds) * 1000;

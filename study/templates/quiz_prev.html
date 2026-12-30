@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load academic %}{% block body %}
+<div class="card" style="max-width:760px;margin:8px auto;">
+  <div class="dash-bar" style="margin-bottom:8px;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="subject-tag" data-subject="{{ a.question.concept.subject }}">{{ a.question.concept.subject }}</span>
+      <small>{% if a.workspace == "Demo" %}Unverified demo{% else %}{{ a.workspace }}{% endif %} · Question {{ item.position }}</small>
+    </div>
+    <span class="pill">Submitted · Read-only</span>
+  </div>
+
+  <p class="meta-line">Stage {{ item.stage }}/3 · {{ item.session.title }} · Answer locked while diagnostic is running (solutions unlock after you finish).</p>
+
+  <div role="heading" aria-level="1" style="font-size:clamp(18px,2.1vw,21px);line-height:1.45;font-weight:600;margin:12px 0 16px;">{{ a.question.stem|academic }}</div>
+  {% include "diagram.html" with q=a.question %}
+
+  <ol type="A" style="padding-left:20px;display:grid;gap:6px;margin:0 0 14px;">
+    {% for option in a.displayed_options %}
+      <li{% if a.displayed_answer == forloop.counter0 %} style="font-weight:650;color:var(--ink);"{% endif %}>
+        {{ option|academic }}
+        {% if a.displayed_answer == forloop.counter0 %}<span class="pill" style="margin-left:6px;">Your choice</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+
+  <p class="meta-line" style="margin-bottom:14px;">
+    Selected: <strong style="color:var(--ink);">{% if a.answer != None %}{{ a.selected|academic }}{% else %}Skipped{% endif %}</strong>
+    · Confidence: {{ a.confidence|default:"Not recorded" }}
+  </p>
+
+  <hr>
+  <div class="action-row" style="margin:0;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <div class="action-row" style="margin:0;">
+      {% if prev_item %}
+        <a class="button btn-secondary btn-sm" href="{% url 'quiz' prev_item.attempt_id %}?view=prev">← Previous</a>
+      {% endif %}
+      {% if next_submitted %}
+        <a class="button btn-secondary btn-sm" href="{% url 'quiz' next_submitted.attempt_id %}?view=prev">Next →</a>
+      {% endif %}
+    </div>
+    {% if current_item %}
+      <a class="button btn-sm" href="{% url 'quiz' current_item.attempt_id %}">Back to current question →</a>
+    {% else %}
+      <a class="button btn-sm" href="{% url 'diagnostic_session' item.session_id %}">Back to diagnostic →</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
